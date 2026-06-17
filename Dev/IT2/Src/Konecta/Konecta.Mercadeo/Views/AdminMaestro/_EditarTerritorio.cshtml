@@ -1,0 +1,450 @@
+﻿@model Konecta.Modelo.Territorio
+
+<!-- Modal -->
+<div id="myModal" class="modal leftbar-view iconic-view" role="dialog" style="margin-bottom: 50px; padding-bottom: 150px;">
+    <div>
+        <div class="modal-content" style="margin-bottom:120px;">
+            @using (Html.BeginForm("InsertarTerritorio", "AdminMaestro", FormMethod.Post, new { id = "FormTerritorio" }))
+            {
+                <section class="container" style="background-color: white; padding: 15px;">
+                    @*@using(Ajax.BeginForm("ActualizarRegistroCiudad","AdminMaestro", new AjaxOptions{ HttpMethod="POST", OnSuccess="successActualizarRegistroCiudad" }))*@
+
+                    @Html.AntiForgeryToken()
+                    <br />
+                    <!-- Modal content-->
+
+                    <div class="col-md-4">
+
+                        <div class="container" style="margin-bottom:15px; margin-left:-5px;">
+                            <div class="pull-left">
+                                <h3>Datos básicos</h3>
+                            </div>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label for="recipient-name" class="control-label">Nombre del territorio:</label>
+                                @Html.TextBoxFor(model => model.Descripcion, new { required = "required", @class = "form-control", @onkeypress = "return isAlfa(event)", @id = "txtdescrip" })
+                                @Html.HiddenFor(model => model.Codigo)
+                            </div>
+
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h2>Agregar subdivisión</h2>
+                                    <br />
+                                    <div class="form-group">
+                                        <label class="control-label">País: </label>
+                                        @Html.DropDownListFor(m => m.Pais.Codigo, (SelectList)ViewBag.ListaPaises, "<-- Seleccionar Opción -->", new { @class = "form-control", style = "width:405;-webkit-appearance:menulist-button;height:100%;", id = "cbPais" })
+                                        @*@Html.DropDownList("Paises", (SelectList)ViewBag.ListaPaises, new { @class = "form-control", style = "width:405;-webkit-appearance:menulist-button;height:100%;", id = "cbPais" })*@
+                                    </div>
+
+                                  
+                                            <div class="form-group" id="contenedor-divisiones">
+                                                <label class="control-label" id="division">@Session["division"]: </label>
+                                                @Html.DropDownList("Divisiones", (SelectList)ViewBag.Divisiones, "<-- Seleccionar Opción -->", new { @class = "form-control", style = "width:405;-webkit-appearance:menulist-button;height:100%;", id = "cbDivision" })
+                                                @*@Html.DropDownListFor(model => model, new List<SelectListItem> { new SelectListItem { Text = "", Value = "" }}, new { @class = "form-control", style = "width:405;-webkit-appearance:menulist-button;height:100%;", id = "cbDivision" })*@
+                                                @Html.ValidationMessageFor(model => model.Codigo)
+                                            </div>
+                                    
+                                     
+                                            <div class="form-group" id="contenedor-subdivisiones">
+                                                <label class="control-label" id="division">@Session["subdivision"]: </label>
+                                                @Html.DropDownList("SubDivisiones", Enumerable.Empty<SelectListItem>(), "<-- Seleccionar Opción -->", new { @class = "form-control", style = "width:405;-webkit-appearance:menulist-button;height:100%;", id = "cbSubDivision" })
+                                                @*@Html.DropDownListFor(model => model, new List<SelectListItem> { new SelectListItem { Text = "", Value = "" }}, new { @class = "form-control", style = "width:405;-webkit-appearance:menulist-button;height:100%;", id = "cbDivision" })*@
+                                                @Html.ValidationMessageFor(model => model.Codigo)
+                                            </div>
+                                      
+
+                                    <div class="text-right" style="margin-top:10px;">
+                                        <button id="buscarlatlng" type="button" class="btn btn-default colorbtn2" onclick="AgregarSubdiv()">
+                                            Agregar
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.CheckBoxFor(m => m.Activo)
+                                @Html.LabelFor(m => m.Activo, " Activo")
+                            </div>
+
+                            <br />
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-8" style="margin-top:25px;">
+                        <div class="well">
+                            <div class="panel panel-default">
+                                <div class="panel-heading text-center" style="color: gray; font-size: 16px;">Conformación del territorio</div>
+                            </div>
+
+                            <div class="row scrollbar" style="overflow-x: hidden; overflow-y: auto; height: 317.8px; margin: -10px 5px 0px 5px" data-scroll="true" data-onedirection="true" data-xscroller="#grid1_hscroller">
+                                <table id="tablasubdivisiones" class="table foo-data-table-filterable footable-loaded footable tablet" data-page-size="10" data-limit-navigation="6" data-pagination="true" data-toggle="table" data-page-navigation=".pagination">
+                                    <thead>
+                                        <tr class="text-center">
+                                            <!--columnas-->
+                                            <td><b>Código</b></td>
+                                            <td><b>@Session["subdivision"]</b></td>
+                                            <td><b>Activo</b></td>
+                                            <td><b></b></td>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="rows">
+                                        <tr class="tr_clone" style="display: table-row;"></tr>
+                                        @foreach (var item in ViewBag.ListaSubxTerritorio)
+                                        {
+                                            <tr class='footable-filtered footable-odd text-center' name="row">
+                                            <td> @item.Codigo </td>
+                                            <td><input type='hidden' name='hiddensubdivision' value="@item.Id_xTerritorio">@item.Descripcion</td>
+                                            <td> 
+                                                <div class="form-group">
+                                                    <label>Activo</label>
+                                                    <input type="checkbox" checked="@item.Konectada" onclick="CambioCiudad(this)" name="subactivo" id="cbSubactivo">
+                                                </div>
+                                            </td>
+                                            <td>
+                                            </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                            <div class="btn-group pull-right">
+
+                                <button type="submit" id="submitButton" class="btn btn-default colorbtn2" style="margin-right: 25px; border-radius: 50px;">Guardar</button>
+                                <button type="button" onclick="CerrarModalNT()" class="btn btn-default colorbtn" data-dismiss="modal" style="border-radius: 50px;">Cancelar</button>
+
+                            </div>
+                        
+                    </div>
+
+
+                </section>
+            }
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+
+
+<script>
+    var listaSubdivisiones = [];
+
+        $(document).ready(function () {
+
+            //Asignamos al evento click del boton la funcion codeAddress
+            $('#siguientePrimero').click(function () {
+                codeAddress();
+                return false;
+            });
+            paisactual = parseInt("@ViewBag.CodPais");
+            //console.log("@ViewBag.CodPais");
+            //console.log(paisactual);
+            //AIzaSyC1Hf9qqqvyXwzUSRJtPOTMjRr0x3jgqPs
+
+            $("#cbPais").change(function () {
+                codpais = $("#cbPais").val();
+                if (codpais == undefined || codpais == "") {
+                    $("#contenedor-divisiones").hide();
+                    return false;
+                }
+                ObtenerDivisiones();
+                return false;
+
+            });
+
+            $('*').bind("cut copy paste",function(e) {
+                e.preventDefault();
+
+            });
+
+            if ($("#cbPais").val() == undefined) {
+                $("#contenedor-divisiones").hide();
+                $("#contenedor-subdivisiones").hide();
+            }
+
+            $('#tablasubdivisiones tbody tr td:nth-child(1)').each(function () {
+                listaSubdivisiones.push($(this).text().trim());
+            });
+
+            $("#FormTerritorio").submit(function(e){
+                if(!ValidarSubdivisiones())
+                    e.preventDefault(); 
+            });
+        });
+
+    var ValidarSubdivisiones = function () {
+           
+        var rowCount = $('#tablasubdivisiones tr[name=row]').length;
+        if(rowCount == 0)
+        {
+            sweetAlert("Atención", "Debe incluir por lo menos un item de @Session["subdivision"] en la configuración del territorio", "warning");
+            return false;
+        }
+        return true;
+    }
+
+    function isAlfa(evt) {
+        evt = (evt) ? evt : window.event;
+        var charCode = (evt.which) ? evt.which : evt.keyCode; //|| (charCode => 160 && charCode <= 163) || charCode == 130 || charCode == 181 || charCode == 144 || charCode == 214 || charCode == 255
+
+        console.log(charCode);
+
+        if ($("#txtdescrip").text().length > 30)
+            return false;
+
+        if (charCode == 32 || (charCode > 47 && charCode < 58) || charCode == 47 || charCode == 45 || charCode == 42 || charCode == 43 || charCode == 225 || charCode == 237 || charCode == 233 || charCode == 250 || charCode == 243) {
+            return true;
+        }
+        if (charCode > 31 && (charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
+            // console.log(charCode);
+            return false;
+        }
+
+
+        return true;
+    }
+
+
+            function iniciar() {
+                $("#tablasubdivisiones tbody tr").each(function (index) {
+                    var campo1;
+                    console.log($("tr").find('input[name=hiddensubdivision]').val());
+
+                    var codigo = this.find('input[name=hiddensubdivision]').val();
+
+                    $(this).children("td").each(function (index2) {
+                        switch (index2) {
+                            case 0: campo1 = $(this).text();
+                                break;
+
+                        }
+
+                    });
+                    if (campo1.length > 0)
+                        listaSubdivisiones.push(parseInt(campo1));
+
+                });
+            }
+
+        function CerrarModalNT() {
+            var modal = document.getElementById('myModal');
+            modal.style.display = "none";
+        }
+
+        var paisactual = "";
+        function AgregarSubdiv() {
+
+           var codigosubdivision = $("#cbSubDivision option:selected").val();
+
+            if (codigosubdivision == undefined || codigosubdivision == 0)
+            {
+                sweetAlert("Atención", "Debe seleccionar la opción @Session["subdivision"]", "warning");
+                return;
+            }
+
+            var pais = $("#cbPais option:selected").text();
+            var codpais = $("#cbPais option:selected").val();
+            var subdivision = $("#cbSubDivision option:selected").text();
+           
+            if (!listaSubdivisiones.includes(codigosubdivision) && !listaSubdivisiones.includes(codigosubdivision.toString())) {
+
+                if ("@ViewBag.CodPais" == codpais || "@ViewBag.CodPais".length == 0 && !"@ViewBag.CodPais".includes(pais)) {
+                    $("#rows").append("<tr class='footable-filtered footable-odd text-center' name='row'><td>" + codigosubdivision + "</td><td><input type='hidden' name='hiddensubdivision' value=" + "'" + codigosubdivision + "'" + ">" + subdivision + "</td><td><div class='form-group'><label>Activo</label><input type='checkbox' disabled checked name='subactivo' id='cbSubactivo'></div></td><td><a class='row-delete' id='eliminaritem' onclick='Eliminarsub(this)'><span class='fa fa-trash-o'></span></a></td></tr>");
+                    listaSubdivisiones.push(codigosubdivision);
+                    guardar(codigosubdivision, true, 0);
+
+                    if (paisactual.length == 0)
+                        paisactual = codpais;
+                } else
+                        sweetAlert("Atención", "La configuración del territorio no puede contener mas de un país.", "warning");
+            }
+        }
+        $('#cbPais').on('change', function () {
+            //paisactual =this.value;
+        })
+        function Eliminarsub(e) {
+            
+
+            var $row = $(e).parents('tr');
+            var codigo = $row.find('input[name=hiddensubdivision]').val();
+            eliminar(codigo);
+            e.closest('tr').remove();
+
+            console.log(codigo);
+            var index = listaSubdivisiones.indexOf(codigo);
+            if (index > -1) {
+                listaSubdivisiones.splice(index, 1);
+                if (listaSubdivisiones.length == 0)
+                    paisactual = "";
+            }
+
+        }
+
+        function guardar(codigo, activo, codregistro) {
+            $.ajax({
+                url: "@Url.Action("AgregarSubdivision", "AdminMaestro")",
+                   type: "POST",
+                   data: function () {
+                   var data = new FormData();
+                   data.append("codigo", codigo);
+                   data.append("actio", activo);
+                   data.append("codregistro", codregistro);
+                   return data;
+                   }(),
+                        contentType: false,
+                        processData: false,
+                        success: function (response) {
+
+
+                        },
+                        error: function (jqXHR, textStatus, errorMessage) {
+                            console.log(errorMessage);
+                            $('#loader').hide();
+                            msjs("Error", "Error al Ingresar un item en territorio", "error")
+                        }
+                    });
+
+        }
+
+    function eliminar(codigo) {
+        $.ajax({
+            url: "@Url.Action("EliminarSubdivision", "AdminMaestro")",
+            type: "POST",
+        data: function () {
+            var data = new FormData();
+            data.append("codigo", codigo);
+            return data;
+        }(),
+        contentType: false,
+        processData: false,
+        success: function (response) {
+
+
+        },
+        error: function (jqXHR, textStatus, errorMessage) {
+            console.log(errorMessage);
+            $('#loader').hide();
+            msjs("Error", "Error al Ieliminar un item en territorio", "error")
+        }
+    });
+
+    }
+
+    function CambioCiudad(k) {
+        var $row = $(k).parents('tr');
+        var codigo = $row.find('input[name=hiddensubdivision]').val();
+        console.log(codigo);
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("GuardarCiudadenTerritorio", "AdminMaestro")',
+            data: { pCodigo: codigo, pKonectada: $(k).is(':checked') },
+            begin: function () {
+
+            },
+            success: function (codigoKonectada) {
+                $row.find('input[name=CodKonectada]').val(codigoKonectada.responseText);
+
+            },
+            error: function (ex) {
+                sweetAlert('Error', 'Ha ocurrido un problema ' + ex, 'error');
+            }
+        });
+    }
+
+            function ObtenerDivisiones() {
+                $("#cbDivision").empty();
+                $("#cbSubDivision").empty();
+                if ($("#cbPais").val() == undefined) {
+                    sweetAlert("Atención", "Debe seleccionar un país", "warning");
+                    $("#contenedor-divisiones").hide();
+                    $("#contenedor-subdivisiones").hide();
+                    return;
+                }
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("GetDivisionesXIdPais", "AdminMaestro")',
+                    data: { pIdPais: $("#cbPais").val() },
+                    begin: function () {
+
+                    },
+                    success: function (Divisiones) {
+                        if (Divisiones.length == 0) {
+                            $("#cbDivision").append('<option value=""></option>');
+                            $("#contenedor-divisiones").hide();
+                            $("#contenedor-subdivisiones").hide();
+
+                            sweetAlert('Atención', 'No hay  divisiones territoriales para el país seleccionado', 'warning');
+                        } else {
+                            // $("#cbDivision").append('<option value=""></option>');
+                            $.each(Divisiones, function (i, Division) {
+                                $("#contenedor-divisiones").show();
+                                $("#cbDivision").append('<option value="' + Division.Value + '">' + Division.Text + '</option>');
+
+                            });
+                        }
+                        ObtenerSubdivisiones();
+                    },
+                    error: function (ex) {
+                        sweetAlert('Error', 'Ha ocurrido un problema ' + ex, 'error');
+                    }
+                });
+            }
+
+
+            function ObtenerSubdivisiones() {
+                $("#cbSubDivision").empty();
+                coddiv= $("#cbDivision").val();
+                if (coddiv == undefined || coddiv == "") {
+                    $("#contenedor-subdivisiones").hide();
+                    return false;
+                }
+                if ($("#cbDivision").val() == undefined) {
+                    sweetAlert("Atención", "Debe seleccionar el campo @Session["division"]" , "warning");
+                    $("#contenedor-subdivisiones").hide();
+                    return;
+                }
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("GetSubDivisionesXIdDivision", "Default")',
+                    data: { pCodigoDiv: $("#cbDivision").val() },
+                    begin: function () {
+
+                    },
+                    success: function (subDivisiones) {
+                        if (subDivisiones.length == 0) {
+                            $("#cbSubDivision").append('<option value=""></option>');
+                            $("#contenedor-subdivisiones").hide();
+                            sweetAlert('Atención', 'No hay subdivisiones territoriales para la división seleccionada', 'warning');
+                        } else {
+                            // $("#cbDivision").append('<option value=""></option>');
+                            $.each(subDivisiones, function (i, subDivision) {
+                                $("#contenedor-subdivisiones").show();
+                                $("#cbSubDivision").append('<option value="' + subDivision.Value + '">' + subDivision.Text + '</option>');
+
+                            });
+
+                        }
+
+                        //$("Codigo").select2({ placeholder: "<--Seleccione un estado-->" , width: "20%" });
+                    },
+                    error: function (ex) {
+                        sweetAlert('Error', 'Ha ocurrido un problema ' + ex, 'error');
+                    }
+                });
+
+            }
+
+            $("#cbDivision").change(function () {
+
+                ObtenerSubdivisiones();
+
+                return false;
+
+            });
+
+</script>

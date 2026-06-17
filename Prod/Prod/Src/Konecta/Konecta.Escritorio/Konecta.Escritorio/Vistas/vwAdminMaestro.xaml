@@ -1,0 +1,58 @@
+﻿<Page x:Class="PruebasKonecta.Vistas.vwAdminMaestro"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:dg="http://schemas.microsoft.com/wpf/2008/toolkit"
+      mc:Ignorable="d"  
+	Title="vwAdminMaestro" Style="{StaticResource Pagina}" Height="650" Width="Auto">
+
+
+    <!--ScrollViewer.CanContentScroll="True"-->
+
+    <!--<ScrollViewer  >-->
+    <ScrollViewer x:Name="svScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Grid >
+            <!--<Grid Height="Auto" Width="Auto">-->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="242*"></ColumnDefinition>
+                <ColumnDefinition Width="895*"/>
+                <!--<ColumnDefinition Width="Auto"></ColumnDefinition>-->
+            </Grid.ColumnDefinitions>
+
+
+            <Grid Grid.ColumnSpan="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="257"/>
+                    <ColumnDefinition Width="880" />
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40"></RowDefinition>
+                    <RowDefinition Height="605"></RowDefinition>
+                </Grid.RowDefinitions>
+
+                <TextBlock TextAlignment="Center" Style="{StaticResource TextBlockDivisionSeccion}" Margin="5" Grid.Row="0" ><Run Text="Tablas Maestras" FontSize="20" /></TextBlock>
+                <TextBlock TextAlignment="Center" Style="{StaticResource CabeceraColumnaTabla}" Margin="5" Grid.Row="0" Grid.Column="1" ><Run Text="Contenido Tablas" FontSize="20" /></TextBlock>
+
+                <ListBox x:Name="listTablasMaestras" MouseDoubleClick="DobleClick_listTablasMaestras" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="1" SelectionMode="Single" SelectionChanged="listTablasMaestras_ClickItem"  DataContextChanged="listTablasMaestras_DataContextChanged" Margin="5,26,5,5" Height="Auto"/>
+                <DataGrid AutoGenerateColumns="True" IsReadOnly="True" x:Name="dtGrid_Editable" Grid.Row="1" Grid.Column="1" Margin="5,0,106,504">
+                     
+                </DataGrid>
+                <DataGrid AutoGenerateColumns="True"  IsReadOnly="True" x:Name="dtGrid" DataGridCell.Selected="DataGrid_GotFocus"     Margin="5,107,5,5" Grid.Row="1" Grid.Column="1">
+                    
+                </DataGrid>
+
+
+                <TextBox x:Name="txtTablaMaestra" HorizontalAlignment="Left" Height="21" FontFamily="arial" FontSize="12" Margin="5,0,0,0" Grid.Row="1" Grid.Column="0" TextWrapping="Wrap" Text="" IsEnabled="False" VerticalAlignment="Top" Width="154"/>
+                <Button Content="Mostrar"  HorizontalAlignment="Right" Width="88" Grid.Column="0" Grid.Row="1" Click="Button_Click_Mostrar" FontFamily="arial" FontSize="12" RenderTransformOrigin="0.493,0.523" Margin="0,0,5,585"/>
+                <Button Content="Nuevo" Click="Button_Click_Nuevo" Grid.Column="1" HorizontalAlignment="Left" Margin="779,0,0,0" Grid.Row="1" VerticalAlignment="Top" Width="96"/>
+                <Button x:Name="btnGuardar" Content="Guardar" Click="Guardar_registro" Grid.Column="1" HorizontalAlignment="Left" Margin="779,53,0,0" Grid.Row="1" VerticalAlignment="Top" Width="96" Height="22"/>
+                <Button Content="Eliminar" Click="Button_Click_Eliminar" Grid.Column="1" HorizontalAlignment="Left" Margin="779,80,0,0" Grid.Row="1" VerticalAlignment="Top" Width="96"/>
+                <Button Content="Editar" Click="Button_Click_Editar" Grid.Column="1" HorizontalAlignment="Left" Margin="779,27,0,0" Grid.Row="1" VerticalAlignment="Top" Width="96"/>
+
+            </Grid>
+
+        </Grid>
+    </ScrollViewer>
+</Page>

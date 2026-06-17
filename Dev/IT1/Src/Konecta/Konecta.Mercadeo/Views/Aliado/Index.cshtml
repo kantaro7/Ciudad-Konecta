@@ -1,0 +1,176 @@
+﻿@{
+    ViewBag.Title = "Aliado";
+    Layout = "~/Views/_Mercadeo.cshtml";
+}
+
+<div class="row">
+    <div class="widget-wrap" style="background:none">
+        <h1><strong class="top-header">Aliados</strong></h1>
+        <div class="widget-header">
+            <div class="col-sm-6" >
+                <ul class="list-inline abc" id="ContenedorIniciales" >
+                    <li onclick="BuscarAliado('A')" ><a href="#">a</a></li>
+                    <li><a onclick="BuscarAliado('B')" href="#">b</a></li>
+                    <li><a onclick="BuscarAliado('C')" href="#">c</a></li>
+                    <li><a onclick="BuscarAliado('D')" href="#">d</a></li>
+                    <li><a onclick="BuscarAliado('E')" href="#">e</a></li>
+                    <li><a onclick="BuscarAliado('F')" href="#">f</a></li>
+                    <li><a onclick="BuscarAliado('G')" href="#">g</a></li>
+                    <li><a onclick="BuscarAliado('H')" href="#">h</a></li>
+                    <li><a onclick="BuscarAliado('I')" href="#">i</a></li>
+                    <li><a onclick="BuscarAliado('J')" href="#">j</a></li>
+                    <li><a onclick="BuscarAliado('K')" href="#">k</a></li>
+                    <li><a onclick="BuscarAliado('L')" href="#">l</a></li>
+                    <li><a onclick="BuscarAliado('M')" href="#">m</a></li>
+                    <li><a onclick="BuscarAliado('N')" href="#">n</a></li>
+                    <li><a onclick="BuscarAliado('Ñ')" href="#">ñ</a></li>
+                    <li><a onclick="BuscarAliado('O')" href="#">o</a></li>
+                    <li><a onclick="BuscarAliado('P')" href="#">p</a></li>
+                    <li><a onclick="BuscarAliado('Q')" href="#">q</a></li>
+                    <li><a onclick="BuscarAliado('R')" href="#">r</a></li>
+                    <li><a onclick="BuscarAliado('S')" href="#">s</a></li>
+                    <li><a onclick="BuscarAliado('T')" href="#">t</a></li>
+                    <li><a onclick="BuscarAliado('U')" href="#">u</a></li>
+                    <li><a onclick="BuscarAliado('V')" href="#">v</a></li>
+                    <li><a onclick="BuscarAliado('W')" href="#">w</a></li>
+                    <li><a onclick="BuscarAliado('X')" href="#">x</a></li>
+                    <li><a onclick="BuscarAliado('Y')" href="#">y</a></li>
+                    <li><a onclick="BuscarAliado('Z')" href="#">z</a></li>
+                </ul>
+            </div>
+            <div class="col-sm-3">
+                <div class="input-group col-md-12">
+                    <input type="text" name="buscar_usuario_adm" id="txtBuscador" class="form-control" placeholder="Buscar" />
+                    <span class="input-group-btn">
+                        <button class="btn btn-buscar" onclick="BuscarAliadoTexto()" type="button">
+                            <i class="glyphicon glyphicon-search"></i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <h6>Agregar un nuevo aliado<a href="@Url.Action("NuevoAliado", "Aliado")" class="btn btn-default colorbtn"><i class="fa fa-plus"></i></a></h6>
+                @*<div class="col-md-6"><h6><a href="@Url.Action("index", "guiaurbana")" class="btn btn-default colorbtn"><i class="fa fa-plus"></i></a>&nbsp;&nbsp;&nbsp;AGREGAR A GUIA URBANA</h6></div>*@
+            </div>
+        </div>
+        <br />
+        <div class="widget-container">
+            <div class="widget-content aliado_m" style="height:100vmax; width: 100%; overflow-y: scroll; margin-bottom:25px;">
+                <div class="row" id="row">
+                @foreach (var lBen in ViewBag.Listaempresas)
+                {
+                    <div class="col-md-4 @lBen.Descripcion[0]" id="ContenedorItem">
+                        <div class="col-md-12">
+                            <div class="row thumbnail-aliados">
+                                <div class="row contenedor-item-aliados">
+                                    <div class="col-md-9">
+                                        <strong class="aliado_name"><a href="@Url.Action("editaraliados", "Aliado" , new { pempresa=lBen.Codigo })"> @lBen.Descripcion</a></strong>
+                                    </div>
+                                    <div class="col-md-3 pull-right ali_pad">
+                                        @if (@lBen.EsActiva == true)
+                                        {
+                                            <label class="label label-primary" id="Estatus">Activo </label>
+                                        }
+                                        else
+                                        {
+                                            <label class="label label-danger" id="Estatus2">Inactivo </label>
+                                        }
+                                    </div>
+
+                                    <div class="col-md-5">
+                                        <label class="aliado_check">
+                                            <input id="esactivo" type="checkbox" checked="@lBen.guiaurbana" disabled><strong> Perfil Aliado</strong>
+                                        </label>
+                                        @*<strong>Estatus:  </strong>*@
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Javascript
+{
+
+  <!--Container-->
+<script src="../Content/js/jquery.js"></script>
+<script src="../Content/bootstrap-3.3.6/js/bootstrap.js"></script>
+<script src="../Content/js/jquery.ui.js"></script>
+<script src="../Content/js/jRespond.js"></script>
+<script src="../Content/js/nav.accordion.js"></script>
+<script src="../Content/js/hover.intent.js"></script>
+<script src="../Content/js/hammerjs.js"></script>
+<script src="../Content/js/jquery.hammer.js"></script>
+<script src="../Content/js/scrollup.js"></script>
+<script src="../Content/js/smoothscroll.js"></script>
+<script src="../Content/js/jquery.slimscroll.js"></script>
+<script src="../Content/js/jquery.hammer.js"></script>
+<script src="../Content/js/smart-resize.js"></script>
+<script src="../Content/js/jquery.dataTables.js"></script>
+<script src="../Content/js/dataTables.responsive.js"></script>
+<script src="../Content/js/dataTables.tableTools.js"></script>
+<script src="../Content/js/dataTables.bootstrap.js"></script>
+
+<!--Exportable Data Tables-->
+<script src="../Content/js/tableExport.js"></script>
+<script src="../Content/js/jquery.base64.js"></script>
+<script src="../Content/js/sprintf.js"></script>
+<script src="../Content/js/jspdf.js"></script>
+<script src="../Content/js/base64.js"></script>
+<script src="../Content/js/apps.js"></script>
+<script src="../Scripts/Funciones.js"></script>
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/bootstrap.min.js"></script>
+    <script type="text/javascript">
+
+    function BuscarAliadoTexto() {
+        $('#ContenedorIniciales').each(function () {
+            this.blur();
+        });
+
+        var textCaja = $('#txtBuscador').val();
+
+        if (textCaja == "") {
+            $('#row').each(function () {
+                $('#row > div').fadeIn(450);
+            });
+        } else {
+            $('.aliado_name').each(function () {
+                if ($(this).text().toUpperCase().indexOf(textCaja.toUpperCase()) != -1) {
+                    $(this).closest('#ContenedorItem').show();
+                } else {
+                    $(this).closest('#ContenedorItem').hide();
+                }
+            });
+        }
+    }
+    $('li > a').click(function () {
+        $('li').removeClass();
+        $(this).parent().addClass('active');
+    });
+    function BuscarAliado(ini) {
+       
+        var textCaja = $('#txtBuscador').val();
+        $('#txtBuscador').val("");
+        if (ini.toUpperCase() == '0')
+            $('#row > div').fadeIn(450);
+        else {
+            var $el = $("." + ini.toUpperCase()).fadeIn(450);
+
+            $('#row > div').not($el).hide();
+        }
+         
+    };
+    active_page("#p_ali");
+</script>
+    
+    }

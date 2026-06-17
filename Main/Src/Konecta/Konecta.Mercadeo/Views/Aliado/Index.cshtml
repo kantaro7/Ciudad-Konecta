@@ -1,0 +1,47 @@
+﻿@{
+    Layout = "~/Views/_Mercadeo.cshtml";
+}
+
+<div class="row">
+    <div class="widget-wrap" style="background:none">
+        <div class="widget-header">
+            <div class="col-md-6"><h6><a href="@Url.Action("NuevoAliado", "Aliado")" class="btn btn-default colorbtn"><i class="fa fa-plus"></i></a>&nbsp;&nbsp;&nbsp;AGREGAR UN NUEVO ALIADO</h6></div>
+            @*<div class="col-md-6"><h6><a href="@Url.Action("index", "guiaurbana")" class="btn btn-default colorbtn"><i class="fa fa-plus"></i></a>&nbsp;&nbsp;&nbsp;AGREGAR A GUIA URBANA</h6></div>*@
+        </div>
+        <br />
+        <div class="widget-container">
+            <div class="widget-content" style="height: 400px; width: 100%; overflow-y: scroll;">
+                <div class=" row">
+                @foreach (var lBen in ViewBag.Listaempresas)
+                {
+                    <div class="col-md-4">
+                        <div class="col-md-12">
+                            <div class="row thumbnail">
+                                <div class="col-md-7">
+                                    <strong><a href="@Url.Action("editaraliados", "Aliado" , new { pempresa=lBen.Codigo })"> @lBen.Descripcion</a></strong>
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="checkbox">
+                                        <input id="esactivo" type="checkbox" checked="@lBen.guiaurbana" disabled><strong> Perfil Aliado</strong>
+                                    </label>
+                                    <strong>Estatus:  </strong>
+                                    @if (@lBen.EsActiva==true)
+                                    {
+                                        <label class="label label-primary" id="Estatus">Activo </label>
+                                    }
+                                   else
+                                    {
+                                        <label class="label label-danger" id="Estatus2">Inactivo </label>
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            </div>
+        </div>
+    </div>
+</div>

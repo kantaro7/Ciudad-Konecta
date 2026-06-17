@@ -1,0 +1,3367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:21989/AccesoDatos.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Konecta.Modelo" />
+  <xs:import schemaLocation="http://localhost:21989/AccesoDatos.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:element name="InsertarProfesion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pProfesion" nillable="true" type="q1:Profesion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarProfesionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarProfesionResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarRamo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pRamo" nillable="true" type="q2:Ramo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarRamoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarRamoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarEstatus">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pEstatus" nillable="true" type="q3:Estatus" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarEstatusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarEstatusResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarCiudad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pCiudad" nillable="true" type="q4:Ciudad" />
+        <xs:element minOccurs="0" name="cEstado" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarCiudadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarCiudadResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarMarca">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pMarca" nillable="true" type="q5:Marca" />
+        <xs:element minOccurs="0" name="idDistribuido" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarMarcaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarMarcaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoRamo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="cRamo" type="xs:int" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoRamoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarTipoRamoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pRol" nillable="true" type="q6:Rol" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarRolResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoEvento">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pTipoEvento" nillable="true" type="q7:TipoEvento" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoEventoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarTipoEventoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pTipoRol" nillable="true" type="q8:TipoRol" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarTipoRolResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarEmpresa">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pEmpresa" nillable="true" type="q9:Empresa" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarEmpresaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarEmpresaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoEntrada">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pTipoEntrada" nillable="true" type="q10:TipoEntrada" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoEntradaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarTipoEntradaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarAccion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pAccion" nillable="true" type="q11:Acciones" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarAccionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarAccionResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarReporteOLAP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pReporteNuevo" nillable="true" type="q12:ReporteOLAP" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarReporteOLAPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarReporteOLAPResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditarReporteOLAP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pReporteActualizar" nillable="true" type="q13:ReporteOLAP" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EditarReporteOLAPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EditarReporteOLAPResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarReporteOLAP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pReporteEliminar" nillable="true" type="q14:ReporteOLAP" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarReporteOLAPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EliminarReporteOLAPResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerListaReporteOLAP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CodUsuario" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerListaReporteOLAPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerListaReporteOLAPResult" nillable="true" type="q15:ArrayOfReporteOLAP" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSucursal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pSucursal" nillable="true" type="q16:Sucursal" />
+        <xs:element minOccurs="0" name="CodEmpresa" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSucursalResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarSucursalResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSucursal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="codSucursal" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSucursalResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerSucursalResult" nillable="true" type="q17:ArrayOfSucursal" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarSucursal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pSucursal" nillable="true" type="q18:Sucursal" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarSucursalResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarSucursalResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEmpresa">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pEmpresa" nillable="true" type="q19:Empresa" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEmpresaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarEmpresaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEstatus">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pEstatus" nillable="true" type="q20:Estatus" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEstatusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarEstatusResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarProfesion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pProfesion" nillable="true" type="q21:Profesion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarProfesionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarProfesionResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBeneficio" nillable="true" type="q22:TipoBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarTipoBeneficioResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoCategoria">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pCategoria" nillable="true" type="q23:TipoCategoria" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoCategoriaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarTipoCategoriaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoEvento">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pEvento" nillable="true" type="q24:TipoEvento" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoEventoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarTipoEventoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarRamo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pRamo" nillable="true" type="q25:Ramo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarRamoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarRamoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoRamo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="cRamo" type="xs:int" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="codIndex" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoRamoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarTipoRamoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarCiudad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pCiudad" nillable="true" type="q26:Ciudad" />
+        <xs:element minOccurs="0" name="codEstado" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarCiudadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarCiudadResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarMarca">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pMarca" nillable="true" type="q27:Marca" />
+        <xs:element minOccurs="0" name="IdDistribuidorxMarca" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarMarcaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarMarcaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pTipoRol" nillable="true" type="q28:TipoRol" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarTipoRolResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LoginUsuario">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pUsuario" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pClave" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LoginUsuarioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="LoginUsuarioResult" nillable="true" type="q29:Usuario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerRolOperadorEmpresa">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodOperador" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerRolOperadorEmpresaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerRolOperadorEmpresaResult" nillable="true" type="q30:Rol" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarRolesOperador">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodOperador" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pRoles" nillable="true" type="q31:ArrayOfRol" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarRolesOperadorResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarRolUsuarioCompania">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodOperador" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pRol" nillable="true" type="q32:Rol" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarRolUsuarioCompaniaResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pRol" nillable="true" type="q33:Rol" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarRolResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarAccionRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodAccion" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodRol" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarAccionRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarAccionRolResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCodigoVerificacion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCodigoVerificacionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerCodigoVerificacionResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerificarNumeroVersion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="NumeroVersion" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerificarNumeroVersionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="VerificarNumeroVersionResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPatronesConsumoxProducto">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pFechaInicio" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="pFechaFin" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="pCodProducto" type="xs:long" />
+        <xs:element minOccurs="0" name="pPeriodo" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPatronesConsumoxProductoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerPatronesConsumoxProductoResult" nillable="true">
+          <xs:complexType>
+            <xs:annotation>
+              <xs:appinfo>
+                <ActualType Name="DataSet" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+            <xs:sequence>
+              <xs:element ref="xs:schema" />
+              <xs:any />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerProductosMarcasDistribuidoras">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pIdMarcaDistribuidora" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerProductosMarcasDistribuidorasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerProductosMarcasDistribuidorasResult" nillable="true">
+          <xs:complexType>
+            <xs:annotation>
+              <xs:appinfo>
+                <ActualType Name="DataSet" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+            <xs:sequence>
+              <xs:element ref="xs:schema" />
+              <xs:any />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMarcasxDistribuidor">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pIdMarcaDistribuidora" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMarcasxDistribuidorResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerMarcasxDistribuidorResult" nillable="true">
+          <xs:complexType>
+            <xs:annotation>
+              <xs:appinfo>
+                <ActualType Name="DataSet" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+            <xs:sequence>
+              <xs:element ref="xs:schema" />
+              <xs:any />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDetalleCategorias">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodcategoria" type="xs:int" />
+        <xs:element minOccurs="0" name="pPeriodo" type="xs:int" />
+        <xs:element minOccurs="0" name="pIdproducto" type="xs:int" />
+        <xs:element minOccurs="0" name="pIdpatron" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDetalleCategoriasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerDetalleCategoriasResult" nillable="true">
+          <xs:complexType>
+            <xs:annotation>
+              <xs:appinfo>
+                <ActualType Name="DataSet" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+            <xs:sequence>
+              <xs:element ref="xs:schema" />
+              <xs:any />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerClienteMicrosegmentacion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodCategorias" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerClienteMicrosegmentacionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerClienteMicrosegmentacionResult" nillable="true">
+          <xs:complexType>
+            <xs:annotation>
+              <xs:appinfo>
+                <ActualType Name="DataSet" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+            <xs:sequence>
+              <xs:element ref="xs:schema" />
+              <xs:any />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPatrones">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pPeriodo" type="xs:int" />
+        <xs:element minOccurs="0" name="pTop" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPatronesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerPatronesResult" nillable="true">
+          <xs:complexType>
+            <xs:annotation>
+              <xs:appinfo>
+                <ActualType Name="DataSet" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+            <xs:sequence>
+              <xs:element ref="xs:schema" />
+              <xs:any />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPatronesDetalleCategoria">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodcategoria" type="xs:int" />
+        <xs:element minOccurs="0" name="pPeriodo" type="xs:int" />
+        <xs:element minOccurs="0" name="pIdpatron" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPatronesDetalleCategoriaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerPatronesDetalleCategoriaResult" nillable="true">
+          <xs:complexType>
+            <xs:annotation>
+              <xs:appinfo>
+                <ActualType Name="DataSet" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+            <xs:sequence>
+              <xs:element ref="xs:schema" />
+              <xs:any />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EnviarCorreo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pDestinatario" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pAsunto" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pContenidoHTML" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EnviarCorreoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarPerfilEmpresa">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarPerfilEmpresaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EliminarPerfilEmpresaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarSucursal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodSuc" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarSucursalResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EliminarSucursalResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxMarca1Semana">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoMarca" type="xs:int" />
+        <xs:element minOccurs="0" name="pFechaSemana" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pValorMedido" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxMarca1SemanaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxHoraxMarca1SemanaResult" nillable="true" type="q34:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxMarca2Semanas">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoMarca" type="xs:int" />
+        <xs:element minOccurs="0" name="pFechaSemana1" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pFechaSemana2" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pValorMedido" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxMarca2SemanasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxHoraxMarca2SemanasResult" nillable="true" type="q35:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxMarca1Mes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoMarca" type="xs:int" />
+        <xs:element minOccurs="0" name="pFechaMes" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pValorMedido" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxMarca1MesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxHoraxMarca1MesResult" nillable="true" type="q36:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxSocio1Semana">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoSocio" type="xs:int" />
+        <xs:element minOccurs="0" name="pFechaSemana" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pValorMedido" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxSocio1SemanaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxHoraxSocio1SemanaResult" nillable="true" type="q37:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxSocio2Semanas">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoSocio" type="xs:int" />
+        <xs:element minOccurs="0" name="pFechaSemana1" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pFechaSemana2" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pValorMedido" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxSocio2SemanasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxHoraxSocio2SemanasResult" nillable="true" type="q38:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxSocio1Mes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoSocio" type="xs:int" />
+        <xs:element minOccurs="0" name="pFechaMes" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pValorMedido" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxHoraxSocio1MesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxHoraxSocio1MesResult" nillable="true" type="q39:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarImagen">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigo" type="xs:long" />
+        <xs:element minOccurs="0" name="pImagenbyte" nillable="true" type="xs:base64Binary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarImagenResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarPerfilAliado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pEmpresa" nillable="true" type="q40:Empresa" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarPerfilAliadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarPerfilAliadoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerificarSucPerfilAliado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ListSucursal" nillable="true" type="q41:ArrayOfSucursal" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerificarSucPerfilAliadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="VerificarSucPerfilAliadoResult" nillable="true" type="q42:ArrayOfSucursal" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerTerritorios">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pTerritorio" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerTerritoriosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerTerritoriosResult" nillable="true" type="q43:ArrayOfTerritorio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTerritorio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pTerritorio" nillable="true" type="q44:Territorio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTerritorioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarTerritorioResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTerritorio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pTerritorio" nillable="true" type="q45:Territorio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTerritorioResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerKonexionesEnviadas">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pKonSolicita" nillable="true" type="q46:Konectado" />
+        <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pFiltroKonexiones" type="q47:Konexiones.EstatusKonexionFiltro" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerKonexionesEnviadasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerKonexionesEnviadasResult" nillable="true" type="q48:ArrayOfKonexiones" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarKonexion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pKonectadoEnvia" nillable="true" type="q49:Konectado" />
+        <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pKonexionNueva" nillable="true" type="q50:Konexiones" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarKonexionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="InsertarKonexionResult" nillable="true" type="q51:Konexiones" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEstatusKonexion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pKonexionEditar" nillable="true" type="q52:Konexiones" />
+        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pEstatusNuevo" type="q53:Konexiones.EstatusKonexionFiltro" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEstatusKonexionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarEstatusKonexionResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosKonectadoSucursal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pKnKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pSucConsulta" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosKonectadoSucursalResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficiosKonectadoSucursalResult" nillable="true" type="q54:ArrayOfBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosActivosKonecta">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodTipoBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodMedioDifusion" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosActivosKonectaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficiosActivosKonectaResult" nillable="true" type="q55:ArrayOfBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosAliado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodAliado" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodTipoBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="pMedioDifusion" type="xs:int" />
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosAliadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q56="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficiosAliadoResult" nillable="true" type="q56:ArrayOfBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPublicidadAliado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+        <xs:element minOccurs="0" name="pIdTerritorio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPublicidadAliadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q57="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerPublicidadAliadoResult" nillable="true" type="q57:ArrayOfPublicidadAliado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEstatusPublicidadAliado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+        <xs:element minOccurs="0" name="pMostrarPublicidad" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEstatusPublicidadAliadoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InicializarVentaBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q58="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pListCompra" nillable="true" type="q58:ArrayOfInformacionVenta" />
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodDetalleCompra" type="xs:long" />
+        <xs:element minOccurs="0" name="pFromCarrito" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InicializarVentaBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InicializarVentaBeneficioResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarDetalleCompra">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ptokenCompra" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pCantidadElementos" type="xs:int" />
+        <xs:element minOccurs="0" name="pMontoCompra" type="xs:decimal" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarDetalleCompraResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarDetalleCompraResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDetalleCompraxToken">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pToken" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pValidarFecha" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDetalleCompraxTokenResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerDetalleCompraxTokenResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="FinalizarCompraBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ptoken" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pVoucherCompra" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="FinalizarCompraBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelarCompraBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ptoken" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelarCompraBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerComprasPendientes">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerComprasPendientesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q59="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerComprasPendientesResult" nillable="true" type="q59:ArrayOfTokenCompra" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTokenGCMUsuario">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pTokenGCM" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTokenGCMUsuarioResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosActivosDelKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosActivosDelKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q60="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficiosActivosDelKonectadoResult" nillable="true" type="q60:ArrayOfBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosFavoritos">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosFavoritosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q61="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficiosFavoritosResult" nillable="true" type="q61:ArrayOfBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficioDesdeContenido">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q62="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pContent" nillable="true" type="q62:Contenido" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficioDesdeContenidoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q63="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficioDesdeContenidoResult" nillable="true" type="q63:Beneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarBeneficioFavorito">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q64="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBenef" nillable="true" type="q64:Beneficio" />
+        <xs:element xmlns:q65="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pKon" nillable="true" type="q65:Konectado" />
+        <xs:element xmlns:q66="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pMedioDifusion" nillable="true" type="q66:MedioDifusion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarBeneficioFavoritoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarBeneficioFavoritoResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarBeneficioFavorito">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pBenef" type="xs:long" />
+        <xs:element minOccurs="0" name="pKon" type="xs:long" />
+        <xs:element minOccurs="0" name="pSumarDisponibilidad" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarBeneficioFavoritoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EliminarBeneficioFavoritoResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerImagen">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodImagen" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerImagenResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q67="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerImagenResult" nillable="true" type="q67:Imagen" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerImagenbyArray">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodImagen" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerImagenbyArrayResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q68="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerImagenbyArrayResult" nillable="true" type="q68:Imagen" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSolicitudConsultoria">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q69="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pSolicitud" nillable="true" type="q69:SolicitudConsultoria" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSolicitudConsultoriaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarSolicitudConsultoriaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarSolicitudConsultoria">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q70="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pSolicitud" nillable="true" type="q70:SolicitudConsultoria" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarSolicitudConsultoriaResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSolicitudConsultoria">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodSolicitudConsultoria" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodOperador" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEstatus" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSolicitudConsultoriaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q71="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerSolicitudConsultoriaResult" nillable="true" type="q71:ArrayOfSolicitudConsultoria" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSucursalesEmpresa">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSucursalesEmpresaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q72="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerSucursalesEmpresaResult" nillable="true" type="q72:ArrayOfSucursal" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxMarcax1Semana">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodMarca" type="xs:int" />
+        <xs:element minOccurs="0" name="pValorMedido" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pfecha" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxMarcax1SemanaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q73="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxDiaSemanaxMarcax1SemanaResult" nillable="true" type="q73:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxMarcax2Semanas">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodMarca" type="xs:int" />
+        <xs:element minOccurs="0" name="pValor" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pSemana1" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pSemana2" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxMarcax2SemanasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxDiaSemanaxMarcax2SemanasResult" nillable="true" type="q74:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxMarcax1Mes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodMarca" type="xs:int" />
+        <xs:element minOccurs="0" name="pValor" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pMes" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxMarcax1MesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q75="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxDiaSemanaxMarcax1MesResult" nillable="true" type="q75:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxEmpresax1Semana">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element minOccurs="0" name="pValor" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pSemana" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxEmpresax1SemanaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q76="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxDiaSemanaxEmpresax1SemanaResult" nillable="true" type="q76:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxEmpresax2Semanas">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element minOccurs="0" name="pValor" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pSemana1" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pSemana2" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxEmpresax2SemanasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q77="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxDiaSemanaxEmpresax2SemanasResult" nillable="true" type="q77:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxEmpresax1Mes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element minOccurs="0" name="pValor" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pMes" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerConsumoxDiaSemanaxEmpresax1MesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q78="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerConsumoxDiaSemanaxEmpresax1MesResult" nillable="true" type="q78:ArrayOfCons_UnidxDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficioKonectadoFavorito">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficioKonectadoFavoritoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q79="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficioKonectadoFavoritoResult" nillable="true" type="q79:ArrayOfBeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPersonasSeleccionadas_MDX">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pConsulta" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPersonasSeleccionadas_MDXResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerPersonasSeleccionadas_MDXResult" nillable="true" type="q80:ArrayOfKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCodigosBeneficiosActivosKonecta">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodTipoBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCodigosBeneficiosActivosKonectaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q81="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ObtenerCodigosBeneficiosActivosKonectaResult" nillable="true" type="q81:ArrayOflong" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerListaReportes">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerListaReportesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q82="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerListaReportesResult" nillable="true" type="q82:ArrayOfReportes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPath">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="nombre" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPathResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q83="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerPathResult" nillable="true" type="q83:ArrayOfReportes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pNumeroDocumento" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pCorreo" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q84="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerKonectadoResult" nillable="true" type="q84:Konectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficioKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:int" />
+        <xs:element xmlns:q85="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBeneficioKonectado" nillable="true" type="q85:BeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficioKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element minOccurs="0" name="pCodigoMedioDifusion" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q86="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficiosKonectadoResult" nillable="true" type="q86:ArrayOfBeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosKonectadoSinMedio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosKonectadoSinMedioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q87="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficiosKonectadoSinMedioResult" nillable="true" type="q87:ArrayOfBeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEstatusBeneficioKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q88="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBeneficioKonectado" nillable="true" type="q88:BeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarEstatusBeneficioKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficioAplicadoKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q89="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBeneficioKonectado" nillable="true" type="q89:BeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficioAplicadoKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDatosCompraBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoBeneficio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDatosCompraBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q90="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerDatosCompraBeneficioResult" nillable="true" type="q90:ArrayOfInformacionVenta" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarItemCarritoCompra">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q91="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pVenta" nillable="true" type="q91:InformacionVenta" />
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarItemCarritoCompraResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarItemCarritoCompraResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarItemCarritoCompra">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q92="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pVenta" nillable="true" type="q92:InformacionVenta" />
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarItemCarritoCompraResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarItemCarritoCompra">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q93="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pVenta" nillable="true" type="q93:InformacionVenta" />
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarItemCarritoCompraResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerComprasKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodDetalleCompra" type="xs:long" />
+        <xs:element minOccurs="0" name="pEstatusTickets" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerComprasKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q94="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerComprasKonectadoResult" nillable="true" type="q94:ArrayOfBeneficioCompra" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerVouchersCompraKonectadoxBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="pTipoEntrada" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerVouchersCompraKonectadoxBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q95="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ObtenerVouchersCompraKonectadoxBeneficioResult" nillable="true" type="q95:ArrayOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerItemsCarritoCompraKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pTipoBeneficio" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerItemsCarritoCompraKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q96="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerItemsCarritoCompraKonectadoResult" nillable="true" type="q96:ArrayOfBeneficioCompra" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDatosSeguridadKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDatosSeguridadKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q97="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerDatosSeguridadKonectadoResult" nillable="true" type="q97:SeguridadKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDatosSeguridadKonectadoTemporal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDatosSeguridadKonectadoTemporalResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q98="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerDatosSeguridadKonectadoTemporalResult" nillable="true" type="q98:SeguridadKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidarRespuestaSecretaKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodPregunta" type="xs:int" />
+        <xs:element minOccurs="0" name="pValorRespuesta" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidarRespuestaSecretaKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ValidarRespuestaSecretaKonectadoResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarKonectadoTemporal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q99="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pKonectado" nillable="true" type="q99:Konectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarKonectadoTemporalResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarKonectadoTemporalResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivarKonectadoTemporal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pTokenUsuarioTmp" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivarKonectadoTemporalResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q100="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pKonectado" nillable="true" type="q100:Konectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarKonectadoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarCodigoVerificacion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element xmlns:q101="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pSeguridad" nillable="true" type="q101:SeguridadKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarCodigoVerificacionResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarContraseniaKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q102="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pKonectado" nillable="true" type="q102:Konectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarContraseniaKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerUbicacionesDisponibles">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerUbicacionesDisponiblesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q103="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerUbicacionesDisponiblesResult" nillable="true" type="q103:ArrayOfPais" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="obtenerTerritorio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pTerritorioID" type="xs:int" />
+        <xs:element minOccurs="0" name="pIndActivos" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="obtenerTerritorioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q104="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="obtenerTerritorioResult" nillable="true" type="q104:ArrayOfCodigoDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPreguntasSecretas">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPreguntasSecretasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q105="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerPreguntasSecretasResult" nillable="true" type="q105:ArrayOfCodigoDescripcion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarPreguntaRespuestaKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q106="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pKonectado" nillable="true" type="q106:Konectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarPreguntaRespuestaKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarPreguntaRespuestaKonectadoResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q107="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pKonectado" nillable="true" type="q107:Konectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GuardarTransaccionInstaPago">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element xmlns:q108="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pTransaccion" nillable="true" type="q108:InstaPagoRS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GuardarTransaccionInstaPagoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GuardarTransaccionInstaPagoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerVaucherInstaPago">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pTokenKonectado" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerVaucherInstaPagoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerVaucherInstaPagoResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarRegla">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q109="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pRegla" nillable="true" type="q109:Regla" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarReglaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarReglaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerRegla">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodRegla" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerReglaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q110="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerReglaResult" nillable="true" type="q110:Regla" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerFiltrosRegla">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodRegla" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerFiltrosReglaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q111="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerFiltrosReglaResult" nillable="true" type="q111:ArrayOfFiltro" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEstatus" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodTipoBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="pTerritorio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q112="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficioResult" nillable="true" type="q112:ArrayOfBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficioUltimoMesEmpresa">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficioUltimoMesEmpresaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q113="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficioUltimoMesEmpresaResult" nillable="true" type="q113:ArrayOfBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerKonectadosBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodBeneficio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerKonectadosBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q114="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerKonectadosBeneficioResult" nillable="true" type="q114:ArrayOfKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPersonasxFiltro">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodCategoria" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pIdRamo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pIdMarca" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pPeriodoTiempo" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPersonasxFiltroResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q115="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerPersonasxFiltroResult" nillable="true" type="q115:ArrayOfKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ConvertidorKonectaCodigo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q116="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="var" nillable="true" type="q116:Konectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ConvertidorKonectaCodigoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ConvertidorKonectaCodigoResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DataSetCodigosXML">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q117="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="codigos" nillable="true" type="q117:ArrayOfstring" />
+        <xs:element minOccurs="0" name="barra" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DataSetCodigosXMLResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="DataSetCodigosXMLResult" nillable="true">
+          <xs:complexType>
+            <xs:annotation>
+              <xs:appinfo>
+                <ActualType Name="DataSet" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+            <xs:sequence>
+              <xs:element ref="xs:schema" />
+              <xs:any />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DataSetVentasXML">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q118="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ventas" nillable="true" type="q118:ArrayOfInformacionVenta" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DataSetVentasXMLResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="DataSetVentasXMLResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarBeneficioCompleto">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q119="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBeneficio" nillable="true" type="q119:Beneficio" />
+        <xs:element xmlns:q120="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="plstCodigosBarra" nillable="true" type="q120:ArrayOfstring" />
+        <xs:element xmlns:q121="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="listKonectado" nillable="true" type="q121:ArrayOfKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarBeneficioCompletoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarBeneficioCompletoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q122="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBeneficio" nillable="true" type="q122:Beneficio" />
+        <xs:element xmlns:q123="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="plstCodigosBarra" nillable="true" type="q123:ArrayOfstring" />
+        <xs:element xmlns:q124="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="listKonectado" nillable="true" type="q124:ArrayOfKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarBeneficioResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q125="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBeneficio" nillable="true" type="q125:Beneficio" />
+        <xs:element minOccurs="0" name="pCantidadBeneficiosAdicionales" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficioActivoKonecta">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q126="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBeneficio" nillable="true" type="q126:Beneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficioActivoKonectaResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelarBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodOperador" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelarBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarMedioDifusionBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodMedioDifusion" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodContenido" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarMedioDifusionBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarBeneficioKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q127="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBeneficioKonectado" nillable="true" type="q127:BeneficioKonectado" />
+        <xs:element minOccurs="0" name="pCodBeneficio" type="xs:long" />
+        <xs:element xmlns:q128="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="pCodigos" nillable="true" type="q128:ArrayOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarBeneficioKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarBeneficioKonectadoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarDatosVentaBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q129="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pVenta" nillable="true" type="q129:InformacionVenta" />
+        <xs:element minOccurs="0" name="pBeneficio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarDatosVentaBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarDatosVentaBeneficioResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTicketVentaBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoTicket" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CodBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="CodTipoEntrada" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTicketVentaBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarConfiguracionVentaPorBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodBeneficio" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarConfiguracionVentaPorBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q130="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ListarConfiguracionVentaPorBeneficioResult" nillable="true" type="q130:ArrayOfConfiguracionVentaBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuscarBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pDescripcionBeneficio" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pCodEstatus" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodTipoBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="pSubDivision" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuscarBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q131="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="BuscarBeneficioResult" nillable="true" type="q131:ArrayOfBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficioKonectadoPostAsignacion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodBeneficioKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficioKonectadoPostAsignacionResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosKonectadoxAsignar">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodBeneficio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerBeneficiosKonectadoxAsignarResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q132="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerBeneficiosKonectadoxAsignarResult" nillable="true" type="q132:BeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarTipoEntrada">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListarTipoEntradaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q133="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ListarTipoEntradaResult" nillable="true" type="q133:ArrayOfTipoEntrada" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarMedio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CodigoMedio" type="xs:int" />
+        <xs:element minOccurs="0" name="CodBeneficio" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarMedioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EliminarMedioResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AprobarSolicitud">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pSolicitud" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AprobarSolicitudResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RechazarSolicitud">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pSolicitud" type="xs:long" />
+        <xs:element minOccurs="0" name="pComentario" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RechazarSolicitudResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarVentaSolicitudBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q134="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pVenta" nillable="true" type="q134:InformacionVenta" />
+        <xs:element minOccurs="0" name="pSolicitud" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarVentaSolicitudBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTicketSolicitudVentaBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoTicket" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CodBeneficio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTicketSolicitudVentaBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSolicitudBeneficioKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q135="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBeneficioKonectado" nillable="true" type="q135:BeneficioKonectado" />
+        <xs:element minOccurs="0" name="codigoSolicitud" type="xs:long" />
+        <xs:element xmlns:q136="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="codigos" nillable="true" type="q136:ArrayOfstring" />
+        <xs:element minOccurs="0" name="pTipo" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSolicitudBeneficioKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSolicitudBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q137="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pSolicitud" nillable="true" type="q137:SolicitudBeneficio" />
+        <xs:element xmlns:q138="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="codigos" nillable="true" type="q138:ArrayOfstring" />
+        <xs:element xmlns:q139="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="konectados" nillable="true" type="q139:ArrayOfKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSolicitudBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarSolicitudBeneficioResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarSolicitudBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q140="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pSolicitud" nillable="true" type="q140:SolicitudBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarSolicitudBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerKonectadoSolicitudBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoProducto" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodigoPatron" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodigoPeriodo" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerKonectadoSolicitudBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q141="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerKonectadoSolicitudBeneficioResult" nillable="true" type="q141:ArrayOfKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPoblacionSolicitudBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodSolicitudBeneficio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPoblacionSolicitudBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q142="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerPoblacionSolicitudBeneficioResult" nillable="true" type="q142:ArrayOfKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSolicitudBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodSolicitudBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:long" />
+        <xs:element minOccurs="0" name="pTitulo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pCodEstatus" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodTipoBeneficio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSolicitudBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q143="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerSolicitudBeneficioResult" nillable="true" type="q143:ArrayOfSolicitudBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarEventoKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q144="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pEventoKonectado" nillable="true" type="q144:Evento" />
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+        <xs:element minOccurs="0" name="pIdSubDivisionKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarEventoKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarEventoKonectadoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEventosKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodKonectado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEventosKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q145="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerEventosKonectadoResult" nillable="true" type="q145:ArrayOfEvento" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarImagen">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pImagen" nillable="true" type="xs:base64Binary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarImagenResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarImagenResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerContenido">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodContenido" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerContenidoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q146="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerContenidoResult" nillable="true" type="q146:ArrayOfContenido" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerContenidoBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodBeneficio" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodMedioDifusion" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerContenidoBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q147="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerContenidoBeneficioResult" nillable="true" type="q147:Contenido" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarContenido">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q148="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pContenido" nillable="true" type="q148:Contenido" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarContenidoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarContenidoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarContenido">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q149="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pContenido" nillable="true" type="q149:Contenido" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarContenidoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerOperador">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodOperador" type="xs:long" />
+        <xs:element minOccurs="0" name="pNombreUsuario" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pCorreo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pCedula" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerOperadorResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q150="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerOperadorResult" nillable="true" type="q150:Usuario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarOperador">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q151="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pOperador" nillable="true" type="q151:Usuario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarOperadorResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarOperadorResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarContraseniaOperador">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q152="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pUser" nillable="true" type="q152:Usuario" />
+        <xs:element minOccurs="0" name="pPasswordNew" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarContraseniaOperadorResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarContraseniaOperadorResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSocio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoSocio" type="xs:long" />
+        <xs:element minOccurs="0" name="pCorreo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pUsuario" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pCedula" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSocioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q153="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerSocioResult" nillable="true" type="q153:Usuario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSocio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q154="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pSocio" nillable="true" type="q154:Usuario" />
+        <xs:element minOccurs="0" name="pTerritorio" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSocioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarSocioResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionarioProducto">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodDiccionarioProducto" type="xs:int" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element minOccurs="0" name="pRelacionado" nillable="true" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionarioProductoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q155="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerDiccionarioProductoResult" nillable="true" type="q155:ArrayOfDiccionarioProducto" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionarioCategoria">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodDiccionarioCategoria" type="xs:int" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element minOccurs="0" name="pRelacionado" nillable="true" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionarioCategoriaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q156="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerDiccionarioCategoriaResult" nillable="true" type="q156:ArrayOfDiccionario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionarioMarca">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodDiccionarioMarca" type="xs:int" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element minOccurs="0" name="pRelacionado" nillable="true" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionarioMarcaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q157="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerDiccionarioMarcaResult" nillable="true" type="q157:ArrayOfDiccionario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionarioCiudad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodDiccionarioCiudad" type="xs:int" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element minOccurs="0" name="pRelacionado" nillable="true" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionarioCiudadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q158="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerDiccionarioCiudadResult" nillable="true" type="q158:ArrayOfDiccionario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionarioPais">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodDiccionarioPais" type="xs:int" />
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element minOccurs="0" name="pRelacionado" nillable="true" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionarioPaisResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q159="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerDiccionarioPaisResult" nillable="true" type="q159:ArrayOfDiccionario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionario">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDiccionarioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q160="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerDiccionarioResult" nillable="true" type="q160:ArrayOfConfiguracion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarDiccionarioCategoria">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q161="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pListaDiccionarioCategoria" nillable="true" type="q161:ArrayOfDiccionario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarDiccionarioCategoriaResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarDiccionarioMarca">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q162="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pListaDiccionarioMarca" nillable="true" type="q162:ArrayOfDiccionario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarDiccionarioMarcaResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarDiccionarioProductos">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q163="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pListaDiccionarioProductos" nillable="true" type="q163:ArrayOfDiccionario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarDiccionarioProductosResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarDiccionarioCiudades">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q164="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pListaDiccionarioCiudades" nillable="true" type="q164:ArrayOfDiccionario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarDiccionarioCiudadesResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarDiccionarioPaises">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q165="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pListaDiccionarioPaises" nillable="true" type="q165:ArrayOfDiccionario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarDiccionarioPaisesResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDivisionesTerritoriales">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoPais" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDivisionesTerritorialesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q166="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerDivisionesTerritorialesResult" nillable="true" type="q166:ArrayOfDivisionTerritorial" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtDivTerritorialesConSubdiv">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoPais" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtDivTerritorialesConSubdivResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q167="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtDivTerritorialesConSubdivResult" nillable="true" type="q167:ArrayOfDivisionTerritorial" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSubDivisionesTerritoriales">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigoSubDivision" type="xs:long" />
+        <xs:element minOccurs="0" name="pCodigoDivision" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSubDivisionesTerritorialesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q168="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerSubDivisionesTerritorialesResult" nillable="true" type="q168:ArrayOfSubDivisionTerritorial" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSubDivisionesTxTerritorio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pId" type="xs:int" />
+        <xs:element minOccurs="0" name="pTerritorio" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerSubDivisionesTxTerritorioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q169="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerSubDivisionesTxTerritorioResult" nillable="true" type="q169:ArrayOfSubDivisionTerritorial" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarSubDivision">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q170="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pSubDivision" nillable="true" type="q170:SubDivisionTerritorial" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarSubDivisionResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSubDivision">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q171="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pSubDivision" nillable="true" type="q171:SubDivisionTerritorial" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarSubDivisionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarSubDivisionResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GuardarSubDivisionXKonecta">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q172="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pSubDivision" nillable="true" type="q172:SubDivisionTerritorial" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GuardarSubDivisionXKonectaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GuardarSubDivisionXKonectaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtnenerSubdivicionesKonectadasxEmpresa">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pEmpresa" type="xs:long" />
+        <xs:element minOccurs="0" name="pIdDiv" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtnenerSubdivicionesKonectadasxEmpresaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q173="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtnenerSubdivicionesKonectadasxEmpresaResult" nillable="true" type="q173:ArrayOfSubDivisionTerritorial" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDataMaestro">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="NombreTabla" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerDataMaestroResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ObtenerDataMaestroResult" nillable="true">
+          <xs:complexType>
+            <xs:annotation>
+              <xs:appinfo>
+                <ActualType Name="DataSet" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+            <xs:sequence>
+              <xs:element ref="xs:schema" />
+              <xs:any />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarFilaMaestro">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pNombreTabla" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="nColumna" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Codigo" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EliminarFilaMaestroResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EliminarFilaMaestroResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEstatus">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEstatus" type="xs:long" />
+        <xs:element minOccurs="0" name="pDesEstatus" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEstatusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q174="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerEstatusResult" nillable="true" type="q174:ArrayOfEstatus" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerNombresMaestros">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerNombresMaestrosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q175="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ObtenerNombresMaestrosResult" nillable="true" type="q175:ArrayOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoEntrada">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q176="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pTipoEntrada" nillable="true" type="q176:TipoEntrada" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarTipoEntradaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ActualizarTipoEntradaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerTipoBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigo" type="xs:long" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerTipoBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q177="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerTipoBeneficioResult" nillable="true" type="q177:ArrayOfTipoBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerProducto">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodProducto" type="xs:int" />
+        <xs:element minOccurs="0" name="pDesProducto" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pReferencia" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pCodCategoria" type="xs:int" />
+        <xs:element minOccurs="0" name="pCodMarca" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerProductoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q178="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerProductoResult" nillable="true" type="q178:ArrayOfProducto" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCategoria">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodCategoria" type="xs:int" />
+        <xs:element minOccurs="0" name="pDesCategoria" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pCodCategoriaPadre" type="xs:int" />
+        <xs:element minOccurs="0" name="pHoja" nillable="true" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCategoriaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q179="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerCategoriaResult" nillable="true" type="q179:ArrayOfCategoria" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEmpresa">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element minOccurs="0" name="pIndActiva" nillable="true" type="xs:boolean" />
+        <xs:element minOccurs="0" name="pTerritorio" type="xs:long" />
+        <xs:element minOccurs="0" name="pDetalles" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEmpresaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q180="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerEmpresaResult" nillable="true" type="q180:ArrayOfEmpresa" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEmpresaLight">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodEmpresa" type="xs:int" />
+        <xs:element minOccurs="0" name="pIndActiva" nillable="true" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerEmpresaLightResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q181="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerEmpresaLightResult" nillable="true" type="q181:ArrayOfEmpresa" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPerfilAliado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="codigoAliado" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPerfilAliadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q182="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerPerfilAliadoResult" nillable="true" type="q182:ArrayOfPerfilAliado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerRoles">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pUsuario" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerRolesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q183="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerRolesResult" nillable="true" type="q183:ArrayOfRol" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarPerfilAliado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q184="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pPerfil" nillable="true" type="q184:PerfilAliado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarPerfilAliadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarPerfilAliadoResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerServicios">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="TipoID" type="xs:long" />
+        <xs:element minOccurs="0" name="pTerritorio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerServiciosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q185="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerServiciosResult" nillable="true" type="q185:ArrayOfPerfilAliado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarServicio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q186="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pServicio" nillable="true" type="q186:PerfilAliado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarServicioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarServicioResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AcutalizarServicio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q187="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pServicio" nillable="true" type="q187:PerfilAliado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AcutalizarServicioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="AcutalizarServicioResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoServicio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q188="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pServicio" nillable="true" type="q188:TipoServicio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoServicioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarTipoServicioResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerAccion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigo" type="xs:long" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerAccionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q189="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerAccionResult" nillable="true" type="q189:ArrayOfAcciones" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigo" type="xs:long" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q190="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerRolResult" nillable="true" type="q190:ArrayOfRol" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerAccionesRol">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodRol" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerAccionesRolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q191="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerAccionesRolResult" nillable="true" type="q191:ArrayOfAcciones" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMarca">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigo" type="xs:long" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMarcaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q192="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerMarcaResult" nillable="true" type="q192:ArrayOfMarca" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCategoriasBeneficio">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCategoriasBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q193="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerCategoriasBeneficioResult" nillable="true" type="q193:ArrayOfCategoriaBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMediosDifusionxBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodBeneficio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMediosDifusionxBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q194="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerMediosDifusionxBeneficioResult" nillable="true" type="q194:ArrayOfMedioDifusion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMediosDifusionxBeneficioVP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodBeneficio" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerMediosDifusionxBeneficioVPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q195="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerMediosDifusionxBeneficioVPResult" nillable="true" type="q195:ArrayOfMedioDifusion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerListaMediosDifusion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigo" type="xs:long" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerListaMediosDifusionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q196="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerListaMediosDifusionResult" nillable="true" type="q196:ArrayOfMedioDifusion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerListaRamo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigo" type="xs:long" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerListaRamoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q197="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerListaRamoResult" nillable="true" type="q197:ArrayOfRamo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerProfesion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigo" type="xs:long" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerProfesionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q198="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerProfesionResult" nillable="true" type="q198:ArrayOfProfesion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPais">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigo" type="xs:long" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPaisResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q199="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerPaisResult" nillable="true" type="q199:ArrayOfPais" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPaises">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigo" type="xs:long" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerPaisesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q200="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerPaisesResult" nillable="true" type="q200:ArrayOfPais" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCiudad">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCod_Ciudad" type="xs:long" />
+        <xs:element minOccurs="0" name="pCod_Estado" type="xs:long" />
+        <xs:element minOccurs="0" name="pDes_Ciudad" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerCiudadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q201="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerCiudadResult" nillable="true" type="q201:ArrayOfCiudad" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerTipoEvento">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="pCodigo" type="xs:long" />
+        <xs:element minOccurs="0" name="pDescripcion" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtenerTipoEventoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q202="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="ObtenerTipoEventoResult" nillable="true" type="q202:ArrayOfTipoEvento" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarMeDifusion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q203="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pMedio" nillable="true" type="q203:MedioDifusion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarMeDifusionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarMeDifusionResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q204="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pBeneficio" nillable="true" type="q204:TipoBeneficio" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarTipoBeneficioResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoCategoria">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q205="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="pCategoria" nillable="true" type="q205:TipoCategoria" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertarTipoCategoriaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertarTipoCategoriaResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

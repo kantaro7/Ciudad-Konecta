@@ -1,0 +1,130 @@
+﻿@{
+    ViewBag.Title = "Konecta | Diageo | Index";
+    Layout = "~/Views/_Empresas.cshtml";
+}
+
+
+<!-- CSS -->
+@section Css{
+   
+}
+
+<section>
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-lg-12 panel bg-Ktrans" style="border:hidden">
+            <div class="panel-heading bg-white">
+                <h3 style="color: #008e78">FILTRO</h3>
+
+            </div>
+            <div class="panel-body bg-white">
+                <div class="col-lg-4">
+                    <h4>PRODUCTOS</h4>
+                    <div class="scrollable">
+                        <table id="example" class="display" cellspacing="0">
+                            <thead class="bg-Kaqua">
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+
+                            <tfoot>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                            <tbody>
+                                @*@foreach (var item in ViewBag.ProductosMarcaDistribuidora.Rows)
+                                {*@
+                                    @*<tr>
+                                        <td>@item["descripcion"].ToString()</td>
+                                        <td>
+                                            <button type="submit" class="btn bg-Ktrans" onclick=seleccionProducto"(item["idproducto"].tostring(), item["descripcion"].tostring());">
+                                                <img src="~/Content/Diageo/images/Check.png" width="20" height="20" />
+                                            </button>
+                                        </td>
+                                    </tr>*@
+                                @*}*@
+
+
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <h4>FECHA INICIO</h4>
+                            <div id="datepicker"></div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h4>FECHA FIN</h4>
+                            <!--<input type="text" class="form-control" id="datepicker2" placeholder="">-->
+                            <div id="datepicker2"></div>
+                        </div>
+                    </div>
+                    <div class="espacio15"></div>
+                    <div class="row">
+                        <h4>RESUMEN</h4>
+                        <div class="espacio12"></div>
+                        <h3 id="nombreProducto"></h3>
+                        <h5>FECHA DE INICIO:</h5><input type="text" id="fechainicio" size="30" disabled>
+                        <h5>FECHA DE FIN:</h5><input type="text" id="fechafin" size="30" disabled>
+                    </div>
+
+                </div>
+                <div class="col-sm-offset-2 col-sm-10 text-right">
+                    <a class="btn bg-Kaqua" href="@Url.Action("Infografia", "Diageo")" style="color:white">EJECUTAR</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+@section Javascript{
+    
+<script src="~/Scripts/jquery.dataTables.js"></script>
+
+<script src="~/Scripts/jquery.slimscroll.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#example').dataTable({
+                "order": [[1, "desc"]],
+                "info": false,
+                "paging": false,
+                "searching": true
+            });
+            var tamaño = $(window).height();
+            tamaño = tamaño - 53;
+            tamaño = tamaño + "px";
+            $('.scrollable').slimScroll({
+                height: tamaño
+            });
+
+            //inicializacion de Calendarios
+            $("#datepicker").datepicker("destroy");
+            $("#datepicker2").datepicker("destroy");
+            $(function () {
+                $("#datepicker").datepicker({
+                    altField: "#fechainicio",
+                    altFormat: " dd/mm/yy"
+                });
+                $("#datepicker2").datepicker({
+                    altField: "#fechafin",
+                    altFormat: " dd/mm/yy"
+                });
+            });
+
+        });
+
+        function seleccionProducto(codigo, producto) {
+            $("#nombreProducto").text(producto);
+            alert(codigo);
+        }
+
+    </script>
+
+
+    }

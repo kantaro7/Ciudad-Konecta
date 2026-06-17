@@ -1,0 +1,237 @@
+﻿@{
+    ViewBag.Title = "Konect@ Empresas | Simulador";
+    ViewBag.Konecta = "Konect@";
+}
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8">
+    <title>@ViewBag.Title</title>
+
+    <script src="~/Scripts/d3/d3.js"></script>
+    <script src="~/Scripts/d3/d3.csv.js"></script>
+    <script src="~/Scripts/d3/d3.layout.js"></script>
+    <script src="~/Scripts/d3/parallel-coordinates-veggie.js"></script>
+
+
+    <script src="~/Scripts/d3/jquery.js"></script>
+    <script src="~/Scripts/d3/underscore.js"></script>
+    <script src="~/Scripts/d3/backbone.js"></script>
+    <script src="~/Scripts/d3/jquery.ui.js"></script>
+    <script src="~/Scripts/d3/filter.js"></script>
+
+    <!-- SlickGrid -->
+    <script src="~/Scripts/d3/event.drag.js"></script>
+    <script src="~/Scripts/d3/slickgrid/slick.pager.js"></script>
+    <script src="~/Scripts/d3/slickgrid/slick.grid.js"></script>
+    <script src="~/Scripts/d3/slickgrid/slick.dataview.js"></script>
+    <script src="~/Scripts/d3/slickgrid/slick.core.js"></script>
+    <script src="~/Scripts/d3/grid.js"></script>
+    <script src="~/Scripts/d3/pie.js"></script>
+    <script src="~/Scripts/d3/options.js"></script>
+    <script src="~/Scripts/d3/data/datajs2.js"></script>
+    <link href="~/Content/d3.css" rel="stylesheet" />
+
+    
+    <link href="@Url.Content("~/Content/base.css")" rel="stylesheet" />
+    <link href="~/Content/font-awesome.css" rel="stylesheet" />
+
+
+
+
+
+</head>
+
+<body>
+    <section class="row bg-primary" style="padding: 0;">
+        <h1 class="logoText" style="margin-left:25px;">@ViewBag.Konecta</h1>
+    </section>
+   
+    <section class="col-lg-12">
+        <div class="row">
+            <div id="main">
+                <div class="widgets">
+                    <h3>Simulador de Microsegmentacion de Poblacion</h3>
+                    <div id="totals" class="widget right">
+                        Poblacion Total Seleccionada<br />
+                    </div>
+                    <div id="pie" class="widget right">
+                        Separacion de Grupos<br />
+                    </div>
+                    <a href="#" id="remove_selected" class="button red filter_control">Extraer Seleccion</a>
+                    <div id="pager" class="info"></div>
+                    <div id="legend">
+                    </div>
+                </div>
+                <div id="parallel">
+                </div>
+                <div id="myGrid" style="display:none"></div>
+                <script type="text/javascript">
+
+                    $(function () {
+
+                        var dimensions = new Filter();
+                        var highlighter = new Selector();
+
+                        dimensions.set({ data: foods });
+
+                        var columns = _(foods[0]).keys();
+                        alert(_(foods[0]).keys());
+                        var axes = _(columns).without('name', 'group');
+
+                        var foodgroups =
+                          ["Membresia 1", "Membresia 2", "Membresia 3", "Membresia 4", "Membresia 5", "Membresia 6", "Membresia 7", "Membresia 8", "Membresia 9"];
+
+                        var colors = {
+                            "Membresia 1": '#ff7f0e',
+                            "Membresia 2": '#c7c7c7',
+                            "Membresia 3": '#555',
+                            "Membresia 4": '#ffbb78',
+                            "Membresia 5": '#CC3399',
+                            "Membresia 6": '#98df8a',
+                            "Membresia 7": '#2ca02c',
+                            "Membresia 8": '#ff9896',
+                            "Membresia 9": '#9467bd'
+                        }
+
+                        //_(foodgroups).each(function (group) {
+                        //    $('#legend').append("<div class='item'><div class='color' style='background: " + colors[group] + "';></div><div class='key'>" + group + "</div></div>");
+                        //});
+
+                        var pc = parallel(dimensions, colors);
+                        var pie = piegroups(foods, foodgroups, colors, 'group');
+                        var totals = pietotals(
+                          ['in', 'out'],
+                          [_(foods).size(), 0]
+                        );
+
+                        var slicky = new grid({
+                            model: dimensions,
+                            selector: highlighter,
+                            width: $('body').width(),
+                            columns: columns
+                        });
+
+                        // vertical full screen
+                        var parallel_height = $(window).height() - 64 - 12 - 120;
+                        if (parallel_height < 120) parallel_height = 120;  // min height
+                        if (parallel_height > 340) parallel_height = 340;  // max height
+                        $('#parallel').css({
+                            height: parallel_height + 'px',
+                            width: $(window).width() + 'px'
+                        });
+
+                        //slicky.update();
+                        pc.render();
+
+                        dimensions.bind('change:filtered', function () {
+                            var data = dimensions.get('data');
+                            var filtered = dimensions.get('filtered');
+                            var data_size = _(data).size();
+                            var filtered_size = _(filtered).size();
+                            pie.update(filtered);
+                            totals.update([filtered_size, data_size - filtered_size]);
+
+                            var opacity = _([2 / Math.pow(filtered_size, 0.37), 100]).min();
+                            $('#line_opacity').val(opacity).change();
+                        });
+
+                        highlighter.bind('change:selected', function () {
+                            var highlighted = this.get('selected');
+                            pc.highlight(highlighted);
+                        });
+
+                        $('#remove_selected').click(function () {
+                            dimensions.outliers();
+                            pc.update(dimensions.get('data'));
+                            pc.render();
+                            dimensions.trigger('change:filtered');
+                            return false;
+                        });
+
+                        $('#keep_selected').click(function () {
+                            dimensions.inliers();
+                            pc.update(dimensions.get('data'));
+                            pc.render();
+                            dimensions.trigger('change:filtered');
+                            return false;
+                        });
+
+                        //$('#export_selected').click(function () {
+                        //    var data = dimensions.get('filtered');
+                        //    var keys = _.keys(data[0]);
+                        //    var csv = _(keys).map(function (d) { return '"' + addslashes(d) + '"'; }).join(",");
+                        //    _(data).each(function (row) {
+                        //        csv += "\n";
+                        //        csv += _(keys).map(function (k) {
+                        //            var val = row[k];
+                        //            if (_.isString(val)) {
+                        //                return '"' + addslashes(val) + '"';
+                        //            }
+                        //            if (_.isNumber(val)) {
+                        //                return val;
+                        //            }
+                        //            if (_.isNull(val)) {
+                        //                return "";
+                        //            }
+                        //        }).join(",");
+                        //    });
+                        //    var uriContent = "data:application/octet-stream," + encodeURIComponent(csv);
+                        //    var myWindow = window.open(uriContent, "Nutrient CSV");
+                        //    myWindow.focus();
+                        //    return false;
+                        //});
+
+                        $('#line_opacity').change(function () {
+                            var val = $(this).val();
+                            $('#parallel .foreground path').css('stroke-opacity', val.toString());
+                            $('#opacity_level').html((Math.round(val * 10000) / 100) + "%");
+                        });
+
+                        $('#parallel').resize(function () {
+                            // vertical full screen
+                            pc.render();
+                            var val = $('#line_opacity').val();
+                            $('#parallel .foreground path').css('stroke-opacity', val.toString());
+                        });
+
+                        $('#parallel').resizable({
+                            handles: 's',
+                            resize: function () { return false; }
+                        });
+
+                        //$('#myGrid').resizable({
+                        //    handles: 's'
+                        //});
+
+                        function addslashes(str) {
+                            return (str + '')
+                              .replace(/\"/g, "\"\"")        // escape double quotes
+                              .replace(/\0/g, "\\0");        // replace nulls with 0
+                        };
+
+                    });
+
+                </script>
+            </div>
+        </div>
+    </section>
+    <script src="@Url.Content("~/Scripts/jquery-ui-1.10.4.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/bootstrap.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/select2.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/jquery.slimscroll.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/jquery.jgrowl.js")"></script>
+
+
+</body>
+</html>
+
+
+
+
+

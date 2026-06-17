@@ -1,0 +1,89 @@
+﻿@{
+    ViewBag.Title = "SolicitudConsulting";
+    Layout = "~/Views/_Empresas.cshtml";
+}
+
+<section>
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-xs-12 panel bg-Ktrans" style="border:hidden">
+            <div class="panel-heading bg-white">
+                <h1>SOLICITUD DE CONSULTORÍA</h1>
+            </div>
+            <div class="panel-body bg-white">
+                <!--Campos a ingresar para la solicitud de consultoría-->
+                <form class="form-horizontal" role="form">
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">DESCRIPCIÓN</label>
+                        <div class="col-sm-10">
+                            <textarea id="descripcion" class="form-control" placeholder="DESCRIPCIÓN" required></textarea>
+                        </div>
+                        @*@if (ViewBag.Patron.ToString() == "0") { 
+                            <textarea id="patron" class="form-control hidden">0</textarea>
+                        }
+                        else { 
+                            <textarea id="patron" class="form-control hidden">@ViewBag.Patron.ToString()</textarea>
+                        }*@
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-offset-2 col-sm-10 text-right">
+                        @*<div class="text-center">*@
+                            <button id="crearConsultoria" type="button" class="btn bg-Kaqua btn-s-md">ENVIAR</button>
+                            @*onclick="SolicitarPromociones(document.getElementById('nombre').value, document.getElementById('descripcion').value, document.getElementById('datepicker').value, document.getElementById('datepicker2').value, document.getElementById('cantidadpersonas').value, null)"*@
+                            <button id="cancelarConsultoria" type="button" class="btn bg-Krojo btn-s-md" onclick="CancelarConsultoria()">CANCELAR</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Javascript{
+    <script>
+        $("#navSoliCon").addClass("active");
+
+        
+
+        //function validarNumero(evt) {
+
+        //    evt = (evt) ? evt : event;
+        //    var charCode = (evt.charCode) ? evt.charCode : ((evt.keyCode) ? evt.keyCode :
+        //       ((evt.which) ? evt.which : 0));
+        //    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+        //        alert("Solo ingrese números.");
+        //        return false;
+        //    }
+        //    return true;
+        //}
+
+
+        $("#crearConsultoria").click(function () {
+
+            var jobject = {
+                pDescripcion: $("#descripcion").val(),
+                //pPatron: $("#patron").val(),
+            }
+            if ($("#descripcion").val() != ""){
+                var url = '';
+                $.ajax({
+                    url: 'guardarConsultoria',                    
+                    cache: false,
+                    type: "POST",
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify(jobject),
+                    success: function (data) {
+                        $.growl.notice({ title: "Exito!!!", message: "La Solicitud ha sido Creada!" });
+                        setTimeout('document.location.reload()', 4000);                        
+                    }
+                });
+            } else {
+                $.growl.error({ title: "Error!!!", message: "Debe llenar todos los campos" });
+            }
+        });
+
+        function CancelarConsultoria() {
+            document.location.reload();
+        }
+
+    </script>
+}

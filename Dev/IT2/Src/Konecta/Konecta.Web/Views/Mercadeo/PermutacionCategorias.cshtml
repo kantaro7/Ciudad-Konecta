@@ -1,0 +1,297 @@
+﻿@{
+    ViewBag.Title = "Konect@ | Permutación de Categorías";
+    ViewBag.Konecta = "Konect@";
+    Layout = "~/Views/_Layout.cshtml";
+}
+
+<section class="col-xs-12 no-borders" style="top: 15px;">
+    <section class="vbox">
+        <div class="row">
+            <div class="col-lg-2 no-borders">
+                <section class="panel ">
+                    <div class="panel-body">
+                        <div class="clearfix text-center m-t">
+                            <div class="inline">
+                                <div class="thumb-lg">
+                                    <img src="~/Content/img/p1.jpg" class="img-circle">
+                                </div>
+                                <div class="h4 m-t m-b-xs">Maria Larez</div>
+                                <small class="text-muted m-b h6"><i class="fa fa-star  text-warning"></i>Usuario de Mercadeo</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <ul class="list-group no-radius">
+                            <li class="clearfix list-group-item" style="border-left:  0; border-right:  0;"><span class="col-xs-6 label bg-dark" style="font-size: 15px;">245</span><span class="col-xs-6" style="font-size: 14px;">Puntos</span> </li>
+                            <li class="clearfix list-group-item" style="border-left:  0; border-right:  0;"><span class="col-xs-6 label bg-success" style="font-size: 15px;">55</span> <span class="col-xs-6" style="font-size: 14px;">Menciones</span> </li>
+                            <li class="clearfix list-group-item" style="border-left:  0; border-right:  0;"><span class="col-xs-6 label bg-dark no-borders" style="font-size: 14px;">10405</span><span class="col-xs-6" style="font-size: 14px;">Konectados</span> </li>
+                            <li class="clearfix list-group-item text-center" style="border-left:  0; border-right:  0;"><i class="fa fa-map-marker fa-2x text-primary"></i>Porlamar</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+            <div class="col-lg-6">
+
+                <input id="btnGenerar" type="button" value="Generar Promocion" class="btn btn-block btn-success h4" />
+                <br />
+                <div class="alert alert-info">
+                    <button type="button" class="close" data-dismiss="alert"><i class="fa fa-times"></i></button>
+                    <i class="fa fa-info-sign" id="idcategoriaselect"></i><strong></strong>
+                </div>
+
+                <section class="panel">
+                    <header class="panel-heading bg-light h4">
+                        Categorias mas Consumidas <!--<span id="numItems"class="badge bg-info pull-right">1</span>-->
+                    </header>
+                    <section class="panel-body well-sm"></section>
+                    <section id="filtrosSelect" class="panel-body contenido"></section>
+                </section>
+            </div>
+            <div class="col-lg-4">
+                <div class="row">
+                </div>
+
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="panel">
+                            <header class="panel-heading bg-primary h5">
+                                &nbsp Resultados de Poblacion
+                            </header>
+                            <div class="col-sm-12">
+                                <section class="panel">
+
+                                    <table class="table table-striped m-b-none text-sm">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Nombre Usuario</th>
+                                                <th width="70">Percentil</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+
+                                                <td>Usuario </td>
+                                                <td class="text-success"><i class="fa fa-level-up"></i>40% </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </section>
+
+                                <div class="clearfix">
+                                    <div class="col-xs-6 clearfix bg-success" style="border-right: 1px solid  #ffffff">
+                                        <small class="text-muted h1" id="idkonectadoscategorias">0</small>
+                                        <span class="m-b-xs h5 block">Konectados de Categoría</span>
+                                    </div>
+                                    <div class="col-xs-6 bg-info clearfix" style="border-left: 1px solid  #ffffff">
+                                        <small class="text-muted h1" id="idkonectados">0</small>
+                                        <span class="m-b-xs h5 block">Konectados</span>
+                                    </div>
+                                    <div class="col-xs-6 clearfix bg-primary">
+                                        <button id="filtrosSelect">Etiqueta Radio</button>
+                                    </div>
+                                    @*<div id="content">
+                                        <div class="demo-container">
+                                            <div id="placeholder" class="demo-placeholder"></div>
+                                        </div>
+                                    </div>*@
+                                    <br />
+                                    <div class="col-xs-12 clearfix">
+                                        <section class="panel">
+                                            <header class="panel-heading">Pie</header>
+                                            <div class="panel-body text-center">
+                                                <div id="sparkline" class="sparkline inline" data-type="pie" data-height="150" data-slice-colors="['#99c7ce','#f2f2f2']"></div>
+                                                <div class="line pull-in"></div>
+
+                                            </div>
+                                        </section>
+                                    </div>
+                                        @*<div class="col-lg-6 clearfix">
+                <div class="padder-v col">
+                    <div class="col-xs-1"><small class="text-muted h1">12 </small>
+                        </div>
+                    <div class="col-xs-9"><span class="m-b-xs h5 block">Categorias evaluadas</span> </div>
+
+                </div>
+            </div>
+            <div class="col-lg-6 bg-success">
+                <div class="padder-v"><span class="m-b-xs h4 block"># de Konectados</span> <small class="text-muted h4">3025</small> </div>
+            </div>*@
+                                    </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <a href="#" class="hide nav-off-screen-block" data-toggle="class:nav-off-screen" data-target="#nav" style="font:bold"  >
+    </a>
+    <div id="selectField" style="display: none"></div>
+</section>
+
+<style type="text/css">
+    .demo-container {
+        position: relative;
+        height: 400px;
+    }
+
+    #placeholder {
+        width: 550px;
+    }
+</style>
+
+@section Javascript
+    {
+    <script src="http://flatfull.com/themes/todo/js/app.v2.js"></script>
+<script src="~/Scripts/jquery.flot.js"></script>
+<script src="~/Scripts/jquery.flot.pie.js"></script>
+    <script>
+
+        $(function () {
+   
+            //var placeholder = $("#placeholder");
+            
+           
+        //    $("#filtrosSelect").click(function () {
+                
+        //        placeholder.unbind();
+                
+        //        var data = [],
+        //        series = Math.floor(Math.random() * 6) + 3;
+
+        //        for (var i = 0; i < series; i++) {
+        //            data[i] = {
+        //                label: "Series" + (i + 1),
+        //                data: Math.floor(Math.random() * 100) + 1
+        //            }
+        //        }
+        //        $.plot(placeholder, data, {
+        //            series: {
+        //                pie: {
+        //                    show: true,
+        //                    radius: 1,
+        //                    label: {
+        //                        show: true,
+        //                        radius: 3 / 4,
+        //                        formatter: labelFormatter,
+        //                        background: {
+        //                            opacity: 0.5
+        //                        }
+        //                    }
+        //                }
+        //            },
+        //            legend: {
+        //                show: false
+        //            }
+        //        });
+
+        //        setCode([
+        //        ]);
+        //    });
+
+
+        });
+
+        //function labelFormatter(label, series) {
+        //    return "<div style='font-size:8pt; text-align:center; padding:2px; color:white;'>" + label + "<br/>" + Math.round(series.percent) + "%</div>";
+        //}
+
+        
+
+        // fin de ejemplo con grafico de torta
+        var arraux = new Array();
+
+        function fecth(value) {
+            var jobject = { Categoria: value };
+            var stg = "";
+            $.post("/Mercadeo/BuscarAvances", jobject, function (data) {
+                var items = '';
+                $('#filtrosSelect').html("");
+                var i = 0;
+                $.each(data, function (i, item) {
+                    arraux[i] = item.CantPersonas;
+                    if (item.isMax == true)
+                    {
+                        $("#idcategoriaselect").html(item.Nombre);
+                    }
+                    if (item.Nombre != value)
+                        {
+                        stg = item.Nombre
+                        items += ' <div class="row-fluid"><div class="col-xs-8 h4">';
+                        items += '<a id="' + item.Codigo + '" onClick="ctgVal(' + item.Codigo + ');"  href="#" style=" font-size: ' + ((item.Porcentaje == 100) ? ' 20px' : ' 16px') + '' + ((item.Porcentaje == 100) ? ' ;color:Black ' : ' ') + ' ' + ((item.Porcentaje == 100) ? ' ;font:bold ' : ' ') + ' ">' + item.Nombre + '</a>';
+                        items += ' </div><div class="col-xs-3 "><span class="badge bg-info pull-right" style="font-size: 20px;">' + item.CantPersonas + '</span></div>';
+                        items +='<div class="col-xs-11"><div class="progress progress-striped active">';
+                        items += '<div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" style="width: ' + item.Porcentaje + '%'+((item.Porcentaje==100)?';color:aliceblue':'')+' ">';
+                        items += '<span class="">' + (item.Valor) + ' </span></div></div></div></div>';
+                    }
+
+                });
+
+                //pie
+                
+                //[1, 1, 2, 4, 1, 7]
+                $("#sparkline").sparkline(arraux, {
+                    type: 'pie',
+                    width: '300',
+                    height: '300',
+                    borderColor: '#000000 '
+                });
+
+                $('#filtrosSelect').append(items);
+
+            });
+
+            $.post("/Mercadeo/ResumenTotal", jobject, function (data) {
+                var items = '';
+                
+                //alert(data.Consumidorestotales);
+                $("#idkonectados").html(data.Consumidorestotales);
+                $("#idkonectadoscategorias").html(data.Consumidorescategoria);
+                //$.each(data, function (i, item) {
+                //    alert(item.Consumidorestotales);
+                //    //if (item.Nombre != value) {
+                //    //    stg = item.Nombre
+                //    //    items += ' <div class="row"><div class="col-xs-8 h4">';
+                //    //    items += '<a id="' + item.Codigo + '" onClick="ctgVal(' + item.Codigo + ');"  href="#" style=" font-size: ' + ((item.Porcentaje == 100) ? ' 20px' : ' 16px') + '' + ((item.Porcentaje == 100) ? ' ;color:Black ' : ' ') + ' ' + ((item.Porcentaje == 100) ? ' ;font:bold ' : ' ') + ' ">' + item.Nombre + '</a>';
+                //    //    items += ' </div><div class="col-xs-11"><div class="progress progress-striped active">';
+                //    //    items += '<div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" style="width: ' + item.Porcentaje + '%' + ((item.Porcentaje == 100) ? ';color:aliceblue' : '') + ' ">';
+                //    //    items += '<span class="">' + (item.Valor) + '</span></div></div></div></div>';
+
+                //    //}
+
+                //});
+                //$('#filtrosSelect').append(items);
+
+            });
+
+            //$("#example-4").click();
+
+        }
+        
+
+        function ctgVal(valor) {
+            var val = $(this).attr("id");
+            fecth(valor);
+            return false;
+        }
+
+        fecth(0);
+        //function labelFormatter(label, series) {
+        //    return "<div style='font-size:8pt; text-align:center; padding:2px; color:white;'>" + label + "<br/>" + Math.round(series.percent) + "%</div>";
+        //}
+
+        ////
+
+        //function setCode(lines) {
+        //    $("#code").text(lines.join("\n"));
+        //}
+
+    </script>
+}

@@ -1,0 +1,51 @@
+﻿@model Konecta.Modelo.Ramo
+
+<!-- Modal -->
+<div id="ModalNuevaRamo" class="modal" role="dialog">
+    <div class="modal-dialog">
+        @*@using(Ajax.BeginForm("ActualizarRegistroCiudad","AdminMaestro", new AjaxOptions{ HttpMethod="POST", OnSuccess="successActualizarRegistroCiudad" }))*@
+        @using (Html.BeginForm("InsertarRegistroRamo", "AdminMaestro", FormMethod.Post, new { id = "FormRamo" }))
+        {
+            @Html.AntiForgeryToken()
+        <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+
+                    <h4 class="modal-title">Ingrese descripción</h4>
+                </div>
+
+                <div class="modal-body">
+                    @Html.HiddenFor(model => model.Codigo)
+                    <label for="recipient-name" class="control-label">Descripción:</label>
+                    @Html.TextBoxFor(model => model.Descripcion, new { required = "required", @class = "form-control", @onkeypress = "return isAlfa(event)" })
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" onclick="FinalizarNuevoRamo()" class="btn btn-default colorbtn" data-dismiss="modal">Regresar</button>
+                    <button type="submit" class="btn btn-default colorbtn2" data-dismiss="modal">Guardar</button>
+
+                </div>
+
+            </div>
+        }
+    </div>
+</div>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script>
+
+    $("#FormRamo").validate();
+    function isAlfa(evt) {
+        evt = (evt) ? evt : window.event;
+        console.log(evt);
+        //var charCode = (evt.which) ? evt.which : evt.keyCode; || (charCode => 160 && charCode <= 163) || charCode == 130 || charCode == 181 || charCode == 144 || charCode == 214 || charCode == 255
+        if (charCode == 32) {
+            return true;
+        }
+        if (charCode > 31 && (charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
+            return false;
+        }
+
+
+        return true;
+    }
+</script>

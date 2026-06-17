@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
+  <metadata>
+    <id>Pagination</id>
+    <version>1.0.3</version>
+    <title>Pagination</title>
+    <authors>Ken Yourek</authors>
+    <owners>Ken Yourek</owners>
+    <licenseUrl>https://raw.githubusercontent.com/kyourek/Pagination/master/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/kyourek/Pagination</projectUrl>
+    <iconUrl>https://raw.githubusercontent.com/kyourek/Pagination/master/sln/Pagination/nuget/Printing-One-Page-icon.png</iconUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Pagination offers easy control over paged results from IQueryable sources.</description>
+    <summary />
+    <releaseNotes>Combined core and MVC functionality into a single assembly.</releaseNotes>
+    <copyright>Copyright Ken Yourek 2013-2014</copyright>
+    <tags>Pagination Paging Pages Pager LINQ</tags>
+  </metadata>
+</package>

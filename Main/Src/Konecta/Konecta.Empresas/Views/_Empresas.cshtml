@@ -1,0 +1,223 @@
+﻿<!DOCTYPE html>
+
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+
+    <!--CSS-->
+    <link href="~/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="~/Content/base.css" rel="stylesheet" />
+    <link href="~/Content/baseColor.css" rel="stylesheet" />
+    @RenderSection("Css", false)
+    <link href="~/Content/fileinput.min.css" rel="stylesheet" />
+    <link href="~/Content/jquery.growl.css" rel="stylesheet" />
+    <link href="~/Content/jquery.dataTables.css" rel="stylesheet" />
+    <script src="~/Scripts/modernizr-2.7.2.js"></script>
+    <link href="~/Content/jquery.capty.css" rel="stylesheet" />
+</head>
+<body>
+    <section class="hbox stretch">
+
+        <aside class="bg-Knegro aside-lg" id="nav">
+            <section class="vbox">
+                <header id="head" class="nav-bar" style="margin-left:2px;">
+                    <div class="espacio12 hidden-xs"></div>
+                    <img src="~/Content/img/KnLgBl.png" class="text-center" width="180" height="40" />
+                    
+                </header>
+                <section id="menu">
+                    <div class="espacio80"></div>
+                    <!-- Menú principal -->
+                    <nav class="nav-primary hidden-xs">
+                        <ul class="nav">
+                            <li id="navDash" class="menuitem">
+                                <a href="@Url.Action("Dashboard", "Default",new { pPeriodo = 30 })">
+                                    <i><img src="~/Content/img/imagenesEmpresas/Informacion1.png" width="25" height="25" /></i>
+                                    <span class="menu-text">Información General</span>
+                                </a>
+                            </li>
+                            <li id="navAna" class="menuitem">
+                                <a href="@Url.Action("Index", "Analisis")">
+                                    <i><img src="~/Content/img/imagenesEmpresas/Analisis.png" width="25" height="25" /></i>
+                                    <span class="menu-text">Patrones de Consumo</span>
+                                </a>
+                            </li>
+                            <li id="navProm" class="menuitem">
+                                <a href="@Url.Action("Promociones", "Default")">
+                                    <i><img src="~/Content/img/imagenesEmpresas/Promociones.png" width="18" height="25" /></i>
+                                    <span class="menu-text">Promociones</span>
+                                </a>
+                            </li>
+                            <li id="navSoli" class="menuitem">
+                                <a href="@Url.Action("SolicitudPromociones", "Default")">
+                                    <i><img src="~/Content/img/imagenesEmpresas/Solicitud.png" width="18" height="25" /></i>
+                                    <span class="menu-text">Solicitud Promociones</span>
+                                </a>
+                            </li>
+                            <li id="navCon" class="menuitem">
+                                <a href="@Url.Action("Consulting", "Consulting")">
+                                    <i><img src="~/Content/img/imagenesEmpresas/ConsultingWhite2.png" width="25" height="18" /></i>
+                                    <span class="menu-text">Consultorías</span>
+                                </a>
+                            </li>
+                            <li id="navSoliCon" class="menuitem">
+                                <a href="@Url.Action("SolicitudConsulting", "Consulting")">
+                                    <i><img src="~/Content/img/imagenesEmpresas/SolicitarConsulting.png" width="25" height="25" /></i>
+                                    <span class="menu-text">Solicitud de Consultoría</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <!-- / Menú principal -->
+
+                </section>
+                <!--Pie del menú principal-->
+                <footer class="footer hidden-xs">
+                    <a id="Min" href="#"></a>
+                    <a href="@Url.Action("Logout", "Usuario")" class="btn btn-sm btn-link m-r-n-xs pull-right">
+                    <i class="icon-off"><img src="~/Content/img/log_of.png" /></i>Cerrar Sesión</a>
+                </footer>
+            </section>
+        </aside>
+
+        <section >
+            <div class="row bg-Kaqua header hidden-xs" style="height:53px;">
+                <!--Información rápida del usuario en el menú superior-->
+                <div class="col-xs-9" style="height:50px">
+                    @*<div class="aside padd pull-right">
+                        <form role="form">
+                            <div class="form-group">
+                                <input class="form-control" type="text" name="name" value=" " />
+                            </div>
+                        </form>
+                    </div>*@
+
+                        
+                            @if (Session["Usr"] == string.Empty || Session["Usr"] == null)
+                            {
+                                Konecta.ReglasNegocio.LogicaNegocio DataService = new Konecta.ReglasNegocio.LogicaNegocio();
+                                
+                                Konecta.Modelo.Rol Rol = null;
+                                Rol = DataService.ObtenerRolesUsuario(Convert.ToInt32(User.Identity.Name), 0).First();
+
+                                Session["Promociones"] = DataService.ObtenerListaxTiposBeneficios(5, long.Parse(Rol.Compania.Codigo.ToString()), 2).Count;
+                                Session["Consultoria"] = DataService.ObtenerListaSolicitudConsultoriaxEmpresa(Rol.Compania.Codigo, 0).Count;
+                                Session["Productos"] = 0;
+                                Session["Usr"] = TempData["Usuario"].ToString();;
+                            }
+
+                        <ul class="nav navbar-nav navbar-right">
+                            <li><a href="#" class="dropdown-toggle" data-toggle="tooltip" data-placement="top" title="PROMOCIONES PROCESADAS POR MERCADEO"> <i class="i i-chat3"><img src="~/Content/img/imagenesEmpresas/Promociones.png" height="18" /></i> <span class="badge badge-sm up bg-danger count" style="display: inline-block;">@Session["Promociones"].ToString()</span> </a>
+                            </li>
+                            <li>
+                                <a href="#" class="dropdown-toggle" data-toggle="tooltip" data-placement="top" title="SOLICITUDES DE CONSULTORÍA"> <i class="i i-chat3"><img src="~/Content/img/imagenesEmpresas/ConsultingWhite2.png" width="18"/></i> <span class="badge badge-sm up bg-danger count" style="display: inline-block;">@Session["Consultoria"].ToString()</span> </a>
+                            </li>
+                            <li>
+                                <a href="#" class="dropdown-toggle" data-toggle="tooltip" data-placement="top" title="PRODUCTOS ASOCIADOS"> <i class="i i-chat3"><img src="~/Content/img/imagenesEmpresas/producto.png" width="18" /></i> <span class="badge badge-sm up bg-danger count" style="display: inline-block;">@Session["Productos"].ToString()</span> </a>
+                            </li>
+                            @*<li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="tooltip" data-placement="top" title="Productos asociados"><i><img src="~/Content/img/imagenesEmpresas/producto.png" width="18" /></i> <span class="badge badge-sm up bg-danger count" style="display: inline-block;">260025</span></a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li><a href="#">Action</a></li>
+                                    <li><a href="#">Another action</a></li>
+                                    <li><a href="#">Something else here</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="#">Separated link</a></li>
+                                </ul>
+                            </li>*@
+                        </ul>
+                </div>
+
+                <div class="col-xs-3 pull-right bg-Knegro text-right" style="height:53px">
+                    <!--Menú del usuario-->
+                    <div class="espacio15"></div>
+                    <a id="drop" role="button" data-toggle="dropdown" href="@Url.Action("Ingresar", "Usuario")">
+                        @*<i><img src="~/Content/img/imagenesEmpresas/SubeAmarilloLg.png" width="25" height="25" /></i>*@
+                        <i>
+                            <img class="img-circle" src="@Url.Content("~/Content/img/Inese_Heinacka.jpg")" width="30" height="30" />
+                        </i>
+                        <span class="menu-text">@Session["Usr"].ToString().ToUpper()</span>
+                    </a>
+                    <ul id="menu1" class="dropdown-menu" role="menu" aria-labelledby="drop">
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="@Url.Action("Perfil", "Usuario")">Perfil</a></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="@Url.Action("CambiarContrasena", "Usuario")">Cambiar contraseña</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li role="presentation"><a href="@Url.Action("Logout", "Usuario")" class="icon-off" role="menuitem" tabindex="-1">Salir</a></li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div id="loader" style="width: 100%;  height: 100%;  top: 0;  left: 0; position: fixed;  display: block;  opacity: 0.7;  background-color: #fff;  z-index: 99;  text-align: center;">
+                <img id="loading-image" src="~/Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+            </div>
+            @RenderBody()
+
+        </section>
+    </section>
+    <script src="~/Scripts/jquery-2.1.0.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.10.4.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/fileinput.min.js"></script>
+    <script src="~/Scripts/jquery.growl.js"></script>
+
+    <script>
+        jQuery(function ($) {
+            $.datepicker.regional['es'] = {
+                closeText: 'Cerrar',
+                prevText: '&#x3c;Ant',
+                nextText: 'Sig&#x3e;',
+                currentText: 'Hoy',
+                monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+                'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+                'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                dayNames: ['Domingo', 'Lunes', 'Martes', 'Mi&eacute;rcoles', 'Jueves', 'Viernes', 'S&aacute;bado'],
+                dayNamesShort: ['Dom', 'Lun', 'Mar', 'Mi&eacute;', 'Juv', 'Vie', 'S&aacute;b'],
+                dayNamesMin: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'S&aacute;'],
+                weekHeader: 'Sm',
+                dateFormat: 'dd/mm/yy',
+                firstDay: 1,
+                isRTL: false,
+                showMonthAfterYear: false,
+                yearSuffix: ''
+            };
+            $.datepicker.setDefaults($.datepicker.regional['es']);
+        });
+    </script>
+
+    <script>
+
+        $("#Min").click(function () {
+            if ($("#head").hasClass("bg-Kaqua")) {
+                $(".menu-text").css("display", "visible");
+                $("#head").removeClass("bg-Kaqua");
+                $("#nav").removeClass("aside-xs");
+                $("#nav").css("width", "250px");
+                $("#nav").addClass("aside-lg");
+                $("#menu").css("width", "100%");
+            }
+            else {
+
+                $("#head").addClass("bg-Kaqua");
+                $(".menu-text").css("display", "none");
+                $("#nav").removeClass("aside-lg");
+                $("#nav").addClass("aside-xs");
+                $("#nav").css("width", "60px");
+                $("#menu").css("width", "60px");
+            }
+        });
+
+    </script>
+
+    @RenderSection("Javascript", false)
+    <script language="javascript" type="text/javascript">
+    $(window).load(function () {
+        $('#loader').hide();
+    });
+    </script>
+</body>
+</html>

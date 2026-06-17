@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+
+    <meta name="viewport" content="width=device-width" />
+    <link href="/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="/Content/base.css" rel="stylesheet" />
+
+
+    <link href="/Content/idangerous.swiper.css" rel="stylesheet" />
+    <link href="/Content/idangerous.swiper.scrollbar.css" rel="stylesheet" />
+
+    <style>
+    </style>
+
+
+    <title>Index</title>
+    <!--[if lt IE 9]>
+        <script src="/Scripts/modernizr-2.8.3.js"></script>
+    <script src="/Scripts/html5shiv.js"></script>
+    <![endif]-->
+
+</head>
+<body style="background:url(Content/img/fondo2.gif) repeat-y #999">
+    <div id="main" class="container-fluid">
+        <div class="row">
+
+            <div style="height:100px;">
+
+                <div class="col-xs-12  text-center" style="height:110px;">
+                    <div class="panel-body">
+                        <img src="/Content/img/CiudadKonectaLogomin.png" width="280" height="110" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 text-center">
+                <div class="panel-body">
+
+                    <div role="form">
+
+                        <div class="form-group">
+
+                            <div class="input-group rounded">
+                                <span class="input-group-addon"></span>
+                                <input type="email" class="form-control  input-lg m-b" id="txtEmail" placeholder="introducir correo electronico">
+                            </div>
+                        </div>
+                        <div class="form-group">
+
+                            <div class="input-group rounded">
+                                <span class="input-group-addon"></span>
+                                <input type="password" class="form-control  input-lg m-b" id="txtPassword" placeholder="introducir contraseña">
+                            </div>
+
+                            <div class="input-group rounded">
+                                <span class="input-group-addon"></span>
+                                <input type="password" class="form-control  input-lg m-b" id="txtPassword2" placeholder="repetir contraseña">
+                            </div>
+                        </div>
+                        <div class="form-group">
+
+                            <div class="input-group rounded">
+                                <span class="input-group-addon"> </span>
+                                <input type="text" class="form-control  input-lg m-b" id="txtNombre" placeholder="Nombre">
+                            </div>
+                            <div class="espacio10"></div>
+                            <div class="input-group rounded">
+                                <span class="input-group-addon"> </span>
+                                <input type="text" class="form-control  input-lg m-b" id="txtApellido" placeholder="Apellido">
+                            </div>
+                            <div class="espacio10"></div>
+                            <div class="input-group rounded">
+                                <span class="input-group-addon"></span>
+                                <input type="text" class="form-control  input-lg m-b" id="txtTelefono" placeholder="Numero de teléfono">
+                            </div>
+                            <div class="espacio10"></div>
+                            <div class="input-group rounded">
+                                <span class="input-group-addon"> </span>
+                                <input type="text" class="form-control  input-lg m-b" id="txtCedula" placeholder="Numero de Cedula">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input id="IniciarSesion" class="btn btn-block bg-Kaqua" value="Registrarse" />
+                        </div>
+                        <div class="espacio40"></div>
+
+
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <script src="/Scripts/jquery-2.1.1.min.js"></script>
+    <script src="Scripts/Global.js"></script>
+    <script src="/Scripts/bootstrap.min.js"></script>
+    <script src="/Scripts/jquery.slimscroll.js"></script>
+    <script src="/Scripts/idangerous.swiper.js"></script>
+    <script src="/Scripts/idangerous.swiper.scrollbar.min.js"></script>
+    <script src="/Scripts/index.js"></script>
+    <script>
+
+
+        $("#IniciarSesion").click(function () {
+
+            var usuuario = $('#txtEmail').val();
+            var passw = $('#txtPassword').val();
+            var nombre = $('#txtNombre').val();
+            var apellido = $('#txtApellido').val();
+            var telefono = $('#txtTelefono').val();
+            var cedula = $('#txtCedula').val();
+            var jobject = { Usuario: usuuario, Contrasena: passw, Nombre: nombre, Apellido: apellido, Numero: telefono, Cedula: cedula };
+
+            $.ajax({
+                type: "POST",
+                url: "services.aspx/Registrar",
+                data: JSON.stringify(jobject),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    if (data.d === "fail") { alert("Mensaje Equivocado favor revisar") }
+                    else {
+                        window.location.replace("/default.html")
+                    }
+                }
+
+            });
+
+        });
+
+
+
+        //$.ajax({
+        //    url: 'http://localhost:33319/KonectaApi/default/GetProduct/?CodigoTipoBeneficio=4',
+        //    cache: false,
+        //    type: "GET",
+        //    contentType: 'application/json; charset=utf-8',
+        //    success: function (data) {
+        //        var html = "";
+        //        $.each(data, function (i, item) {
+
+        //            $.each(item.MediosDifusion, function (p, Medio) {
+        //                html = html + '<div class="swiper-slide"><img src="' + Medio.Contenido.URL + '" class="img-responsive img-rounded" /></div>';
+
+        //            });
+
+        //            //
+        //            //    //"data:image/png;base64," + results[key]
+
+
+        //        });
+
+        //        //$('#swp-wrap1').html(html);
+        //    }
+        //});
+    </script>
+</body>
+</html>

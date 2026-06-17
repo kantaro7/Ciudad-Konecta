@@ -1,0 +1,206 @@
+#u4649,#u4656
+{
+	border-style: none;
+	border-color: transparent;
+	background-color: #1C1C1A;
+	position: relative;
+}
+
+#u4733
+{
+	background-color: #1C1C1A;
+	position: relative;
+}
+
+#u4733:hover
+{
+	opacity: 1;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+	filter: alpha(opacity=100);
+	background: #1C1C1A url("../images/act.png") no-repeat left top;
+}
+
+#u4733:active
+{
+	opacity: 0.8;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
+	filter: alpha(opacity=80);
+	background: #1C1C1A url("../images/act.png") no-repeat left top;
+}
+
+#u4736
+{
+	border-style: none;
+	border-color: transparent;
+	position: relative;
+	background: transparent url("../images/ic_action_noti.png") no-repeat center center;
+}
+
+#u4733:hover #u4736
+{
+	background-repeat: no-repeat;
+	background-position: center center;
+}
+
+#u4733:active #u4736
+{
+	background-repeat: no-repeat;
+	background-position: center center;
+}
+
+#u4733.MuseMenuActive #u4736
+{
+	background-repeat: no-repeat;
+	background-position: center center;
+}
+
+.MenuItem /* unifiedNavBar */
+{
+	cursor: pointer;
+}
+
+#u4673
+{
+	background-color: #1C1C1A;
+	position: relative;
+}
+
+#u4733.MuseMenuActive,#u4673:hover
+{
+	opacity: 1;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+	filter: alpha(opacity=100);
+	background: #1C1C1A url("../images/act.png") no-repeat left top;
+}
+
+#u4673:active
+{
+	opacity: 0.8;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
+	filter: alpha(opacity=80);
+	background: #1C1C1A url("../images/act.png") no-repeat left top;
+}
+
+#u4674
+{
+	border-style: none;
+	border-color: transparent;
+	position: relative;
+	background: transparent url("../images/ic_action_search.png") no-repeat left top;
+}
+
+#u4673:hover #u4674
+{
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#u4673:active #u4674
+{
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#u4679
+{
+	background-color: #1C1C1A;
+	position: relative;
+}
+
+#u4673.MuseMenuActive,#u4679:hover
+{
+	opacity: 1;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+	filter: alpha(opacity=100);
+	background: #1C1C1A url("../images/act.png") no-repeat left top;
+}
+
+#u4679:active
+{
+	opacity: 0.8;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
+	filter: alpha(opacity=80);
+	background: #1C1C1A url("../images/act.png") no-repeat left top;
+}
+
+#u4680
+{
+	border-style: none;
+	border-color: transparent;
+	position: relative;
+	background: transparent url("../images/ic_action_place.png") no-repeat left top;
+}
+
+#u4673.MuseMenuActive #u4674,#u4679:hover #u4680
+{
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#u4679:active #u4680
+{
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#u4653,#u4650,#menuu4717,#u4730,#menuu4657,#u4670,#menuu4677,#u4678,#menuu4697,#u4698
+{
+	position: relative;
+}
+
+#u4701
+{
+	background-color: #1C1C1A;
+	position: relative;
+}
+
+#u4679.MuseMenuActive,#u4701:hover
+{
+	opacity: 1;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+	filter: alpha(opacity=100);
+	background: #1C1C1A url("../images/act.png") no-repeat left top;
+}
+
+#u4701:active
+{
+	opacity: 0.8;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
+	filter: alpha(opacity=80);
+	background: #1C1C1A url("../images/act.png") no-repeat left top;
+}
+
+#u4701.MuseMenuActive
+{
+	opacity: 1;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+	filter: alpha(opacity=100);
+	background: #1C1C1A url("../images/act.png") no-repeat left top;
+}
+
+#u4703
+{
+	border-style: none;
+	border-color: transparent;
+	position: relative;
+	background: transparent url("../images/ic_action_person.png") no-repeat left top;
+}
+
+#u4679.MuseMenuActive #u4680,#u4701:hover #u4703
+{
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#u4701:active #u4703
+{
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+
+#u4701.MuseMenuActive #u4703
+{
+	background-repeat: no-repeat;
+	background-position: left top;
+}
+

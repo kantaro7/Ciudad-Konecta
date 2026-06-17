@@ -1,0 +1,324 @@
+﻿@{
+    ViewBag.Title = "Konect@ | Bienvenido";
+    ViewBag.Konecta = "Konect@";
+    Layout = "~/Views/_Layout.cshtml";
+}
+
+<section class="col-xs-12 no-borders" style="top: 15px;">
+    <section class="vbox">
+        <div class="row">
+            <div class="col-lg-2 no-borders">
+                <section class="panel ">
+                    <div class="panel-body">
+                        <div class="clearfix text-center m-t">
+                            <div class="inline">
+                                <div class="thumb-lg">
+                                    <img src="~/Content/img/p1.jpg" class="img-circle">
+                                </div>
+                                <div class="h4 m-t m-b-xs">Maria Larez</div>
+                                <small class="text-muted m-b h6"><i class="fa fa-star  text-warning"></i>Usuario de Mercadeo</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <ul class="list-group no-radius">
+                            <li class="clearfix list-group-item" style="border-left: 0px; border-right: 0px;"><span class="col-xs-6 label bg-dark" style="font-size: 15px;">245</span><span class="col-xs-6" style="font-size: 14px;">Puntos</span> </li>
+                            <li class="clearfix list-group-item" style="border-left: 0px; border-right: 0px;"><span class="col-xs-6 label bg-success" style="font-size: 15px;">55</span> <span class="col-xs-6" style="font-size: 14px;">Menciones</span> </li>
+                            <li class="clearfix list-group-item" style="border-left: 0px; border-right: 0px;"><span class="col-xs-6 label bg-dark no-borders" style="font-size: 14px;">10405</span><span class="col-xs-6" style="font-size: 14px;">Konectados</span> </li>
+                            <li class="clearfix list-group-item text-center" style="border-left: 0px; border-right: 0px;"><i class="fa fa-map-marker fa-2x text-primary"></i>Porlamar</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+            <div class="col-lg-6">
+                <div class="row">
+                </div>
+                <div class="row">
+                    <div class="panel col-lg-12">
+                        <h4>Filtros Básicos</h4>
+                        <div class=" col-lg-4">
+                            <div class="form-group">
+                                <input type="text" class="fecha form-control" name="fecha" id="Fecha" placeholder="Fecha Desde" />
+                            </div>
+                            @*  <div class="form-group">
+                                <select id="e2" multiple="multiple" style="width: 100%" class="populate">
+                                    <option value="1">Masculino</option>
+                                    <option value="2">Femenino</option>
+                                    <optgroup label="Poblacion en General">
+                                        <option value="0">Población General</option>
+                                    </optgroup>
+                                </select>
+                            </div>*@
+
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <input type="text" class="fecha form-control" name="fecha" id="Fecha1" placeholder="Fecha Hasta" />
+                            </div>
+
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <input type="number" class="form-control" name="fecha" id="Max" placeholder="Maximo Registros" />
+                                @*<select id="e4" multiple="multiple" style="width: 100%" class="populate">
+                                    <option value="1">Membresia 1</option>
+                                    <option value="2">Membresia 2</option>
+                                    <option value="3">Membresia 3</option>
+                                    <option value="4">Membresia 4</option>
+                                    <option value="5">Membresia 5</option>
+                                    <option value="6">Membresia 6</option>
+                                    <option value="7">Membresia 7</option>
+                                    <optgroup label="Todas las Membresias">
+                                        <option value="8">Todas</option>
+                                    </optgroup>
+
+                                </select>*@
+                            </div>
+                            @*<div class="form-group">
+                                <select id="e3" multiple="multiple" style="width: 100%" class="populate">
+                                    <option value="1">Soltero(a)</option>
+                                    <option value="2">Casado(a)</option>
+                                    <option value="3">Viudo(a)</option>
+                                    <option value="4">Divorciado(a)</option>
+                                </select>
+                            </div>*@
+
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <select id="e1" multiple="multiple" style="width: 100%" class="populate">
+                                    <optgroup label="Todas">
+                                        <option value="0">Todas las Empresas</option>
+                                    </optgroup>
+                                    <optgroup label="Por Categoria">
+                                        <option value="11">Retail</option>
+                                        <option value="12">Hoteles</option>
+                                        <option value="13">Transporte</option>
+                                    </optgroup>
+                                    <optgroup label="Empresas">
+                                        <option value="1">Sigo</option>
+                                        <option value="2">Navibus</option>
+                                        <option value="3">Sun Sol Hoteles</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="panel">
+                            <header class="panel-heading bg-primary h5">
+                                &nbsp Filtro de Datos de Usuario
+
+                            </header>
+                            <div>
+                                <br />
+                                <ul>
+                                    <li id="Nombre" class="h5 lista">
+                                        <input type="checkbox" onchange="catg('Nombre')" />
+                                        Nombre Completo</li>
+                                    <li id="Edad" class="h5 lista">
+                                        <input type="checkbox" onchange="catg('Edad')" />
+                                        Edad</li>
+                                    <li id="EdoCivil" class="h5 lista">
+                                        <input type="checkbox" onchange="catg('EdoCivil')" />
+                                        Estado Civil</li>
+                                    <li id="Membresia" class="h5 lista">
+                                        <input type="checkbox" onchange="catg('Membresia')" />
+                                        Membresia</li>
+                                    <li id="Ubicacion" class="h5 lista">
+                                        <input type="checkbox" onchange="catg('Ubicacion')" />
+                                        Ubicacion</li>
+
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="panel">
+                            <header class="panel-heading bg-primary h5">
+                                &nbsp Filtro de Categorías de Consumo
+                            </header>
+                            <div>
+                                <br />
+                            </div>
+                            <ul>
+                                <li id="Categoria1" class="retail sigo h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(1)" />
+                                    Licores</li>
+                                <li id="Categoria2" class="retail sigo h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(2)" />
+                                    Electrodomesticos</li>
+                                <li id="Categoria3" class="retail sigo h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(3)" />
+                                    Televisores</li>
+                                <li id="Categoria4" class="retail sigo h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(4)" />
+                                    Cuidado Personal</li>
+                                <li id="Categoria5" class="retail sigo h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(5)" />
+                                    Viveres</li>
+                                <li id="Categoria13" class="retail sigo h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(13)" />
+                                    Linea Blanca</li>
+                                <li id="Categoria14" class="retail sigo h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(14)" />
+                                    Sonido y Video</li>
+                                <li id="Categoria15" class="retail sigo h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(15)" />
+                                    Utensilios</li>
+                                <li id="Categoria6" class="transporte navibus h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(6)" />
+                                    Boletos VIP</li>
+                                <li id="Categoria7" class="transporte navibus h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(7)" />
+                                    Boletos Tradicionales</li>
+                                <li id="Categoria10" class="transporte navibus h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(10)" />
+                                    Boletos con Carga</li>
+                                <li id="Categoria8" class="transporte navibus h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(8)" />
+                                    Ruta PDP-PLC</li>
+                                <li id="Categoria9" class="transporte navibus h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(9)" />
+                                    Ruta PDP-CUM</li>
+                                <li id="Categoria11" class="hoteles sun h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(11)" />
+                                    Paquete Full Day</li>
+                                <li id="Categoria12" class="hoteles sun h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(12)" />
+                                    Paquete 3 días, 2 noches</li>
+                                <li id="Categoria16" class="hoteles sun h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(16)" />
+                                    Habitacion Sencilla</li>
+                                <li id="Categoria17" class="hoteles sun h5" style="display: none">
+                                    <input type="checkbox" onchange="fun(17)" />
+                                    Habitacion Doble</li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-lg-4">
+
+                <input id="btnGenerar" type="button" value="Generar Simulador" class="btn btn-block btn-success h4" />
+                <br />
+                <section class="panel">
+                    <header class="panel-heading bg-light h4">
+                        Filtros Seleccionados<span id="numItems" class="badge bg-info pull-right">0</span>
+                    </header>
+                    <section id="filtrosSelect" class="panel-body contenido">
+                    </section>
+                </section>
+            </div>
+        </div>
+    </section>
+    <a href="#" class="hide nav-off-screen-block" data-toggle="class:nav-off-screen" data-target="#nav"></a>
+    <div id="selectField" style="display: none"></div>
+</section>
+
+
+@section Javascript{
+
+    <script>
+        $("#e1").select2({
+            placeholder: "Seleccionar Empresas y/o Ramo de la Empresa ",
+            allowClear: true
+        });
+        $(".lista").css("list-style", "none");
+        $("#e1").on("select2-selecting", function (e) {
+            sweep1('Compañia', e.val);
+        });
+
+        $("#e2").select2({
+            placeholder: "Seleccionar Sexo ",
+            allowClear: true
+        });
+        $("#e2").on("select2-selecting", function (e) {
+            sweep2('Sexo', e.val);
+        });
+
+        $("#e3").select2({
+            placeholder: "Seleccionar Estado Civil",
+            allowClear: true
+        });
+        $("#e4").select2({
+            placeholder: "Seleccionar Membresia",
+            allowClear: true
+        });
+
+        function catg(cadena) {
+            addText("Datos Usuario", cadena);
+        }
+
+        $(".fecha").datepicker();
+        function fun(val) {
+
+            //            if ($("#Categoria" + val).isChecked)
+            addText("Consumo", $("#Categoria" + val).text());
+        }
+
+
+        function sweep2(texto, value) {
+            if (value > 0) {
+                var compania = "";
+                if (value == 1) { compania = "Masculino"; }
+                if (value == 2) { compania = "Femenino"; }
+                if (value == 0) { compania = "Poblacion en General"; }
+                addText(texto, compania);
+            }
+        }
+        function sweep1(texto, value) {
+            if (value > 0) {
+                var compania = "";
+                if (value == 1) { compania = "Sigo"; $(".sigo").css("display", "block"); }
+                if (value == 2) { compania = "Navibus"; $(".navibus").css("display", "block"); }
+                if (value == 3) { compania = "Sun Son Hoteles"; $(".sun").css("display", "block");  }
+                if (value == 11) { texto = "Categoria Compañia"; compania = "Retail"; $(".retail").css("display", "block"); }
+                if (value == 12) { texto = "Categoria Compañia"; compania = "Hoteles"; $(".hoteles").css("display", "block"); }
+                if (value == 13) { texto = "Categoria Compañia"; compania = "Transporte"; $(".transporte").css("display", "block"); }
+                
+            }
+        }
+
+        function addText(filtro, valor) {
+            var cont = parseInt($("#numItems").text());
+            $("#numItems").text(cont + 1);
+            var items = '<article id=' + filtro + valor + 'class="media"><div class="media-body"><a href="#" class="h4">' + filtro + ': ' + valor + '</a> </div></article>"';
+            $("#filtrosSelect").append(items);
+            $("#selectField").append(valor + ",");
+        }
+
+        $("#btnGenerar").click(function () {
+            
+            var jobject = {
+                value: $("#selectField").text(),
+                max: $("#Max").val()
+            };
+
+            $.ajax({
+                url: 'GenerarSimulador',
+                cache: false,
+                type: "POST",
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(jobject),
+                success: function (data) {
+                    alert(data.url);
+                    window.location = data.url;
+                }
+            });
+
+        });
+
+
+    </script>
+
+}

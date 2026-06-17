@@ -1,0 +1,520 @@
+﻿
+
+
+@{
+    ViewBag.Title = "PerfilUsuario";
+    Layout = "~/Views/_Layout.cshtml";
+    //ViewBag.CodKonecta = ViewBag.CodKonectado;
+    //ViewBag.CodusuarioKonectado = Session["CodusuarioKonecta"];
+    //long CodigoSeleccionado = 0;
+    
+}
+
+ 
+  
+       
+  <div class="main"  >
+       <div class="clearfix text-center m-t bg-KPapelTapiz" style="padding:0 0">
+             <div class="row" style="height: 55px;"></div>
+                                                <div class="inline">
+                                                    <div class="easypiechart" data-percent="75" data-line-width="5" data-bar-color="#4cc0c1" data-track-color="#f5f5f5" data-scale-color="false" data-size="130" data-line-cap='butt' data-animate="1000">
+                                                        <div class="thumb-lg">
+                                                            <img src="~/Content/img/user.fw.png"  width="95" height="95" class="img-circle" />
+                                                           
+                                                        </div>
+                                                    </div>
+                                                    <div id="txtUbicacion2" class="h4 m-t m-b-xs">@ViewBag.UsuarioKonecta.NombreCompleto </div>
+                                                  
+                                                    <img src="~/Content/img/ic_loc.png" /><small id="txtUbicacion"  class="text-muted m-b">  </small> </div>
+                                            </div>
+
+  
+
+     <div class="col-xs-12">
+         <div class="row text-center">
+       <ul class="nav nav-tabs text-center  bg-Knegro">
+            
+  <li >  
+      <a href="#TabCupones"  style="border-left: 1px solid white; border-right: 1px solid white;" role="tab" aria-controls="TabCupones" aria-expanded="true" data-toggle="tab"><p>Cupones</p></a>
+
+  </li>
+           <li><a href="#TabEventos"role="tab" aria-controls="TabEventos" aria-expanded="true" data-toggle="tab"><p>Eventos</p></a></li>
+  <li ><a href="#TabActividades" role="tab" data-toggle="tab" aria-controls="TabActividades" aria-expanded="true"><p>Actividades</p></a></li>
+ 
+</ul>
+             </div>
+         </div>
+  
+  <!--  </header>-->
+
+        <div class="tab-content" style="position:relative;">
+    <div role="tabpanel" class="tab-pane fade in active" id="TabCupones">
+     <section class="panel" >
+       <div class="panel-body">
+ 
+           <div class="container-fluid">
+               <div class="row">
+                   @if (ViewBag.ListaBeneficiosFavoritos != null)
+                   {
+                         var url=string.Empty;int restantes=0;
+                       foreach (var item in ViewBag.ListaBeneficiosFavoritos)
+                       {
+                           //i=i+1;
+                           //if (item.Estatus.Codigo==7)//notificado
+                           //{
+                           //if ((item.TipoBeneficio.Codigo == 4) || (item.TipoBeneficio.Codigo == 7) || (item.TipoBeneficio.Codigo == 6))
+                           //{
+                           
+                     
+                                 <div class="col-xs-6">
+                          <button id="btnCuponSeleccionado" class="thumbnail" data-toggle="modal" data-target="#ModalCupones" value='@item.Codigo'  onclick="MostrarModalCupones('@item.Codigo')" >
+                              @if (item.MediosDifusion != null)
+                              {// 
+                                  if (item.MediosDifusion[0].Contenido.imagen.URL != null)
+                                    {
+                                            url = item.MediosDifusion[0].Contenido.imagen.URL;
+                                       <img src='@url' alt=""/> 
+                                   }else{
+                                  <img src="~/Content/img/cactus-crop-u2057.jpg" />
+                                   }
+                                  
+                                  
+                                   }
+                             
+                            
+
+                          </button>
+                   </div>
+                           }
+                             if (ViewBag.CantidadBeneficiosF < 6)
+                             {
+                                 int total =0;
+                                 restantes = 6 - ViewBag.CantidadBeneficiosF;
+                                 if (restantes >0)
+                                 {
+                                     total = restantes;
+                                     for (int i = 0; i < total; i++)
+                                     {
+                                           <div class="col-xs-6">
+                          <button  class="thumbnail" value='0'  onclick="" >
+                         
+                              <img src="~/Content/img/espacio%20disponible.fw.png" />
+                                     
+                               </button>
+                                               </div>
+                                         
+                                         
+                                     }
+                                 }
+                             }
+                             
+                      
+                   }
+                
+                   </div>
+                 
+         </div>
+           </div>
+        </section>
+                                                  
+    </div>
+
+      <div role="tabpanel" class="tab-pane fade"  id="TabEventos">
+                <section class="panel" >
+       <div class="panel-body">
+         <ul class="list-group">
+     
+              @if (ViewBag.ListaEventos != null)
+              {
+                  int i = 0;
+                  var url1 = string.Empty;
+                  foreach (var item in ViewBag.ListaEventos)
+                  {
+                      i = i + 1;
+
+                      if ((item.MediosDifusion != null))
+                      {
+                          if (item.MediosDifusion[0].Contenido.imagen.URL != null)
+                          {
+                              url1 = item.MediosDifusion[0].Contenido.imagen.URL;
+                          }
+                                                              
+             <a href="#" class="list-group-item" data-toggle="modal" onclick="MostrarModalEventos('@item.Codigo','@url1');">
+          <div class="row col-xs-12" >
+          <div class="col-xs-4">
+              <div>
+               <h2>@item.FechaInicio.ToString("dd MMM", System.Globalization.CultureInfo.CreateSpecificCulture("es-MX")) </h2></div>
+      
+               </div>
+          <div class="col-xs-8" >
+                 <div class="bs-callout bs-callout-Kfucsia">
+    <h4>@item.Descripcion</h4>
+    <p>Konects: @item.KonectsAdicionales</p>
+                     <p>Porlamar</p>
+  </div>
+          </div>
+          </div>
+           </a>      
+                      }
+                  }
+              }
+</ul>              
+         </div>
+        </section>
+                </div>
+      <div role="tabpanel" class="tab-pane fade"  id="TabActividades">
+        <div class="panel">
+                <section class="panel" >
+       <div class="panel-body">
+         <ul class="list-group">
+      @if (ViewBag.UsuarioKonecta.MisKonexiones != null)
+      {
+          var i = 0;
+          foreach (var itemK in ViewBag.UsuarioKonecta.MisKonexiones)
+          {
+              var _Contadorusados = 0;
+              var _NombreKonectado = string.Empty;
+              var _conta = ViewBag.CantidadAmigos;
+                    <li class="list-group-item bg-Kaqua">
+         <section class="container  mygrid-wrapper-div bg-Kaqua">
+            
+         <div class="row">
+             <div class="col-xs-12">
+                   <div class="col-xs-2">
+                       <img src="~/Content/img/perfil-u3599-a.png" height="50" />  </div>
+                 @foreach (var itemK2 in itemK.KonectadoRelacion.Beneficios)
+                 {
+                     if (itemK2.Beneficio.TipoBeneficio.Codigo == 5)
+                     {
+                         if (itemK2.Beneficio.Estatus == 8)//cupon usado
+                         {
+                             _Contadorusados = _Contadorusados + 1;
+
+                         }
+                     }
+
+                 }
+                 
+                 <div class="col-xs-10">@_NombreKonectado+ ha usado + @_Contadorusados</div>
+             </div>
+         </div>
+             
+         <div class="row  bg-kAqua">
+             @foreach (var itemK2 in itemK.KonectadoRelacion.Beneficios)
+             {
+                 i = i + 1; var url = string.Empty;
+                 if (itemK2.Beneficio.TipoBeneficio.Codigo == 5)
+                 {
+                   
+                        
+                                    <div class="col-xs-2">
+           
+                                     <a href="#" class="">
+                                           url="http://mobileservices.konecta.com.ve/konectamobileservice/konectamobileservice.svc/ObtenerImagen/cupon"+i;
+                                        <img src='@url' alt=""/>
+                                
+                                     </a>
+                                     </div>
+                           
+                 
+                 }
+             }
+         </div>    
+           
+             </section>
+
+            </li>
+               
+          }
+      }
+      else
+      {
+          //mostrar menszsaje que no posee amigos
+      }
+            
+</ul>              
+         </div>
+        </section>
+                         
+        </div>
+      </div>
+ <div class="row" style="height:20px"></div>
+            </div>
+          
+    </div>
+
+  <div class="modal fade bg-Kaqua" id="ModalEventos">
+        <div class="modal-dialog">
+            <div class="modal-content bg-Knegro">
+  <div class="modal-header  bg-Knegro">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+         <img src="~/Content/img/LOGO%20CIUDAD%20KONECTA%20ULTIMO%20MINIATURA.png" width="120"/>
+      </div>
+                <div class="modal-body col-xs-12 bg-Kaqua">
+                     <div class="col-xs-12">
+                 
+<img id="ImagenEvento" src="~/Content/img/carrerasigo-u3234-fr.jpg"  class="img-responsive" alt="Responsive image"/>
+                      
+                   </div>
+                                              
+                   
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+         </div><!-- modal eventos-->
+
+     <div class="modal fade" id="ModalCupones">@*Modal carrusel cupones*@
+        <div class="modal-dialog">
+            <div class="modal-content bg-Knegro">
+     <div class="modal-header  bg-Knegro">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+         <img src="~/Content/img/LOGO%20CIUDAD%20KONECTA%20ULTIMO%20MINIATURA.png" width="120" />
+      </div>
+                <div class="modal-body col-xs-12 bg-Kaqua"><!--data-ride="carousel"-->
+                    
+    <div id="carousel-example-generic" class="carousel slide carousel-fade panel-body" >
+ 
+
+  <!-- Wrapper for slides -->
+  <div class="carousel-inner" role="listbox" data-interval="1000" data-wrap="false">
+       @if (ViewBag.ListaBeneficiosFavoritos != null)
+       {
+           var i2 = 0; long idImg = 0;
+           var url5 = string.Empty;
+           foreach (var item in ViewBag.ListaBeneficiosFavoritos)
+           {
+               i2 = i2 + 1;
+
+               //if (item.TipoBeneficio.Codigo == 4)
+               //{
+               idImg = item.Codigo * 2;
+                       
+                    <div id="@item.Codigo"  class="item col-xs-12">
+                               
+                <div class="row text-center">
+        @if (item.MediosDifusion[0].Contenido.imagen.URL != null)
+        {
+            url5 = item.MediosDifusion[0].Contenido.imagen.URL;
+               
+                 <img id='@idImg' src='@url5' height="400"/>
+        }
+             </div>
+        
+         <div class="row  bg-Knegro" style="height:140px;">
+         <div class="row" style="height:15px;"></div>
+         <div class="col-xs-9" style="overflow:scroll;height:120px;">
+             <h4 class="text-center">@item.Titulo</h4>
+        <p class="text-center" style="font-size:10px;margin:10px" >@item.Descripcion</p> @**@
+             
+             </div>
+                <div class="col-xs-3">
+    <a  href="#carousel-example-generic" style="margin-right:52px" role="button" data-slide="next">
+        <img src="~/Content/img/ic_sig.png"  />
+  
+  </a>
+             <p></p>
+              <a  href="#" onclick="UtilizarCupon('@item.Codigo','@idImg')" style="margin-right:52px" role="button" >
+          <img src="~/Content/img/Add-New.png" /> 
+  
+  </a>
+              <p></p>
+              <a  href="#" onclick="QuitarFavorito('@item.Codigo')" style="margin-right:52px" role="button" >
+          <img src="~/Content/img/deletebeneficio.png" /> 
+  
+  </a>
+             </div> 
+         @* <div class="row">
+             
+          </div>  *@   
+     </div>             
+    </div>
+               // }
+           }
+       }  
+   
+  </div>
+
+ 
+</div>   
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+         </div>
+
+
+@section scripts
+{ 
+    
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            //obtainGeolocation();
+          
+                //Hago el CallBack a mostrarLocalizacion
+                //navigator.geolocation.getCurrentPosition(mostrarLocalizacion, manejadorDeError);
+                if(navigator.geolocation)
+                {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        var pos = new google.maps.LatLng(position.coords.latitude, position.coords.longitude);
+                        var geocoder = new google.maps.Geocoder();
+                            geocoder.geocode({'latLng': pos}, function(results, status) {
+                            if (status == google.maps.GeocoderStatus.OK) {
+                                if (results[0]) {
+                                    document.getElementById("txtUbicacion").innerHTML = results[0].formatted_address;
+                                  }
+                            } else {
+                                document.getElementById("txtUbicacion").innerHTML = "Ubicación"
+                                //document.getElementById("address").value="Sin dirección resuelta";
+                                
+                            }
+                        });
+
+                             
+                    });
+                }
+                else
+                {
+                    alert("Su navegador no soporta Geolocalizacion");
+                }
+        });
+
+        function QuitarFavorito(CodigoBeneficioKonectado) {
+
+            var Beneficio =
+             {
+                 pCodBeneficioKonectado: CodigoBeneficioKonectado,
+                 pCodKonectado: '@ViewBag.CodusuarioKonectado'
+              };
+
+
+              $.ajax({
+                  url: '@Url.Action("EliminarBeneficioFavoritos", "Perfil")',
+                    cache: false,
+                    type: "POST",
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify(Beneficio),
+                    success: function (respuesta) {
+                        if (respuesta == true) {
+                            $.growl.notice({ title: "Información!!!", message: "Se ha eliminado el cupón de favorito" });
+                            location.reload();
+                           // $(Imagen).attr("disabled", "disabled");
+
+                        } else {
+                            $.growl.error({ title: "Error!!!", message: "Ocurrio un error al eliminar el cupon de favoritos,por favor intenete más tarde !!" });
+                            // AccesoPerfilModal();
+                            //VerPerfil("PerfilUsuario", "Perfil", respuesta);
+
+                        }
+
+
+                    },
+
+                    error: function () {
+                        $.growl.error({ title: "Error!!!", message: "ocurrio un error al quitar el cupon de favoritos!!" });
+
+                    }
+                });
+
+
+        }
+       
+        function UtilizarCupon(CodigoCupon,Imagen) {//UtilizarBeneficio(long pCodBeneficioKonectado, long pCodKonectado)
+
+            var Beneficio =
+              {
+                  pCodBeneficioKonectado: CodigoCupon,
+                  pCodKonectado: '@ViewBag.CodusuarioKonectado'
+              };
+
+            
+                $.ajax({
+                    url: '@Url.Action("UtilizarBeneficio", "Perfil")',
+                    cache: false,
+                    type: "POST",
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify(Beneficio),
+                    success: function (respuesta) {
+                        if (respuesta ==true) {
+                            $.growl.notice({ title: "Información!!!", message: "Cupon listo para utilizar!!" });
+                            location.reload();
+                            //$(Imagen).attr("disabled", "disabled");
+
+                        } else {
+                            $.growl.error({ title: "Error!!!", message: "ocurrio un error al asignarse el cupon, por favor intente más tarde!!" });
+                           // AccesoPerfilModal();
+                            //VerPerfil("PerfilUsuario", "Perfil", respuesta);
+
+                        }
+
+
+                    },
+
+                    error: function () {
+                        $.growl.error({ title: "Error!!!", message: "Verifique el Usuario y la Contraseña!" });
+
+                    }
+                });
+
+        }
+
+        function ObtenerURLImagen(accion, Controlador, pBeneficio) {//long? usr, int? id, int CodigoSolicitud,int pCodTipoSolicitud@Url.Action("ObtenerImagen", "Perfil", new {pBeneficio= });
+
+            var url =@Konecta.CuidadKonecta.Web.Utils.Script.Action("accion", "controlador",
+                    new { pBeneficio = "js:pBeneficio" })
+          url = url.replace("accion", accion).replace("controlador", Controlador);
+            return (url);
+           
+
+
+        }
+
+        function MostrarModalCupones(CodigoSeleccionado) {
+                
+            @if (ViewBag.ListaBeneficiosFavoritos != null)
+            {
+                foreach (var item in ViewBag.ListaBeneficiosFavoritos)
+                {
+                    //if (item.Beneficio.TipoBeneficio.Codigo == 4)
+                    //{
+                    <text>
+                    $("#" + '@item.Codigo').removeAttr('class');
+                    $("#" + '@item.Codigo').attr("class", "item");
+                    </text>
+                    //}
+                }
+                 <text>
+            var input = CodigoSeleccionado;
+            $("#"+input).removeAttr('class');
+            $("#"+input).attr("class","item active");
+            $('#ModalCupones').modal({
+                show: true
+                
+            });
+             </text>
+            }
+            
+        }
+
+        function MostrarModalEventos(CodigoBeneficio, ImagenMostrar) {
+
+           
+            var input = CodigoBeneficio;
+            $("#ImagenEvento").removeAttr("src");
+            $("#ImagenEvento").attr("src",ImagenMostrar);
+
+                     
+            $('#ModalEventos').modal({
+                show: true
+               
+            });
+
+        }
+
+      </script>
+
+
+            }

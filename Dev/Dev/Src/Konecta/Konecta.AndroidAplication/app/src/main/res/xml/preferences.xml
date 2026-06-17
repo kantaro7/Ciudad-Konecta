@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory
+        android:title="@string/notify"
+        android:key="notify_pref">
+        <!--        <CheckBoxPreference
+                   android:key="@string/pref_Notifications"
+                   android:title="@string/notify_subtitle"
+                   android:defaultValue="true"
+                   android:summary="@string/notify_description" />-->
+        <CheckBoxPreference
+            android:key="@string/pref_NewBenefit_Notifications"
+            android:title="@string/notify_new_benefity"
+            android:summary="@string/notify_new_benefity_description"
+            android:defaultValue="true"/>
+        <CheckBoxPreference
+            android:key="@string/pref_OldFavoriteBenefits_Notifications"
+            android:title="@string/notify_old_benefit"
+            android:defaultValue="true"
+            android:summary="@string/notify_old_benefit_description"/>
+        <CheckBoxPreference
+            android:key="@string/pref_OldFavoriteEvents_Notifications"
+            android:title="@string/notify_old_events"
+            android:defaultValue="true"
+            android:summary="@string/notify_old_events_description"/>
+    </PreferenceCategory>
+</PreferenceScreen>

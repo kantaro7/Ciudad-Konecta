@@ -1,0 +1,275 @@
+﻿@model Konecta.Modelo.Usuario
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Login</title>
+    <link href="~/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="~/Content/base.css" rel="stylesheet" />
+    <link href="~/Content/baseColor.css" rel="stylesheet" />
+      <link href="~/Content/jquery.growl.css" rel="stylesheet" />
+    <link href="~/Content/jquery.maximage.css" rel="stylesheet" />
+    <script src="~/Scripts/modernizr-2.7.2.js"></script>
+</head>
+
+<body class="bg-KPapelTapiz">
+   
+        <div id="content" >
+	
+         <header class="dk header"></header>
+        <div class="dynamic-content container " id="main-content">
+        <div class="row">
+              <div class="row" ></div>
+            <div class="row" ></div>
+            <div class="row" style="height:100px;">
+                <div class="col-lg-4">
+                </div>
+                <div class="col-lg-4  text-center" style="height:110px;">
+                    <div class="panel-body">
+                       
+                        <img src="~/Content/img/LOGO%20CIUDAD%20KONECTA%20ULTIMO.png" width="280" height="90" />
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+           
+                <div class="col-lg-4">
+                </div>
+            <div></div>
+                <div class="col-lg-4  text-center">
+                    <div class="panel-body">                      
+                                  
+                                        <div role="form">
+                                             @using (@Html.BeginForm("InicioSesion", "Usuario"))
+                                             {
+                                            <div class="form-group">
+                                                  
+                                                 <div class="input-group rounded"><span class="input-group-addon"> <i><img src="~/Content/img/ic_user2.png" width="25" height="25" /></i></span>
+                                                   @Html.TextBoxFor(m => Model.UserName)
+                                                      @*  <input type="email" class="form-control  input-lg m-b" id="txtEmail" placeholder="email@konecta.com">*@
+                                                     </div>
+                                                </div>
+                                                <div class="form-group">
+                                                
+                                                     <div class="input-group"><span class="input-group-addon"> <i><img src="~/Content/img/ic_log2.png" width="25" height="25" /></i></span>
+                                                    @Html.PasswordFor(m => Model.Clave)
+                                                   @*<input type="password"  class="form-control  input-lg m-b" id="txtPassword" placeholder="Contraseña">*@
+                                                         </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <input id="IniciarSesion"  type="submit" class="btn btn-block bg-Kaqua" value="INGRESAR" />
+                                                </div>
+                                             }
+                                            <div class="row text-center">
+                                                    <p></p>
+                                                    <a href="#" onclick="MostrarModal();"><h4>Olvid&oacute; su clave?</h4></a>
+                                                </div>
+                                                <div class="espacio40"></div>
+                                                <div class="form-group">
+                                                    <div class="btn btn-block bg-Kfucsia">
+                                                        <a href="@Url.Action("Registro", "Usuario",new { pAccion = 0, pCodUsuarioKonecta=0 })">
+                                                            <i><img src="~/Content/img/imagenesEmpresas/KonectaWhite.png" width="25" height="25" /></i>
+                                                            <span class="menu-text">REGISTRARSE</span>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                             
+                                         
+                                        </div>
+                                  
+                               
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                </div>
+           
+           @* <div class="row">
+
+            </div>*@
+        </div>
+          @*  <div id="maximage">
+		<div>
+            <img src="~/Content/img/fondo2Grande.jpg" alt="" class="current-slide" data-href=".slide1" />
+			
+		</div>
+		<div>
+			<img src="~/Content/img/fondo2.gif" alt="" data-href=".slide2"/>
+		</div>
+		<div>
+			<img src="~/Content/img/fondo2.gif" alt="" data-href=".slide3"/>
+		</div>
+		<div>
+			<img src="~/Content/img/fondo2.gif" alt="" data-href=".slide4"/>
+		</div>
+		<div>
+			<img src="~/Scripts/js/road.jpg" alt="" data-href=".slide5"/>
+		</div>
+	</div>*@
+            </div>
+          
+          </div>
+   <footer class="row bg-Kfucsia" style="height:35px">
+        <div class="col-xs-3 pull-left">
+            <div class="pull-right">
+                <h6>&nbsp;&nbsp;&nbsp; &copy;Norkut</h6>
+            </div>
+
+        </div>
+        <div class=" col-xs-3 pull-right">
+            <div class="pull-left">
+
+              <h6><a href="#">Nosotros</a></h6>  
+            </div>
+        </div>
+        <div class=" col-xs-6 text-center">
+            <div class="text-center">
+                <h6><a href="http://www.ciudadkonecta.com/eula.pdf">Terminos y Condiciones</a></h6>
+            </div>
+        </div>
+    </footer>
+      
+      <div class="modal fade" id="ModalCodVerificacion">
+        <div class="modal-dialog">
+            <div class="modal-content bg-Knegro">
+     <div class="modal-header  bg-Kaqua">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+       
+         <img src="~/Content/img/logo%20ciudad%20konecta%20modificado2min.png" />
+      </div>
+                <div class="modal-body col-xs-12"><!--data-ride="carousel"-->                    
+    
+                
+          <p class="text-justify"><h5>Se ha enviado un codigo de verificación a su correo electronico.Debe ingresar el codigo de verificacion y colocar su nueva contraseña!!</h5> 
+          </p>
+              @*<p class="text-justify">Donec ullamcorper nulla non metus auctor fringilla.</p>*@
+                   
+                </div>
+                <div class="modal-footer">
+          <button type="button" class="btn bg-Kaqua" data-dismiss="modal" onclick="EnviarCodigoVerificacion();">Aceptar</button>
+      
+        </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+         </div>
+     
+  
+    <script src="~/Scripts/js/jquery-2.0.3.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.10.4.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/js/jquery.colorbox-min.js"></script>
+    <script src="~/Scripts/js/jquery.cycle.all.min.js"></script>
+    <script src="~/Scripts/js/jquery.maximage.min.js"></script>
+    <script src="~/Scripts/js/main.js"></script>
+      <script src="~/Scripts/jquery.growl.js"></script>
+    <script src="~/Scripts/js/owl.carousel.min.js"></script>
+    <script src="~/Scripts/js/transit.js"></script>
+     <script>
+
+         $("#UserName").attr("placeholder", "email@konecta.com");
+          $("#UserName").attr("type", "email");
+         $("#Clave").attr("placeholder", "Contraseña");
+         //  $("#Clave").attr("type", "password");
+         $("#UserName").addClass("form-control  input-lg m-b");
+         $("#Clave").addClass("form-control  input-lg m-b");
+         $("form").addClass("panel-body");
+         //$("#IniciarSesion").click(IniciarSesion());
+         // $("#btnEliminarSuplente").click(EliminarSuplente);//btnIniciar btnEnviar
+
+
+</script>
+     <script type="text/javascript">
+         $(document).ready(function () {
+             var emailandroid = '@ViewBag.EmailAndroid';
+             if (emailandroid != '')
+                 EnviarCodigoVerificacion();
+                //ObtenerURL("RecuperarContrasena", "Usuario", data);
+
+         });
+
+         function MostrarModal() {
+             var pEmail = $("#UserName").val();
+             if (pEmail != '') {
+                 $('#ModalCodVerificacion').modal({
+                     show: true
+                     //width: '100%' window.setTimeout('
+                 });
+             } else {
+                 $.growl.error({ title: "Error!!!", message: "Por favor ingrese su email en el campo usuario!!" });
+
+
+             }
+         }
+
+         function EnviarCodigoVerificacion() {
+             var emailandroid = '@ViewBag.EmailAndroid';
+             var pEmail;
+             if (emailandroid != '')
+                 pEmail = emailandroid
+             else {
+                  pEmail = $("#UserName").val();
+             }
+             if (pEmail != null) {
+                 var jobject = {
+                     pEmail: pEmail
+
+                 }
+                 var url = '';
+                 $.ajax({
+                     url: '@Url.Action("EnviarCodigoVerficacionRecuperacion", "Usuario")',
+                     cache: false,
+                     type: "POST",
+                     contentType: 'application/json; charset=utf-8',
+                     data: JSON.stringify(jobject),
+                     success: function (data) {
+                         if (data != null) {
+                             //$.growl.notice({ title: "Exito!!!", message: "Ha cambiado la contraseña satisfactoriamente!" });
+                             // setTimeout('window.location = "../Usuario/Login"', 4000);
+                             //VerLogin('Login', 'Usuario', '');
+                             ObtenerURL("RecuperarContrasena", "Usuario", data);
+                            
+                         } else {
+                             window.setTimeout(' $.growl.error({ title: "Error!!!", message: "No se logro enviar el codigo de verificacion, por favor intente mas tarde!!" });', 7000);
+
+                             // document.location.reload();
+                         }
+                     }
+                 });
+             } else {
+                 $.growl.error({ title: "Error!!!", message: "La nueva contraseña debe ser igual a la confirmación" });
+             }
+
+
+         }
+
+         function ObtenerURL(accion, Controlador,CodigoVerificacion) {// $("#UserName").long? usr, int? id, int CodigoSolicitud,int pCodTipoSolicitud@Url.Action("ObtenerImagen", "Perfil", new {pBeneficio= });
+             var pEmail = $("#UserName").val();
+             if (pEmail != null) {
+                 var url =@Konecta.CuidadKonecta.Web.Utils.Script.Action("accion", "controlador",
+                    new { pEmail = "js:pEmail",pCodverificacion="js:CodigoVerificacion"})
+               url = url.replace("accion", accion).replace("controlador", Controlador);
+                 window.location.href = url;
+             } else {
+                 $.growl.notice({ title: "Información!!!", message: 'Debe ingresar su usuario' + "!!!" });
+
+             }
+              }
+         </script>
+       @if (ViewBag.Mensaje != null)
+    {   
+     <script>
+         $.growl.error({ title: "Error!!!", message: '@ViewBag.Mensaje'+"!!!" });
+
+   </script>
+     }
+</body>
+</html>

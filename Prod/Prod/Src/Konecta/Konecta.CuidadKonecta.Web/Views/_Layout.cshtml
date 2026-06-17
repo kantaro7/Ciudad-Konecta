@@ -1,0 +1,138 @@
+﻿@using Konecta.CuidadKonecta.Web.Utils
+@{
+   
+   // ViewBag.CodusuarioKonectado = Session["CodusuarioKonecta"];
+   // ViewBag.NumeroDocumento = Session["NumeroDocumento"];
+}
+<!DOCTYPE html>
+<html class="html" lang="es-ES">
+<head>
+     <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+
+    <!-- CSS -->
+    <link href="~/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="~/Content/base.css" rel="stylesheet" />
+    <link href="~/Content/baseColor.css" rel="stylesheet" />
+    <script src="~/Scripts/modernizr-2.7.2.js"></script>
+     <script type='text/javascript' src='http://ajax.googleapis.com/ajax/libs/jquery/1.5.1/jquery.min.js?ver=3.1.2'></script>
+	<script type="text/javascript" src="http://maps.googleapis.com/maps/api/js?&sensor=true"></script>
+     <link href="~/Content/jquery.growl.css" rel="stylesheet" />
+    @*<script type="text/javascript" src="http://maps.googleapis.com/maps/api/geocode/xml"></script>*@
+   @* <script src="~/Scripts/Index.js"></script>*@
+     <style type="text/css">
+	
+		#mapa_content {
+			height: 600px;
+            width:500px;
+           	margin: 0;
+
+		padding: 0;
+       
+       
+		}
+		
+	</style>
+      <style>
+   .mygrid-wrapper-div {
+    border: 0px;
+    overflow: scroll;
+    height:100px;
+    background-color:transparent;
+}
+        </style>
+    <link href="~/Content/idangerous.swiper.scrollbar.css" rel="stylesheet" />
+    <link href="~/Content/idangerous.swiper.css" rel="stylesheet" />
+    <link href="~/Content/docs.min.css" rel="stylesheet" />
+     @RenderSection("Css", false)
+
+    <!-- Other scripts -->
+    <script type="text/javascript">
+        document.documentElement.className += ' js';
+        var __adobewebfontsappname__ = "muse";
+    </script>
+
+</head>
+<body>
+   <nav class="navbar-fixed-top row bg-Knegro" style="height:55px">
+
+        <div class="col-xs-12">
+            <div class="pull-left">
+                <div style="margin-left:25px">
+                    <div class="espacio15"></div>
+                   <a href='@Url.Action("Index", "Default", new { pCodKonectado = 0})'><img src="/Content/img/ic_home2.png" height="25" /></a> 
+                </div>
+            </div>
+            <div class="pull-right">
+                <div style="margin-right:25px">
+                    <div class="espacio5"></div>
+                    <div class="dropdown">
+                        <a class="btn  dropdown-toggle" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true">
+                            <img src="~/Content/img/user2.fw.png" height="45" class="img-circle" />
+                        </a>
+                        <ul class="dropdown-menu bg-Knegro" role="menu" aria-labelledby="dropdownMenu1" style="margin-left:-100px">
+                               <li role="presentation"><a role="menuitem" tabindex="-1" href="@Url.Action("PerfilUsuario", "Perfil", new {pCodUsuarioKonectado = 0})">Ver Perfil</a></li>
+                            @* <li role="presentation"><a role="menuitem" tabindex="-1" href="@Url.Action("Registro", "Usuario", new { pAccion = 2, pCodUsuarioKonecta = ViewBag.CodusuarioKonectado })">Editar Perfil</a></li>
+                           *@ <li role="presentation"><a role="menuitem" tabindex="-1" href="@Url.Action("Mapa", "Mapa", new {pCodUsuarioKonectado = 0})">Mapa</a></li>
+                             <li role="presentation"><a role="menuitem" tabindex="-1" href="@Url.Action("CambiarContrasena", "Usuario",null)">Cambiar Contraseña</a></li>
+                            <li role="presentation"><a role="menuitem" tabindex="-1" href="@Url.Action("CerrarSesion", "Usuario",null)">Salir</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+            <div class="text-center">
+                <div class="espacio8"></div>
+                
+                <img src="~/Content/img/LOGO%20CIUDAD%20KONECTA%20ULTIMO%20MINIATURA.png" width="100"/>
+              
+            </div>
+        </div>
+
+    </nav>
+
+
+    <section>
+       
+
+            @RenderBody()
+
+        </section>
+  
+      <footer class="row bg-Kfucsia" style="height:35px">
+        <div class="col-xs-3 pull-left">
+            <div class="pull-right">
+                <h6>&nbsp;&nbsp;&nbsp; &copy;Norkut</h6>
+            </div>
+
+        </div>
+        <div class=" col-xs-3 pull-right">
+            <div class="pull-left">
+
+              <h6><a href="@Url.Action("TeamKonecta", "Perfil",null)">Nosotros </a> </h6>  
+            </div>
+        </div>
+        <div class=" col-xs-6 text-center">
+            <div class="text-center">@*@Url.Action("TerminosYCondiciones", "Usuario",null)*@
+                <h6><a href="http://www.ciudadkonecta.com/eula.pdf">Terminos y Condiciones</a></h6>
+            </div>
+        </div>
+    </footer>
+    <script src="~/Scripts/jquery-1.8.3.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.10.4.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+  
+    <script src="~/Scripts/idangerous.swiper.js"></script>
+    <script src="~/Scripts/idangerous.swiper.scrollbar.min.js"></script>
+     <script src="~/Scripts/jquery.growl.js"></script>
+    <!-- Other scripts -->
+    
+    <script type="text/javascript">
+      
+        </script>
+  
+    @RenderSection("scripts", false);
+</body>
+</html>
+
+

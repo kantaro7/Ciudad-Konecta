@@ -1,0 +1,35 @@
+{
+  "project_info": {
+    "project_number": "75320415774",
+    "project_id": "ciudadkonecta-norkut"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:75320415774:android:92690c1d8a5bc08c",
+        "android_client_info": {
+          "package_name": "com.aragmedia.apps.norkut"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmhmI9SJTcwg7R_vvXOQe-b19JoQmuQ-0"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 1
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

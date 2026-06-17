@@ -1,0 +1,639 @@
+@-ms-viewport
+{
+	width: 480px;
+}
+
+@-webkit-viewport
+{
+	width: 480px;
+}
+
+@-o-viewport
+{
+	width: 480px;
+}
+
+@-moz-viewport
+{
+	width: 480px;
+}
+
+@viewport
+{
+	width: 480px;
+}
+
+.html
+{
+	background-color: #7F7F7F;
+}
+
+#page
+{
+	z-index: 1;
+	width: 480px;
+	min-height: 800px;
+	background-image: none;
+	border-style: none;
+	border-color: #000000;
+	background-color: #FFFFFF;
+}
+
+#u4057
+{
+	z-index: 28;
+	width: 480px;
+	padding-bottom: 6px;
+}
+
+#u4058
+{
+	z-index: 29;
+	width: 181px;
+	margin-right: -10000px;
+	margin-top: 11px;
+	left: 9px;
+}
+
+#menuu4065
+{
+	z-index: 31;
+	width: 62px;
+	margin-right: -10000px;
+	margin-top: 6px;
+	left: 414px;
+}
+
+#u4066
+{
+	width: 62px;
+	min-height: 48px;
+	margin-right: -10000px;
+}
+
+#u4067
+{
+	width: 62px;
+}
+
+#u4067:hover
+{
+	margin: 0px;
+}
+
+#u4070
+{
+	z-index: 34;
+	width: 48px;
+	height: 48px;
+	margin-right: -10000px;
+	left: 7px;
+}
+
+#u4067:hover #u4070
+{
+	margin: 0px -10000px 0px 0px;
+}
+
+#pu6225
+{
+	width: 0.01px;
+	position: relative;
+	margin-right: -10000px;
+	left: 240px;
+}
+
+#u6225
+{
+	z-index: 3;
+	width: 240px;
+	height: 240px;
+	border-style: none;
+	border-color: transparent;
+	position: relative;
+	margin-right: -10000px;
+	background: #FFFFFF url("../images/cupon2.jpg") no-repeat left top;
+}
+
+#menuu3320
+{
+	z-index: 8;
+	width: 62px;
+	position: relative;
+	margin-right: -10000px;
+	margin-top: 82px;
+}
+
+#u3384
+{
+	width: 62px;
+	background-color: #008E78;
+	opacity: 0.9;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=90)";
+	filter: alpha(opacity=90);
+	-moz-border-radius: 0px 10px 10px 0px ;
+	-webkit-border-radius: 0px 10px 10px 0px ;
+	-khtml-border-radius: 0px 10px 10px 0px ;
+	border-radius: 0px 10px 10px 0px ;
+	position: relative;
+}
+
+#u3387
+{
+	z-index: 11;
+	width: 48px;
+	height: 48px;
+	-moz-border-radius: 0px 10px 10px 0px ;
+	-webkit-border-radius: 0px 10px 10px 0px ;
+	-khtml-border-radius: 0px 10px 10px 0px ;
+	border-radius: 0px 10px 10px 0px ;
+	position: relative;
+	margin-right: -10000px;
+	left: 7px;
+	background: transparent url("../images/boton_fav_s4.png") no-repeat center center;
+}
+
+#u3384:active #u3387
+{
+	margin: 0px -10000px 0px 0px;
+	background: transparent url("../images/boton_fav.png") no-repeat center center;
+}
+
+.MenuItem /* unifiedNavBar */
+{
+	cursor: pointer;
+}
+
+#u6224
+{
+	z-index: 2;
+	width: 240px;
+	height: 240px;
+	border-style: none;
+	border-color: transparent;
+	position: relative;
+	margin-right: -10000px;
+	background: #FFFFFF url("../images/cupon1.jpg") no-repeat center center;
+	background-size: cover !important;
+}
+
+#menuu3230
+{
+	z-index: 4;
+	width: 59px;
+	border-style: none;
+	border-color: transparent;
+	background-color: transparent;
+	-moz-border-radius: 10px 0px 0px 10px ;
+	-webkit-border-radius: 10px 0px 0px 10px ;
+	-khtml-border-radius: 10px 0px 0px 10px ;
+	border-radius: 10px 0px 0px 10px ;
+	position: relative;
+	margin-right: -10000px;
+	margin-top: 82px;
+	left: 181px;
+}
+
+#u3294
+{
+	width: 59px;
+	background-color: #008E78;
+	opacity: 0.9;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=90)";
+	filter: alpha(opacity=90);
+	-moz-border-radius: 10px 0px 0px 10px ;
+	-webkit-border-radius: 10px 0px 0px 10px ;
+	-khtml-border-radius: 10px 0px 0px 10px ;
+	border-radius: 10px 0px 0px 10px ;
+	position: relative;
+}
+
+#u3295
+{
+	z-index: 7;
+	width: 48px;
+	height: 48px;
+	border-style: none;
+	border-color: transparent;
+	position: relative;
+	margin-right: -10000px;
+	left: 6px;
+	background: transparent url("../images/boton_fav_s4.png") no-repeat center center;
+}
+
+#u3384.MuseMenuActive #u3387,#u3294:active #u3295
+{
+	margin: 0px -10000px 0px 0px;
+	background: transparent url("../images/boton_fav.png") no-repeat center center;
+}
+
+#ppu6225,#pu6226
+{
+	width: 0.01px;
+	position: relative;
+}
+
+#u6226
+{
+	z-index: 12;
+	width: 240px;
+	height: 240px;
+	border-style: none;
+	border-color: transparent;
+	position: relative;
+	margin-right: -10000px;
+	left: 240px;
+	background: #FFFFFF url("../images/cupones-descuento-union-cine-ciudad.jpg") no-repeat center top;
+}
+
+#u6227
+{
+	z-index: 13;
+	width: 240px;
+	border-style: none;
+	border-color: transparent;
+	padding-bottom: 107px;
+	position: relative;
+	margin-right: -10000px;
+	background: #FFFFFF url("../images/cupon2.jpg") no-repeat left top;
+}
+
+#menuu3641
+{
+	z-index: 14;
+	width: 59px;
+	border-style: none;
+	border-color: transparent;
+	background-color: transparent;
+	-moz-border-radius: 10px 0px 0px 10px ;
+	-webkit-border-radius: 10px 0px 0px 10px ;
+	-khtml-border-radius: 10px 0px 0px 10px ;
+	border-radius: 10px 0px 0px 10px ;
+	position: relative;
+	margin-right: -10000px;
+	margin-top: 85px;
+	left: 181px;
+}
+
+#u3658
+{
+	width: 59px;
+	background-color: #008E78;
+	opacity: 0.9;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=90)";
+	filter: alpha(opacity=90);
+	-moz-border-radius: 10px 0px 0px 10px ;
+	-webkit-border-radius: 10px 0px 0px 10px ;
+	-khtml-border-radius: 10px 0px 0px 10px ;
+	border-radius: 10px 0px 0px 10px ;
+	position: relative;
+}
+
+#u3661
+{
+	z-index: 17;
+	width: 48px;
+	height: 48px;
+	border-style: none;
+	border-color: transparent;
+	position: relative;
+	margin-right: -10000px;
+	left: 6px;
+	background: transparent url("../images/boton_fav_s4.png") no-repeat center center;
+}
+
+#u3294.MuseMenuActive #u3295,#u3658:active #u3661
+{
+	margin: 0px -10000px 0px 0px;
+	background: transparent url("../images/boton_fav.png") no-repeat center center;
+}
+
+#menuu3611
+{
+	z-index: 18;
+	width: 62px;
+	position: relative;
+	margin-right: -10000px;
+	margin-top: 85px;
+	left: 240px;
+}
+
+#u3383,#u3625
+{
+	width: 62px;
+	min-height: 48px;
+	position: relative;
+	margin-right: -10000px;
+}
+
+#u3628
+{
+	width: 62px;
+	background-color: #008E78;
+	opacity: 0.9;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=90)";
+	filter: alpha(opacity=90);
+	-moz-border-radius: 0px 10px 10px 0px ;
+	-webkit-border-radius: 0px 10px 10px 0px ;
+	-khtml-border-radius: 0px 10px 10px 0px ;
+	border-radius: 0px 10px 10px 0px ;
+	position: relative;
+}
+
+#u3630
+{
+	z-index: 21;
+	width: 48px;
+	height: 48px;
+	-moz-border-radius: 0px 10px 10px 0px ;
+	-webkit-border-radius: 0px 10px 10px 0px ;
+	-khtml-border-radius: 0px 10px 10px 0px ;
+	border-radius: 0px 10px 10px 0px ;
+	position: relative;
+	margin-right: -10000px;
+	left: 7px;
+	background: transparent url("../images/boton_fav_s4.png") no-repeat center center;
+}
+
+#u3658.MuseMenuActive #u3661,#u3628:active #u3630
+{
+	margin: 0px -10000px 0px 0px;
+	background: transparent url("../images/boton_fav.png") no-repeat center center;
+}
+
+#pu6406
+{
+	width: 0.01px;
+	margin-top: 10px;
+	position: relative;
+}
+
+#u6406
+{
+	z-index: 22;
+	width: 480px;
+	position: relative;
+	margin-right: -10000px;
+}
+
+#menuu6419
+{
+	z-index: 24;
+	width: 59px;
+	border-style: none;
+	border-color: transparent;
+	background-color: transparent;
+	-moz-border-radius: 10px 0px 0px 10px ;
+	-webkit-border-radius: 10px 0px 0px 10px ;
+	-khtml-border-radius: 10px 0px 0px 10px ;
+	border-radius: 10px 0px 0px 10px ;
+	position: relative;
+	margin-right: -10000px;
+	margin-top: 90px;
+	left: 421px;
+}
+
+#u3293,#u3655,#u6433
+{
+	width: 59px;
+	min-height: 48px;
+	position: relative;
+	margin-right: -10000px;
+}
+
+#u6434
+{
+	width: 59px;
+	background-color: #008E78;
+	opacity: 0.9;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=90)";
+	filter: alpha(opacity=90);
+	-moz-border-radius: 10px 0px 0px 10px ;
+	-webkit-border-radius: 10px 0px 0px 10px ;
+	-khtml-border-radius: 10px 0px 0px 10px ;
+	border-radius: 10px 0px 0px 10px ;
+	position: relative;
+}
+
+#u6436
+{
+	z-index: 27;
+	width: 48px;
+	height: 48px;
+	border-style: none;
+	border-color: transparent;
+	position: relative;
+	margin-right: -10000px;
+	left: 6px;
+	background: transparent url("../images/ic_action_labels.png") no-repeat center center;
+}
+
+#u3628.MuseMenuActive #u3630,#u6434:active #u6436
+{
+	margin: 0px -10000px 0px 0px;
+	background: transparent url("../images/boton_fav.png") no-repeat center center;
+}
+
+#u6434.MuseMenuActive #u6436
+{
+	margin: 0px -10000px 0px 0px;
+	background: transparent url("../images/boton_fav.png") no-repeat center center;
+}
+
+#u4246
+{
+	z-index: 35;
+	width: 480px;
+	margin-top: 22px;
+}
+
+#menuu4307
+{
+	z-index: 48;
+	width: 118px;
+	margin-right: -10000px;
+	left: 1px;
+}
+
+#u4311
+{
+	width: 118px;
+}
+
+#u4067.MuseMenuActive,#u3384.MuseMenuActive,#u3294.MuseMenuActive,#u3658.MuseMenuActive,#u3628.MuseMenuActive,#u6434.MuseMenuActive,#u4311:hover
+{
+	margin: 0px;
+}
+
+#u4311:active
+{
+	margin: 0px;
+}
+
+#u4313
+{
+	z-index: 51;
+	width: 48px;
+	height: 48px;
+	margin-right: -10000px;
+	left: 35px;
+}
+
+#u4067.MuseMenuActive #u4070,#u4311:hover #u4313
+{
+	margin: 0px -10000px 0px 0px;
+}
+
+#u4311:active #u4313
+{
+	margin: 0px -10000px 0px 0px;
+}
+
+#menuu4247
+{
+	z-index: 36;
+	width: 118px;
+	margin-right: -10000px;
+	left: 121px;
+}
+
+#u4261
+{
+	width: 118px;
+}
+
+#u4311.MuseMenuActive,#u4261:hover
+{
+	margin: 0px;
+}
+
+#u4261:active
+{
+	margin: 0px;
+}
+
+#u4264
+{
+	z-index: 39;
+	width: 48px;
+	height: 48px;
+	margin-right: -10000px;
+	left: 35px;
+}
+
+#u4311.MuseMenuActive #u4313,#u4261:hover #u4264
+{
+	margin: 0px -10000px 0px 0px;
+}
+
+#u4261:active #u4264
+{
+	margin: 0px -10000px 0px 0px;
+}
+
+#menuu4267
+{
+	z-index: 40;
+	width: 118px;
+	margin-right: -10000px;
+	left: 241px;
+}
+
+#u4283
+{
+	width: 118px;
+}
+
+#u4261.MuseMenuActive,#u4283:hover
+{
+	margin: 0px;
+}
+
+#u4283:active
+{
+	margin: 0px;
+}
+
+#u4284
+{
+	z-index: 43;
+	width: 48px;
+	height: 48px;
+	margin-right: -10000px;
+	left: 35px;
+}
+
+#u4261.MuseMenuActive #u4264,#u4283:hover #u4284
+{
+	margin: 0px -10000px 0px 0px;
+}
+
+#u4283:active #u4284
+{
+	margin: 0px -10000px 0px 0px;
+}
+
+#menuu4287
+{
+	z-index: 44;
+	width: 118px;
+	margin-right: -10000px;
+	left: 361px;
+}
+
+#u4308,#u4260,#u4280,#u4288
+{
+	width: 118px;
+	min-height: 48px;
+	margin-right: -10000px;
+}
+
+#u4291
+{
+	width: 118px;
+}
+
+#u4283.MuseMenuActive,#u4291:hover
+{
+	margin: 0px;
+}
+
+#u4291:active
+{
+	margin: 0px;
+}
+
+#u4291.MuseMenuActive
+{
+	margin: 0px;
+}
+
+#u4293
+{
+	z-index: 47;
+	width: 48px;
+	height: 48px;
+	margin-right: -10000px;
+	left: 35px;
+}
+
+#u4283.MuseMenuActive #u4284,#u4291:hover #u4293
+{
+	margin: 0px -10000px 0px 0px;
+}
+
+#u4291:active #u4293
+{
+	margin: 0px -10000px 0px 0px;
+}
+
+#u4291.MuseMenuActive #u4293
+{
+	margin: 0px -10000px 0px 0px;
+}
+
+#page .verticalspacer
+{
+	clear: both;
+}
+

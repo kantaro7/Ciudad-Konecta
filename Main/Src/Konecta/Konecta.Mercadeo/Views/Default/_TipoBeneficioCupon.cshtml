@@ -1,0 +1,120 @@
+﻿@{
+    Layout = "~/Views/_Mercadeo.cshtml";
+    ViewBag.Title = "TipoBeneficio";
+}
+@model IEnumerable<Konecta.Modelo.Empresa>
+
+<div class="row">
+
+    <div class="col-md-12">
+        <div class="widget-wrap">
+            <div class="widget-header">
+               
+                <h6><a href=@Url.Action("NuevaPromocion","Promociones") class="btn btn-default colorbtn"><i class="fa fa-plus"></i></a>&nbsp;&nbsp;&nbsp;AGREGAR UN BENEFICIO</h6>
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="Eventos">
+                <div class="col-md-12">
+                    <a href="#" class="right-toggle-switch btnpanel"><i class="zmdi zmdi-format-align-left"></i><span class="more-noty"></span></a>
+                    <div class="page-header">
+                        <div class="row">
+
+                            <div class="col-md-12">
+                                <ul class="nav nav-tabs material-tabs rightbar-tab" role="tablist">
+                                    <li class="nav-tabsUl" id="Eventos">@Ajax.ActionLink("Eventos", "Navegador", "Default", new { id = 5 }, new AjaxOptions { UpdateTargetId = "caja1"  })</li>
+                                    <li class="nav-tabsUl" id="Cupones">@Ajax.ActionLink("Cupones", "Navegador", "Default", new { id = 0 }, new AjaxOptions { UpdateTargetId = "caja1" })</li>
+                                    <li class="nav-tabsUl" id="Revistas">@Ajax.ActionLink("Revistas", "Navegador", "Default", new { id = 8 }, new AjaxOptions { UpdateTargetId = "caja1" })</li>
+                                </ul>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="widget-container">
+                    <div class="widget-content">
+
+                        <div class="row">
+                            @foreach (var item1 in Model)
+                            {
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <h4><strong>@item1.Descripcion</strong></h4>
+                                        </div>
+                                    </div>
+                                    <div class="row thumbnail">
+                                        <div class="col-md-12 notMarginLaterales">
+                                            <div id="carousel_@item1.Codigo" class="carousel slide" data-ride="carousel">
+
+                                                <!-- Wrapper for slides -->
+                                                <div class="carousel-inner" role="listbox">
+                                                    @for (int itemCupones = 0; itemCupones < item1.Beneficios.Count(); itemCupones++)
+                                                    {
+                                                        var active = itemCupones == 0 ? "active" : "";
+
+                                                        <div class="item @active">
+                                                            <div class="row">
+                                                                <div class="col-md-3">
+                                                                    @{
+                                                                    var srce = "data:image;base64," + Convert.ToBase64String(item1.Beneficios[itemCupones].Contenido.imagen.ValorImagen);
+                                                                    }
+                                                                    <img class="thumbnail" src="@srce" />
+
+                                                                </div>
+                                                                <div class="col-md-9 well notMarginBottom">
+                                                                    <div class="caption">
+                                                                        <dl>
+                                                                            <dt><a href="@Url.Action("ModificarPromocion", "Promociones", new { pPromocion = item1.Beneficios[itemCupones].Codigo })">@item1.Beneficios[itemCupones].Titulo</a></dt>
+                                                                            <dd><strong>Desde:</strong>  @item1.Beneficios[itemCupones].FechaInicio.Date.ToString("dd/MM/yyyy") <strong>Hasta:</strong> @item1.Beneficios[itemCupones].FechaVencimiento.Date.ToShortDateString()</dd>
+                                                                            <dt>Fecha de Creación: @item1.Beneficios[itemCupones].FechaCreacion.Date.ToShortDateString()</dt>
+                                                                            <dd><strong>Tipo:</strong> @item1.Beneficios[itemCupones].TipoBeneficio.Codigo</dd>
+                                                                            <dd><strong>Estatus:</strong> <label class="label label-primary">@item1.Beneficios[itemCupones].Estatus.Descripcion</label><label class="label label-primary">Inactivar Beneficio</label></dd>
+                                                                        </dl>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    }
+
+                                                </div>
+
+
+                                                <!-- End Wrapper for slides -->
+                                                <!-- Controls -->
+                                                <a class="left carousel-control btn btn-primary notMargintop" href="#carousel_@item1.Codigo" role="button" data-slide="prev">
+                                                    <span aria-hidden="true"><i class="fa fa-angle-left"></i></span>
+                                                    <span class="sr-only">Previous</span>
+                                                </a>
+                                                <a class="right carousel-control btn btn-primary notMargintop" href="#carousel_@item1.Codigo" role="button" data-slide="next">
+                                                    <span aria-hidden="true"> <i class="fa fa-angle-right"></i></span>
+                                                    <span class="sr-only">Next</span>
+                                                </a>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+<script>
+
+   
+</script>

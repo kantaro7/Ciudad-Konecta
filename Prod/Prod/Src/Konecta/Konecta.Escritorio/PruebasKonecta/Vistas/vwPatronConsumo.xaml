@@ -1,0 +1,174 @@
+﻿<Page x:Class="Konecta.Escritorio.vwPatronConsumo"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="Patrones de Consumo" Style="{StaticResource Pagina}">
+
+    <!--mc:Ignorable="d" 
+      d:DesignHeight="300" d:DesignWidth="300"-->
+    <Grid x:Name="GridContenedor" >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition ></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10*"></RowDefinition>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="GridInformacionPatrones" Grid.Column="0" Grid.Row="0" Height="Auto" Width="Auto"  >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid x:Name="GridCategoriasPatron" Grid.Column="0" Grid.Row="0" Height="Auto" Width="Auto">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60" x:Name="clImagenCategoria1"></ColumnDefinition>
+                    <ColumnDefinition Width="150" x:Name="clDesCategoria1"></ColumnDefinition>
+                    <ColumnDefinition Width="150" x:Name="clMontoCategoria1"></ColumnDefinition>
+                    <ColumnDefinition Width="60" x:Name="clImagenCategoria2"></ColumnDefinition>
+                    <ColumnDefinition Width="150" x:Name="clDesCategoria2"></ColumnDefinition>
+                    <ColumnDefinition Width="150" x:Name="clMontoCategoria2"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                </Grid.RowDefinitions>
+
+                <Image Style="{StaticResource IconoCategoria}"   Grid.Row="0" Grid.Column="0" Source="..\Contenido\Imagenes\icCategorias\chicken7.png"></Image>
+                <TextBlock  Style="{StaticResource DesCategoria}" Grid.Row="0" Grid.Column="1">Carnicería</TextBlock>
+                <TextBlock  Style="{StaticResource MontoCategoria}" Grid.Row="0" Grid.Column="2">0.000.000 Bs.</TextBlock>
+                <Image Style="{StaticResource IconoCategoria}"   Grid.Row="0" Grid.Column="3" Source="..\Contenido\Imagenes\icCategorias\candy8.png"></Image>
+                <TextBlock  Style="{StaticResource DesCategoria}" Grid.Row="0" Grid.Column="4">Chucheria</TextBlock>
+                <TextBlock  Style="{StaticResource MontoCategoria}" Grid.Row="0" Grid.Column="5">0.000.000 Bs.</TextBlock>
+
+                <Image Style="{StaticResource IconoCategoria}"   Grid.Row="1" Grid.Column="0" Source="..\Contenido\Imagenes\icCategorias\cheese2.png"></Image>
+                <TextBlock  Style="{StaticResource DesCategoria}" Grid.Row="1" Grid.Column="1">Charcuteria</TextBlock>
+                <TextBlock  Style="{StaticResource MontoCategoria}" Grid.Row="1" Grid.Column="2">0.000.000 Bs.</TextBlock>
+                <Image Style="{StaticResource IconoCategoria}"   Grid.Row="1" Grid.Column="3" Source="..\Contenido\Imagenes\icCategorias\brush18.png"></Image>
+                <TextBlock  Style="{StaticResource DesCategoria}" Grid.Row="1" Grid.Column="4">Cuidado Personal</TextBlock>
+                <TextBlock  Style="{StaticResource MontoCategoria}" Grid.Row="1" Grid.Column="5">0.000.000 Bs.</TextBlock>
+
+                <Image Style="{StaticResource IconoCategoria}"   Grid.Row="2" Grid.Column="0" Source="..\Contenido\Imagenes\icCategorias\dishwashing.png"></Image>
+                <TextBlock  Style="{StaticResource DesCategoria}" Grid.Row="2" Grid.Column="1">Limpieza</TextBlock>
+                <TextBlock  Style="{StaticResource MontoCategoria}" Grid.Row="2" Grid.Column="2">0.000.000 Bs.</TextBlock>
+                <Image Style="{StaticResource IconoCategoria}"   Grid.Row="2" Grid.Column="3" Source="..\Contenido\Imagenes\icCategorias\fried.png"></Image>
+                <TextBlock  Style="{StaticResource DesCategoria}" Grid.Row="2" Grid.Column="4">Pescadería</TextBlock>
+                <TextBlock  Style="{StaticResource MontoCategoria}" Grid.Row="2" Grid.Column="5">0.000.000 Bs.</TextBlock>
+
+                <Image Style="{StaticResource IconoCategoria}"   Grid.Row="3" Grid.Column="0" Source="..\Contenido\Imagenes\icCategorias\food28.png"></Image>
+                <TextBlock  Style="{StaticResource DesCategoria}" Grid.Row="3" Grid.Column="1">Viveres</TextBlock>
+                <TextBlock  Style="{StaticResource MontoCategoria}" Grid.Row="3" Grid.Column="2">0.000.000 Bs.</TextBlock>
+                <Image Style="{StaticResource IconoCategoria}"   Grid.Row="3" Grid.Column="3" Source="..\Contenido\Imagenes\icCategorias\restaurante.png"></Image>
+                <TextBlock  Style="{StaticResource DesCategoria}" Grid.Row="3" Grid.Column="4">Restaurante</TextBlock>
+                <TextBlock  Style="{StaticResource MontoCategoria}" Grid.Row="3" Grid.Column="5">0.000.000 Bs.</TextBlock>
+
+                <Image Style="{StaticResource IconoCategoria}"   Grid.Row="4" Grid.Column="0" Source="..\Contenido\Imagenes\icCategorias\bread4.png"></Image>
+                <TextBlock  Style="{StaticResource DesCategoria}" Grid.Row="4" Grid.Column="1">Panadería</TextBlock>
+                <TextBlock  Style="{StaticResource MontoCategoria}" Grid.Row="4" Grid.Column="2">0.000.000 Bs.</TextBlock>
+                <Image Style="{StaticResource IconoCategoria}"   Grid.Row="4" Grid.Column="3" Source="..\Contenido\Imagenes\icCategorias\watermelon1.png"></Image>
+                <TextBlock  Style="{StaticResource DesCategoria}" Grid.Row="4" Grid.Column="4">Frulever</TextBlock>
+                <TextBlock  Style="{StaticResource MontoCategoria}" Grid.Row="4" Grid.Column="5">0.000.000 Bs.</TextBlock>
+
+            </Grid>
+            <Grid Grid.Column="1" Grid.Row="0" Height="Auto" Width="Auto">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition ></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition ></RowDefinition>
+                    <RowDefinition ></RowDefinition>
+                    <RowDefinition ></RowDefinition>
+                    <RowDefinition ></RowDefinition>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Column="0" Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Center" Foreground="#F19003" FontSize="20">Consumo Total</TextBlock>
+                <TextBlock Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="20" Foreground="#008E78">BS. 000.000.000,00</TextBlock>
+
+                <DockPanel Grid.Column="0" Grid.Row="3" Background="#F19003" Width="Auto" Height="Auto" >
+                    <TextBlock Grid.Column="0" Grid.Row="3" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="20">1504</TextBlock>
+                </DockPanel>
+                <TextBlock Grid.Column="0" Grid.Row="2" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontSize="15">Personas</TextBlock>
+
+            </Grid>
+
+
+        </Grid>
+
+        <Grid x:Name="GridOpcionesPatrones" Grid.Column="0" Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <TextBlock  Style="{StaticResource NumeroPatron}" Grid.Row="0" Grid.Column="0">Patrón 1</TextBlock>
+            <TextBlock  Style="{StaticResource NumeroPatron}" Grid.Row="0" Grid.Column="1">Patrón 2</TextBlock>
+            <TextBlock  Style="{StaticResource NumeroPatron}" Grid.Row="0" Grid.Column="2">Patrón 3</TextBlock>
+            <TextBlock  Style="{StaticResource NumeroPatron}" Grid.Row="0" Grid.Column="3">Patrón 4</TextBlock>
+            <TextBlock  Style="{StaticResource NumeroPatron}" Grid.Row="0" Grid.Column="4">Patrón 5</TextBlock>
+            <TextBlock  Style="{StaticResource NumeroPatron}" Grid.Row="0" Grid.Column="5">Patrón 6</TextBlock>
+            <TextBlock  Style="{StaticResource NumeroPatron}" Grid.Row="0" Grid.Column="6">Patrón 7</TextBlock>
+            <TextBlock  Style="{StaticResource NumeroPatron}" Grid.Row="0" Grid.Column="7">Patrón 8</TextBlock>
+            <TextBlock  Style="{StaticResource NumeroPatron}" Grid.Row="0" Grid.Column="8">Patrón 9</TextBlock>
+            <TextBlock  Style="{StaticResource NumeroPatron}" Grid.Row="0" Grid.Column="9">Patrón 10</TextBlock>
+            <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource  BordeNumeroPatron}" />
+            <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource  BordeNumeroPatron}" />
+            <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource  BordeNumeroPatron}" />
+            <Border Grid.Row="0" Grid.Column="3" Style="{StaticResource  BordeNumeroPatron}" />
+            <Border Grid.Row="0" Grid.Column="4" Style="{StaticResource  BordeNumeroPatron}" />
+            <Border Grid.Row="0" Grid.Column="5" Style="{StaticResource  BordeNumeroPatron}" />
+            <Border Grid.Row="0" Grid.Column="6" Style="{StaticResource  BordeNumeroPatron}" />
+            <Border Grid.Row="0" Grid.Column="7" Style="{StaticResource  BordeNumeroPatron}" />
+            <Border Grid.Row="0" Grid.Column="8" Style="{StaticResource  BordeNumeroPatron}" />
+            <Border Grid.Row="0" Grid.Column="9" Style="{StaticResource  BordeNumeroPatron}" />
+
+        </Grid>
+    </Grid>
+
+
+
+    <!--EJEMPLO PAGINACION-->
+    <!--
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
+            <Label Grid.Row="0" Margin="2">
+                <Label.Content>
+                    <Binding Path="CurrentPage">
+                        <Binding.StringFormat>Current Page: {0}</Binding.StringFormat>
+                    </Binding>
+                </Label.Content>
+            </Label>
+            <Button Content="Next" Click="OnNextClicked" Margin="2"/>
+            <Button Content="Previous" Click="OnPreviousClicked" Margin="2"/>
+        </StackPanel>
+        <DataGrid ItemsSource="{Binding}" Grid.Row="1">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Animal" Width="*" Binding="{Binding Animal}"/>
+                <DataGridTextColumn Header="Eats" Width="*" Binding="{Binding Eats}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>-->
+</Page>
+
+    

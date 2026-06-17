@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="0e212f54-bf06-487f-8ce4-7f9e0bbc6643" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:21989/AccesoDatos.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="AccesoDatos.wsdl" MetadataType="Wsdl" ID="388959aa-5c68-41f6-a89e-7d30ba3dc809" SourceId="1" SourceUrl="http://localhost:21989/AccesoDatos.svc?wsdl" />
+    <MetadataFile FileName="AccesoDatos.xsd" MetadataType="Schema" ID="a847176d-3f8e-4a9e-b21c-6c6a78652b14" SourceId="1" SourceUrl="http://localhost:21989/AccesoDatos.svc?xsd=xsd2" />
+    <MetadataFile FileName="AccesoDatos.disco" MetadataType="Disco" ID="ad35f3bd-a5f4-4afb-a33c-4397bb62ebea" SourceId="1" SourceUrl="http://localhost:21989/AccesoDatos.svc?disco" />
+    <MetadataFile FileName="AccesoDatos1.xsd" MetadataType="Schema" ID="5a9deb8c-331c-42b6-8d53-4a62a45e4539" SourceId="1" SourceUrl="http://localhost:21989/AccesoDatos.svc?xsd=xsd0" />
+    <MetadataFile FileName="AccesoDatos2.xsd" MetadataType="Schema" ID="102e492c-6dfa-420d-961d-7b5b76246b43" SourceId="1" SourceUrl="http://localhost:21989/AccesoDatos.svc?xsd=xsd4" />
+    <MetadataFile FileName="AccesoDatos3.xsd" MetadataType="Schema" ID="774b0f95-d097-4808-8b38-a61a365450d5" SourceId="1" SourceUrl="http://localhost:21989/AccesoDatos.svc?xsd=xsd3" />
+    <MetadataFile FileName="AccesoDatos4.xsd" MetadataType="Schema" ID="f0234347-f5f8-4a63-a53e-082d7f7fbe8c" SourceId="1" SourceUrl="http://localhost:21989/AccesoDatos.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

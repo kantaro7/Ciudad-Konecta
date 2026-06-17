@@ -1,0 +1,82 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link href="~/Content/mapa.css" rel="stylesheet" />
+    <title>Mapa2</title>
+</head>
+<body>
+    <div id="main">
+        @*<div id="Cabecera">
+            <div id="panelLogo">LOGO</div>
+            <div id="panelUser">Nombre Usuario</div>
+        </div>*@
+        <div id="panelBeneficio">
+
+            @*<img style="margin-left:100px" src='@Url.Action("mostrarImagen", "Home", new { img = "Chat", ext = "png" })'>*@
+            <button id="botonAgregar">Agregar</button>
+        </div>
+        <div id="panelMedios"></div>
+        <div id="map">
+        </div>
+    </div>
+
+    <div><button onclick="limpiarmarcas()">limpiar</button></div>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.6.4/jquery.min.js"></script>
+    <script type="text/javascript" src="http://maps.google.com/maps/api/js?sensor=true"></script>
+    <script src="Scripts/gmaps.js"></script>
+    <script>
+        var map;
+        var latAct;
+        var lonAct;
+
+        var socios = [
+
+            ['SIGO', '-63.8683399000', '10.9529088000', 'Imagenes/sigo3.png'],
+            ['SIGO', '-63.8140237000', '10.9990637000', 'Imagenes/sigo3.png'],
+            ['NAVIBUS', '-63.8683399000', '10.9529088000', 'Imagenes/Navibus3.png'],
+            ['SIGO', '-63.8282559000', '10.9916439000', 'Imagenes/sigo3.png'],
+            ['SIGO', '-63.8288594000', '10.9924839000', 'Imagenes/sigo3.png'],
+            ['SIGO', '-63.8236567000', '10.9908284000', 'Imagenes/sigo3.png'],
+            ['PREVA', '-63.8264047000', '10.9910060000', 'Imagenes/prevaler3.png'],
+            ['SUNSOL', '-63.8227634000', '10.9891963000', 'Imagenes/sun_sol_hoteles3.png']
+
+        ]
+        $(document).ready(function () {
+
+            // Porlamar Lat-Long
+            var latAct = 10.956528;
+            var lonAct = -63.852192;
+            map = new GMaps({
+                div: '#map',
+                zoom: 12,
+                lat: latAct,
+                lng: lonAct
+            });
+
+            $.each(socios, function (i, item) {
+                map.addMarker({
+                    id: item[0],
+                    lat: item[2],
+                    lng: item[1],
+                    title: item[0],
+                    icon: item[3]
+                    //click: function (e) {
+                    //    DetalleSucursal(item.Codigo, item.Descripcion, item.Latitud, item.Longitud);
+                    //}
+                });
+            });
+
+        });
+
+        function limpiarmarcas() {
+            map.removeMarkers();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme.LoginActivity" parent="Theme.AppCompat.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="colorPrimary">@color/primary_color</item>
+        <item name="colorAccent">@color/primary_accent_color</item>
+        <item name="android:buttonStyle">@style/AppTheme.LoginActivity.Button</item>
+        <item name="android:editTextStyle">@style/AppTheme.LoginActivity.EditText</item>
+    </style>
+
+    <style name="AppTheme.LoginActivity.Button" parent="android:Widget.Material.Button">
+
+        <item name="android:drawablePadding">@dimen/login_btn_drawable_padding</item>
+        <item name="android:elevation">2dp</item>
+    </style>
+
+    <style name="AppTheme.LoginActivity.EditText" parent="android:Widget.Material.EditText" />
+</resources>

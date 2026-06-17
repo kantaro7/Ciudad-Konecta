@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white">
+    <WebView
+        android:id="@+id/payment_webview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/button_container"/>
+    <TextView
+        android:id="@+id/payment_tv_restart"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_centerVertical="true"
+        android:text="@string/can_not_connect_to_service"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:layout_margin="8dp"
+        android:visibility="gone"/>
+    <LinearLayout
+        android:id="@+id/button_container"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:gravity="center"
+        android:background="@android:color/white"
+        android:paddingTop="3dp"
+        android:paddingBottom="7dp"
+        android:visibility="gone">
+        <Button
+            android:id="@+id/btn_payment_finish"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Finalizar Compra"
+            style="@style/AppTheme.LoginActivity.Button"
+            android:background="@drawable/selector_btn_primary"
+            android:textColor="@color/white"
+            android:paddingLeft="30dp"
+            android:paddingRight="30dp"
+            />
+    </LinearLayout>
+</RelativeLayout>

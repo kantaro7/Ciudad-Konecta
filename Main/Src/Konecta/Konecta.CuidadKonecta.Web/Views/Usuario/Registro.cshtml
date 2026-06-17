@@ -1,0 +1,544 @@
+﻿@{
+    Layout = null;
+    ViewBag.CodusuarioKonectado = Session["CodusuarioKonecta"];
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <link href="~/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="~/Content/base.css" rel="stylesheet" />
+    <link href="~/Content/baseColor.css" rel="stylesheet" />
+   
+    <link href="~/Content/jquery.growl.css" rel="stylesheet" />
+   
+    <script src="~/Scripts/modernizr-2.7.2.js"></script>
+</head>
+<body class="bg-KPapelTapiz">
+    <section>
+        <div class="row">
+           
+            <div class="row" style="height:80px;">
+                <div class="col-lg-4">
+                </div>
+                <div class="col-lg-4  text-center" style="height:70px;">
+                    <div class="panel-body">
+                        <img src="~/Content/img/LOGO%20CIUDAD%20KONECTA%20ULTIMO%20MINIATURA.png" width="150" height="50" />
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="row">
+                <div class="col-lg-4">
+                </div>
+                <div class="col-lg-4  text-center">
+                    <div class="panel-body">
+
+                        <section>
+                            <div class="panel-body">
+                                <form role="form" >
+                                     
+                                      <div class="form-group">
+                                        <div class="input-group m-b "><span class="input-group-addon rounded"> <i><img src="~/Content/img/Message-Mail.png"  width="20" height="20" /></i></span>
+                                                    <input type="email" class="form-control rounded" id="txtEmail" placeholder="email@konecta.com" value="@ViewBag.Email">
+                                                     </div>
+                                                </div>
+                                
+                                    <div class="form-group">
+                                        <div class="input-group m-b"><span class="input-group-addon rounded"><i><img src="~/Content/img/Lock-Open.png" width="20" height="20" /></i></span>
+                                                    <input id="txtContrasena" type="password" class="form-control rounded" placeholder="Contraseña" value="">
+                                                </div>   
+                                          <p class="help-block">La contraseña debe tener una longitud de entre 8 a 16 caracteres</p>                                                                   
+                                            
+
+                                    </div>
+                                    <div class="form-group">
+                                         <div class="input-group m-b"><span class="input-group-addon rounded"><i><img src="~/Content/img/Customer.png"  width="20" height="20" /></i></span>
+                                                    <input id="txtNombres" maxlength="50" type="text" class="form-control rounded" placeholder="Nombre" value="@ViewBag.Nombre">
+                                                </div>
+                                     
+                                    </div>
+                                     <div class="form-group">
+                                         <div class="input-group m-b"><span class="input-group-addon rounded"><i><img src="~/Content/img/Customer.png"  width="20" height="20" /></i></span>
+                                                    <input id="txtApellidos" maxlength="50" type="text" class="form-control rounded" placeholder="Apellido" value="@ViewBag.Apellido">
+                                                </div>
+                                     
+                                    </div>
+                                    <div class="form-group">
+                                         <div class="input-group m-b"><span class="input-group-addon rounded"><i><img src="~/Content/img/Identity-Card2.png"  width="20" height="20" /></i></span>
+                                                    <input id="txtCedula" maxlength="20" type="text" class="form-control rounded" placeholder="Cedula" value="@ViewBag.Cedula">
+                                                </div>
+                                     
+                                    </div>
+                                    <div class="form-group">
+                                         <div class="input-group m-b"><span class="input-group-addon rounded"><i><img src="~/Content/img/Date.png"  width="20" height="20" /></i></span>
+                                                    <input id="dtpFechaNacimiento" maxlength="10" type="text" placeholder="Fecha de Nacimiento" class="form-control rounded" value="@ViewBag.FechaNacimiento" >
+                                                </div>
+                                      
+                                    </div>
+                                    <div class="form-group">
+                                        <label>SEXO</label>
+                                        <div>
+                                            <label>
+                                              
+                                                 <input id="opFemenino" type="radio" value="F"  >
+                                               FEMENINO
+                                            </label>
+                                            <label>
+                                                <input id="opMasculino" type="radio" value="M"> MASCULINO
+                                            </label>
+                                        </div>
+                                    </div>
+                                  
+                                   @* <div class="form-group">
+                                       
+                                        <input id="imgFotoUsuario"  type="file"  data-icon="false" class="filestyle" onchange="CargarImagen(this.files)" accept="text/plain;image/jpeg" data-classbutton="btn bg-Kfucsia rounded" data-classinput="form-control inline  input-s rounded"/>
+                                           
+                                       
+                                        </div>*@
+                               
+                                    <div class="form-group">
+                                     
+                                    </div>
+                                    <div id="divVentanaVerificacion" class="form-group" style="display:none" >
+                                         <label>Introduzca Código de Verificación</label>
+                                          <input id="txtCodigoVerificacion" type="text" class="form-control rounded" value="">
+                                        <br />
+                                           <button id="btnEnviar"  type="button" onclick="CrearActualizarRegistroUsuario('1', '0');" class="btn  bg-Kaqua">ENVIAR</button>
+                                              <button id="btnCancelar" onclick="javascript:window.history.back();" type="button"  class="btn  bg-Kfucsia">CANCELAR</button>
+                
+                                    </div>
+                                    <button id="btnEnviarCodigoVerficacion"  type="button" onclick="CrearActualizarRegistroUsuario('@ViewBag.Accion', '@ViewBag.CodKonectado');" class="btn btn-block bg-Kaqua">ENVIAR</button>
+                                     <button id="btnCancelar2" onclick="VerPerfil('PerfilUsuario', 'Perfil', '@ViewBag.CodKonectado');" class="btn btn-block bg-Kfucsia" style="display:none">REGRESAR</button>
+                                
+                                </form>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                </div>
+            </div>
+           
+        </div>
+    </section>
+ <footer class="row bg-Kfucsia" style="height:35px">
+        <div class="col-xs-3 pull-left">
+            <div class="pull-right">
+                <h6>&nbsp;&nbsp;&nbsp; &copy;Norkut</h6>
+            </div>
+
+        </div>
+        <div class=" col-xs-3 pull-right">
+            <div class="pull-left">
+
+              <h6><a href="@Url.Action("TeamKonecta", "Perfil", null)">Nosotros </a> </h6>  
+            </div>
+        </div>
+        <div class=" col-xs-6 text-center">
+            <div class="text-center">
+                <h6><a href="@Url.Action("TerminosYCondiciones", "Perfil", null)">Terminos y Condiciones</a></h6>
+            </div>
+        </div>
+    </footer>
+
+     <div class="modal fade" id="ModalCodVerificacion">
+        <div class="modal-dialog">
+            <div class="modal-content bg-Knegro">
+     <div class="modal-header  bg-Kaqua">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+       
+         <img src="~/Content/img/logo%20ciudad%20konecta%20modificado2min.png" />
+      </div>
+                <div class="modal-body col-xs-12"><!--data-ride="carousel"-->                    
+    
+                
+          <p class="text-justify"><h5>Se ha enviado un codigo de verificación a su correo electronico.Por favor revise su correo y al iniciar sesion en Ciudad Konecta ingrese el codigo de verificacion.</h5> 
+          </p>
+              @*<p class="text-justify">Donec ullamcorper nulla non metus auctor fringilla.</p>*@
+                   
+                </div>
+                <div class="modal-footer">
+          <button type="button" class="btn bg-Kaqua" data-dismiss="modal" onclick="Mostrarverificacion();">Aceptar</button>
+      
+        </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+         </div>
+   
+
+       <div class="modal fade" id="ModalAccesoPerfil">
+        <div class="modal-dialog">
+            <div class="modal-content bg-Knegro">
+     <div class="modal-header  bg-Kaqua">
+       
+         <img src="~/Content/img/logo%20ciudad%20konecta%20modificado2min.png" />
+      </div>
+                <div class="modal-body col-xs-12"><!--data-ride="carousel"-->                    
+    
+                
+          <h5 class="text-justify"> Usuario registrado correctamente, Bienvenido a Ciudad Konecta!!
+          </h5>
+                  
+                </div>
+                <div class="modal-footer">
+          <button id="btnMostrarPerfil" type="button" class="btn bg-Kaqua" data-dismiss="modal" onclick="">Aceptar</button>
+      
+        </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+         </div>
+    <script src="~/Scripts/jquery-2.1.0.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.10.4.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/jquery.growl.js"></script>
+    <script src="~/Scripts/filestyle.js"></script>
+    
+       
+     <script>
+        
+         jQuery(function ($) {
+             $.datepicker.regional['es'] = {
+                 closeText: 'Cerrar',
+                 prevText: '&#x3c;Ant',
+                 nextText: 'Sig&#x3e;',
+                 currentText: 'Hoy',
+                 monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+                 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                 monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+                 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                 dayNames: ['Domingo', 'Lunes', 'Martes', 'Mi&eacute;rcoles', 'Jueves', 'Viernes', 'S&aacute;bado'],
+                 dayNamesShort: ['Dom', 'Lun', 'Mar', 'Mi&eacute;', 'Juv', 'Vie', 'S&aacute;b'],
+                 dayNamesMin: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'S&aacute;'],
+                 weekHeader: 'Sm',
+                 dateFormat: 'dd/mm/yy',
+                 firstDay: 1,
+                 isRTL: false,
+                 showMonthAfterYear: false,
+                 yearSuffix: ''
+             };
+             $.datepicker.setDefaults($.datepicker.regional['es']);
+         });
+    </script>
+
+      <script type="text/javascript">
+          $(document).ready(function () {
+              $("#txtCedula").attr("onkeypress", "return ValidNum(event);");
+              var Accion='@ViewBag.Accion';
+              var Sexo = '@ViewBag.Sexo';
+              if (Accion == 2) {
+                  $("#btnCancelar2").show();
+                  $("#txtContrasena").attr("disableb", true);
+                  if (Sexo == 'F') {
+                      $("#opFemenino").attr("checked", true);
+
+                  } else
+                      $("#opMasculino").attr("checked", true);
+
+                
+              }
+              $("input[type=file]").filestyle({
+                  image: "choose-file.gif",
+                  imageheight: 22,
+                  imagewidth: 82,
+                  width: 250
+
+
+              });
+          });
+
+          function ValidNum() {
+              if (event.keyCode < 48 || event.keyCode > 57) {
+                  event.returnValue = false;
+              }
+          }
+
+          function CargarImagen(img)
+          {
+              if (!img.length) {
+                  // fileList.innerHTML = "<p>¡No se han seleccionado archivos!</p>";imgFotoUsuario
+              }
+              else {
+                  var fileData = img.getAsBinary();
+                  $("#imgFotoUsuario").attr('value', img);
+                  //var list = document.createElement("ul");
+                  //for (var i = 0; i < files.length; i++) {
+                  //    var li = document.createElement("li");
+                  //    list.appendChild(li);
+
+                  //    var img = document.createElement("img");
+                  //    img.src = window.URL.createObjectURL(files[i]);;
+                  //    img.height = 60;
+                  //    img.onload = function () {
+                  //        window.URL.revokeObjectURL(this.src);
+                  //    }
+                  //    li.appendChild(img);
+
+                  //    var info = document.createElement("span");
+                  //    info.innerHTML = files[i].name + ": " + files[i].size + " bytes";
+                  //    li.appendChild(info);
+                  //}
+                  fileList.appendChild(list);
+              }
+
+          }
+          function Mostrarverificacion() {
+
+              $("#divVentanaVerificacion").show();
+              $("#btnEnviarCodigoVerficacion").attr("disabled", "disabled");
+          }
+          $(function () {
+
+              $("#dtpFechaNacimiento").datepicker();
+              //  $("#btnEnviar").click(CrearActualizarRegistroUsuario('@ViewBag.Accion', '@ViewBag.CodKonectado'));
+            });
+          function ValidarEmail(pEmail) {
+              var pattern = new RegExp(/^(("[\w-\s]+")|([\w-]+(?:\.[\w-]+)*)|("[\w-\s]+")([\w-]+(?:\.[\w-]+)*))(@@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$)|(@@\[?((25[0-5]\.|2[0-4][0-9]\.|1[0-9]{2}\.|[0-9]{1,2}\.))((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[0-9]{1,2})\.){2}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[0-9]{1,2})\]?$)/i);
+              return pattern.test(pEmail);
+          }
+
+          function MostrarModal() {
+
+              $('#ModalCodVerificacion').modal({
+                  show: true
+                  //width: '100%'
+              });
+          }
+          function AccesoPerfilModal() {
+
+              $('#ModalAccesoPerfil').modal({
+                  show: true
+                  //width: '100%'
+              });
+          }
+         
+          function SubirImagenSeleccionada() {
+
+          }
+          function VerPerfil(accion, Controlador, respuesta) {//long? usr, int? id, int CodigoSolicitud,int pCodTipoSolicitud
+
+        
+              //var accion = "_NuevaSolicitud";
+              //var Controlador = "Perfil";
+              var url =@Konecta.CuidadKonecta.Web.Utils.Script.Action("accion", "controlador",
+                    new { pCodUsuarioKonectado = "js:respuesta"})
+            url = url.replace("accion", accion).replace("controlador", Controlador);
+
+            window.location.href = url;
+          }
+          function VerDefault(accion, Controlador) {//long? usr, int? id, int CodigoSolicitud,int pCodTipoSolicitud
+
+        
+              //var accion = "_NuevaSolicitud";
+              //var Controlador = "Perfil";
+              var url =@Konecta.CuidadKonecta.Web.Utils.Script.Action("accion", "controlador",null)
+             url = url.replace("accion", accion).replace("controlador", Controlador);
+
+               window.location.href = url;
+           }
+        
+    </script>
+    <script>
+
+        function CrearActualizarRegistroUsuario(pAccion, pCodUsuario) {
+            var FotoPerfil = $("#imgFotoUsuario").val();
+            var NombreUsuario = $("#txtNombres").val();
+            var Cedula = $("#txtCedula").val();
+            var Apellido = $("#txtApellidos").val();
+            var FechaNacimiento = $("#dtpFechaNacimiento").val();
+            var pSexo;
+            var Password = $("#txtContrasena").val();
+            var pEmail = $("#txtEmail").val();
+            var CodVerificacion = $("#txtCodigoVerificacion").val();
+            var FotoImagen=$("#imgFotoUsuario").val();
+            if (opFemenino.checked)
+                pSexo = $("#opFemenino").val();
+            else
+                if (opMasculino.checked)
+                    pSexo = $("#opMasculino").val();
+            var fecha = new Date();
+            var FechaActual = fecha.getDate() + '/' + (fecha.getMonth() + 1) + '/' + fecha.getFullYear();
+
+            if (!ValidarEmail(pEmail)) {
+                alert("La direccion de correo no es valida por favor verifique!!!");
+                return;
+            }
+
+            if (pAccion != 2) {
+                if ((NombreUsuario == '') || (Apellido == '') || (FechaNacimiento == '') || (pSexo == '') || (Password == '')) {
+                    $.growl.error({ title: "Error!!!", message: "Por favor ingrese los datos de registro!!!" });
+                    pCodUsuario = 0;
+
+                    return;
+                }
+            } else {
+
+
+                if ((NombreUsuario == '') || (Apellido == '') || (FechaNacimiento == '') || (pSexo == '')) {
+                    $.growl.error({ title: "Error!!!", message: "Por favor ingrese los datos de registro!!!" });
+
+                    // alert("Por favor ingrese los datos de registro!!!");
+                    return;
+                }
+
+            }
+            if (CodVerificacion == null) {
+                CodVerificacion = '0';
+            }
+
+            var Usuario =
+                {
+
+                    pUsuario: {
+                        Codigo: pCodUsuario,
+                        Cedula:Cedula,
+                        Alias: '',
+                        NombreUsuario: NombreUsuario,
+                        NombreActualizado: false,
+                        FechaIngreso: FechaActual,
+                        Sexo: pSexo,
+                        FechaNacimiento: FechaNacimiento,
+                        Apellidos: Apellido,
+                        ApellidosActualizado: false,
+                        Correo: pEmail,
+                        CorreoActualizado: false,
+                        DatosSeguridad: {
+                            Contrasenia: Password,
+                            CodigoVerificacion: CodVerificacion
+
+
+                        }
+                    }
+                };
+
+            if (pAccion == 1) {//cree un nuevo registro
+                $.ajax({
+                    url: '@Url.Action("CrearRegistroUsuario", "Usuario")',
+                    cache: false,
+                    type: "POST",
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify(Usuario),
+                    success: function (respuesta) {
+                        if (respuesta == 0) {
+                            $.growl.error({ title: "Error!!!", message: "Verifique la Contraseña, esta debe contener entre 8 a 16 caracteres y al menos un número!" });
+
+
+                        } else {
+                            AccesoPerfilModal();
+                           VerDefault("Index", "Default");
+
+                        }
+
+
+                    },
+
+                    error: function () {
+                        $.growl.error({ title: "Error!!!", message: "Verifique el Usuario y la Contraseña!" });
+
+                    }
+                });
+            } else {
+
+                var jobject =//int pCodusuarioAprobador,int pEstatus, DateTime pFechaDesde,DateTime pFechaHasta
+              {
+                  pEmail: pEmail
+
+              };
+                if (pAccion == 0)//enviar codigo
+                {
+
+                    $.ajax({
+                        url: '@Url.Action("EnviarCodigoVerficacion", "Usuario")',
+                        cache: false,
+                        type: "POST",
+                        contentType: 'application/json; charset=utf-8',
+                        data: JSON.stringify(jobject),
+                        success: function (pCodigoGenerado) {
+                            //alert('Usuario registrado correctamente!!!'); // envio de codigo de verificacion
+                            if (pCodigoGenerado != "")
+                                MostrarModal();
+                            else
+                                $.growl.error({ title: "Error!!!", message: "Verifique el Usuario y la Contraseña!" });
+                        },
+
+                        error: function () {
+                            alert('Ocurrió un error al acceder a la información');
+                        }
+                    });
+                }
+                if (pAccion == 2)//modificar registro
+                {
+                    var Usuario =
+                        {
+
+                            pUsuario: {
+                                Codigo: pCodUsuario,
+                                Alias: '',
+                                NombreUsuario: NombreUsuario,
+                                NombreActualizado: false,
+                                FechaIngreso: FechaActual,
+                                Sexo: pSexo,
+                                FechaNacimiento: FechaNacimiento,
+                                Apellidos: Apellido,
+                                ApellidosActualizado: false,
+                                Correo: pEmail,
+                                CorreoActualizado: false,
+                                DatosSeguridad: {
+                                    Contrasenia: Password,
+                                    CodigoVerificacion: CodVerificacion
+
+                                }
+                            
+                            },
+                            pCorreoAnterior: '@ViewBag.Email'
+                        };
+
+
+                    //*******
+                    $.ajax({
+                        url: '@Url.Action("ActualizarRegistroUsuario", "Usuario")',
+                        cache: false,
+                        type: "POST",
+                        contentType: 'application/json; charset=utf-8',
+                        data: JSON.stringify(Usuario),
+                        success: function (Resultado) {
+                            if (Resultado == 1) {
+                                $.growl.notice({ title: "Exito!!!", message: "Se realizo la actualizacion correctamente!!!" });
+                                VerPerfil("PerfilUsuario", "Perfil", pCodUsuario);
+                            } else {
+                                $.growl.error({ title: "Error!!!", message: "Error al intentar actualizar los datos, por favor intente de nuevo!!!" });
+
+                            }
+                        },
+
+                        error: function () {
+                            $.growl.error({ title: "Error!!!", message: "Ocurrió un error al acceder a la información!!!" });
+
+                            //alert('Ocurrió un error al acceder a la información');
+                        }
+                    });
+                }
+            }
+
+
+        }
+    </script>
+     @if (ViewBag.Mensaje != null)
+    {                                  
+        <script type="text/javascript">
+           
+        </script>
+    }
+</body>
+</html>

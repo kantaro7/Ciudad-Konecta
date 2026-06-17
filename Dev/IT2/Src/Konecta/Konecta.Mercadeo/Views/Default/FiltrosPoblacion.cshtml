@@ -1,0 +1,433 @@
+﻿@{
+    ViewBag.Title = "FiltrosPoblacion";
+    Layout = "~/Views/_Mercadeo.cshtml";
+}
+
+<section>
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-lg-12 panel" style="border:hidden">
+            <div class="panel-heading">
+                <h2>FILTRO DE POBLACIÓN</h2>
+            </div>
+            <div class="panel-body bg-white">
+                <div class="col-lg-12">
+                    <div class="row">
+                        <!-- Navigation Buttons -->
+                        <div class="col-md-3">
+                            <ul class="nav nav-kpills  nav-stacked thumbnail" id="myTabs">
+                                <li><a href="#demografias">Demográficas</a></li>
+                                <li><a href="#tiposdeconsumo">Tipos de Consumo</a></li>
+                                <li><a href="#marcasdeconsumo">Marcas de Consumo</a></li>
+                                @foreach (var lCat in ViewBag.ListCategoria)
+                                {
+                                    <li><a href="#categoria-@lCat.Codigo" onclick="cargarSubCategorias('@lCat.Codigo');">@lCat.Descripcion</a></li>
+                                }
+                            </ul>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="col-md-4">
+                            <div class="tab-content">
+                                <div class="tab-pane " id="demografias">
+                                    <div class="col-lg-12">
+                                        <table id="tDemografias" class="display" cellspacing="0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Seleccione la característica demográfica</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+
+                                            <tfoot>
+                                                <tr>
+                                                    <th></th>
+                                                    <th></th>
+                                                </tr>
+                                            </tfoot>
+
+                                            <tbody>
+                                                @foreach (var lDe in ViewBag.ListDetalleDemograficos)
+                                                {
+                                                <tr>
+                                                    <td>@lDe.Descripcion</td>
+                                                    <td>
+                                                        <button type="submit" class="btn bg-Ktrans" id="botonDemografica-@lDe.Codigo">
+                                                            <img src="~/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" />
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="tab-pane " id="tiposdeconsumo">
+                                    <div class="col-lg-12">
+                                        <table id="tTiposdeConsumo" class="display" cellspacing="0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Seleccione por Tipo de Consumo</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+
+                                            <tfoot>
+                                                <tr>
+                                                    <th></th>
+                                                    <th></th>
+                                                </tr>
+                                            </tfoot>
+
+                                            <tbody>
+                                                @foreach (var lDeTC in ViewBag.ListDetalleTipoConsumo)
+                                                    {
+                                                <tr>
+                                                    <td>@lDeTC.Descripcion</td>
+                                                    <td>
+                                                        <button type="submit" class="btn bg-Ktrans" id="botonTipoConsumo-@lDeTC.Codigo" onclick="seleccionarTipoConsumo(@lDeTC.Codigo, '@lDeTC.Descripcion') ">
+                                                            <img src="~/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" />
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="tab-pane " id="marcasdeconsumo">
+                                    <div class="col-lg-12">
+                                        <table id="tMarcasdeConsumo" class="display" cellspacing="0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Seleccione por Marca de Consumo</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+
+                                            <tfoot>
+                                                <tr>
+                                                    <th></th>
+                                                    <th></th>
+                                                </tr>
+                                            </tfoot>
+
+                                            <tbody>
+                                                @foreach (var lDeM in ViewBag.ListDetalleMarcas)
+                                                {
+                                                    <tr>
+                                                        <td>@lDeM.Descripcion</td>
+                                                        <td>
+                                                            <button type="submit" class="btn bg-Ktrans" id="botonMarcas-@lDeM.Codigo" onclick="seleccionarMarcas(@lDeM.Codigo,'@lDeM.Descripcion');">
+                                                                <img src="~/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" />
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                @foreach (var lCat2 in ViewBag.ListCategoria)
+                                {
+                                    <div class="tab-pane " id="categoria-@lCat2.Codigo">
+                                        <div class="col-lg-12">
+                                            <table id="tCategoria-@lCat2.Codigo" class="display" cellspacing="0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Seleccione la categoría</th>
+                                                        <th></th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tfoot>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th></th>
+                                                    </tr>
+                                                </tfoot>
+
+                                                <tbody id="tbSubcategoria-@lCat2.Codigo"></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="espacio60"></div>
+                            <table id="tCategoriaSelec" class="display" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Categoría seleccionada</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tfoot>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </tfoot>
+
+                                <tbody id="DetalleCategoria">
+                                    <tr></tr>
+                                    <tr></tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-sm-offset-2 col-sm-10 text-right">
+                                <button type="submit" class="btn bg-Kaqua">EJECUTAR</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section JavaScript{
+    <script src="~/Scripts/jquery.dataTables.js"></script>
+    <script>
+
+        $("#navFiltro").addClass("active");
+
+        $('#myTabs a').click(function (e) {
+            e.preventDefault()
+            $(this).tab('show')
+        });
+
+        $("#demografias").addClass("active");
+        //$("#categoria-@ViewBag.ListCategoria[0].Codigo").addClass("active");
+        //$("#categoria-@ViewBag.ListCategoria[0].Codigo").tab('show');
+
+    </script>
+
+    <!--Tablas de detalle-->
+
+    <script>
+        $(document).ready(function () {
+            $('#tDemografias').dataTable({
+                "order": [[1, "desc"]],
+                "info": false,
+                "paging": false
+            });
+
+            $('#tTiposdeConsumo').dataTable({
+                "order": [[1, "desc"]],
+                "info": false,
+                "paging": false
+            });
+
+            $('#tMarcasdeConsumo').dataTable({
+                "order": [[1, "desc"]],
+                "info": false,
+                "paging": true
+            });
+
+            $('#tCategoriaSelec').dataTable({
+                "order": [[1, "desc"]],
+                "info": false,
+                "paging": false
+            });
+        });
+        
+    </script>
+
+
+
+    @*@foreach (var lCat in ViewBag.ListCategoria)
+        {
+            <script>
+                $(document).ready(function () {
+                    $('#tCategoria-@lCat.Codigo').dataTable({
+                        "order": [[1, "desc"]],
+                        "info": false,
+                        "paging": false
+                    });
+                });
+            </script>
+        }*@
+
+
+
+
+    <!--Tabla de selecciones-->
+    <!--Demográficos-->
+    @foreach (var lDe in ViewBag.ListDetalleDemograficos)
+    {
+        <script>
+
+            $("#botonDemografica-@lDe.Codigo").click(function () {
+                var html = '<tr id="filaDemografica-@lDe.Codigo"><td><h6 class="list-group-item-heading">@lDe.Descripcion</h6></td>';
+                html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarDemografia-@lDe.Codigo" onclick="eliminarDemografia(@lDe.Codigo);"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+                $("#DetalleCategoria").append(html);
+                $("#botonDemografica-@lDe.Codigo").hide();
+            });
+        </script>
+    }
+
+    <script>
+        function eliminarDemografia(detcodigo) {
+            //$("#filaCategoria-" + codigo + "-" + detcodigo).slideToggle();
+            $("#filaDemografica-"+ detcodigo).remove();
+            $("#botonDemografica-"+ detcodigo).show();
+        }
+    </script>
+
+    <!--Tipo de Consumo-->
+
+    <script>
+        function eliminarTipoConsumo(detcodigo) {
+            //$("#filaCategoria-" + codigo + "-" + detcodigo).slideToggle();
+            $("#filaTipoConsumo-" + detcodigo).remove();
+            $("#botonTipoConsumo-" + detcodigo).show();
+        }
+
+        
+        function seleccionarTipoConsumo(codigo, descripcion) {
+            var html = '<tr id="filaTipoConsumo-'+codigo+'"><td><h6 class="list-group-item-heading">'+descripcion+'</h6></td>';
+            html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarTipoConsumo-'+codigo+'" onclick="eliminarTipoConsumo('+codigo+');"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+            $("#DetalleCategoria").append(html);
+            $("#botonTipoConsumo-"+codigo).hide();
+        }
+    </script>
+
+@*@foreach (var lDe in ViewBag.ListDetalleTipoConsumo)
+    {
+        <script>
+
+            $("#botonTipoConsumo-@lDe.Codigo").click(function () {
+                var html = '<tr id="filaTipoConsumo-@lDe.Codigo"><td><h6 class="list-group-item-heading">@lDe.Descripcion</h6></td>';
+                html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarTipoConsumo-@lDe.Codigo" onclick="eliminarTipoConsumo(@lDe.Codigo);"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+                $("#DetalleCategoria").append(html);
+                $("#botonTipoConsumo-@lDe.Codigo").hide();
+            });
+        </script>
+    }*@
+
+
+    <!--Tipo de Marca-->
+    <script>
+
+        function eliminarMarca(detcodigo) {
+            //$("#filaCategoria-" + codigo + "-" + detcodigo).slideToggle();
+            $("#filaMarca-" + detcodigo).remove();
+            $("#botonMarcas-" + detcodigo).show();
+        }
+
+        function seleccionarMarcas(codigo, descripcion) {
+            var html = '<tr id="filaMarca-' + codigo + '"><td><h6 class="list-group-item-heading">' + descripcion + '</h6></td>';
+            html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarnMarca-' + codigo + '" onclick="eliminarMarca(' + codigo + ');"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+            $("#DetalleCategoria").append(html);
+            $("#botonMarcas-" + codigo).hide();
+        }
+    </script>
+
+@*@foreach (var lDe in ViewBag.ListDetalleMarcas)
+    {
+        <script>
+
+
+            $("#botonMarca-@lDe.Codigo").click(function () {
+                var html = '<tr id="filanMarca-@lDe.Codigo"><td><h6 class="list-group-item-heading">@lDe.Descripcion</h6></td>';
+                html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarnMarca-@lDe.Codigo" onclick="eliminarMarca(@lDe.Codigo);"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+                $("#DetalleCategoria").append(html);
+                $("#botonnMarca-@lDe.Codigo").hide();
+            });
+        </script>
+    }*@
+
+
+    <!--Categorias-->
+    @*@foreach (var lCat in ViewBag.ListCategoria)
+    {
+        foreach (var lDeCat in ViewBag.ListDetalleCategoria)
+        {
+            <script>
+
+                $("#botonCategoria-@lCat.Codigo-@lDeCat.Codigo").click(function () {
+                    var html = '<tr id="filaCategoria-@lCat.Codigo-@lDeCat.Codigo"><td><h6 class="list-group-item-heading">@lDeCat.Descripcion</h6></td>';
+                    html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarCategoria-@lCat.Codigo-@lDeCat.Codigo" onclick="eliminarCategoria(@lCat.Codigo,@lDeCat.Codigo);"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+                    $("#DetalleCategoria").append(html);
+                    $("#botonCategoria-@lCat.Codigo-@lDeCat.Codigo").hide();
+                });
+
+            </script>
+        }
+    }*@
+
+    <script>
+
+        function cargarSubCategorias(CodigoCategoria) {
+            var jobject = {
+                pCodigoCategoria: CodigoCategoria
+            }
+
+            if ($("#tbSubcategoria-" + CodigoCategoria).html() == "") {
+                $.ajax({
+                    url: 'LlenarSubCategoriasKonecta',
+                    //url: 'Default/LlenarMarcaKonecta',
+                    cache: false,
+                    type: "POST",
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify(jobject),
+                    success: function (data) {
+                        var html = "";
+                        $.each(data, function (i, subCategoria) {
+
+                            html = html + '<tr><td>' + subCategoria.Descripcion + '</td><td><button type="submit" class="btn bg-Ktrans" id="botonsubCategorias-' + CodigoCategoria + '-' + subCategoria.Codigo + '" onclick="seleccionarSubCategoria(' + CodigoCategoria + ', ' + subCategoria.Codigo + ', \'' + subCategoria.Descripcion + '\');"> ';
+                            html = html + '<img src="/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" /></button></td></tr>';
+                        });
+                        $("#tbSubcategoria-" + CodigoCategoria).append(html);
+                        $('#tCategoria-' + CodigoCategoria).dataTable({
+                            "order": [[1, "desc"]],
+                            "info": false,
+                            "paging": false
+                        });
+                    }
+                })
+            }
+
+        }
+
+
+        function seleccionarSubCategoria(codigo, detcodigo, descripcion) {
+            var html = '<tr id="filaCategoria-' + codigo + '-' + detcodigo + '"><td><h6 class="list-group-item-heading">' + descripcion + '</h6></td>';
+            html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarCategoria-' + codigo + '-' + detcodigo + '" onclick="eliminarCategoria(' + codigo + ',' + detcodigo + ');"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+            $("#DetalleCategoria").append(html);
+            $("#botonsubCategorias-" + codigo + "-" + detcodigo).hide();
+        }
+
+        function eliminarCategoria(codigo, detcodigo) {
+            //$("#filaCategoria-" + codigo + "-" + detcodigo).slideToggle();
+            $("#filaCategoria-" + codigo + "-" + detcodigo).remove();
+            $("#botonsubCategorias-" + codigo + "-" + detcodigo).show();
+        }
+
+    </script>
+
+
+    @foreach (var lCat in ViewBag.ListCategoria)
+    {
+        foreach (var dicPro2 in ViewBag.ListDetalleDemograficos)
+        {
+            /* <script>
+                 $("#botonEliminarCategoria-@lCat.Codigo-@dicPro2.Codigo").click(function () {
+                     alert("#botonEliminarCategoria-@lCat.Codigo-@dicPro2.Codigo");
+                     $("#filaCategoria-@lCat.Codigo-@dicPro2.Codigo").slideToggle();
+             });
+
+             </script>*/
+        }
+    }
+
+}

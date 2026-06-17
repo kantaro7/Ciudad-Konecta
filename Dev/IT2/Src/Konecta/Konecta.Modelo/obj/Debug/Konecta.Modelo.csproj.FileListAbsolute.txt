@@ -1,0 +1,6 @@
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.Modelo\bin\Debug\Konecta.Modelo.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.Modelo\bin\Debug\Konecta.Modelo.pdb
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.Modelo\obj\Debug\Konecta.Modelo.csproj.CoreCompileInputs.cache
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.Modelo\obj\Debug\Konecta.Modelo.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.Modelo\obj\Debug\Konecta.Modelo.pdb
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.Modelo\obj\Debug\Konecta.Modelo.csprojAssemblyReference.cache

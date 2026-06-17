@@ -1,0 +1,305 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Konecta.Modelo.AutenticacionRS">
+    <Position X="7.75" Y="0.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAIA=</HashCode>
+      <FileName>AutenticacionRS.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Beneficio">
+    <Position X="13" Y="0.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>EBAAABAAIUAAAAAACAIAAABBAgAAgQAsBQAAABAAABA=</HashCode>
+      <FileName>Beneficio.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.BeneficioKonectado">
+    <Position X="4.75" Y="6" Width="2" />
+    <TypeIdentifier>
+      <HashCode>EQCCAAAAAQQAAAAAIRAACAAAAgAAAAgAAAAAgAAAAAA=</HashCode>
+      <FileName>BeneficioKonectado.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.CampoFiltro">
+    <Position X="10.5" Y="6" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AABAAAAEAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAA=</HashCode>
+      <FileName>CampoFiltro.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Categoria">
+    <Position X="7.75" Y="6" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAAAAQAAAAAAAAAAAAABAEAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Categoria.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.CodigoDescripcion">
+    <Position X="0.5" Y="0.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>CodigoDescripcion.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Cons_UnidxDescripcion">
+    <Position X="4.75" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAACAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>CodigoDescripcion.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Estatus">
+    <Position X="13.25" Y="13.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>CodigoDescripcion.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Configuracion">
+    <Position X="10.5" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAACAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Configuracion.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Confirmacion">
+    <Position X="13.25" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAEAIAAAAAAAAAAAAAAAAQAAAAAAQ=</HashCode>
+      <FileName>Confirmacion.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Contenido">
+    <Position X="7.75" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAUAAAAAAAAAAAAABECAAAAAAAAAAAAAABAA=</HashCode>
+      <FileName>Contenido.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Diccionario">
+    <Position X="2.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAgAAAAQAAAAAAIAAAAAAAAAAAAAAAAEAAAAAAAAA=</HashCode>
+      <FileName>Diccionario.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.DiccionarioProducto">
+    <Position X="1.75" Y="5.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAgAAAAIAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DiccionarioProducto.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Empresa">
+    <Position X="4.75" Y="13.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>ABAAAAAAAQAAAAAAACAIAAABAAAAAAAAACAAAgAAgAA=</HashCode>
+      <FileName>Empresa.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.EstadoCivil">
+    <Position X="7.75" Y="13.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>CAAAAAAAAQEAAAAAgAAAAAABAAAAAAAAAAAAAAAAAAQ=</HashCode>
+      <FileName>EstadoCivil.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Evento">
+    <Position X="4.75" Y="16.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAEAAAAAAABAAAAACAAAAAAAAAAAAAQ=</HashCode>
+      <FileName>Evento.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Filtro">
+    <Position X="7.75" Y="16.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAAAAAAAAACAAAAAAgAAAACAAAACEAAA=</HashCode>
+      <FileName>Filtro.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Imagen">
+    <Position X="10.5" Y="16.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAgACAACAAAQAAAAAAAAAAAAA=</HashCode>
+      <FileName>Imagen.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Konectado">
+    <Position X="4.75" Y="19" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>EgAADEACBQIMAIAEgAhoAAjAAIAgAoCIIICAAgRAEiA=</HashCode>
+      <FileName>Konectado.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Konexiones">
+    <Position X="7.75" Y="19" Width="2" />
+    <NestedTypes>
+      <Enum Name="Konecta.Modelo.Konexiones.EstatusKonexionFiltro" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Konexiones.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>UAAAAAAAgQAAAAAAAAAAAEAAAAAAAAAAAAACAAAAAAA=</HashCode>
+      <FileName>Konexiones.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Marca">
+    <Position X="10.5" Y="19" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Profesion">
+    <Position X="10" Y="28.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Ramo">
+    <Position X="7.5" Y="39.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Ciudad">
+    <Position X="13" Y="6" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.TipoBeneficio">
+    <Position X="4.75" Y="35.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAAQAAAAAIAAAgAAABAgAAAACAAAAAAAAAACA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.TipoCategoria">
+    <Position X="7.5" Y="35.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Banco">
+    <Position X="10.5" Y="0.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Pais">
+    <Position X="4.75" Y="28.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAEAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Estados">
+    <Position X="10.5" Y="13.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAgAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.TipoEvento">
+    <Position X="10.5" Y="35.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAERAAAAAARAAAAAABAABgQAAAIAAQAAAAAAg=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.TipoRol">
+    <Position X="4.5" Y="39.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.MedioDifusion">
+    <Position X="13.5" Y="19" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AABAAAAAASAAAAAAAAAAAABBAAAgACAAAABAAAkAACA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Acciones">
+    <Position X="4.75" Y="0.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.TipoKonexion">
+    <Position X="14" Y="35.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Producto">
+    <Position X="7.25" Y="28.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAABAAAQAAAAAgAAAAAAABAAAAAAQAAAAAAAAAAAA=</HashCode>
+      <FileName>Producto.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Regla">
+    <Position X="13.5" Y="28.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAQAAAAEAAAAAAAABAAAAAAAAAAAAAAAAIAA=</HashCode>
+      <FileName>Regla.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Rol">
+    <Position X="4.75" Y="30.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>BAAAAAAAAQAAAAAAAAAAAAABAAAAAAAgAAAAAACAAAQ=</HashCode>
+      <FileName>Rol.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.SeguridadKonectado">
+    <Position X="7.25" Y="30.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAEAAAAAAAAEAAAAAAAEAAAAAAAAAAAAI=</HashCode>
+      <FileName>SeguridadKonectado.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.SolicitudBeneficio">
+    <Position X="10.25" Y="30.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>URCAAQAAAQAAQAAAACAAAAAAAgCAgBAAJAAAAAAgABA=</HashCode>
+      <FileName>SolicitudBeneficio.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.SolicitudConsultoria">
+    <Position X="0.5" Y="2.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>URCAAQAAAAAAAAAAACAAgAAAAAAAQAAAABAAAAAAAAA=</HashCode>
+      <FileName>SolicitudConsultoria.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Sucursal">
+    <Position X="13.5" Y="30.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAAAUAABAAAAAAAAAgBAAAAAAAAAAAAAAAAEAA=</HashCode>
+      <FileName>Sucursal.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Usuario">
+    <Position X="10.5" Y="39.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAEAAAAgAAAAgAAABAgAQAAAAAAEAA=</HashCode>
+      <FileName>Usuario.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

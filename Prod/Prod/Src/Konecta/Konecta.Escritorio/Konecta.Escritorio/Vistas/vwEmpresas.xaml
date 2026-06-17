@@ -1,0 +1,65 @@
+﻿<Page x:Class="PruebasKonecta.Vistas.vwEmpresas"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+	Title="vwEmpresas" Style="{StaticResource Pagina}" Height="650" Width="Auto">
+    <ScrollViewer x:Name="svScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Grid >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <Button x:Name="btnAgregarEmpresa" Click="btnAgregarEmpresa_Click"  Grid.Column="1" Grid.Row="0" Width="50" Height="50" VerticalAlignment="Center" Margin="0,0,6,0"  HorizontalAlignment="Right" Style="{StaticResource BotonNuevoBeneficio}">
+                <Button.Content>
+                    <Image Source="..\Contenido\Imagenes\Nueva.png" Width="45" Height="45"></Image>
+                </Button.Content>
+            </Button>
+            <!--GRID DE PROMOCiONES-->
+            <Grid x:Name="gridEmpresas" VerticalAlignment="Top" Grid.Column="0"  Grid.Row="1" Height="Auto" Width="Auto" Margin="-1,4,1,-4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="380"></ColumnDefinition>
+                    <ColumnDefinition Width="380"></ColumnDefinition>
+                    <ColumnDefinition Width="380"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+            </Grid>
+            
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="165" />
+                    <ColumnDefinition Width="165" />
+                    <ColumnDefinition Width="207" />
+                </Grid.ColumnDefinitions>
+
+                <!--<TextBlock Text="Empresa" Grid.Column="0" HorizontalAlignment="Center" FontFamily="arial" FontSize="18" Margin="66,0,63,0" Width="72" />
+                <ComboBox Name="cmbEmpresas" HorizontalAlignment="Left" Margin="35,29,0,0" VerticalAlignment="Top" Width="120" Grid.Column="0" FontFamily="arial" FontSize="18" Height="27"/>
+                <TextBlock Text="Beneficio" Grid.Column="1" HorizontalAlignment="Center"  FontFamily="arial"  FontSize="18" Margin="63,0,64,0" Width="74"/>
+                <ComboBox Name="cmbTipoBeneficios" HorizontalAlignment="Left" Margin="35,29,0,0" VerticalAlignment="Top" Width="120" Grid.Column="1" FontFamily="arial" FontSize="18" Height="27" />
+                <TextBlock Text="Estatus" Grid.Column="2" HorizontalAlignment="Center" FontFamily="arial" FontSize="18" Margin="72,0,69,0" Width="60"/>
+                <ComboBox Name="CmbEstatus" HorizontalAlignment="Left" Margin="35,29,0,0" VerticalAlignment="Top" Width="120" Grid.Column="2" FontFamily="arial" FontSize="18" Height="27"/>
+                <Grid HorizontalAlignment="Center" Grid.Column="3" Margin="15,0,12,0" Width="138">
+                    <CheckBox Name="chkFiltroFecha" HorizontalAlignment="Left" Margin="5" IsThreeState="False" IsChecked="False" ToolTip="Marque para filtrar por fechas"/>
+                    <TextBlock Text="Fecha Inicio"  HorizontalAlignment="Center" FontFamily="arial"  FontSize="18" Margin="21,0,21,34"/>
+                    <DatePicker Name="fechainicio" HorizontalAlignment="Right" VerticalAlignment="Bottom" Grid.Column="3" FontFamily="arial" FontSize="18" Height="29" Width="139" IsEnabled="{Binding ElementName=chkFiltroFecha, Path=IsChecked}"/>
+                </Grid>-->
+
+                <!--<Grid Grid.Column="4"  HorizontalAlignment="Center" Margin="18,0,13,0" Width="134">
+                    <TextBlock HorizontalAlignment="Center" Text="Fecha Final" FontFamily="arial" FontSize="18" Margin="20,0,20,34"/>
+                    <DatePicker Name="fechafinal" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontFamily="arial" FontSize="18" Height="29" Width="133" Grid.ColumnSpan="2" IsEnabled="{Binding ElementName=chkFiltroFecha, Path=IsChecked}"/>
+                </Grid>
+                <Button Content="Buscar"  HorizontalAlignment="Left" VerticalAlignment="Center" Width="75" Grid.Column="5" Click="Button_Click" FontFamily="arial" FontSize="18" Height="44"/>-->
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Page>

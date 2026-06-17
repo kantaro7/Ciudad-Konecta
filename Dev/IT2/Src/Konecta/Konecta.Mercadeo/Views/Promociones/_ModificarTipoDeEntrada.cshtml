@@ -1,0 +1,677 @@
+﻿@model Konecta.Modelo.ConfiguracionVentaBeneficio
+
+
+
+<div class="modal-dialog" style="width:800px;" id="ModalEditarEntrada">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Modificar tipo de entrada</h4>
+        </div>
+        <div class="modal-body">
+            <form class="j-forms" novalidate="">
+
+                <div class="form-content">
+                    <!--Mensaje-->
+                    <div class="row">
+
+                        <div class="row col-md-12">
+                            <div class="col-md-4 unit">
+
+                                <label class="label">Tipo de Entrada</label>
+                                <div class="form-group">
+                                       
+                                    @Html.DropDownListFor(model => model.Cod_TipoEntrada, new SelectList(Model.TipoEntrada, "Codigo", "Descripcion"), new { style = "width:520px;height:39px;-webkit-appearance:menulist-button;", id = "TipoEntradaModificar" })
+
+                                 
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 unit">
+                                <label class="label">Precio</label>
+                                <div class="input">
+                                    <input class="form-control" type="number" id="PrecioModificar" placeholder="Precio" value="@Model.Precio" onkeypress="return SoloNumero(event)">
+                                </div>
+                            </div>
+                            <div class="col-md-4 unit">
+                                <label class="label">Cantidad</label>
+                                <label class="input">
+                                    <input class="form-control" id="CantidadModificar" type="number" placeholder="Cantidad" value="@Model.Cantidad" onkeypress="return SoloNumero(event)" />
+                                    <i></i>
+                                </label>
+                            </div>
+
+                            <input type="hidden" id="DescripcionModificar" value="@Model.Descripcion" />
+
+                            <div class="col-md-12 unit" style="align-content:center;padding-bottom:20px;">
+                                <button id="BotonCargarExelEntradaModificar" onclick="AbrirExcel1()" type="button" class="btn btn-default btn-block"><i class="fa fa-upload"></i> Cargar Excel</button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default colorbtn2" onclick="modificarTipoEntrada()">Guardar</button>
+            <button type="button" id="CerrarEditarTipoEntrada" class="btn btn-default colorbtn" data-dismiss="modal" style="background-color:#07CDAA;">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="modal" id="dialog1" style="text-align:center; margin-bottom: 50px; padding-bottom: 150px;">
+    @*<div class="modal fade"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel">*@
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <div class="modal-body">
+
+                <div id="panelCedulaExcel">
+
+                    <hr />
+                    <h5 id="tituloSeleccionarArchivoGeneralModal">Seleccione el archivo excel importar<img src="~/Content/img/help-icon.png" height="16" title="Ayuda" onclick="showExcelFormat()" style="cursor:pointer;" /></h5>
+
+                    <br />
+
+                    <!--<span class="close">x</span>-->
+                    <!--<span class="close">x</span>-->
+                    <div id="loader3" style="width: 100%;  height: 100%;  opacity: 0.7;  background-color: #fff;  z-index: 99;  text-align: center;">
+                        <img id="loading-image" src="../Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+                    </div>
+
+                    <div class="file-field input-field">
+                        <div class="btn" id="archivo1">
+                            <span>Archivo</span>
+                            <input type="file" id="inputExcel1" onchange="handleFiles1(this.files)" accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+                        </div>
+
+
+                        <div class="file-path-wrapper">
+                            <input id="inputExcelText1" class="file-path validate" type="text">
+                        </div>
+
+
+                    </div>
+
+                    @*<input type="file" id="inputExcel" onchange="handleFiles(this.files)" accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />*@
+                    <br />
+                    <h5>Columna del archivo excel</h5>
+
+                    <br />
+
+                    <div class="form-group">
+                        <select id="listColumnas1" name="listColumnas1" class="materialSelect1">
+
+                            @*<option value="" disabled selected>@Seleccione</option>*@
+
+                        </select>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <div>
+                            <span id="result1" style="display: none; color: red"></span>
+                            <br /><br />
+                            <table id="grid2"></table>
+
+                            <div class="pull-right">
+                                <button id="btnDetallesImportarExcel1" class="pull-right btn-floating pulse" src="~/Content/img/help-icon.png" height="16" onclick="showExcelFormatDatosIncorrectos()" style="cursor:pointer; display:none; background-color:rgb(223, 80, 80);border-color:#c66262; color:#f9f9f9">
+                                    <i class="material-icons">priority_high</i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <br />
+            <div class="modal-footer" id="footer" >
+                <div id="panelBtnCargar">
+                
+                    <div class="pull-right">
+                        <button id="btnCancelarExcel1" type="button" style="text-align:center; background:#dd2727; color:#ffffff;margin-right:5px" class="btn bg-Kaqua ">CANCELAR</button>
+
+                        <button id="btnGuardarExcel1" type="button" class="btn bg-Kaqua pull-right">CARGAR</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<script>
+    $(document).ready(function () {
+
+        $('#CantidadModificar').attr("disabled", true);
+            $('select').formSelect();
+
+            $.validator.setDefaults({
+                ignore: []
+            });
+
+
+        //    $('#BotonCargarExelEntradaModificar').click(function () {
+        ////OPEND
+        //    $('#dialog').modal('show');
+        ////HIDE
+        //    //$('#ContenedorModalEditarTipoEntrada').modal('hide');
+        //    $(contenedorModalEditar).modal('hide');
+
+        //    });
+
+
+        });
+
+    function AbrirExcel1() {
+ 
+
+            if (ArrayCodigosExcel.length > 0) {
+
+               
+                if ($("#grid2").data("igGrid") !== undefined) {
+                    $("#grid2").igGrid("destroy");
+                }
+                //$('#grid1').remove();
+                ////$("grid1").children().remove()
+
+
+                // initialize
+                $('.materialSelect1').formSelect();
+
+                // setup listener for custom event to re-initialize on change
+                $('.materialSelect1').on('contentChanged', function () {
+                    $(this).formSelect();
+                });
+                // update function for demo purposes
+                // add new value
+                $('#listColumnas1').empty();
+                $('#listColumnas1').val("");
+
+                // fire custom event anytime you've updated select
+                $("#listColumnas1").trigger('contentChanged');
+
+
+                document.getElementById("inputExcel1").value = "";
+                document.getElementById("inputExcelText1").value = "";
+
+                //Update material select
+
+                var modal = document.getElementById('dialog1');
+                $('#dialog1').removeData();
+                modal.style.display = "none";
+
+                $('#cantidadBeneficios').val("");
+                //document.getElementById("cantidadBeneficios").disabled = false;
+                $("#BotonCargarExelEntradaModificar").text("Cargar Excel");
+
+
+                ArregloExcel = [];
+                ArrayCodigosExcel = [];
+                ArrayCodigoTipoEntrada = [];
+                ArrayCedulasExcelInvalidas = [];
+                ArregloCedulas = [];
+                ArrayTipoEntradaEnvio = [];
+
+                $('#CantidadModificar').val(anteriorCantidad);
+
+               
+                resetModal();
+                return;
+            }
+
+            var modal = document.getElementById('dialog1');
+            modal.style.display = "block";
+            $("#loader3").hide();
+
+
+
+    }
+
+
+    function handleFiles1(files) {
+        var excelFile,
+            fileReader = new FileReader();
+
+        $("#result1").hide();
+        $("#loader3").show();
+
+        fileReader.onload = function (e) {
+            var buffer = new Uint8Array(fileReader.result);
+
+            $.ig.excel.Workbook.load(buffer, function (workbook) {
+                var column, row, newRow, cellValue, columnIndex, i,
+                    worksheet = workbook.worksheets(0),
+                    columnsNumber = 0,
+                    gridColumns = [],
+                    data = [],
+                    worksheetRowsCount;
+
+
+                // Both the columns and rows in the worksheet are lazily created and because of this most of the time worksheet.columns().count() will return 0
+                // So to get the number of columns we read the values in the first row and count. When value is null we stop counting columns:
+                while (worksheet.rows(0).getCellValue(columnsNumber)) {
+                    columnsNumber++;
+                }
+
+                if (columnsNumber == 0) {
+                    $("#loader3").hide();
+
+                    msjs("Advertencia", "La primera fila no puede contener campos vacíos", "warning");
+
+                    return;
+                }
+
+
+
+                $('.materialSelect1').formSelect();
+
+                // setup listener for custom event to re-initialize on change
+                $('.materialSelect1').on('contentChanged', function () {
+                    $(this).formSelect();
+                });
+                // update function for demo purposes
+                // add new value
+                $('#listColumnas1').append('<option value="" disabled selected>- Seleccione -</option>');
+
+
+                // fire custom event anytime you've updated select
+                $("#listColumnas1").trigger('contentChanged');
+
+                // Iterating through cells in first row and use the cell text as key and header text for the grid columns
+                for (columnIndex = 0; columnIndex < columnsNumber; columnIndex++) {
+
+                    //column = worksheet.rows(0).getCellText(columnIndex);
+                    //gridColumns.push({ headerText: column, key: column });
+
+
+                    var columnIndexNombre = (parseInt(columnIndex) + parseInt(1));
+                    column = ("Columna:" + " " + columnIndexNombre);
+                    gridColumns.push({ headerText: column, key: column });
+
+
+                    //Agregar los nombres de la columna a la lista
+
+                    //arrayNombreColumnaExcel.push(column);
+
+                    //var x = document.getElementById("listColumnas");
+                    //var option = document.createElement("option");
+                    //option.text = (column);
+                    //option.value = (column);
+                    //option.title = (column);
+                    //x.options.add(option);
+                    //x.add(option);
+
+
+                    // initialize
+                    $('.materialSelect1').formSelect();
+
+                    // setup listener for custom event to re-initialize on change
+                    $('.materialSelect1').on('contentChanged', function () {
+                        $(this).formSelect();
+                    });
+                    // update function for demo purposes
+                    // add new value
+                    var $newOpt = $("<option>").attr("value", column).text(column)
+                    $("#listColumnas1").append($newOpt);
+
+                    // fire custom event anytime you've updated select
+                    $("#listColumnas1").trigger('contentChanged');
+
+
+                }
+
+                for (i = 0, worksheetRowsCount = worksheet.rows().count() ; i < worksheetRowsCount; i++) {
+                    newRow = {};
+                    row = worksheet.rows(i);
+
+                    for (columnIndex = 0; columnIndex < columnsNumber; columnIndex++) {
+                        cellValue = row.getCellText(columnIndex);
+                        newRow[gridColumns[columnIndex].key] = cellValue;
+                    }
+
+                    data.push(newRow);
+                }
+                $("#loader3").hide();
+                // we can also skip passing the gridColumns use autoGenerateColumns = true, or modify the gridColumns array
+                createGrid1(data, gridColumns);
+
+            }, function (error) {
+                $("#loader3").hide();
+                $("#resul1t").text("The format of the file you have selected is not supported. Please select a valid Excel file ('.xls, *.xlsx').");
+                $("#result1").show(1000);
+            });
+        }
+
+        if (files.length > 0) {
+            excelFile = files[0];
+            if (excelFile.type === "application/vnd.ms-excel" || excelFile.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") {
+                fileReader.readAsArrayBuffer(excelFile);
+            } else {
+                $("#result1").text("The format of the file you have selected is not supported. Please select a valid Excel file ('.xls, *.xlsx').");
+                $("#result1").show(1000);
+            }
+        }
+
+    }
+
+
+
+
+    function createGrid1(data, gridColumns) {
+
+
+
+
+        if ($("#grid2").data("igGrid") !== undefined) {
+            $("#grid2").igGrid("destroy");
+        }
+        $("#grid2").igGrid({
+            columns: gridColumns,
+
+
+            autoGenerateColumns: true,
+            dataSource: data,
+            width: "100%",
+            height: "350px"
+        });
+    }
+
+
+
+
+
+
+
+
+
+
+
+    btnGuardarExcel1.onclick = function (){
+        console.log("Hola " + TipoBeneficioEdit);
+
+        var contador = 0;
+        var table = document.getElementById("grid2");
+        var index = document.getElementById("listColumnas1").value;
+
+
+
+        if (TipoBeneficioEdit == 0) {
+            console.log("Hola " + TipoBeneficioEdit);
+                var CodTipoBeneficio = $('#tipobeneficio option:selected').val();
+            }
+            else
+            {
+                var CodTipoBeneficio = $('#tipobeneficioM option:selected').val();
+            }
+
+
+        var CodListColumnaSelectedIndex = (document.getElementById("listColumnas1").selectedIndex) - 1;
+
+        //if ($('#inputExcel').val() == '') {
+        //    msjs("Advertencia", "Debe adjuntar un archivo excel", "warning");
+
+        //}
+        //else {
+
+
+
+            if (table.rows.length == 0) {
+                msjs("Advertencia", "Archivo excel vacio", "warning");
+                return;
+            }
+
+
+            if ($('#listColumnas1 option:selected').text() == "- Seleccione -") {
+                msjs("Advertencia", "Debe seleccionar una columna", "warning");
+                return;
+            }
+
+            console.log("antes del tipo de beneficio evento " + TipoBeneficioEdit);
+            if (CodTipoBeneficio == 5) {
+                
+                    for (var r = 0, n = table.rows.length; r < n; r++) {
+                        var valortabla = table.rows[r].cells[CodListColumnaSelectedIndex].innerHTML;
+
+                        if (valortabla != "&nbsp;") {
+                            if (estaRepetido(valortabla)) {
+                                ArrayCodigosExcel = [];
+                                swal("Error", "No puede ingresar códigos duplicados", "error");
+                                return;
+                            }
+                            else {
+
+                                ArrayCodigosExcel.push(valortabla.toString());
+                                contador++;
+                            }
+                        }
+                    }
+
+
+                    //if (TipoExcel == 4) {
+                    //    //OPEND
+                    //    $('#dialog').modal('hide');
+                    //    //HIDE
+                    //    $('#ContenedorModalEditarTipoEntrada').modal('show');
+                    //}
+
+
+                    var CodigoTipo = $('#TipoEntradaModificar').val();
+                    var suma = parseInt(contador) + parseInt(anteriorCantidad);
+                    $("#CantidadModificar").val(suma);
+                    //ArregloExcel = ArrayCodigosExcel;
+
+                    ArrayCodigoTipoEntrada = ArrayCodigosExcel;
+                    ArrayTipoEntradaEnvio.push({ "CodigoTipo": CodigoTipo, "ValorCodigo": ArrayCodigoTipoEntrada });
+                    msjs("Códigos cargados con éxito.", "", "success");
+                    var modal = document.getElementById('dialog1');
+                    modal.style.display = "none";
+                    $("#BotonCargarExelEntradaModificar").text("Quitar Excel");
+
+               
+
+            }
+
+
+            console.log("antes del tipo de beneficio producto " + TipoBeneficioEdit);
+            if (CodTipoBeneficio == 9) {
+
+
+                
+                    for (var r = 0, n = table.rows.length; r < n; r++) {
+                        var valortabla = table.rows[r].cells[CodListColumnaSelectedIndex].innerHTML;
+
+                        if (valortabla != "&nbsp;") {
+                            if (estaRepetido(valortabla)) {
+                                ArrayCodigosExcel = [];
+                                swal("Error", "No puede ingresar códigos duplicados", "error");
+                                return;
+                            }
+                            else {
+                                ArrayCodigosExcel.push(valortabla.toString());
+                                contador++;
+                            }
+                        }
+                    }
+
+                    //if (TipoExcel == 4) {
+                    //    //OPEND
+                    //    $('#dialog').modal('hide');
+                    //    //HIDE
+                    //    $('#ContenedorModalEditarTipoEntrada').modal('show');
+                    //}
+
+                    var CodigoTipo = $('#TipoEntradaModificar').val();
+                    var suma = parseInt(contador) + parseInt(anteriorCantidad);
+                    $("#CantidadModificar").val(suma);
+                    //ArregloExcel = ArrayCodigosExcel
+                    ArrayCodigoTipoEntrada = ArrayCodigosExcel;
+                    ArrayTipoEntradaEnvio.push({ "CodigoTipo": CodigoTipo, "ValorCodigo": ArrayCodigoTipoEntrada });
+                    msjs("Códigos cargados con éxito.", "", "success");
+                    var modal = document.getElementById('dialog1');
+                    modal.style.display = "none";
+                    $("#BotonCargarExelEntradaModificar").text("Quitar Excel");
+
+            
+
+            }
+    }
+
+
+    btnCancelarExcel1.onclick = function () {
+        if ($("#grid2").data("igGrid") !== undefined) {
+            $("#grid2").igGrid("destroy");
+        }
+
+
+        //$('#grid1').remove();
+        ////$("grid1").children().remove()
+
+
+        // initialize
+        $('.materialSelect1').formSelect();
+
+        // setup listener for custom event to re-initialize on change
+        $('.materialSelect1').on('contentChanged', function () {
+            $(this).formSelect();
+        });
+        // update function for demo purposes
+        // add new value
+        $('#listColumnas1').empty();
+        $('#listColumnas1').val("");
+
+        // fire custom event anytime you've updated select
+        $("#listColumnas1").trigger('contentChanged');
+
+
+        document.getElementById("inputExcel1").value = "";
+        document.getElementById("inputExcelText1").value = "";
+
+        //Update material select
+
+        var modal = document.getElementById('dialog1');
+        $('#dialog1').removeData();
+        modal.style.display = "none";
+
+        $('#cantidadBeneficios').val("");
+        //document.getElementById("cantidadBeneficios").disabled = false;
+        $("#BotonCargarExelEntradaModificar").text("Cargar Excel");
+
+
+        ArregloExcel = [];
+        ArrayCodigosExcel = [];
+        ArrayCodigoTipoEntrada = [];
+        ArrayCedulasExcelInvalidas = [];
+        ArregloCedulas = [];
+
+
+        ArrayTipoEntradaEnvio = [];
+        resetModal();
+
+    }
+
+
+    CerrarEditarTipoEntrada.onclick = function () {
+        if ($("#grid2").data("igGrid") !== undefined) {
+            $("#grid2").igGrid("destroy");
+        }
+
+
+        //$('#grid1').remove();
+        ////$("grid1").children().remove()
+
+
+        // initialize
+        $('.materialSelect1').formSelect();
+
+        // setup listener for custom event to re-initialize on change
+        $('.materialSelect1').on('contentChanged', function () {
+            $(this).formSelect();
+        });
+        // update function for demo purposes
+        // add new value
+        $('#listColumnas1').empty();
+        $('#listColumnas1').val("");
+
+        // fire custom event anytime you've updated select
+        $("#listColumnas1").trigger('contentChanged');
+
+
+        document.getElementById("inputExcel1").value = "";
+        document.getElementById("inputExcelText1").value = "";
+
+        //Update material select
+
+        var modal = document.getElementById('dialog1');
+        $('#dialog1').removeData();
+        modal.style.display = "none";
+
+        $('#cantidadBeneficios').val("");
+        //document.getElementById("cantidadBeneficios").disabled = false;
+        $("#BotonCargarExelEntradaModificar").text("Cargar Excel");
+
+
+        ArregloExcel = [];
+        ArrayCodigosExcel = [];
+        ArrayCodigoTipoEntrada = [];
+        ArrayCedulasExcelInvalidas = [];
+        ArregloCedulas = [];
+        ArrayTipoEntradaEnvio = [];
+
+
+
+        resetModal();
+
+    }
+
+
+
+
+    
+
+
+
+
+
+
+
+    $("#archivo1").click(function (e) {
+        document.getElementById("inputExcel1").value = "";
+        document.getElementById("inputExcelText1").value = "";
+        if ($("#grid2").data("igGrid") !== undefined) {
+            $("#grid2").igGrid("destroy");
+        }
+
+
+        //$('#grid1').remove();
+        ////$("grid1").children().remove()
+
+
+        // initialize
+        $('.materialSelect1').formSelect();
+
+        // setup listener for custom event to re-initialize on change
+        $('.materialSelect1').on('contentChanged', function () {
+            $(this).formSelect();
+        });
+        // update function for demo purposes
+        // add new value
+        $('.materialSelect1').empty();
+
+        // fire custom event anytime you've updated select
+        $(".materialSelect1").trigger('contentChanged');
+
+    })
+</script>

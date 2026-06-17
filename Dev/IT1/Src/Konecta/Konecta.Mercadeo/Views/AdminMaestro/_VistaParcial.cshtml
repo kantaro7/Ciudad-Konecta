@@ -1,0 +1,120 @@
+﻿@using System.Data;
+@using Konecta.Modelo;
+
+    <div class="table-filter-header">
+   @* <div class="row">
+        <div class="col-md-12 ">
+
+            <a id="boton" class="btn add-row btn-primary">Add New</a>
+        </div>
+    </div>*@
+    <div id="table" class="table-editable">
+        <table id="exportable-tbl" class="table foo-data-table-filterable footable-loaded footable no-paging tablet" data-filter="#filter" data-filter-text-only="true" data-page-size="8" data-limit-navigation="3">
+      
+            <h4>Insertar nuevo registro</h4>
+        @foreach (DataColumn col in ViewBag.Maestros.Columns)
+        {
+            <th><strong>@col.ColumnName</strong></th>
+
+            if (col == ViewBag.Maestros.Columns[0])
+            {
+                <div class="col-md-3">
+                    <input type="text" disabled class="form-control nuevo" placeholder="@col.ColumnName" aria-describedby="basic-addon1"><br>
+                </div>
+            }
+            else
+            {
+                <div class="col-md-3">
+                    <input type="text" class="form-control nuevo" placeholder="@col.ColumnName" aria-describedby="basic-addon1"><br>
+                </div>
+
+            }
+
+        }
+            <a id="btnNuevo" class="btn add-row btn-primary">Add New</a>
+    <tbody>
+        <tr class="footable-odd" style="display: table-row;">
+            @foreach (DataRow row in ViewBag.Maestros.Rows)
+            {
+
+            <tr>
+                @foreach (DataColumn col in ViewBag.Maestros.Columns)
+                {
+                    if (col == ViewBag.Maestros.Columns[0])
+                    {
+                        <td contenteditable="false" style="background-color='@(row[col.ColumnName].ToString())'">@row[col.ColumnName]</td>
+                    }
+                    else
+                    {
+                        <td contenteditable="true" style="background-color='@(row[col.ColumnName].ToString())'">@row[col.ColumnName]</td>
+                    }
+
+
+                }
+                <td data-value="3" class="footable-visible"><span class="label label-danger" title="Suspended">Suspended</span></td>
+                <td class="td-right footable-visible footable-last-column"><a class="row-edit" href="#"><span class="zmdi zmdi-edit"></span></a></td>
+            </tr>
+            }
+        </tbody>
+
+
+        <tfoot class="hide-if-no-paging">
+            <tr>
+                <td colspan="6" class="footable-visible">
+                    <div class="pagination pagination-centered"><ul><li class="footable-page-arrow disabled"><a data-page="first" href="#first">«</a></li><li class="footable-page-arrow disabled"><a data-page="prev" href="#prev">‹</a></li><li class="footable-page-arrow" style="display: none;"><a data-page="limit-prev" href="#limit-prev">...</a></li><li class="footable-page active"><a data-page="0" href="#">1</a></li><li class="footable-page-arrow" style="display: none;"><a data-page="limit-next" href="#limit-next">...</a></li><li class="footable-page-arrow disabled"><a data-page="next" href="#next">›</a></li><li class="footable-page-arrow disabled"><a data-page="last" href="#last">»</a></li></ul></div>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+            </div>
+        </div>
+
+
+
+
+            <script>
+                var $TABLE = $('#table');
+                var $BTN = $('#export-btn');
+                var $EXPORT = $('#export');
+
+                $('.boton').click(function () {
+                    var $clone = $TABLE.find('td.hide').clone(true);
+                    $TABLE.find('table').append($clone);
+                });
+
+
+
+                // A few jQuery helpers for exporting only
+                jQuery.fn.pop = [].pop;
+                jQuery.fn.shift = [].shift;
+
+                $BTN.click(function () {
+                    var $rows = $TABLE.find('tr:not(:hidden)');
+                    var headers = [];
+                    var data = [];
+
+                    // Get the headers (add special header logic here)
+                    $($rows.shift()).find('th:not(:empty)').each(function () {
+                        headers.push($(this).text().toLowerCase());
+                    });
+
+                    // Turn all existing rows into a loopable array
+                    $rows.each(function () {
+                        var $td = $(this).find('td');
+                        var h = {};
+
+                        // Use the headers from earlier to name our hash keys
+                        headers.forEach(function (header, i) {
+                            h[header] = $td.eq(i).text();
+                        });
+
+                        data.push(h);
+                    });
+
+                    // Output the result
+                    $EXPORT.text(JSON.stringify(data));
+                });
+
+               
+            </script>

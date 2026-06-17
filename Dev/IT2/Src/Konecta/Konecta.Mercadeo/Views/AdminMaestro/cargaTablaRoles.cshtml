@@ -1,0 +1,497 @@
+﻿@using System.Data;
+@using Konecta.Modelo;
+@model System.Data.DataSet
+
+<link href="../Content/DataTables-1.9.4/media/css/jquery.dataTables.css" rel="stylesheet" />
+<link href="../Content/js/sweetalert.css" rel="stylesheet" />
+<style type="text/css">
+    .pag_btn {
+        border: solid 1px;
+        border-color: #04B431;
+        color: green;
+        text-align: center;
+        background-color: #EFFBF5;
+        cursor: pointer;
+    }
+    .pag_btn_des {
+        border: solid 1px;
+        border-color: #04B431;
+        color: green;
+        text-align: center;
+        background-color: #EFFBF5;
+        cursor: pointer;
+    }
+
+    .pag_num {
+        border: solid 1px;
+        border-color: #04B431;
+        color: #fff;
+        text-align: center;
+        width: 1.5em;
+        background-color: #04B431;
+        margin-left: 0.5em;
+        margin-right: 0.5em;
+    }
+</style>
+
+
+
+@*<div class="col-md-12">
+    <div class="data-align-right">
+        <div class="tbl-action-toolbar">
+            <ul>
+                <li><button type="button" class="btn btn-default colorbtn" id="add" onclick="nuevoregistro()"><i class="fa fa-plus"></i> </button><b>&nbsp;&nbsp;&nbsp; NUEVO </b></li>*@
+                @*<li><input type="button" class="btn btn-info dropdown-toggle" id="guardar" onclick="guardar()" value="Guardar" disabled /></li>*@
+            @*</ul>
+        </div>
+    </div>
+</div>*@
+
+@*<div class="widget-wrap material-table-widget">
+
+    <div class="widget-container margin-top-0">
+        <div class="widget-content">
+            <div class="data-action-bar">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label> Buscar:</label><input type="text" id="busqueda" onkeyup="Buscar()" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>*@
+<!--tabla-->
+<table id="tabla" class="table foo-data-table-filterable footable-loaded footable tablet" data-page-size="10" data-limit-navigation="100" data-pagination="true" data-toggle="table" data-page-navigation=".pagination">
+    <thead>
+        <tr class="text-center">
+            <!--columnas-->
+            <td><b>Código</b></td>
+            <td><b>Código Tipo Rol</b></td>
+            <td><b>Descripción</b></td>
+            <td><b>Activo</b></td>
+            <td><b></b></td>
+            <td><b></b></td>
+            <td><b></b></td>
+            @*@foreach (DataColumn col in ViewBag.Maestros.Columns)
+                {
+                    <td id="columna"><strong>@col.ColumnName</strong></td>
+                }*@
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="tr_clone" style="display: table-row;">
+            <!--filas-->
+            @foreach (DataRow row in ViewBag.Maestros.Rows)
+            {
+
+            <tr class="footable-filtered footable-odd text-center">
+                @foreach (DataColumn col in ViewBag.Maestros.Columns)
+                {
+                    <td id="filas" style="background-color='@(row[col.ColumnName].ToString())'">@row[col.ColumnName]</td>
+                }
+                @*<td data-value="3" class="footable-visible"><span class="label label-danger" title="Suspended">Suspended</span></td>*@
+                <td class="footable-visible footable-last-column"><a href="#" onclick="editar(this)"><span class="fa fa-pencil fa-lg"></span></a> </td>
+                <td class="footable-visible footable-last-column"> <a class="use-address" href="#"><span class="fa fa-save fa-lg"></span></a></td>@*<input type="button" class="btn add-row btn-primary" id="guardo" value="Guardar" onclick="modificar()" disabled /></td>*@
+                <td class="footable-visible footable-last-column"><a href="#" onclick="borrar(this)"><span class="fa fa-times fa-lg"></span></a></td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    <div class="center">
+        @*<div id="paginador"></div>*@
+    </div>
+    <div class="col-md-12">
+        <div class="data-align-right">
+            <input type="button" class="btn btn-info dropdown-toggle" id="guardar" onclick="guardar()" value="Guardar" disabled />
+        </div>
+    </div>
+
+    <!--Container-->
+    <!--Container-->
+
+    <script src="../Content/js/jquery.js"></script>
+    <script src="../Content/bootstrap-3.3.6/js/bootstrap.js"></script>
+    <script src="../Content/js/jquery.ui.js"></script>
+    <script src="../Content/js/jRespond.js"></script>
+    <script src="../Content/js/nav.accordion.js"></script>
+    <script src="../Content/js/hover.intent.js"></script>
+    <script src="../Content/js/hammerjs.js"></script>
+    <script src="../Content/js/jquery.hammer.js"></script>
+    <script src="../Content/js/scrollup.js"></script>
+    <script src="../Content/js/sweet-alert.js"></script>
+    <script src="../Content/js/sweetalert.min.js"></script>
+    <script src="../Content/js/smoothscroll.js"></script>
+    <script src="../Content/js/jquery.slimscroll.js"></script>
+    <script src="../js/jquery.js"></script>
+    <script src="../js/jquery.dataTables.js"></script>
+    <script src="../js/jquery.dataTables.min.js"></script>
+    <script src="../js/jquery.paginate.js"></script>
+    <script src="../Scripts/jquery.tablesorter.min.js"></script>
+    <script src="../Scripts/jquery.tablesorter.pager.js"></script>
+    <script src="../Content/js/dataTables.bootstrap.js"></script>
+    <script src="../Content/js/dataTables.responsive.js"></script>
+    <script src="../Content/js/dataTables.tableTools.js"></script>
+    <script src="../Content/js/smart-resize.js"></script>
+    <script src="../Scripts/jquery.tablesorter.pager.js"></script>
+    <script src="../Content/js/jquery.dataTables.js"></script>
+    <script src="../Content/js/dataTables.responsive.js"></script>
+    <script src="../Content/js/dataTables.tableTools.js"></script>
+    <script src="../Content/js/dataTables.bootstrap.js"></script>
+    <script src="../Scripts/Funciones.js"></script>
+
+    <!--Exportable Data Tables-->
+    <script src="../Content/js/tableExport.js"></script>
+    <script src="../Content/js/jquery.base64.js"></script>
+    <script src="../Content/js/sprintf.js"></script>
+    <script src="../Content/js/jspdf.js"></script>
+    <script src="../Content/js/base64.js"></script>
+    <script src="../Content/js/apps.js"></script>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
+    <script type="text/javascript">
+
+        var nombre = "@ViewBag.Maestros"
+        $(document).ready(function () {
+            if ((nombre == "Estatus") || (nombre == "TiposBeneficios") || (nombre == "TiposEventos") || (nombre == "TipoEntrada")) {
+                $(this).attr("disabled", true);
+                $(".row-edit").hide();
+                $(".use-address").hide();
+            }
+
+        });
+      
+
+        //$('#tabla').twbsPagination({
+        //    totalPages: 35,
+        //    visiblePages: 1,
+        //    onPageClick: function (event, page) {
+        //        $('##tabla').html('Page ' + page);
+        //    }
+        //});
+        //$(document).ready(function () {
+        //    $('#tabla').dataTable();
+        //});
+        //$("#tabla").each(function () {
+        //    var currentPage = 0;
+        //    var numPerPage = 40;
+        //    visiblePages = 7;
+        //    var $table = $(this);
+        //    $table.bind('repaginate', function () {
+        //        $table.find('tbody tr').hide().slice(currentPage * numPerPage, (currentPage + 1) * numPerPage).show();
+        //    });
+        //    $table.trigger('repaginate');
+        //    var numRows = $table.find('tbody tr').length;
+        //    var numPages = Math.ceil(numRows / numPerPage);
+        //    var $pager = $('<div class="pager"></div>');
+
+        //    for (var page = 0; page < numPages; page++) {
+
+        //        $('<span class="page-number"></span>').text(page + 1).bind('click', {
+        //            newPage: page
+        //        }, function (event) {
+        //            currentPage = event.data['newPage'];
+        //            $table.trigger('repaginate');
+        //            $(this).addClass('active').siblings().removeClass('active');
+        //        }).appendTo($pager).addClass('clickable');
+
+        //    }
+        //    $pager.insertAfter($table).find('span.page-number:first').addClass('active');
+        //});
+        //busqueda
+
+        function Buscar() {
+            var tableReg = document.getElementById('tabla');
+            var searchText = document.getElementById('busqueda').value.toLowerCase();
+            var cellsOfRow = "";
+            var found = false;
+            var compareWith = "";
+
+            // Recorremos todas las filas con contenido de la tabla
+            for (var i = 1; i < tableReg.rows.length; i++) {
+                cellsOfRow = tableReg.rows[i].getElementsByTagName('td');
+                found = false;
+                // Recorremos todas las celdas
+                for (var j = 0; j < cellsOfRow.length && !found; j++) {
+                    compareWith = cellsOfRow[j].innerHTML.toLowerCase();
+                    // Buscamos el texto en el contenido de la celda
+                    if (searchText.length == 0 || (compareWith.indexOf(searchText) > -1)) {
+                        found = true;
+                    }
+                }
+                if (found) {
+                    tableReg.rows[i].style.display = '';
+                } else {
+                    // si no ha encontrado ninguna coincidencia, esconde la
+                    // fila de la tabla
+                    tableReg.rows[i].style.display = 'none';
+                }
+            }
+        }
+        ///editar tablas
+        var id = 0;
+       
+        function editar(value) {
+            $('tr').click(function (value) {
+                $('#guardar').hide();
+                if ((nombre == "Estatus") || (nombre == "TiposBeneficios") || (nombre == "TiposEventos") || (nombre == "TipoEntrada")) {
+                    $(this).attr("disabled", true);
+
+                    $(".row-edit").hide();
+                    $(".use-address").hide();
+                    msjs("Advertencia", "La Accion Modificar tipo de entrada no esta permitida", "warning")
+                }
+                else {
+                    $(this).css("background-color", "#F2F5A9");
+                    $(this).attr("contentEditable", "true");
+                    $('td:nth-child(1)').hide();
+                    
+                }
+            });
+        }
+        //eliminar registros de la tabla
+        function borrar(value) {
+            $('tr').click(function (value) {
+                if ((nombre == "Estatus") || (nombre == "TiposBeneficios") || (nombre == "TiposEventos")) {
+                    $(this).attr("disabled", true);
+
+                }
+                else {
+                    var nColumna = "@ViewBag.Maestros.Columns[0]";
+                    var id = $(this).closest("tr").find('td:nth-child(1)').text();
+                    var vtabla = "@ViewBag.Maestros";
+                    swal({
+                        title: "¿Desea Eliminar Este Registro?",
+                        type: "warning",
+                        showCancelButton: true,
+                        confirmButtonColor: "#FF00FF",
+                        confirmButtonText: "si,seguro!",
+                        cancelButtonText: "No, cancelar",
+                        closeOnConfirm: false,
+                        closeOnCancel: false
+                    },
+                  function (isConfirm) {
+                      if (isConfirm) {
+                          $.ajax({
+                              type: "Post",
+                              url: '@Url.Action("eliminarregistro", "AdminMaestro")',
+                              data: { nombreMaestro: vtabla, nColumna: nColumna, codigo: id },
+                              success: function (response) {
+                                  msjs("Exito:Registro Eliminado Correctamente", "", "success");
+                                  $(this).closest('tr').remove();
+                                  $('#resultado1').html('');
+                                  // $('#resultado1').load(response);
+
+
+                              },
+                              error: function (xhr, ajaxOptions, thrownError) {
+                                  msjs("Error", "Fallo al eliminar registro", "Error");
+
+                              }
+                          });
+                      }
+                      else {
+                          msjs("Cancelar", "Cancelado ", "error");
+                          $('#resultado1').html('');
+                      }
+
+                  });
+                }
+            });
+        }
+        //agregar una nueva fila al final de la tabla
+        function nuevoregistro() {
+            $("html, body").animate({ scrollTop: $(document).height() }, 1000);
+            $('#guardar').show();
+            var ncolumnas = $("#tabla > tbody> tr:last td").length;
+            var Ncolumnas = $("#tabla > thead> tr td").length;
+            var nFilas = $("#tabla > tbody> tr").length;
+            $('#guardar').attr('disabled', false);
+            tabla = $('#tabla');
+            var tr = $('tr:last', tabla).length;
+            if (nFilas == 1) {
+                var tds = "<tr>";
+                for (var i = 0; i < Ncolumnas; i++) {
+                    tds += '<td contenteditable="true">nuevo</td>';
+                }
+                tds += '</tr>';
+                $("#tabla > tbody").append(tds);
+            }
+            else {
+                var tds1 = "<tr>";
+                for (var i = 0; i < ncolumnas - 3; i++) {
+                    tds1 += '<td contenteditable="true">nuevo</td>';
+                }
+                tds1 += '</tr>';
+                $("#tabla> tbody").append(tds1);
+
+            }
+            $('td:nth-child(1)').hide();
+            $("#tabla > tbody> tr:last td").css("background-color", "#F2F5A9");;
+        }
+        /// guardar resultados del nuevo registro insertado
+        function guardar() {
+            var botonpresionado = boton;
+            var i, j
+            var ncolumnas = $("#tabla > tbody> tr:last td").length;
+            var Ncolumnas = $("#tabla > thead> tr td").length;
+            var nFilas = $("#tabla > tbody> tr").length;
+            var celda = $("#tabla>  tbody> tr:last td");
+            var campo = {};
+            if ((nombre == "Roles")) {
+                value = $("#tabla>  tbody> tr:last td:eq(1)").text();
+                value2 = $("#tabla>  tbody> tr:last td:eq(3)").text();
+                if (!isNaN(value)) {
+                    if ((value2 == "true") || (value2 == "false") || (value2 == "True") || (value2 == "False")) {
+                        if (nFilas == 1) {
+                            for (i = 0; i < Ncolumnas; ++i) {
+                                campo[i] = $(celda)[i].innerText;
+                            }
+                        }
+                        else {
+                            for (i = 0; i < ncolumnas; ++i) {
+                                campo[i] = $(celda)[i].innerText;
+                            }
+                        }
+                        $.ajax({
+                            type: "post",
+                            url: '@Url.Action("Insertar","AdminMaestro")',
+                            data: { pNombre: nombre, Campos: campo },
+                            success: function (data) {
+                                msjs("Exito, guardado exitosamente", "", "success");
+                                //$('.btn btn-defaultmenu',this).trigger("click");
+                                $('#resultado1').html('');
+                                // botonpresionado.trigger("click");
+                                @*'@Url.Action("cargarTabla", "AdminMaestro", new {nombreMaestro= "Ciudades"})';*@
+                                //$('#tabla').load(data);
+
+                            },
+                            error: function (xhr, ajaxOptions, thrownError) {
+                                msjs("Error", "Error:fallo al insertar registro", "error");
+                            }
+                        });
+                    }
+                    else {
+                        msjs("Advertencia", " Valor de Estatus Inválido", "warning")
+                    }
+                }
+
+                else {
+                    msjs("Advertencia", " Valor de Código Inválido", "warning")
+                }
+            }
+        }
+        // guardar registro  modificado
+        var nombre = "@ViewBag.Maestros"
+        var i, j;
+        var campo, x;
+        var ncolumnas;
+        $('.use-address').click(function (value) {     
+            if (nombre == "Roles") {
+                value = $(this).closest("tr").find('td:nth-child(2)').text();
+                if (isNaN(value)) {
+                    msjs("Advertencia", "Valor de Código  Invalido", "warning");
+                    // $(this).closest("tr").find('td:nth-child(2)').text(valor);
+                }
+                else {
+                    value2 = $(this).closest("tr").find('td:nth-child(4)').text();
+                    if ((value2 == "true") || (value2 == "false") || (value2 == "True") || (value2 == "False")) {
+                        campo = $(this).closest("tr").find('td:nth-child(1)').text() + "," + $(this).closest("tr").find('td:nth-child(2)').text() + "," + $(this).closest("tr").find('td:nth-child(3)').text() + "," + $(this).closest("tr").find('td:nth-child(4)').text();
+                        $.ajax({
+                            type: "post",
+                            url: '@Url.Action("modificar","AdminMaestro")',
+                            data: { pNombre: nombre, Campos: campo },
+                            success: function (response) {
+                                msjs("Exito, guardado exitosamente", "", "success");
+                                //$('#resultado1').load();
+                                $('#resultado1').html('');
+                                //$("#tabla").load(response);
+
+
+                            },
+                            error: function (xhr, ajaxOptions, thrownError) {
+                                msjs("'Error", "Fallo al modificar registro", "Error");
+                            }
+                        });
+                    }
+                    else {
+                        msjs("Advertencia", "Valor de  Estatus InValido", "warning");
+                    }
+                }
+            }
+        });
+    </script>
+<script type="text/javascript">
+    Paginador = function (divPaginador, tabla, tamPagina) {
+        this.miDiv = divPaginador; //un DIV donde irán controles de paginación
+        this.tabla = tabla;           //la tabla a paginar
+        this.tamPagina = tamPagina; //el tamaño de la página (filas por página)
+        this.pagActual = 1;         //asumiendo que se parte en página 1
+        this.paginas = Math.floor((this.tabla.rows.length - 1) / this.tamPagina); //¿?
+
+        this.SetPagina = function (num) {
+            if (num < 0 || num > this.paginas)
+                return;
+
+            this.pagActual = num;
+            var min = 1 + (this.pagActual - 1) * this.tamPagina;
+            var max = min + this.tamPagina - 1;
+
+            for (var i = 1; i < this.tabla.rows.length; i++) {
+                if (i < min || i > max)
+                    this.tabla.rows[i].style.display = 'none';
+                else
+                    this.tabla.rows[i].style.display = '';
+            }
+            this.miDiv.firstChild.rows[0].cells[1].innerHTML = this.pagActual;
+        }
+
+        this.Mostrar = function () {
+            //Crear la tabla
+            var tblPaginador = document.createElement('table');
+
+            //Agregar una fila a la tabla
+            var fil = tblPaginador.insertRow(tblPaginador.rows.length);
+
+            //Ahora, agregar las celdas que serán los controles
+            var ant = fil.insertCell(fil.cells.length);
+            ant.innerHTML = 'Anterior';
+            ant.className = 'pag_btn'; //con eso le asigno un estilo
+            var self = this;
+            ant.onclick = function () {
+                if (self.pagActual == 1)
+                    return;
+                self.SetPagina(self.pagActual - 1);
+            }
+
+            var num = fil.insertCell(fil.cells.length);
+            num.innerHTML = ''; // aún no se el número de la página
+            num.className = 'pag_num';
+
+            var sig = fil.insertCell(fil.cells.length);
+            sig.innerHTML = 'Siguiente';
+            sig.className = 'pag_btn';
+            sig.onclick = function () {
+                if (self.pagActual == self.paginas)
+                    return;
+                self.SetPagina(self.pagActual + 1);
+            }
+
+            // agregar la tabla  al DIV de los controles
+            this.miDiv.appendChild(tblPaginador);
+
+
+            if (this.tabla.rows.length - 1 > this.paginas * this.tamPagina)
+                this.paginas = this.paginas + 1;
+
+            this.SetPagina(this.pagActual);
+        }
+    }
+    // paginacion
+    var p = new Paginador(
+        document.getElementById('paginador'),
+        document.getElementById('tabla'),
+        20);
+    p.Mostrar();
+
+</script>

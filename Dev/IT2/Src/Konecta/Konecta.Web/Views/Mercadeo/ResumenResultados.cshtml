@@ -1,0 +1,266 @@
+﻿@{
+    ViewBag.Title = "Konect@ | Resumen de Resultados";
+    ViewBag.Konecta = "Konect@";
+    Layout = "~/Views/_Layout.cshtml";
+}
+
+@section Css{
+}
+<section class="col-xs-12 no-borders" style="top: 15px;">
+    <section class="vbox">
+        <div class="row">
+            <div class="col-xs-8">
+                <div class="row">
+                    <section class="panel ">
+                        <div class="col-xs-6">
+                            <section class="panel bg-primary lter no-borders">
+                                <div class="h4 padder">Usuarios que se parecen</div>
+                                <div class="text-center"><span class="" style="font-size:65px"><i class="fa fa-users text-muted"></i>  63</span> </div>
+                                <footer class="panel-footer lt">
+                                    <div class="row">
+                                        <div class="col-xs-6  text-center"><span class="block h4">Femenino</span> <span class="h4"> <i class="fa fa-female"></i> 12</span> </div>
+                                        <div class="col-xs-6  text-center"><span class="block h4">Masculino</span> <span class="h4"> <i class="fa fa-male"></i> 51</span> </div>
+
+                                    </div>
+                                </footer>
+                            </section>
+                        </div>
+                        <div class="col-xs-6 bg-warning" style="background-color: rgb(241,179,11);">
+                            <div class="col-xs-6">
+                                <div class="wrapper">
+                                    <p class="h3">
+                                        Representación del Patrón
+                                    </p>
+                                    <p class="h4 font-bold">32.5%</p>
+                                    <div class="progress progress-xs progress-striped active m-b-sm">
+                                        <div class="progress-bar progress-bar-warning" data-toggle="tooltip" data-original-title="32.5%" style="width: 32.5%"></div>
+                                    </div>
+                                    <div class="text h4">Incidencia sobre la población</div>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 wrapper text-center">
+                                <div class="inline m-t-sm">
+                                    <div class="easypiechart" data-percent="79" data-line-width="10" data-bar-color="#ffffff" data-track-color="#c79d43" data-scale-color="false" data-size="100"><span class="h4">80.9</span>% </div>
+                                    <div class="text h4">Consumen en Sigo</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="row">
+                    <section class="panel">
+                        <div class="col-xs-6">
+                            <article class="panel no-borders lter">
+                                <section class="panel">
+                                    <header class="panel-heading h2">Productos populares</header>
+                                    <div class="panel-body ">
+                                        <div class="h4 font-bold">Choco Savoy Leche</div>
+                                        <div class="progress progress-xs  active" style=" height:20px;">
+
+                                            <div class="progress-bar" data-toggle="tooltip" data-original-title="32.5%" style="width: 100%; background-color: #1F77B4; "></div>
+                                        </div>
+
+                                        <div class="h4 font-bold">Galleta Club Social</div>
+                                        <div class="progress progress-xs  active" style=" height:20px;">
+                                            <div class="progress-bar" data-toggle="tooltip" data-original-title="32.5%" style="width: 87%; background-color: #1F77B4; "></div>
+                                        </div>
+
+                                        <div class="h4 font-bold">Queso Gouda Ecolat</div>
+                                        <div class="progress progress-xs active" style=" height:20px;">
+
+                                            <div class="progress-bar progress-bar-warning" data-toggle="tooltip" data-original-title="76%" style="width: 76%; background-color: #1F77B4; "></div>
+                                        </div>
+                                        <div class="h4 font-bold">Arroz Agua Blanca</div>
+                                        <div class="progress progress-xs  active" style=" height:20px;">
+                                            <div class="progress-bar progress-bar-warning" data-toggle="tooltip" data-original-title="66%" style="width: 66%; background-color: #1F77B4; "></div>
+                                        </div>
+                                        <div class="h4 font-bold">Harina Pan Maíz 1Kg </div>
+                                        <div class="progress progress-xs  active" style="height:20px;">
+                                            <div class="progress-bar progress-bar-warning" data-toggle="tooltip" data-original-title="56%" style="width: 56%; background-color: #1F77B4; "></div>
+                                        </div>
+                                        <div class="h4 font-bold">Whisky Old Parr 12A</div>
+                                        <div class="progress progress-xs active" style=" height:20px;">
+
+                                            <div class="progress-bar" data-toggle="tooltip" data-original-title="32.5%" style="width: 45%; background-color: #1F77B4; "></div>
+                                        </div>
+
+                                        <div class="h4 font-bold">Adulto General</div>
+                                        <div class="progress progress-xs active" style=" height:20px;">
+
+                                            <div class="progress-bar" data-toggle="tooltip" data-original-title="32.5%" style="width: 22%; background-color: #1F77B4; "></div>
+                                        </div>
+
+                                        <div class="h4 font-bold">Pediatría</div>
+                                        <div class="progress progress-xs active " style=" height:20px;">
+
+                                            <div class="progress-bar progress-bar-warning" data-toggle="tooltip" data-original-title="2%" style="width: 12%; background-color: #1F77B4; "></div>
+                                        </div>
+
+                                    </div>
+                                </section>
+
+                                @**@
+                            </article>
+
+
+                        </div>
+                        <div class="col-xs-6">
+                            <section class="panel lter no-borders">
+                                <header class="panel-heading h2">Consumos por Hora </header>
+                                <div class="panel-body">
+                                    <div class="sparkline" data-type="line" data-resize="true" data-height="177" data-width="100%" data-line-width="1" data-line-color="#afcf6f" data-spot-color="#afcf6f" data-fill-color="rgba(240,240,240,0.5)" data-highlight-line-color="#e1e5e9" data-spot-radius="4" data-data="[120,120,200,280,300,280,250,320,380,350,250,200,180,255,300,285,350,380,400,380,150,160,250,250,250,200]" data-composite-config='{"lineColor":"#dddddd","fillColor":"#ffffff","spotColor":"#dddddd","spotRadius":"4"}'></div>
+                                    <ul class="list-inline text-muted h5">
+
+                                        <li>8:00</li>
+
+                                        <li>10:00</li>
+
+                                        <li>
+                                            12:00 pm
+                                        </li>
+
+                                        <li>2:00</li>
+
+                                        <li>4:00</li>
+
+                                        <li>6:00</li>
+
+                                        <li>8:00</li>
+                                    </ul>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div class="col-xs-6">
+                            <section class="panel lter no-borders">
+                                <header class="panel-heading h2">Consumo por Dia</header>
+                                <div class="panel-body text-center">
+                                    <div class="sparkline inline" data-type="bar" data-height="190" data-bar-width="20" data-bar-spacing="18" data-stacked-bar-color="['#afcf6f', '#eee']">6:17,8:15,9:14,10:13,17:6,18:5,8:15</div>
+                                    <ul class="list-inline text-muted h5">
+                                        <li>Lun</li>
+                                        <li>Mar</li>
+                                        <li>Mie</li>
+                                        <li>Jue</li>
+                                        <li>Vie</li>
+                                        <li>Sab</li>
+                                        <li>Dom</li>
+                                    </ul>
+                                </div>
+                            </section>
+                        </div>
+
+
+                    </section>
+
+                </div>
+            </div>
+
+            <!--Resultados-->
+            <div class="col-xs-4">
+
+                <div class="col-xs-12 text-center">
+
+                    @*<div class="pull-left">
+                        <span class="fa fa-stack fa-2x"><i class="fa fa-square fa-stack-2x" style="color: rgb(85,157,190)"></i><i class="fa fa-star text-white fa-stack-1x"></i></span>
+                    </div>*@
+
+                    <img src="../../Content/img/NBO2.png" alt="" width="400" />
+                    <br />
+                    <br />
+                    <div class="media-body">
+                        
+
+                        @*<div class="h2"><a href="#Konectados" data-toggle="collapse">N.B.O Recomendados</a></div>
+
+                            <section class="panel lter no-borders">
+                                <div class="text-center"><span class="" style="font-size:22px">Cata de Whisky SunSol Costa Azul</span> </div>
+                                <footer class="panel-footer lt">
+                                    <div class="row">
+                                        <div class="col-xs-6  text-center"><span class="block h4">Compatibilidad</span> <span class="h4"> <i class="fa fa-angle-double-up fa-3x"></i> 98%</span> </div>
+                                        <div class="col-xs-6  text-center"><span class="block h4">Fecha NBO</span> <span class="h4"> <i class="fa fa-calendar fa-2x"></i> 18/04/2014</span> </div>
+
+                                    </div>
+                                </footer>
+                            </section>
+
+                            <div class="panel-collapse collpase">
+                                <br />
+                                <ul class="list-group no-borders no-radius col-lg-12">
+                                    <li class="clearfix list-group-item" style="border-left:  0; border-right:  0;">
+                                        <span class="col-xs-12 " style="font-size: 16px;">Cata de Whisky SunSol Costa Azul</span>
+                                        <span class="col-xs-6 text-success h4" style="color:rgb(11,113,50)"><i class="fa fa-level-up"></i>98%</span>
+                                        <span class="col-xs-6 " style="font-size: 16px;"><i class="fa fa-calendar"></i> 18/04/2014</span>
+                                    </li>
+                                    <li class="clearfix list-group-item" style="border-left:  0; border-right:  0;">
+                                        <span class="col-xs-2 text-success h4" style="color:rgb(11,113,50)"><i class="fa fa-level-up "></i>79%</span>
+                                        <span class="col-xs-7" style="font-size: 16px;">50% en Entradas para niños en Parque el Agua</span>
+                                        <span class="col-xs-3 no-borders" style="font-size: 16px;">26/04/2014</span>
+                                    </li>
+                                </ul>
+                            </div>*@
+                    </div>
+
+                </div>
+                <div class="col-xs-12">
+                    <div class="pull-left">
+                        <span class="fa fa-stack fa-2x"><i class="fa fa-square text-primary fa-stack-2x"></i><i class="fa fa-users text-white fa-stack-1x"></i></span>
+                    </div>
+                    <div class="media-body">
+
+                        <div class="h3"><a href="#Konectados" data-toggle="collapse">Canales sociales que coinciden</a></div>
+                        <div class="col-lg-6">
+                            <div class="panel-collapse collpase" id="Konectados2">
+                                <br />
+                                <ul class="list-group no-radius">
+                                    <li class="clearfix list-group-item" style="border-left:  0; border-right:  0;">
+                                        <span class="col-xs-3 " style="font-size: 14px;"><i class="fa fa-facebook-square fa-2x"></i></span><span class="col-xs-9" style="font-size: 16px;">58 Usuarios</span>
+                                    </li>
+                                    <li class="clearfix list-group-item" style="border-left:  0; border-right:  0;">
+                                        <span class="col-xs-3 " style="font-size: 14px;"><i class="fa fa-twitter-square fa-2x"></i></span><span class="col-xs-9" style="font-size: 16px;">45 Usuarios</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="panel-collapse collpase" id="Konectados2">
+                                <br />
+                                <ul class="list-group no-radius">
+                                    <li class="clearfix list-group-item" style="border-left:  0; border-right:  0;">
+                                        <span class="col-xs-3 " style="font-size: 14px;"><i class="fa fa-phone-square fa-2x"></i></span><span class="col-xs-9" style="font-size: 16px;">61 Usuarios</span>
+                                    </li>
+                                    <li class="clearfix list-group-item" style="border-left:  0; border-right:  0;">
+                                        <span class="col-xs-3 " style="font-size: 14px;"><i class="fa fa-envelope fa-2x"></i></span><span class="col-xs-9" style="font-size: 16px;">61 Usuarios</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <section class="panel">
+                        <header class="panel-heading h4">Ciudades donde Residen</header>
+                        <div class="panel-body text-center">
+                            <img src="../../Content/img/CiudadesSeleccion.png" alt="" width="320" />
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+            <!--Resultados-->
+
+
+        </div>
+    </section>
+    <a href="#" class="hide nav-off-screen-block" data-toggle="class:nav-off-screen" data-target="#nav" style="font:bold">
+    </a>
+    <div id="selectField" style="display: none"></div>
+</section>
+
+
+@section Javascript
+    {
+
+    <script src="http://flatfull.com/themes/todo/js/app.v2.js"></script>
+
+}

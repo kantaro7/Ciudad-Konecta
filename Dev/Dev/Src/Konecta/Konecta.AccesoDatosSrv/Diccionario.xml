@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Entidades>
+  <Konecta.Modelo.Estatus Tabla="[Maestro].[Estatus]" Codigo="Cod_Estatus" Descripcion="Des_Estatus" />
+  <Konecta.Modelo.TipoBeneficio Tabla="[Maestro].[TiposBeneficios]" Codigo="Cod_TipoBeneficio" Descripcion="Des_TipoBeneficio" />
+  <Konecta.Modelo.Acciones Tabla="[Maestro].[Acciones]" Codigo="Cod_Accion" Descripcion="Des_Accion" />
+  <Konecta.Modelo.Rol Tabla="[Maestro].[Roles]" Codigo="Cod_Rol" Descripcion="Des_Rol" />
+  <Konecta.Modelo.Banco Tabla="[Maestro].[Bancos]" Codigo="Cod_Banco" Descripcion="Des_Banco" />
+  <Konecta.Modelo.Marca Tabla="[Maestro].[Marcas]" Codigo="Cod_Marca" Descripcion="Des_Marca" />
+  <Konecta.Modelo.Pais Tabla="[Maestro].[Paises]" Codigo="Cod_Pais" Descripcion="Des_Pais" />
+  <Konecta.Modelo.Profesion Tabla="[Maestro].[Profesiones]" Codigo="Cod_Profesion" Descripcion="Des_Profesion" />
+  <Konecta.Modelo.TipoEvento Tabla="[Maestro].[TiposEventos]" Codigo="Cod_TipoEvento" Descripcion="Des_TipoEvento" />
+  <Konecta.Modelo.TipoCategoria Tabla="[Maestro].[TiposCategorias]" Codigo="Cod_TipoCategoria" Descripcion="Des_TipoCategoria" />
+  <Konecta.Modelo.Ramo Tabla="[Maestro].[Ramos]" Codigo="Cod_Ramo" Descripcion="Des_Ramo" />
+  <Konecta.Modelo.TipoRol Tabla="[Maestro].[TiposRoles]" Codigo="Cod_TipoRol" Descripcion="Des_TipoRol" />
+  <Konecta.Modelo.Ramo Tabla="[Maestro].[Ramos]" Codigo="Cod_Ramo" Descripcion="Des_Ramo" />
+  <Konecta.Modelo.MedioDifusion Tabla="[Maestro].[MediosDifusion]" Codigo="Cod_MedioDifusion" Descripcion="Des_MedioDifusion" />
+  <Konecta.Modelo.TipoEntrada Tabla="[Maestro].[TipoEntrada]" Codigo="codigo" Descripcion="nombre" />
+</Entidades>

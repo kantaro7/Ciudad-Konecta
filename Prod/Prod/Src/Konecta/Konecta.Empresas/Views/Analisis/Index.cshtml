@@ -1,0 +1,691 @@
+﻿@{
+    ViewBag.Title = "Konecta | Analisis | Index";
+    Layout = "~/Views/_Empresas.cshtml";
+}
+
+
+<!-- CSS -->
+@section Css{
+
+}
+
+<section>
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <header style="padding-left:10px; padding-right:10px; padding-top:10px">
+            <h1>PATRÓN DE CONSUMO</h1>
+        </header>
+        <div class="col-lg-8 panel bg-Ktrans" style="border:hidden">
+            <!--Filtro para realizar el análisis de población-->
+            <div class="panel-heading bg-white">
+                <h3 style="color: #008e78">FILTRO</h3>
+                <div>
+                    <!--Filtro de tiempo-->
+                    <h4>SELECCIONE UN PERIODO</h4>
+                    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+                        <div class="radio-inline">
+                            <label>
+                                <input type="radio" name="optionsRadios" id="optionsRadios1" onclick="seleccionTiempo(this.value);" checked="checked" value="1" @*disabled*@>
+                                UNA SEMANA
+                            </label>
+                        </div>
+                        <div class="radio-inline">
+                            <label>
+                                <input type="radio" name="optionsRadios" id="optionsRadios2" onclick="seleccionTiempo(this.value);" value="15">
+                                QUINCE (15) DÍAS
+                            </label>
+                        </div>
+                        <div class="radio-inline">
+                            <label>
+                                <input type="radio" name="optionsRadios" id="optionsRadios3" onclick="seleccionTiempo(this.value);" value="30">
+                                TREINTA (30) DÍAS
+                            </label>
+                        </div>
+                        @*<div class="radio-inline">
+                            <label>
+                                <input type="radio" name="optionsRadios" id="optionsRadios4" value="option4" checked>
+                                UN AÑO
+                            </label>
+                        </div>*@
+                    </div>
+                </div>
+
+            </div>
+            <div class="panel-body bg-white">
+                <!--Filtro por Marca/Producto-->
+                
+
+                    <div class="row">
+                        
+                        <ol id="olMigasPan" class="breadcrumb">
+                            @if (ViewBag.Rol == 2)
+                            {
+                                <li class="active">CATEGORIAS</li>
+                            }
+                            else { 
+                                <li class="active">MARCAS</li>
+                            }
+                        </ol>
+
+                    </div>
+                <div class="row">
+                    @if (ViewBag.Rol == 2)
+                    {
+                        <div id="dvCategoria" class="col-lg-6">
+                            <h4>CATEGORIAS</h4>
+                            <div class="scrollable">
+                                <table id="categoria" class="display" cellspacing="0">
+                                    <thead class="bg-Kaqua">
+                                        <tr>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </tfoot>
+                                    <tbody>
+                                        @foreach (var item in ViewBag.ListCategorias)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <button type="submit" class="btn bg-Ktrans" onclick="cargarSubCategorias('@item.Codigo.ToString()','@item.Descripcion.ToString()');">
+                                                        @*<img src="~/Content/Diageo/images/Check.png" width="20" height="20" />*@
+                                                        <img src="~/Content/img/imagenesEmpresas/select2.png" width="20" height="20" />
+                                                    </button>
+                                                </td>
+                                                <td>@item.Descripcion.ToString()</td>
+                                            </tr>
+                                        }
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div id="dvSubCategoria" class="col-lg-6" style="display:none;">
+                            <h4>SUB-CATEGORÍAS</h4>
+                            <div class="scrollable">
+                                <table id="subcategoria" class="display" cellspacing="0">
+                                    <thead class="bg-Kaqua">
+                                        <tr>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </tfoot>
+                                    <tbody id="detalleSubCategoria">
+                                        @*foreach (var item in ViewBag.ProductosMarcaDistribuidora.Tables[0].Rows)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <button type="submit" class="btn bg-Ktrans" onclick="seleccionSubCategoria('@item["IdProducto"].ToString()','@item["Descripcion"].ToString()');">
+                                                        <img src="~/Content/img/imagenesEmpresas/select2.png" width="20" height="20" />
+                                                    </button>
+                                                </td>
+                                                <td>@item["Descripcion"].ToString()</td>
+                                            </tr>
+                                        }*@
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+                    else { 
+                        <div class="col-lg-6">
+                            <h4>MARCAS</h4>
+                            <div class="scrollable">
+                                <table id="marca" class="display" cellspacing="0">
+                                    <thead class="bg-Kaqua">
+                                        <tr>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </tfoot>
+                                    <tbody>
+                                        @foreach (var item in ViewBag.ProductosMarcaDistribuidora.Tables[0].Rows)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <button type="submit" class="btn bg-Ktrans" onclick="seleccionMarca('@item["IdMarca"].ToString()','@item["Descripcion"].ToString()');">
+                                                        <img src="~/Content/img/imagenesEmpresas/select2.png" width="20" height="20" />
+                                                    </button>
+                                                </td>
+                                                <td>@item["Descripcion"].ToString()</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+                    
+                    <div id="dvProducto" class="col-lg-6" style="display:none;">
+                        <h4>PRODUCTOS</h4>
+                        <div class="scrollable">
+                            <table id="TblProducto" class="display" cellspacing="0">
+                                <thead class="bg-Kaqua">
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </tfoot>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                @if (ViewBag.Rol == 2) 
+                { 
+                    <!--
+                    <div class="row">
+                    <div class="col-lg-6">
+                        <h4>MARCAS</h4>
+                        <div class="scrollable">
+                            <table id="marca" class="display" cellspacing="0">
+                                <thead class="bg-Kaqua">
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tfoot>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </tfoot>
+                                <tbody id="detalleMarca">
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h4>PRODUCTOS</h4>
+                        <div class="scrollable">
+                            <table id="producto" class="display" cellspacing="0">
+                                <thead class="bg-Kaqua">
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tfoot>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </tfoot>
+                                <tbody id="detalleProducto">
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>-->
+                }
+                
+                @if (ViewBag.Rol == 1 || ViewBag.Rol == 4 @*|| ViewBag.Rol == 2 || ViewBag.Rol == 3*@) 
+                { 
+                    <div class="row">
+                    
+                        @*<div class="col-lg-6">
+                            <h4>PRODUCTOS</h4>
+                            <div class="scrollable">
+                                <table id="producto" class="display" cellspacing="0">
+                                    <thead class="bg-Kaqua">
+                                        <tr>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </tfoot>
+                                    <tbody>
+                                        @foreach (var item in ViewBag.ProductosMarcaDistribuidora.Tables[0].Rows)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <button type="submit" class="btn bg-Ktrans" onclick="seleccionProducto('@item["IdProducto"].ToString()','@item["Descripcion"].ToString()');">
+                                                        <img src="~/Content/img/imagenesEmpresas/select2.png" width="20" height="20" />
+                                                    </button>
+                                                </td>
+                                                <td>@item["Descripcion"].ToString()</td>
+                                            </tr>
+                                        }
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>*@
+                    </div>
+                }
+                
+                <div class="row">
+                    <!--Resumen de filtro seleccionado-->
+                    <div class="espacio15"></div>
+                    <div class="col-lg-12">
+                        <h4>RESUMEN</h4>
+                        <div class="espacio12"></div>
+                        <h5 class="kT_aqua" id="tiempo"></h5>
+                        <h3 id="nombreCategoria"></h3>
+                        <h4 id="nombreSubCategoria"></h4>
+                        <h5 id="nombreMarca"></h5>
+                        <h6 id="nombreProducto"></h6>
+                        <div id="codProducto" class="hidden"></div>
+                        @*<h5>FECHA DE FIN:</h5><input type="text" id="fechafin" size="30" disabled>*@
+                    </div>
+                </div>
+                <div class="col-sm-offset-2 col-sm-10 text-right">
+                    <a id="Borrar" class="btn bg-Krojo btn-s-md" href="#" style="color:white">BORRAR</a>
+                    <a id="Ejecutar" class="btn bg-Kaqua btn-s-md" href="#" style="color:white">EJECUTAR</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 panel bg-Ktrans" style="border:hidden">
+            <!--Data adicional relevante de los productos-->
+            <div class="panel-group" id="accordion">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
+                                Producto Destacado
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapseOne" class="panel-collapse collapse">
+                        <div class="panel-body">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <h5>PRODUCTO</h5>
+                                        </td>
+                                        <td>
+                                            <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <h5>PRODUCTO</h5>
+                                        </td>
+                                        <td>
+                                            <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
+                                Producto menos vendido
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapseTwo" class="panel-collapse collapse">
+                        <div class="panel-body">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <h5>PRODUCTO</h5>
+                                        </td>
+                                        <td>
+                                            <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <h5>PRODUCTO</h5>
+                                        </td>
+                                        <td>
+                                            <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
+                                Producto más vendido
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapseThree" class="panel-collapse collapse">
+                        <div class="panel-body">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <h5>PRODUCTO</h5>
+                                        </td>
+                                        <td>
+                                            <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <h5>PRODUCTO</h5>
+                                        </td>
+                                        <td>
+                                            <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+@section Javascript{
+
+    <script src="~/Scripts/jquery.dataTables.js"></script>
+
+    <script src="~/Scripts/jquery.slimscroll.js"></script>
+
+    <script>
+
+    $(document).ready(function () {
+
+        $("#tiempo").text("Una Semana");
+
+        $('#categoria').dataTable({
+            "order": [[1, "asc"]],
+            "info": false,
+            "paging": false,
+            "searching": true
+        });
+        $('#subcategoria').dataTable({
+            "order": [[1, "desc"]],
+            "info": false,
+            "paging": false,
+            "searching": true
+        });
+        
+        $('#marca').dataTable({
+            "order": [[1, "desc"]],
+            "info": false,
+            "paging": false,
+            "searching": true
+        });
+        $('#producto').dataTable({
+            "order": [[1, "desc"]],
+            "info": false,
+            "paging": false,
+            "searching": true
+        });
+
+        var tamaño = $(window).height();
+        tamaño = tamaño - 400;
+        tamaño = tamaño + "px";
+        $('.scrollable').slimScroll({
+            height: tamaño
+        });
+
+        //inicializacion de Calendarios
+        $("#datepicker").datepicker("destroy");
+        $("#datepicker2").datepicker("destroy");
+        $(function () {
+            $("#datepicker").datepicker({
+                altField: "#fechainicio",
+                altFormat: " dd/mm/yy"
+            });
+            $("#datepicker2").datepicker({
+                altField: "#fechafin",
+                altFormat: " dd/mm/yy"
+            });
+        });
+    });
+
+    $("#Ejecutar").click(function () {
+
+        $('#loader').show();
+        var periodo;
+        if ($('#optionsRadios1').is(':checked')) { periodo = 1 };
+        if ($('#optionsRadios2').is(':checked')) { periodo = 2 };
+        if ($('#optionsRadios3').is(':checked')) { periodo = 3 };
+        //if ($('#optionsRadios4').is(':checked')) { periodo = 4 };
+
+        if ($("#codProducto").text() != "") {
+            var jobject = { pCodProducto: $("#codProducto").text() }
+            window.location = 'DetallePatrones?pCodProducto=' + jobject.pCodProducto + '&pPeriodo=' + periodo + '&pDescripcion=' + $("#nombreProducto").text() + '&pMarca=' + $("#nombreMarca").text();
+        } else {
+            $.growl.error({ title: "Error!!!", message: "Para obtener el patrón de consumo debe seleccionar un producto." });
+        }
+        $('#loader').hide();
+    });
+
+    $("#Borrar").click(function () {
+        $('#loader').show();
+        optionsRadios1.checked=false;
+        optionsRadios2.checked=false;
+        optionsRadios3.checked=false;
+        $("#nombreCategoria").text("");
+        $("#nombreSubCategoria").text("");
+        $("#nombreMarca").text("");
+        $("#codMarca").text("");
+        $("#nombreProducto").text("");
+        $("#codProducto").text("");
+        $("#tiempo").text("");
+        $('#loader').hide();
+    });
+
+    function seleccionTiempo(dias) {
+
+        if (dias == 1) {
+            $("#tiempo").text("Una Semana");
+        } else {
+            if (dias == 15) {
+                $("#tiempo").text("Quince(15) días");
+            } else {
+                $("#tiempo").text("Treinta(30) días");
+            }
+        }
+    }
+    function ReordenarMigasPan(Nivel, PrimerItem) {
+
+        switch (Nivel) {
+
+            case 1:
+                $("#dvProducto").hide();
+                $("#dvSubCategoria").hide();
+                $("#dvCategoria").show();
+
+                $("#nombreProducto").text("");
+                $("#nombreSubCategoria").text("");
+
+                $("#olMigasPan li").remove();
+                $("#olMigasPan").append("<li class=\"active\">" + PrimerItem + "</li>");
+            break;
+
+            case 2:
+                $("#dvProducto").hide();
+                $("#dvCategoria").show();
+
+                $("#nombreSubCategoria").text("");
+
+                $("#olMigasPan li").remove();
+                $("#olMigasPan").append("<li><a href=\"#\" onclick=\"ReordenarMigasPan(1, '" + PrimerItem + "')\">" + PrimerItem + "</a></li>");
+                $("#olMigasPan").append("<li class=\"active\">SUB-CATEGORÍAS</li>");
+            break;
+        }
+    }
+    function cargarSubCategorias(CodigoCategoria, DescripcionCaregoria) {
+
+        $("#nombreCategoria").text(DescripcionCaregoria);
+        var jobject = {
+            pCodigoCategoria: CodigoCategoria
+        }
+
+        //if ($("#detalleSubCategoria"/* + CodigoCategoria*/).html() == "") {
+        $.ajax({
+            url: 'obtenerDetalleSubCategorias',
+            //url: 'Default/LlenarMarcaKonecta',
+            cache: false,
+            type: "POST",
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify(jobject),
+            success: function (data) {
+                if (data!=null){
+                    var html = "";
+                    $("#detalleSubCategoria").empty();
+                    $.each(data, function (i, subCategoria) {
+                        html += '<tr><td><button type="submit" class="btn bg-Ktrans" id="botonsubCategorias" ';
+                        html += ' onclick="seleccionSubCategoria('+ subCategoria.Codigo + ', \'' + subCategoria.Descripcion + '\');" ';
+                        html += '><img src="/Content/img/imagenesEmpresas/select2.png" width="20" height="20" /></button></td><td>' + subCategoria.Descripcion + '</td></tr>';
+                    });
+                    $("#detalleSubCategoria").append(html);
+                }
+
+                $("#dvSubCategoria").show();
+
+                $("#olMigasPan li").remove();
+                $("#olMigasPan").append("<li><a href=\"#\" onclick=\"ReordenarMigasPan(1, 'CATEGORIAS')\">CATEGORIAS</a></li>");
+                $("#olMigasPan").append("<li class=\"active\">SUB-CATEGORÍAS</li>");
+            }
+        })
+        //}
+
+    }
+    function seleccionSubCategoria(CodSubCategoria, subcategoria) {
+
+        var jobject = {
+            pCodigoSubCategoria: CodSubCategoria,
+            pCodigoMarca: 0
+        }
+
+        $('#loader').show();
+        $.ajax({
+            url: '@Url.Action("obtenerProductos")',
+            cache: false,
+            type: "POST",
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify(jobject),
+            success: function (data) {
+                if (data != null) {
+
+                    CargartbProductos(data);
+
+                    $("#nombreSubCategoria").text(subcategoria);
+
+                    $("#dvCategoria").hide();
+                    $("#dvProducto").show();
+
+                    $("#olMigasPan li").remove();
+                    $("#olMigasPan").append("<li><a href=\"#\" onclick=\"ReordenarMigasPan(1, 'CATEGORIAS')\">CATEGORIAS</a></li>");
+                    $("#olMigasPan").append("<li><a href=\"#\" onclick=\"ReordenarMigasPan(2, 'CATEGORIAS')\">SUB-CATEGORÍAS</a></li>");
+                    $("#olMigasPan").append("<li class=\"active\">PRODUCTOS</li>");
+                }
+                $('#loader').hide();
+            }
+        });
+    }
+    function seleccionMarca(codigo, marca) {
+
+        $("#nombreMarca").text(marca);
+        $("#codMarca").text(codigo);
+
+        var jobject = {
+            pCodigoSubCategoria: 0,
+            pCodigoMarca: codigo
+        }
+
+        $('#loader').show();
+        $.ajax({
+            url: '@Url.Action("obtenerProductos")',
+            cache: false,
+            type: "POST",
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify(jobject),
+            success: function (data) {
+
+                if (data != null && data != "") {
+
+                    CargartbProductos(data);
+
+                    $("#nombreMarca").text(marca);
+
+                    $("#dvProducto").show();
+
+                    $("#olMigasPan li").remove();
+                    $("#olMigasPan").append("<li><a href=\"#\" onclick=\"ReordenarMigasPan(1, 'MARCAS')\">MARCAS</a></li>");
+                    $("#olMigasPan").append("<li class=\"active\">PRODUCTOS</li>");
+                }
+                $('#loader').hide();
+            }
+        });
+    }
+    function CargartbProductos(data) {
+
+        var row = "";
+        //$('#TblProducto').dataTable().Destroy();
+        $("#TblProducto tbody").remove();
+        $.each(data, function (i, ListaSubCategoria) {
+            row += '<tr><td><button type="submit" class="btn bg-Ktrans" id="BtnProducto"';
+            row += ' onclick="seleccionProducto(' + ListaSubCategoria.Codigo + ', \'' + ListaSubCategoria.Descripcion + '\');" ';
+            row += '><img src="/Content/img/imagenesEmpresas/select2.png" width="20" height="20" /></button></td><td>' + ListaSubCategoria.Descripcion + '</td>';
+            row += '</td></tr>';
+        });
+        $("#TblProducto").append(row);
+
+        $('#TblProducto').dataTable({
+            "order": [[1, "desc"]],
+            "info": false,
+            "paging": false,
+            "searching": true
+        });
+    }
+    function seleccionProducto(codigo, producto) {
+        $("#nombreProducto").text(producto);
+        $("#codProducto").text(codigo);
+    }
+
+    function cargarMarcas(CodigoCategoria, DescripcionCaregoria, CodigoSubCategoria, DescripcionSubCaregoria) {
+
+    }
+
+    </script>
+}

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="25dp">
+    <LinearLayout
+        android:id="@+id/cardinfo_SubMainContainer"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:orientation="vertical"
+        android:layout_marginLeft="20dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_marginEnd="20dp">
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="5dp"
+            android:text="Datos de Comprador"
+            android:textColor="@color/primary_color"/>
+        <EditText
+            android:id="@+id/cardUser_Name"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nombre Completo"
+            android:inputType="textCapSentences"
+            style="@style/AppTheme.LoginActivity.EditText"/>
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="4">
+            <Spinner
+                android:id="@+id/nationality"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:layout_gravity="center_vertical"
+                android:layout_marginRight="8dp"/>
+            <EditText
+                android:id="@+id/cardUser_Ced"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                style="@style/AppTheme.LoginActivity.EditText"
+                android:layout_weight="2"
+                android:hint="Cedula de Identidad"
+                android:inputType="number"
+                android:maxLength="9"
+                android:layout_gravity="center_vertical"/>
+        </LinearLayout>
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="10dp"
+            android:text="Datos de Tarjeta de Credido"
+            android:textColor="@color/primary_color"/>
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="6">
+                <EditText
+                    android:id="@+id/cardUser_CardNumber"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/AppTheme.LoginActivity.EditText"
+                    android:layout_weight="2"
+                    android:hint="Numero de Tarjeta"
+                    android:inputType="number"
+                    android:maxLength="20"/>
+                <EditText
+                    android:id="@+id/cardUser_CardCVV"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/AppTheme.LoginActivity.EditText"
+                    android:layout_weight="4"
+                    android:hint="CVV"
+                    android:inputType="number"
+                    android:maxLength="3"/>
+            </LinearLayout>
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:layout_marginTop="12dp"
+                android:text="Fecha de Vencimiento"
+                android:textColor="@color/primary_color"/>
+            <Button
+                android:id="@+id/dasdasd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                />
+            <LinearLayout
+                android:id="@+id/cardinfo_cardexpire_container"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:weightSum="4">
+                <Spinner
+                    android:id="@+id/cardinfo_monthSelector"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textSize="20sp"
+                    android:layout_weight="2"
+                    android:layout_marginRight="8dp"
+                    android:layout_gravity="center_vertical"
+                    />
+                <Spinner
+                    android:id="@+id/cardinfo_yearSelector"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textSize="20sp"
+                    android:layout_weight="2"
+                    android:layout_gravity="center_vertical"
+                    />
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+    </RelativeLayout>
+</ScrollView>

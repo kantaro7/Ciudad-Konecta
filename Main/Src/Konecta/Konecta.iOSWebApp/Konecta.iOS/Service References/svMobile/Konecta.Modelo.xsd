@@ -1,0 +1,368 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/Konecta.Modelo" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Konecta.Modelo" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="Konectado">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Alias" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Apellidos" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ApellidosActualizado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Beneficios" nillable="true" type="tns:ArrayOfBeneficioKonectado" />
+      <xs:element minOccurs="0" name="CiudadResidencia" nillable="true" type="tns:CodigoDescripcion" />
+      <xs:element minOccurs="0" name="CiudadResidenciaActualizada" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Confirmacion" nillable="true" type="tns:Confirmacion" />
+      <xs:element minOccurs="0" name="Correo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CorreoActualizado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="DatosSeguridad" nillable="true" type="tns:SeguridadKonectado" />
+      <xs:element minOccurs="0" name="EstadoCivil" nillable="true" type="tns:EstadoCivil" />
+      <xs:element minOccurs="0" name="EstadoCivilActualizado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="EstatusKonecta" nillable="true" type="tns:CodigoDescripcion" />
+      <xs:element minOccurs="0" name="FechaIngreso" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaNacimiento" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaNacimientoActualizada" type="xs:boolean" />
+      <xs:element minOccurs="0" name="FechaUltimaActualizacion" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MiImagen" nillable="true" type="tns:Imagen" />
+      <xs:element minOccurs="0" name="MisEventos" nillable="true" type="tns:ArrayOfEvento" />
+      <xs:element minOccurs="0" name="MisKonexiones" nillable="true" type="tns:ArrayOfKonexiones" />
+      <xs:element minOccurs="0" name="Nivel" type="xs:int" />
+      <xs:element minOccurs="0" name="NombreActualizado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="NombreUsuario" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NroHijos" type="xs:int" />
+      <xs:element minOccurs="0" name="NroHijosActualizado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="NumeroDocumento" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumeroDocumentoActualizado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OAUTHs" nillable="true" type="tns:ArrayOfAutenticacionRS" />
+      <xs:element minOccurs="0" name="PaisOrigen" nillable="true" type="tns:CodigoDescripcion" />
+      <xs:element minOccurs="0" name="PaisOrigenActuaizado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Profesion" nillable="true" type="tns:CodigoDescripcion" />
+      <xs:element minOccurs="0" name="ProfesionActualizada" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Sexo" type="ser:char" />
+      <xs:element minOccurs="0" name="SexoActualizado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelefonoActualizado" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Konectado" nillable="true" type="tns:Konectado" />
+  <xs:complexType name="ArrayOfBeneficioKonectado">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BeneficioKonectado" nillable="true" type="tns:BeneficioKonectado" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBeneficioKonectado" nillable="true" type="tns:ArrayOfBeneficioKonectado" />
+  <xs:complexType name="BeneficioKonectado">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Aplicado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Beneficio" nillable="true" type="tns:Beneficio" />
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="CodigoBarra" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:Estatus" />
+      <xs:element minOccurs="0" name="Evento" nillable="true" type="tns:Evento" />
+      <xs:element minOccurs="0" name="FechaAplicado" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IntentosRestantes" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BeneficioKonectado" nillable="true" type="tns:BeneficioKonectado" />
+  <xs:complexType name="Beneficio">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Beneficiados" nillable="true" type="tns:ArrayOfKonectado" />
+      <xs:element minOccurs="0" name="CantidadBeneficiados" type="xs:int" />
+      <xs:element minOccurs="0" name="CantidadDisponible" type="xs:int" />
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Contenido" nillable="true" type="tns:Contenido" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Empresa" nillable="true" type="tns:Empresa" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:Estatus" />
+      <xs:element minOccurs="0" name="FechaCreacioUniversal" type="xs:long" />
+      <xs:element minOccurs="0" name="FechaCreacion" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaInicio" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaInicioUniversal" type="xs:long" />
+      <xs:element minOccurs="0" name="FechaVencimiento" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaVencimientoUniversal" type="xs:long" />
+      <xs:element minOccurs="0" name="KonectsAdicionales" type="xs:decimal" />
+      <xs:element minOccurs="0" name="MaximosIntentos" type="xs:int" />
+      <xs:element minOccurs="0" name="MediosDifusion" nillable="true" type="tns:ArrayOfMedioDifusion" />
+      <xs:element minOccurs="0" name="Regla" nillable="true" type="tns:Regla" />
+      <xs:element minOccurs="0" name="TipoBeneficio" nillable="true" type="tns:TipoBeneficio" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UsuarioCreador" nillable="true" type="tns:Usuario" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Beneficio" nillable="true" type="tns:Beneficio" />
+  <xs:complexType name="ArrayOfKonectado">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Konectado" nillable="true" type="tns:Konectado" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfKonectado" nillable="true" type="tns:ArrayOfKonectado" />
+  <xs:complexType name="Contenido">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CantidadKonects" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="URL" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="byImagen" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="imagen" nillable="true" type="tns:Imagen" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Contenido" nillable="true" type="tns:Contenido" />
+  <xs:complexType name="Imagen">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Extension" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="URL" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ValorImagen" nillable="true" type="xs:base64Binary" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Imagen" nillable="true" type="tns:Imagen" />
+  <xs:complexType name="Empresa">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperadorContacto" nillable="true" type="tns:Usuario" />
+      <xs:element minOccurs="0" name="Ramo" nillable="true" type="tns:CodigoDescripcion" />
+      <xs:element minOccurs="0" name="Rif" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Sucursales" nillable="true" type="tns:ArrayOfSucursal" />
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Empresa" nillable="true" type="tns:Empresa" />
+  <xs:complexType name="Usuario">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Activo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Apellido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Clave" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Imagen" nillable="true" type="tns:Imagen" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Roles" nillable="true" type="tns:ArrayOfRol" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Usuario" nillable="true" type="tns:Usuario" />
+  <xs:complexType name="ArrayOfRol">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Rol" nillable="true" type="tns:Rol" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRol" nillable="true" type="tns:ArrayOfRol" />
+  <xs:complexType name="Rol">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Activo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Compania" nillable="true" type="tns:Empresa" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ListaAcciones" nillable="true" type="tns:ArrayOfAcciones" />
+      <xs:element minOccurs="0" name="Tipo" nillable="true" type="tns:TipoRol" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Rol" nillable="true" type="tns:Rol" />
+  <xs:complexType name="ArrayOfAcciones">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Acciones" nillable="true" type="tns:Acciones" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAcciones" nillable="true" type="tns:ArrayOfAcciones" />
+  <xs:complexType name="Acciones">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Acciones" nillable="true" type="tns:Acciones" />
+  <xs:complexType name="TipoRol">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TipoRol" nillable="true" type="tns:TipoRol" />
+  <xs:complexType name="CodigoDescripcion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CodigoDescripcion" nillable="true" type="tns:CodigoDescripcion" />
+  <xs:complexType name="ArrayOfSucursal">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Sucursal" nillable="true" type="tns:Sucursal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSucursal" nillable="true" type="tns:ArrayOfSucursal" />
+  <xs:complexType name="Sucursal">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Ciudad" nillable="true" type="tns:Ciudad" />
+      <xs:element minOccurs="0" name="CodFormato" type="xs:int" />
+      <xs:element minOccurs="0" name="Codigo" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EsActiva" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Latitud" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Longitud" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Sucursal" nillable="true" type="tns:Sucursal" />
+  <xs:complexType name="Ciudad">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Ciudad" nillable="true" type="tns:Ciudad" />
+  <xs:complexType name="Estatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Estatus" nillable="true" type="tns:Estatus" />
+  <xs:complexType name="ArrayOfMedioDifusion">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MedioDifusion" nillable="true" type="tns:MedioDifusion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMedioDifusion" nillable="true" type="tns:ArrayOfMedioDifusion" />
+  <xs:complexType name="MedioDifusion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Contenido" nillable="true" type="tns:Contenido" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MedioDifusion" nillable="true" type="tns:MedioDifusion" />
+  <xs:complexType name="Regla">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Fecha" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Filtros" nillable="true" type="tns:ArrayOfFiltro" />
+      <xs:element minOccurs="0" name="Operador" nillable="true" type="tns:Usuario" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Regla" nillable="true" type="tns:Regla" />
+  <xs:complexType name="ArrayOfFiltro">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Filtro" nillable="true" type="tns:Filtro" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfFiltro" nillable="true" type="tns:ArrayOfFiltro" />
+  <xs:complexType name="Filtro">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Campo" nillable="true" type="tns:CampoFiltro" />
+      <xs:element minOccurs="0" name="Cod_FiltroRegla" type="xs:int" />
+      <xs:element minOccurs="0" name="Condicion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Des_FiltroRegla" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ValorFinal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ValorInicial" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Filtro" nillable="true" type="tns:Filtro" />
+  <xs:complexType name="CampoFiltro">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Campo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cod_CampoFiltroReglas" type="xs:int" />
+      <xs:element minOccurs="0" name="Tabla" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CampoFiltro" nillable="true" type="tns:CampoFiltro" />
+  <xs:complexType name="TipoBeneficio">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TipoBeneficio" nillable="true" type="tns:TipoBeneficio" />
+  <xs:complexType name="Evento">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Contenido" nillable="true" type="tns:Contenido" />
+      <xs:element minOccurs="0" name="Fecha" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MedioDifusion" nillable="true" type="tns:MedioDifusion" />
+      <xs:element minOccurs="0" name="Tipo" nillable="true" type="tns:TipoEvento" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Evento" nillable="true" type="tns:Evento" />
+  <xs:complexType name="TipoEvento">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TipoEvento" nillable="true" type="tns:TipoEvento" />
+  <xs:complexType name="Confirmacion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Accion" type="xs:int" />
+      <xs:element minOccurs="0" name="FechaRegistro" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaVencimiento" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="RowID" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Confirmacion" nillable="true" type="tns:Confirmacion" />
+  <xs:complexType name="SeguridadKonectado">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CodigoVerificacion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Contrasenia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PreguntaSecreta" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Respuesta" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SeguridadKonectado" nillable="true" type="tns:SeguridadKonectado" />
+  <xs:complexType name="EstadoCivil">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="ser:char" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EstadoCivil" nillable="true" type="tns:EstadoCivil" />
+  <xs:complexType name="ArrayOfEvento">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Evento" nillable="true" type="tns:Evento" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfEvento" nillable="true" type="tns:ArrayOfEvento" />
+  <xs:complexType name="ArrayOfKonexiones">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Konexiones" nillable="true" type="tns:Konexiones" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfKonexiones" nillable="true" type="tns:ArrayOfKonexiones" />
+  <xs:complexType name="Konexiones">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Enviada" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:Estatus" />
+      <xs:element minOccurs="0" name="FechaRelacion" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="KonectadoRelacion" nillable="true" type="tns:Konectado" />
+      <xs:element minOccurs="0" name="TipoKonexion" nillable="true" type="tns:TipoKonexion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Konexiones" nillable="true" type="tns:Konexiones" />
+  <xs:complexType name="TipoKonexion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codigo" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GrupoFamiliar" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TipoKonexion" nillable="true" type="tns:TipoKonexion" />
+  <xs:complexType name="ArrayOfAutenticacionRS">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AutenticacionRS" nillable="true" type="tns:AutenticacionRS" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAutenticacionRS" nillable="true" type="tns:ArrayOfAutenticacionRS" />
+  <xs:complexType name="AutenticacionRS">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ID_OAUTH" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RedSocial" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AutenticacionRS" nillable="true" type="tns:AutenticacionRS" />
+  <xs:complexType name="ArrayOfBeneficio">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Beneficio" nillable="true" type="tns:Beneficio" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBeneficio" nillable="true" type="tns:ArrayOfBeneficio" />
+</xs:schema>

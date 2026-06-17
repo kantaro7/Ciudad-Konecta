@@ -1,0 +1,158 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Cambiar Contraseña</title>
+    <link href="~/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="~/Content/base.css" rel="stylesheet" />
+    <link href="~/Content/baseColor.css" rel="stylesheet" />
+    <script src="~/Scripts/modernizr-2.7.2.js"></script>
+      <link href="~/Content/jquery.growl.css" rel="stylesheet" />
+</head>
+<body class="bg-KPapelTapiz" >
+    <section class="content">
+        <div class="row" style="height:50px">
+            </div>
+        <div class="row">
+           
+            <div class="col-lg-4 ">
+                </div>
+                
+                <div class="col-lg-4  text-center" style="height:85px;">
+                    <div class="panel-body">
+                        <img src="~/Content/img/LOGO%20CIUDAD%20KONECTA%20ULTIMO%20MINIATURA.png" width="300" height="85" />
+                    </div>
+                </div>
+                <div class="col-lg-4 ">
+                </div>
+            
+        </div>
+            
+        <div class="row">
+            <div class="row">
+                <div class="col-lg-4">
+                </div>
+                <div class="col-lg-4  text-center">
+                    <div class="panel-body">
+                        <!--Campos a ingresar para cambio de contraseña-->
+                        <section class="">
+                            <div class="panel-body">
+                                <form role="form">
+                                    <div class="form-group">
+                                        <label for="exampleInputPassword1"><p class="help-block">CONTRASEÑA ANTERIOR</p></label>
+                                        <input type="password" class="form-control   rounded" id="txtAnterior" placeholder="Contraseña">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="exampleInputPassword1"><p class="help-block">NUEVA CONTRASEÑA</p></label>
+                                        <input type="password" class="form-control rounded" id="txtNueva"   placeholder="Contraseña">
+                                        <p class="help-block">La contraseña debe tener mínimo ocho (8) dígitos.<br /> Incluya una letra mayúscula en su contraseña.</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="exampleInputPassword1"><p class="help-block">REPETIR CONTRASEÑA</p></label>
+                                        <input type="password" class="form-control rounded" id="txtRepetirContrasena" placeholder="Contraseña">
+                                    </div>
+                                    <button type="submit" id="btnEnviar" class="btn btn-block bg-Kaqua">ENVIAR</button>
+                                     <button type="submit" id="btnCancelar" onclick="javascript:window.history.back();" class="btn btn-block bg-Kfucsia">CANCELAR</button>
+                                   @* <a class="btn btn-block bg-Kfucsia" href="#">CANCELAR</a>*@
+                                </form>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                </div>
+            </div>
+         
+        </div>
+       
+        <div class="row" style="height:30px">
+            </div>
+    </section>
+      <footer class="row bg-Kfucsia" style="height:35px">
+        <div class="col-xs-3 pull-left">
+            <div class="pull-right">
+                <h6>&nbsp;&nbsp;&nbsp; &copy;Norkut</h6>
+            </div>
+
+        </div>
+        <div class=" col-xs-3 pull-right">
+            <div class="pull-left">
+
+                <h6><a href="@Url.Action("TeamKonecta", "Perfil",null)">Nosotros </a> </h6>   
+            </div>
+        </div>
+        <div class=" col-xs-6 text-center">
+            <div class="text-center">
+               <h6><a href="http://www.ciudadkonecta.com/eula.pdf">Terminos y Condiciones</a></h6>
+            </div>
+        </div>
+    </footer>
+  
+
+    <script src="~/Scripts/jquery-2.1.0.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.10.4.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+     <script src="~/Scripts/jquery.growl.js"></script>
+
+    <script type="text/javascript">
+     function VerLogin(accion, Controlador, respuesta) {//long? usr, int? id, int CodigoSolicitud,int pCodTipoSolicitud
+
+        
+              //var accion = "_NuevaSolicitud";
+              //var Controlador = "Perfil";
+              var url =@Konecta.CuidadKonecta.Web.Utils.Script.Action("accion", "controlador",
+                    new { pMensaje = "js:respuesta"})
+            url = url.replace("accion", accion).replace("controlador", Controlador);
+
+            window.location.href = url;
+     }
+        </script>
+    <script>
+        $("#btnEnviar").click(function () {
+
+            var jobject = {
+                pAnterior: $("#txtAnterior").val(),
+                pNueva: $("#txtNueva").val(),
+                pRepetirNueva: $("#txtRepetirContrasena").val(),
+                pCodverficacion:''
+            }
+            if (($("#txtAnterior").val() != "") && ($("#txtNueva").val() != "") && ($("#txtRepetirContrasena").val() != "")) {
+                if (($("#txtNueva").val() == $("#txtRepetirContrasena").val())) {
+                    var url = '';
+                    $.ajax({
+                        url:'@Url.Action("ActualizarContrasena", "Usuario")',
+                        cache: false,
+                        type: "POST",
+                        contentType: 'application/json; charset=utf-8',
+                        data: JSON.stringify(jobject),
+                        success: function (data) {
+                            if (data == true) {
+                                $.growl.notice({ title: "Exito!!!", message: "Ha cambiado la contraseña satisfactoriamente!" });
+                                // setTimeout('window.location = "../Usuario/Login"', 4000);
+                                VerLogin('Login', 'Usuario', '');
+                                //setTimeout('@Url.Action("Login", "Usuario", new {pMensaje=""})', 5000);
+                            } else {
+                                window.setTimeout(' $.growl.error({ title: "Error!!!", message: "la contraseña no contiene los requisitos minimos de seguridad, Por favor verifique" });', 7000);
+                               
+                               // document.location.reload();
+                            }
+                        }
+                    });
+                } else {
+                    $.growl.error({ title: "Error!!!", message: "La nueva contraseña debe ser igual a la confirmación" });
+                }
+            } else {
+                $.growl.error({ title: "Error!!!", message: "Debe llenar todos los campos" });
+            }
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,594 @@
+﻿@{
+    ViewBag.Title = "Konecta |Analisis | DetallePatrones";
+    Layout = "~/Views/_Empresas.cshtml";
+    int i = 0;
+}
+
+
+<section>
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="row">
+            <div class="col-lg-12 panel bg-Ktrans" style="border:hidden">
+                <!--Información general del filtro seleccionado-->
+                <div class="panel-heading bg-white">
+                    <h6>TREINTA(30) DÍAS - @ViewBag.Marca</h6>
+                    <h3><strong>@ViewBag.descripcion</strong></h3>
+                </div>
+                <div class="panel-body bg-white">
+                    <!--Data del producto en gráficas de consumo-->
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <h5 class="text-left" style="color: #008e78">
+                                <strong>ORIGEN DEL CONSUMIDOR</strong>
+                            </h5>
+                            <div class="col-lg-6 text-right">
+                                <div class="espacio80"></div>
+                                <div class="col-lg-3"></div>
+                                <div class="col-lg-9" style="text-align:justify">
+                                    <p>
+                                        <i><img src="~/Content/img/imagenesInfografia/Anzo.png" width="25" height="25" /></i>
+                                        <span class="menu-text">Anzoategui 30%</span>
+                                    </p>
+                                    <p>
+                                        <i><img src="~/Content/img/imagenesInfografia/Capital.png" width="23" height="23" /></i>
+                                        <span class="menu-text">Dto. Capital 10%</span>
+                                    </p>
+                                    <p>
+                                        <i><img src="~/Content/img/imagenesInfografia/Mira.png" width="25" height="25" /></i>
+                                        <span class="menu-text">Miranda 5%</span>
+                                    </p>
+                                    <p>
+                                        <i><img src="~/Content/img/imagenesInfografia/NEsp.png" width="25" height="25" /></i>
+                                        <span class="menu-text">Nva. Esparta 55%</span>
+                                    </p>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-6 text-left" style="text-align:left">
+                                <img src="~/Content/img/imagenesInfografia/mapa.png" width="193" height="203" />
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h5 class="text-left" style="color: #008e78">
+                                <strong>VENTAS POR DÍA</strong>
+                            </h5>
+                            <div class="row">
+                                <div class="col-xs-6"><h5>Cifras en Bs.</h5></div>
+                                @*<div class="col-xs-6" style="color: #F19003"><h4>MAYO</h4></div>*@
+                            </div>
+                            <canvas class="text-center" id="canvas2" height="180" width="370"></canvas>
+                        </div>
+                    </div>
+                    <div class="espacio15"></div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <h5 class="text-left" style="color: #008e78">
+                                <strong>MAYOR CONSUMO</strong>
+                            </h5>
+                            <div class="col-lg-6 text-right">
+                                <div class="espacio20"></div>
+                                <img src="~/Content/img/imagenesInfografia/personas2.png" width="179" height="191" />
+                            </div>
+                            <div class="col-lg-6" @*style="text-align:left"*@>
+                                <div class="espacio40"></div>
+                                <div class="col-lg-12 text-center" style="text-align:center">
+                                    <h3>2° PATRÓN</h3>
+                                    <h2 style="color: #008e78">297</h2>
+                                    <h5>PERSONAS</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h5 style="color: #008e78">
+                                <strong>VENTAS POR HORAS</strong>
+                            </h5>
+                            <div class="row padd" style="padding-left:100px; padding-right:30px;">
+                                <img src="~/Content/img/imagenesDashboard/9-12-u5839.png" width="65" height="59" />
+                                <img src="~/Content/img/imagenesDashboard/12-3-u5914.png" width="65" height="59" />
+                                <img src="~/Content/img/imagenesDashboard/3-6-u6035.png" width="65" height="59" />
+                                <img src="~/Content/img/imagenesDashboard/6-9-u6052.png" width="65" height="59" />
+                            </div>
+                            <canvas id="canvas6" height="180" width="370"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="row bg-white">
+            <div class="col-xs-2">
+
+            </div>
+            <div class="col-xs-8 text-center ">
+                @*<div class="bg-Kcirculo" style="width:auto; height:45px;">
+                        <div class="espacio10"></div>
+                        <h5>01</h5>
+                    </div>*@
+                <div><h2>PATRONES DE CONSUMO</h2></div>
+            </div>
+            <div class="row">
+                <div class="pull-left col-lg-offset-2" style="position:relative; top:-50px;">
+                    <!-- Controls -->
+                    <a href="#carousel-example-generic" role="button" data-slide="prev">
+                        @*<img src="http://www.norkut.com.ve/Konecta/Content/Diageo/images/siguiente1.png" width="30" height="30" />*@
+                        <img src="~/Content/img/imagenesInfografia/anterior2.png" width="60" height="60" />
+                    </a>
+                </div>
+                <div class="pull-right col-lg-pull-1" style="position:relative; top:-50px;">
+                    <!-- Controls -->
+                    <a href="#carousel-example-generic" role="button" data-slide="next">
+                        @*<img src="http://www.norkut.com.ve/Konecta/Content/Diageo/images/anterior1.png" width="30" height="30" />*@
+                        <img src="~/Content/img/imagenesInfografia/siguiente2.png" width="60" height="60" />
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="panel-body bg-white">
+                <div class="row padd" style="padding-left:30px; padding-right:30px;">
+                    <!--Detalle de patrones de consumo-->
+                    <div id="carousel-example-generic" class="col-xs-12 carousel slide padder" data-ride="carousel" style="top:-20px;">
+                        <!-- Indicadores -->
+                        <div class="carousel-inner bg-white ">
+
+
+                            @foreach (var item in ViewBag.patrones.Tables[0].Rows)
+                            {
+
+                                if (i == 0)
+                                {
+                                    ViewBag.Active = "active";
+                                }
+
+                                <div id="carousel+@i" class="item row @ViewBag.Active" style="margin-left:35px; height:500px;">
+                                    <h3 class="text-center"><strong>@(i + 1)° PATRÓN</strong></h3>
+                                    <div class="espacio40"></div>
+                                    <div class="col-lg-3">
+                                        <div class="row">
+                                            <div class="col-lg-4 text-right">
+                                                <div class="espacio40"></div>
+                                                <img src="~/Content/img/imagenesInfografia/chicken7.png" width="50" height="50" />
+                                            </div>
+                                            <div class="col-lg-8 text-center">
+                                                <h6 style="color: #008e78;"><strong>MAYOR CONSUMO</strong></h6>
+                                                <h5 style="color: #008e78;"><strong>DEPARTAMENTO</strong></h5>
+                                                <h3>CARNICERÍA</h3>
+                                                <h4>258.133,56</h4>
+                                            </div>
+                                        </div>
+                                        <div class="espacio40"></div>
+                                        <div class="row bg-Kaqua text-center">
+                                            <h2>@item["NPERSONAS"].ToString()</h2>
+                                            <h6>PERSONAS</h6>
+                                        </div>
+                                        <div class="row bg-white text-center" style="border:solid; border-color: #008e78;">
+                                            <h2>Bs @item["TOTALCONSUMOPATRON"].ToString("n2")</h2>
+                                            <h6>BOLÍVARES</h6>
+                                        </div>
+                                        <div class="espacio40"></div>
+                                        <div class="row text-center">
+                                            <a id="VerMas" class="btn bg-Kaqua" @*href="@Url.Action("SolicitudConsulting", "Consulting")"*@ style="color:white" @*onclick="SolicitarPraton('@item["idpatron"].ToString()', '@ViewBag.Periodo','@ViewBag.CodProducto')"*@>SOLICITAR PATRON</a>
+                                            <a id="VerMas" class="btn bg-Kaqua" @*href="@Url.Action("SolicitudConsulting", "Consulting")"*@ style="color:white" onclick="verMas('@item["idpatron"].ToString()')">VER MÁS</a>
+                                            @*<button type="submit" id="VerMas-@item["idpatron"].ToString()" class="btn bg-Kaqua" style="color:white">VER MÁS</button>*@
+                                            @*<button id="botoncito-@item["idpatron"].ToString()" onclick="" type="button" class="btn bg-Kaqua btn-s-md">VER MÁS</button>*@
+                                            @*<p id="idpatron-@item["idpatron"].ToString()" class="hidden">@item["idpatron"].ToString()</p>*@
+                                            @*<input id="idpatron-@item["idpatron"].ToString()" value="@item["idpatron"].ToString()" />*@
+                                            @*<textarea id="nombre-@item["idpatron"].ToString()" class="form-control" placeholder="DESCRIPCIÓN" required>@item["idpatron"].ToString()</textarea>*@
+                                            @*<textarea id="descripcion-@item["idpatron"].ToString()" class="form-control" placeholder="DESCRIPCIÓN" required>@item["idpatron"].ToString()</textarea>*@
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-9 text-center">
+                                    <div class="row">
+                                    @{
+                                    foreach (var item1 in ViewBag.patrones.Tables[0].Columns)
+                                    {
+
+                                        int idcolumn = 0;
+                                        bool isUserConnected = int.TryParse(item1.ColumnName, out idcolumn);
+                                        decimal valor = item[item1.ColumnName];
+
+                                        if (idcolumn > 0 && ViewBag.patrones.Tables[1].Select("cod_Categoria = " + item1.ColumnName + "").Length > 0 && item[item1.ColumnName] > 0)
+                                        {
+                                            //DISEÑO A MEJORAR
+                                                <div class="col-xs-6">
+                                                    @*<div class="col-xs-6">
+                                                            <div class="row"><h4 style="color: #1C1C1A">@ViewBag.patrones.Tables[1].Select("cod_Categoria = '" + item1.ColumnName + "'")[0]["Des_Categoria"].ToString()</h4></div>
+                                                            <div class="row"><h5 style="color: #008e78"><strong>@valor.ToString("n2") Bs.</strong></h5></div>
+                                                        </div>
+                                                        <div id="AgregaImagen" class="col-xs-3">
+                                                            <button type="submit" class="btn bg-Ktrans" onclick="seleccionCategoria('@item["idpatron"].ToString()', '@item1.ColumnName','@ViewBag.Periodo','@ViewBag.CodProducto');">
+                                                                <img src="~/Content/img/imagenesInfografia/@ViewBag.patrones.Tables[1].Select("cod_Categoria = '" + item1.ColumnName + "'")[0]["img"].ToString()" width="30" height="30" />
+                                                            </button>
+                                                        </div>*@
+                                                    <table border="0" class="table">
+                                                        <tbody>
+                                                            @{
+                                                                <tr>
+                                                                    <td><img src="~/Content/img/imagenesInfografia/@ViewBag.patrones.Tables[1].Select("cod_Categoria = '" + item1.ColumnName + "'")[0]["img"].ToString()" width="30" height="30" /></td>
+                                                                    <td width="150px"><h5 class="list-group-item-heading">@ViewBag.patrones.Tables[1].Select("cod_Categoria = '" + item1.ColumnName + "'")[0]["Des_Categoria"].ToString()</h5></td>
+                                                                    <td width="140px" style="text-align:right;"><h4 class="list-group-item-heading">@valor.ToString("n2") Bs.</h4></td>
+                                                                    <td width="65px" style="text-align:right;">
+                                                                        @if (valor < 70000)
+                                                                        {
+                                                                            <img src="~/Content/img/imagenesInfografia/Baja.png" width="30" />
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            if (valor < 110000)
+                                                                            {
+                                                                                <img src="~/Content/img/imagenesInfografia/Media.png" width="30" />
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <img src="~/Content/img/imagenesInfografia/Alta.png" width="30" />
+                                                                            }
+                                                                        }
+
+                                                                        @*<button type="submit" class="btn bg-Ktrans" onclick="seleccionCategoria('@item["idpatron"].ToString()', '@item1.ColumnName','@ViewBag.Periodo','@ViewBag.CodProducto');">
+                                                                            <img src="~/Content/img/imagenesInfografia/siguiente2.png" width="20" height="20" />
+                                                                        </button>*@
+                                                                    </td>
+                                                                </tr>
+                                                            }
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                        }
+
+                                    }
+                                            }
+                                        </div>
+
+                                        <br />
+                                        <div class="row">
+                                            <div class="col-xs-offset-3 col-xs-1">
+                                                <div class="form-group">
+                                                    <img src="~/Content/img/imagenesInfografia/Alta.png" width="35" />
+                                                    <label>Alta</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-1">
+                                                <div class="form-group">
+                                                    <img src="~/Content/img/imagenesInfografia/Media.png" width="35" />
+                                                    <label>Media</label>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-1">
+                                                <div class="form-group">
+                                                    <img src="~/Content/img/imagenesInfografia/Baja.png" width="35" />
+                                                    <label>Baja</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                    if (1 == 1) { i = i + 1; ViewBag.Active = ""; }
+                            }
+
+                        </div>
+
+
+                    </div>
+                </div>
+                <br />
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Javascript{
+
+    <script src="~/Scripts/jquery.sparkline.min.js"></script>
+    <script src="~/Scripts/Chart.js"></script>
+
+    <script>
+        $(function () {
+
+            //********Gráficos con Sparklines**********//
+            $('.carousel').carousel({
+                interval: 50000
+            });
+            $("#carousel+0").addClass("active");
+            var myvalues2 = [10, 8, 5, 7, 4, 8, 6, 7, 5, 10];
+            $('.dynamicbar').sparkline(myvalues2, {
+                type: 'bar',
+                height: '204',
+                barWidth: 20,
+                barColor: '#1D6FB6',
+                negBarColor: '#1D6FB6'
+            });
+
+            var myvalues2 = [10, 8, 5, 7, 4, 6, 3];
+            $('.dynamicbar2').sparkline(myvalues2, {
+                type: 'bar',
+                height: '204',
+                barWidth: 20,
+                barColor: '#F19003',
+                negBarColor: '#F19003'
+            });
+
+            var valores = [5, 6, 7, 3, 4, 6, 8];
+            $('.dynamicbar3').sparkline(valores, {
+                type: 'bar',
+                height: '200',
+                barWidth: 20,
+                barColor: '#656E70',
+                negBarColor: '#656E70'
+            });
+
+            var myvalues = [10, 8, 5, 7, 4, 2, 1, 10, 8, 5, 7, 4, 4, 3, 10, 8, 5, 7, 6, 4, 1, 10, 8, 5, 7, 6, 8, 10];
+            $('.dynamicsparkline').sparkline(myvalues, {
+                type: 'line',
+                lineColor: '#9d3e3e',
+                lineWidth: 2,
+                fillColor: '#ffffff',
+                spotColor: '#9d3e3e',
+                minSpotColor: '#9d3e3e',
+                maxSpotColor: '#9d3e3e',
+                highlightSpotColor: '#9d3e3e',
+                highlightLineColor: '#9d3e3e',
+                normalRangeColor: '#9d3e3e'
+            });
+
+            var myvalues3 = [6, 4, 3, 5, 3, 7, 3, 5, 6, 4, 2];
+            $('.dynamicsparkline2').sparkline(myvalues3, {
+                type: 'line',
+                lineColor: '#9d3e3e',
+                lineWidth: 2,
+                fillColor: '#ffffff',
+                spotColor: '#9d3e3e',
+                minSpotColor: '#9d3e3e',
+                maxSpotColor: '#9d3e3e',
+                highlightSpotColor: '#9d3e3e',
+                highlightLineColor: '#9d3e3e',
+                normalRangeColor: '#9d3e3e'
+            });
+
+            var myvalues4 = [6, 4, 3, 5, 3, 7, 3, 5, 6, 4, 2];
+            $('.dynamicsparkline3').sparkline(myvalues4, {
+                type: 'line',
+                lineColor: '#008E78',
+                lineWidth: 2,
+                height: '100',
+                fillColor: '#008E78',
+                spotColor: '#008E78',
+                minSpotColor: '#008E78',
+                maxSpotColor: '#008E78',
+                highlightSpotColor: '#008E78',
+                highlightLineColor: '#008E78',
+                normalRangeColor: '#008E78'
+            });
+
+
+
+
+        });
+
+        //******************//
+
+        $("#navIndex").addClass("active");
+
+        //********Gráficos con Chartjs**********//
+
+        var lineChartData2 = {
+            labels: ["Lun", "Mar", "Mie", "Jue", "Vie", "Sab", "Dom"],
+            datasets: [
+				{
+				    fillColor: "#fff",
+				    strokeColor: "#008E78",
+				    strokeWidth: 2,
+				    pointColor: "#fff",
+				    pointStrokeColor: "#008E78",
+				    data: [8495715, 8027446, 8429920, 8819906, 16376645, 21003313, 10112862]
+				}
+            ]
+
+        }
+
+        var myLine = new Chart(document.getElementById("canvas2").getContext("2d")).Line(lineChartData2);
+
+        var data = {
+            labels: ["9am - 12m", "12m - 3pm", "3pm - 6pm", "6pm - 9pm"],
+            datasets: [
+                {
+                    fillColor: "#008e78",
+                    strokeColor: "#008e78",
+                    highlightFill: "#008e78",
+                    highlightStroke: "#008e78",
+                    data: [8679351, 23304240, 25056201, 24031778]
+                }
+            ]
+        }
+        var myBarra = new Chart(document.getElementById("canvas6").getContext("2d")).Bar(data);
+
+        var doughnutData = [
+        {
+            value: 30,
+            color: "#1D6FB6"
+        },
+        {
+            value: 50,
+            color: "#E10616"
+        },
+        {
+            value: 80,
+            color: "#2C677C"
+        },
+        {
+            value: 100,
+            color: "#f19003"
+        },
+
+        ];
+
+        var myDoughnut = new Chart(document.getElementById("canvas3").getContext("2d")).Doughnut(doughnutData);
+        var myDoughnut = new Chart(document.getElementById("canvas4").getContext("2d")).Doughnut(doughnutData);
+
+
+
+        var lineChartData = {
+            labels: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio"],
+            datasets: [
+				{
+				    fillColor: "#2C677C",
+				    data: [5, 6, 9, 8, 5, 4, 10]
+				}
+            ]
+
+        }
+
+        var myLine = new Chart(document.getElementById("canvas5").getContext("2d")).Line(lineChartData);
+
+
+        //*****************Cargar imagenes*******************//
+
+        function cargarImagen(descripcion) {
+            alert(descripcion);
+            var html = '';
+            switch (descripcion) {
+                case "Carnicería":
+                    html = html + '<img src="~/Content/img/imagenesInfografia/glass4.png" width="30" height="30" />';
+                default:
+
+            }
+            $("#AgregaImagen").append(html);
+        }
+
+        function seleccionCategoria(idpatron, idcategoria, periodo, codproducto) {
+            $('#loader').show();
+            window.location = '../Default/DetalleDashboard?codcategoria=' + idcategoria + '&periodo=' + periodo + '&idproducto=' + codproducto + '&idpatron=' + idpatron;
+            //alert('Patron: ' + idpatron + ' - Categoria:' + idcategoria +'- periodo: '+periodo+'- producto: '+codproducto);
+        }
+
+        function verMas(idpatron) {
+           // var jobject = {
+           //     pIdPatron: idpatron
+           // }
+           //if (idpatron != "") {
+           //     var url = '';
+           //     $.ajax({
+           //         url: 'consultoriaIdPatron',
+           //         //url: 'Default/LlenarMarcaKonecta',
+           //         cache: false,
+           //         type: "POST",
+           //         contentType: 'application/json; charset=utf-8',
+           //         data: JSON.stringify(jobject),
+           //         success: function (data) {
+           //             $('#loader').show();
+           //             window.location = '../Consulting/SolicitudConsulting'; 
+           //         }
+           //     });
+            // }
+
+            var Enlace = '@Url.Action("Index", "Mercadeo")';
+            window.location = Enlace;
+
+            //window.location = '../Consulting/SolicitudConsulting?idpatron=' + idpatron;
+            //alert('Patron: ' + idpatron + ' - Categoria:' + idcategoria +'- periodo: '+periodo+'- producto: '+codproducto);
+        }
+
+
+        function SolicitarPraton(pCodPatron, pPeriodo, pCodProducto) {
+
+            var Enlace = '@Url.Action("SolicitudPromociones", "Default", new { pCodProducto = "CodigoProducto" })';
+            Enlace = Enlace.replace("CodigoProducto", pCodProducto);
+            Enlace = Enlace + "&pPeriodo=" + pPeriodo;
+            Enlace = Enlace + "&pCodPatron=" + pCodPatron;
+            location.href = Enlace;    
+        }
+
+
+
+    </script>
+
+    @*@foreach (var item in ViewBag.patrones.Tables[0].Rows)
+        {
+            <script>
+                $("#VerMas-@item["idpatron"].ToString()").click(function () {
+
+                    var jobject = {
+                        pIdPatron: $("#idPatron").val(),
+                    }
+                    alert(pIdPatron);
+                    if (($("#idPatron").val() != "")) {
+                        alert(pIdPatron);
+                        var url = '';
+                        $.ajax({
+                            url: 'consultoriaIdPatron',
+                            //url: 'Default/LlenarMarcaKonecta',
+                            cache: false,
+                            type: "POST",
+                            contentType: 'application/json; charset=utf-8',
+                            data: JSON.stringify(jobject),
+                            success: function (data) {
+                                alert(listo);
+                                $('#loader').show();
+                                window.location = '../Consulting/SolicitudConsulting';
+                            }
+                        });
+                    }
+                });
+            </script>
+        }*@
+
+
+   @* @foreach (var item in ViewBag.patrones.Tables[0].Rows)
+    {
+        <script>
+            $("#botoncito-@item["idpatron"].ToString()").click(function () {
+                alert("Original:"+@item["idpatron"].ToString());
+                //alert(("#idpatron-@item["idpatron"].ToString()").val());
+                alert(@item["idpatron"]);
+                var jobject = {
+                    pNombre: @item["idpatron"],
+                }
+                alert(pNombre);
+                var url = '';
+                $.ajax({
+                    url: 'consultoriaIdPatron',
+                    //url: 'Analisis/consultoriaIdPatron',
+                    cache: false,
+                    type: "POST",
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify(jobject),
+                    success: function (data) {
+                        alert("Solicitud Creada con Exito");
+                        location.reload();
+                    }
+                });
+            });
+            </script>*@
+        @*<script>
+            $("#botoncito-@item["idpatron"].ToString()").click(function () {
+                alert(@item["idpatron"].ToString());
+                alert($("#descripcion-@item["idpatron"].ToString()").val());
+                var jobject = {
+                    pDescripcion: $("#descripcion-@item["idpatron"].ToString()").val(),
+                }
+                alert(pDescripcion);
+                if (($("#descripcion-@item["idpatron"].ToString()").val() != "")) {
+                    var url = '';
+                    $.ajax({
+                        url: 'consultoriaIdPatron',
+                        //url: 'Default/LlenarMarcaKonecta',
+                        cache: false,
+                        type: "POST",
+                        contentType: 'application/json; charset=utf-8',
+                        data: JSON.stringify(jobject),
+                        success: function (data) {
+                            alert("Solicitud Creada con Exito");
+                            location.reload();
+                        }
+                    });
+                } else {
+                    alert("Debe llenar todos los campos");
+                }
+            });
+        </script>
+    }*@
+
+
+    }

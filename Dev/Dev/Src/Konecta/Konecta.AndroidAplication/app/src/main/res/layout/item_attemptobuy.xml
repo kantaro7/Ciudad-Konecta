@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <RelativeLayout
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="2dp">
+        <ImageView
+            android:id="@+id/itemtobuy_icon"
+            android:layout_width="52dp"
+            android:layout_height="56dp"
+            android:scaleType="centerCrop"
+            android:background="@color/switch_thumb_normal_material_dark"/>
+        <RelativeLayout
+            android:id="@+id/itemtobuy_infoContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="64dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginStart="3dp"
+            android:layout_toRightOf="@+id/itemtobuy_icon">
+            <TextView
+                android:id="@+id/itemtobuy_title"
+                android:text="@string/lorem_ipsu"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:maxLines="1"
+                android:textColor="@color/black"
+                android:ellipsize="end"/>
+            <RelativeLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/itemtobuy_title"
+                >
+                <TextView
+                    android:id="@+id/itemtobuy_count"
+                    android:text="X4 - 19.000,00bs(VIP)"
+                    android:textColor="@color/primary_accent_color"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:layout_alignParentLeft="true"
+                    />
+                <TextView
+                    android:id="@+id/itemtobuy_total"
+                    android:text="Total: 76.000,00bs"
+                    android:textColor="@color/primary_accent_color"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="15dp"
+                    android:singleLine="true"
+                    android:layout_below="@+id/itemtobuy_count"
+                    />
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+    <View
+        android:layout_width="fill_parent"
+        android:layout_height="1dp"
+        android:background="@color/konecta_gray_light"/>
+</LinearLayout>

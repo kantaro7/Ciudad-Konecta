@@ -1,0 +1,103 @@
+<manifest alg="2" build="5" opt="false" iceEnabled="true">
+  <folder name="css">
+    <file name="site_global.css" crc="236262527"/>
+    <file name="qr.css" crc="165940868" ref="qr"/>
+    <file name="index.css" crc="343813037" ref="index"/>
+    <file name="datos.css" crc="4032977888" ref="datos"/>
+    <file name="iefonts_datos.css" crc="317719374" ref="datos"/>
+    <file name="perfil.css" crc="256457753" ref="perfil"/>
+    <file name="registro.css" crc="336546375" ref="registro"/>
+    <file name="master_busqueda.css" crc="498173331" ref="busqueda"/>
+    <file name="master_tl.css" crc="70600802" ref="timeline"/>
+    <file name="master_regresar.css" crc="201032215" ref="qr:mapa"/>
+    <file name="master_a-p_gina-maestra.css" crc="4208190688" ref="datos:registro"/>
+    <file name="master_menu-perfil.css" crc="410179713" ref="perfil"/>
+    <file name="timeline.css" crc="3924098559" ref="timeline"/>
+    <file name="busqueda.css" crc="3855610667" ref="busqueda"/>
+    <file name="mapa.css" crc="4222866219" ref="mapa"/>
+  </folder>
+  <folder name="scripts">
+    <file name="jquery-1.8.3.min.js" crc="209076791" ref="index:qr:perfil:registro:datos:timeline:busqueda:mapa"/>
+    <file name="museutils.js" crc="4291592202" ref="index:qr:perfil:registro:datos:timeline:busqueda:mapa"/>
+    <file name="webpro.js" crc="3903299128" ref="index:registro:datos:perfil"/>
+    <file name="musewpslideshow.js" crc="138381373" ref="index:perfil"/>
+    <file name="jquery.museoverlay.js" crc="4250894771" ref="index:perfil"/>
+    <file name="touchswipe.js" crc="4156838003" ref="index:perfil"/>
+    <file name="pie.js" crc="3827607177" ref="index:registro:datos:perfil:timeline"/>
+    <file name="jquery.watch.js" crc="4068933136" ref="index:qr:perfil:registro:datos:timeline:busqueda:mapa"/>
+    <file name="jquery.tobrowserwidth.js" crc="3842421675" ref="perfil:registro:datos:timeline:busqueda:qr:mapa"/>
+    <file name="jquery.musepolyfill.bgsize.js" crc="291134478" ref="perfil:timeline"/>
+    <file name="form_check.php" crc="379161437" ref="registro:datos:perfil"/>
+    <file name="form_throttle.php" crc="4159098415" ref="registro:datos:perfil"/>
+    <file name="form-u1002.php" crc="4104927248" ref="datos"/>
+    <file name="jquery.musemenu.js" crc="3788803530" ref="perfil:timeline:busqueda:qr:mapa"/>
+    <file name="musewpdisclosure.js" crc="4285748861" ref="perfil"/>
+    <file name="form-u5957.php" crc="50895609" ref="perfil"/>
+    <file name="form-u5154.php" crc="185691921" ref="registro"/>
+  </folder>
+  <folder name="images">
+    <file name="place-image-inside-psd.jpg" crc="94682654" ref="index"/>
+    <file name="blank.gif" crc="4208392903" ref="index"/>
+    <file name="fotomac.jpg" crc="526196303" ref="index"/>
+    <file name="slide1.jpg" crc="4165659495" ref="index"/>
+    <file name="loading.gif" crc="3815509949" ref="index"/>
+    <file name="u1024-17.png" crc="333419189" ref="datos"/>
+    <file name="u1024-17-r.png" crc="500985521" ref="datos"/>
+    <file name="u1024-17-m.png" crc="500985521" ref="datos"/>
+    <file name="u1024-17-fs.png" crc="425465386" ref="datos"/>
+    <file name="twittermin.png" crc="4247370045" ref="datos"/>
+    <file name="icfacebook.png" crc="490604003" ref="datos"/>
+    <file name="u1045-6.png" crc="4290376678" ref="datos"/>
+    <file name="logohdpi.png" crc="476644219" ref="index:timeline:registro:datos:qr:mapa"/>
+    <file name="ic_action_overflow.png" crc="3894069819" ref="perfil"/>
+    <file name="u1738-sprite.png" crc="3804272399" ref="perfil"/>
+    <file name="ic_action_person.png" crc="3966209211" ref="perfil:timeline:busqueda:qr"/>
+    <file name="circverde.png" crc="46494009" ref="perfil"/>
+    <file name="ic_action_labels.png" crc="4227520713" ref="perfil:timeline"/>
+    <file name="ic_cupon.png" crc="88949488" ref="perfil"/>
+    <file name="ic_action_logof.png" crc="518303812" ref="perfil"/>
+    <file name="ic_action_remove.png" crc="506491121" ref="perfil"/>
+    <file name="ic_action_settings.png" crc="137371093" ref="perfil"/>
+    <file name="fotoperfil.png" crc="3868712381" ref="perfil"/>
+    <file name="recorte.png" crc="4019725864" ref="perfil"/>
+    <file name="ic_action_expand_dark.png" crc="4174721496" ref="perfil"/>
+    <file name="ic_action_collapse_dark.png" crc="3978495220" ref="perfil"/>
+    <file name="boton_fav_s4.png" crc="3867306103" ref="perfil:timeline"/>
+    <file name="boton_fav.png" crc="4171441707" ref="perfil:timeline"/>
+    <file name="u5980-17.png" crc="4045541518" ref="perfil"/>
+    <file name="u5980-17-r.png" crc="408868611" ref="perfil"/>
+    <file name="u5980-17-m.png" crc="408868611" ref="perfil"/>
+    <file name="u5980-17-fs.png" crc="3899521995" ref="perfil"/>
+    <file name="ic_action_photo.png" crc="362670123" ref="perfil:registro"/>
+    <file name="ic_action_labels_dark.png" crc="467117576" ref="perfil"/>
+    <file name="ic_action_labels_green.png" crc="770079" ref="perfil"/>
+    <file name="ic_action_important_dark.png" crc="138782109" ref="perfil"/>
+    <file name="boton_fav_s2.png" crc="4127016068" ref="perfil"/>
+    <file name="ic_action_edit_dark.png" crc="4272456482" ref="perfil"/>
+    <file name="ic_action_edit_green.png" crc="37216788" ref="perfil"/>
+    <file name="act.png" crc="469974290" ref="perfil:timeline:busqueda:qr"/>
+    <file name="ic_action_noti.png" crc="3795175663" ref="perfil:timeline:busqueda:qr"/>
+    <file name="ic_action_search.png" crc="389889148" ref="perfil:timeline:busqueda:qr"/>
+    <file name="ic_action_place.png" crc="4176052812" ref="perfil:timeline:busqueda:qr"/>
+    <file name="ic_action_refresh.png" crc="45834442" ref="timeline"/>
+    <file name="ic_action_next_item.png" crc="3917177267" ref="registro"/>
+    <file name="u5177-17.png" crc="4045541518" ref="registro"/>
+    <file name="u5177-17-r.png" crc="408868611" ref="registro"/>
+    <file name="u5177-17-m.png" crc="408868611" ref="registro"/>
+    <file name="u5177-17-fs.png" crc="3899521995" ref="registro"/>
+    <file name="ic_action_previous_item.png" crc="103349521" ref="busqueda:qr:mapa"/>
+    <file name="cupon1.jpg" crc="43339274" ref="perfil:timeline"/>
+    <file name="cupon2.jpg" crc="290082201" ref="perfil:timeline"/>
+    <file name="cupones-descuento-union-cine-ciudad.jpg" crc="185790323" ref="perfil:timeline"/>
+    <file name="cupon.jpg" crc="125682157" ref="timeline"/>
+    <file name="textboxbuscar.png" crc="225352772" ref="busqueda"/>
+  </folder>
+  <file name="index.html" crc="341074345" mt="1401834588594" redirect="true"/>
+  <file name="qr.html" crc="4091623233" mt="1401834588663" redirect="true"/>
+  <file name="perfil.html" crc="3922373354" mt="1401892644369" redirect="true"/>
+  <file name="registro.html" crc="4192068087" mt="1401892646291" redirect="true"/>
+  <file name="datos.html" crc="3909418665" mt="1401892646959" redirect="true"/>
+  <file name="timeline.html" crc="342012581" mt="1401892613127" redirect="true"/>
+  <file name="busqueda.html" crc="3925132819" mt="1401891336860" redirect="true"/>
+  <file name="mapa.html" crc="4118287261" mt="1401834588665" redirect="true"/>
+</manifest>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="AppTheme.LoginActivity.Button" parent="Base.Widget.AppCompat.ActionButton">
+        <item name="android:gravity">center</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:background">@drawable/abc_list_selector_holo_dark</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="elevation">2dp</item>
+        <item name="android:drawablePadding">@dimen/login_btn_drawable_padding</item>
+    </style>
+
+    <style name="AppTheme.LoginActivity.EditText" parent="Widget.AppCompat.EditText">
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+
+</resources>

@@ -1,0 +1,12 @@
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\bin\Konecta.AccesoDatosSrv.dll.config
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\bin\Konecta.AccesoDatosSrv.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\bin\Konecta.AccesoDatosSrv.pdb
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\bin\Konecta.Modelo.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\bin\Microsoft.AnalysisServices.AdomdClient.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\bin\Norkut.AccesoDatos.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\bin\Konecta.Modelo.pdb
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\obj\Debug\Konecta.AccesoDatosSrv.csprojAssemblyReference.cache
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\obj\Debug\Konecta.AccesoDatosSrv.csproj.CoreCompileInputs.cache
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\obj\Debug\Konecta.AccesoDatosSrv.csproj.CopyComplete
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\obj\Debug\Konecta.AccesoDatosSrv.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.AccesoDatosSrv\obj\Debug\Konecta.AccesoDatosSrv.pdb

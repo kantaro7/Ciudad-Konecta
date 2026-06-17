@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.aragmedia.apps.norkut" >
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.USE_CREDENTIALS" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application
+        android:name=".app.App"
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme" >
+        <activity android:name=".app.VersionActivity"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:screenOrientation="userPortrait" >
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+        <activity android:name=".app.MainActivity"
+        android:label="@string/app_name"
+        android:launchMode="singleTask"
+        android:screenOrientation="userPortrait" >
+
+        <intent-filter>
+            <action android:name="android.intent.action.MAINACTIVITY" />
+            <category android:name="android.intent.category.DEFAULT" />
+        </intent-filter>
+
+    </activity>
+        <activity android:name=".app.LoginActivity"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:screenOrientation="userPortrait"
+            android:theme="@style/AppTheme.LoginActivity" >
+            <intent-filter>
+                <data android:scheme="konecta" />
+
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".app.RecoverPasswordActivity"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:screenOrientation="userPortrait"
+            android:theme="@style/AppTheme.RecoverPassActivity" >
+            <intent-filter>
+                <data android:scheme="konecta" />
+                <action android:name="android.intent.action.VIEW" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".app.social.SocialLoginActivity"
+            android:excludeFromRecents="true"
+            android:label="@string/title_activity_social_login"
+            android:launchMode="singleTop"
+            android:screenOrientation="userPortrait"
+            android:theme="@style/SocialLoginActivity" >
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data
+                    android:host="@string/twitter_oauth_host"
+                    android:scheme="@string/twitter_oauth_scheme" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".app.ProfileActivity"
+            android:parentActivityName=".app.MainActivity"
+            android:screenOrientation="userPortrait"
+            android:theme="@style/AppTheme" >
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".app.MainActivity"
+                />
+        </activity>
+        <activity android:name=".app.PreferencesActivity"
+            android:parentActivityName=".app.MainActivity"
+            android:screenOrientation="userPortrait"
+            android:theme="@style/AppTheme" >
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".app.MainActivity"
+                />
+        </activity>
+        <!--<activity android:name="com.facebook.LoginActivity" />-->
+
+
+        <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="@string/facebook_app_id" />
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+        <meta-data
+            android:name="com.crashlytics.ApiKey"
+            android:value="b0543d1be2b7db7aa18fb37a2380ff05ccf34f92" />
+
+        <activity android:name=".app.RegisterActivity"
+            android:label="@string/title_activity_register"
+            android:screenOrientation="userPortrait"
+            android:theme="@style/AppTheme.LoginActivity" >
+        </activity>
+        <activity android:name=".app.GuideActivity"
+            android:launchMode="standard"
+            android:screenOrientation="userPortrait"
+            android:theme="@style/AppTheme.Translucent" />
+
+        <provider android:name=".app.content.NetworkProvider"
+            android:authorities="com.aragmedia.apps.norkut.net.provider"
+            android:enabled="true"
+            android:exported="false" >
+        </provider>
+        <provider android:authorities="com.facebook.app.FacebookContentProvider398600716994707"
+            android:name="com.facebook.FacebookContentProvider"
+            android:exported="true"
+            />
+        <activity android:name="com.facebook.FacebookActivity"
+            android:configChanges=
+                "keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:label="@string/app_name" />
+        <activity android:name=".app.MessageActivity"
+            android:label="@string/title_activity_message"
+            android:screenOrientation="userPortrait"
+            android:theme="@style/AppTheme.MessageActivity" >
+        </activity>
+        <activity android:name=".app.TutorialActivity"
+            android:label="@string/title_activity_tutorial"
+            android:screenOrientation="userPortrait"
+            android:theme="@style/AppTheme.TutorialActivity">
+        </activity>
+
+        <receiver android:name=".app.notification.AlarmReceiver" />
+        <receiver android:name=".app.notification.AlarmReboot"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>"
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".app.notification.ConectivityListener">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <service android:name=".app.notification.notificationservices.NewBenefitService" />
+        <service android:name=".app.notification.notificationservices.OldBenefitsService" />
+        <service android:name=".app.notification.notificationservices.OldEventsService" />
+    </application>
+
+</manifest>

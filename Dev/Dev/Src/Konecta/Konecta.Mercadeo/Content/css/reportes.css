@@ -1,0 +1,129 @@
+.version.reportes /* version checker */
+{
+	color: #00000A;
+	background-color: #BCACE1;
+}
+
+.html
+{
+	background-color: #FFFFFF;
+}
+
+#page
+{
+	z-index: 1;
+	width: 1366px;
+	min-height: 768px;
+	background-image: none;
+	border-style: none;
+	border-color: #000000;
+	background-color: transparent;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+#ppu1595
+{
+	width: 0.01px;
+	padding-bottom: 0px;
+	margin: -37px -10000px -36px -100px;
+}
+
+#pu1595
+{
+	width: 0.01px;
+	padding-bottom: 841px;
+}
+
+#u1595
+{
+	z-index: 2;
+	width: 56px;
+	height: 841px;
+	top: -1px;
+	left: 0px;
+}
+
+#u1596
+{
+	z-index: 3;
+	height: 56px;
+	top: -1px;
+}
+
+#u1596-bw
+{
+	z-index: 3;
+}
+
+#u1597
+{
+	z-index: 4;
+	width: 56px;
+	height: 56px;
+	top: -1px;
+	left: 0px;
+}
+
+#u1598
+{
+	z-index: 5;
+	width: 37px;
+	top: 8px;
+	left: 9px;
+}
+
+#u1605
+{
+	z-index: 9;
+	width: 31px;
+	top: 99px;
+	left: 39px;
+}
+
+#u1608
+{
+	z-index: 10;
+	width: 31px;
+	margin-right: -10000px;
+}
+
+#u1600
+{
+	z-index: 7;
+	width: 1px;
+	height: 28px;
+	top: 11px;
+	right: 708px;
+}
+
+#u1602
+{
+	z-index: 8;
+	width: 1px;
+	height: 28px;
+	top: 11px;
+	right: 562px;
+}
+
+#u1615
+{
+	z-index: 12;
+	width: 179px;
+	top: 9px;
+	right: 120px;
+}
+
+body
+{
+	position: relative;
+	min-width: 1366px;
+	padding-top: 36px;
+	padding-bottom: 36px;
+}
+
+#page .verticalspacer
+{
+	clear: both;
+}
+

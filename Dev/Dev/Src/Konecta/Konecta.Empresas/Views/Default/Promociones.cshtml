@@ -1,0 +1,169 @@
+﻿@{
+    ViewBag.Title = "Promociones";
+    Layout = "~/Views/_Empresas.cshtml";
+}
+
+<section>
+    <div class="row" style="padding-left:30px; padding-right:30px;">
+        <header style="padding-left:10px; padding-right:10px; padding-top:10px">
+            <h1>PROMOCIONES</h1>
+            <nav class="navbar bg-white" role="navigation">
+                <div class="container-fluid">
+                    <div class="navbar-header">
+                        <!--Filtro por estatus de promociones-->
+                        <p class="navbar-brand kT_aqua">Filtro <br /> Estatus</p>
+                    </div>
+                        @*<form class="navbar-form navbar-left" role="search">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Buscar">
+                </div>
+                <button type="submit" class="btn btn-default">Buscar</button>
+            </form>*@
+                        @*<ul class="nav navbar-nav navbar-right">
+                 <li>
+                    <select id="estatus" class="form-control">
+                        @foreach (var lBen in ViewBag.ListEstatus)
+                        {
+                            <option  value="@lBen.Codigo">@lBen.Descripcion</option>
+                        }
+                    </select>
+                </li>
+            </ul>*@
+                        @*<ul class="nav navbar-nav navbar-right">*@
+                        <ul class="filterSection nav navbar-nav navbar-right">
+                            @foreach (var lBen in ViewBag.ListEstatus)
+                            {
+                                <li class="checkbox-inline">
+                                    <p class="espacio15">    </p>
+                                    <input checked="true" type="checkbox" value="@lBen.Descripcion" />
+                                    <label>@lBen.Descripcion</label>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+            </nav>
+        </header>
+        <div id="container">
+            <!--Lista de promociones-->
+            <ul id="itemsToFilter" @*class="list-inline dl-horizontal"*@ style="padding-left:10px; padding-right:10px;">
+                @foreach (var lBen in ViewBag.ListSolicitudBeneficio)
+                {
+                    <li class="list-group-item item text-center col-sm-3" data-type="@lBen.Estatus.Descripcion" style=" height: 300px;">
+                        @*<img class="img-contenedor content" src="http://www.sorainen.com/UserFiles/Image/Persons/400x539_person4.jpg" alt="" name="#content-target-@lBen.Codigo" width="300" height="300" />*@
+                        @if (lBen.Imagen != null) { 
+                            //<img src="data:image;base64,@System.Convert.ToBase64String(lBen.Imagen)" class="img-contenedor content" name="#content-target-@lBen.Codigo" width="300" height="300" />
+                            <img src="data:image/jpg;base64,@(Html.Raw(Convert.ToBase64String(lBen.Imagen)))" class="img-contenedor content" name="#content-target-@lBen.Codigo" width="300" height="300" />
+                        }
+                        else { 
+                            @*<img class="img-contenedor content" src="http://www.sorainen.com/UserFiles/Image/Persons/400x539_person4.jpg" alt="" name="#content-target-@lBen.Codigo" width="300" height="300" />*@
+                              <img class="img-contenedor content" src="~/Content/img/imagenesEmpresas/FotoNoDisponible.jpg" alt="" name="#content-target-@lBen.Codigo" width="300" height="300" />
+                        }
+                        <div id="content-target-@lBen.Codigo">
+                            <a style="font-size:13px;" href="@Url.Action("DetallePromociones", "Default", new { pSolicitud = lBen.Codigo })">@lBen.Titulo</a>
+                            <p>-.-.-.-</p>
+                            <p>@lBen.Descipcion</p>
+                            <p>@lBen.FechaInicio</p>
+                            <p>@lBen.FechaFin</p>
+                            <p>@lBen.Estatus.Descripcion</p>
+                        </div>
+                    </li>
+                }
+
+
+            </ul>
+         </div>
+    </div>
+</section>
+
+
+@section Javascript{
+    
+
+    <script>
+        // get all of our list items
+        var itemsToFilter = document.querySelectorAll("#itemsToFilter li");
+
+        //setup click event handlers on our checkboxes
+        var checkBoxes = document.querySelectorAll(".filterSection li input");
+
+        for (var i = 0; i < checkBoxes.length; i++) {
+            checkBoxes[i].addEventListener("click", filterItems, false);
+            checkBoxes[i].checked = true;
+        }
+
+        // the event handler!
+        function filterItems(e) {
+            var clickedItem = e.target;
+
+            if (clickedItem.checked == true) {
+                hideOrShowItems(clickedItem.value, "hideItem", "showItem");
+            } else if (clickedItem.checked == false) {
+                hideOrShowItems(clickedItem.value, "showItem", "hideItem");
+            } else {
+                // deal with the indeterminate state if needed
+            }
+        }
+
+        // add or remove classes to show or hide our content
+        function hideOrShowItems(itemType, classToRemove, classToAdd) {
+            for (var i = 0; i < itemsToFilter.length; i++) {
+                var currentItem = itemsToFilter[i];
+
+                if (currentItem.getAttribute("data-type") == itemType) {
+                    removeClass(currentItem, classToRemove);
+                    addClass(currentItem, classToAdd);
+                }
+            }
+        }
+
+        //
+        // Helper functions for adding and removing class values
+        //
+        function addClass(element, classToAdd) {
+            var currentClassValue = element.className;
+
+            if (currentClassValue.indexOf(classToAdd) == -1) {
+                if ((currentClassValue == null) || (currentClassValue === "")) {
+                    element.className = classToAdd;
+                } else {
+                    element.className += " " + classToAdd;
+                }
+            }
+        }
+
+        function removeClass(element, classToRemove) {
+            var currentClassValue = element.className;
+
+            if (currentClassValue == classToRemove) {
+                element.className = "";
+                return;
+            }
+
+            var classValues = currentClassValue.split(" ");
+            var filteredList = [];
+
+            for (var i = 0 ; i < classValues.length; i++) {
+                if (classToRemove != classValues[i]) {
+                    filteredList.push(classValues[i]);
+                }
+            }
+
+            element.className = filteredList.join(" ");
+        }
+
+
+        
+    </script>
+<script src="~/Scripts/jquery.capty.js"></script>
+    <script>
+        $("#navProm").addClass("active");
+
+        $('.content').capty({
+            cWrapper: 'capty-tile',
+            width: 100,
+            height: 180,
+            opacity: .6
+        });
+    </script>
+
+}

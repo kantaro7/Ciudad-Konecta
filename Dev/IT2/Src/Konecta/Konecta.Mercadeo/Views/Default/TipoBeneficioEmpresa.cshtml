@@ -1,0 +1,182 @@
+﻿@model Konecta.Modelo.Empresa
+
+@{
+    var cantidad = 0;
+    if (Model.IdSubdivision == 4)
+    {
+        cantidad = Model.Solicitudes.Count();
+    }
+    else
+    {
+        cantidad = Model.Beneficios.Count();
+    }
+}
+
+<div style="height:auto; width:auto">
+    <h3 class="text-capitalize description" style="color: #d60465;" id="titleBeneficio1">@Model.Descripcion</h3>
+    @for (int itemCupones = 0; itemCupones < cantidad; itemCupones++)
+    {
+        var active = itemCupones == 0 ? "active" : "";
+        <div class="col s12 m4 l3">
+            <div class="card horizontal" style="padding:15px;min-height:200px;max-height:250px;margin-right:1px">
+                <div class="card-stacked">
+                    <div class="card-content">
+                        <div class="item @active" data-index="@itemCupones">
+                            <div class="col-md-4 l4 s4">
+                                <div class="card-image">
+                                    @{
+                                        var srce1 = (Model.IdSubdivision == 4) ? "data:image;base64," + Convert.ToBase64String(Model.Solicitudes[itemCupones].Imagen) : "data:image;base64," + Convert.ToBase64String(Model.Beneficios[itemCupones].Contenido.imagen.ValorImagen);
+                                    }
+
+                                    <img src=@srce1 />
+                                </div>
+                            </div>
+
+                            <div class="col-md-8 l8 s8">
+                                <div class="row" style="margin-bottom: 5%;">
+                                    <div class="text-capitalize col-lg-8 col-md-8 col-sm-8" style="width:80% !important" id="DescripcionBeneficio1">
+
+                                        @if (Model.IdSubdivision == 4)
+                                        {
+                                        <a style="font-size:11px;" id="titleBeneficio" href="@((Convert.ToInt32(Session["Rol"]) == 3)  ? "#" : Url.Action("EnviarSolicitud", "Promociones", new { pSolicitud = Model.Solicitudes[itemCupones].Codigo, pEmpresa = Model.Codigo }))">@Model.Solicitudes[itemCupones].Titulo</a>
+                                        }
+                                        else
+                                        {
+                                            <a style="font-size:11px;" id="titleBeneficio" href="@Url.Action("NuevaPromocion", "Promociones", new { pPromocion = Model.Beneficios[itemCupones].Codigo })">@Model.Beneficios[itemCupones].Titulo</a>
+                                        }
+
+                                    </div>
+                                    <div class="col-lg-2 col-md-2 col-sm-2">
+                                        @if (Model.IdSubdivision != 4)
+                                        {
+                                            <button onclick="Confirm(@Model.Beneficios[itemCupones].Codigo,@Model.Beneficios[itemCupones].TipoBeneficio.Codigo)" style="color:white;background-color:#d60434;border:#d60434;font-weight:bold; width:17px; text-align:center;font-size:10px; ">x</button>
+                                        }
+                                                                    </div>
+                                </div>
+                                <div class="row" style="margin-bottom: 2%;">
+                                    <div class="col-md-6">
+                                        <strong>Desde:</strong>
+                                    </div>
+                                    <div class="col-md-6" style="text-align: right;">
+                                        @((Model.IdSubdivision == 4) ? Model.Solicitudes[itemCupones].FechaInicio.Date.ToString("dd/MM/yyyy") : Model.Beneficios[itemCupones].FechaInicio.Date.ToString("dd/MM/yyyy"))
+                                    </div>
+
+                                </div>
+
+                                <div class="row" style="margin-bottom: 2%;">
+                                    <div class="col-md-6">
+                                        <strong>Hasta:</strong>
+                                    </div>
+                                    <div class="col-md-6" style="text-align: right;">
+                                        @((Model.IdSubdivision == 4) ? Model.Solicitudes[itemCupones].FechaFin.Date.ToString("dd/MM/yyyy") : Model.Beneficios[itemCupones].FechaVencimiento.Date.ToString("dd/MM/yyyy"))
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-bottom: 2%;">
+                                    <div class="col-md-6">
+                                        <strong>Creación:</strong>
+                                    </div>
+                                    <div class="col-md-6" style="text-align: right;">
+                                        @((Model.IdSubdivision == 4) ? Model.Solicitudes[itemCupones].FechaCreacion.Date.ToString("dd/MM/yyyy") : Model.Beneficios[itemCupones].FechaCreacion.Date.ToString("dd/MM/yyyy"))
+                                    </div>
+                                </div>
+
+                                <div class="row" style="margin-bottom: 2%;">
+                                    <div class="col-md-6">
+                                        <strong>Estatus:</strong>
+                                    </div>
+                                    <div class="col-md-6" style="text-align: right;">
+                                        <label class="label label-primary">@((Model.IdSubdivision == 4) ? Model.Solicitudes[itemCupones].Estatus.Descripcion : Model.Beneficios[itemCupones].Estatus.Descripcion)</label>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+
+
+                        </div>
+
+
+
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="loader2" style="width: 100%;  height: 100%;  opacity: 0.7;  background-color: #fff;  z-index: 99;  text-align: center; display: none;">
+    <img id="loading-image" src="~/Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+</div>
+<script src="../Scripts/Funciones.js"></script>
+<script>
+
+
+
+
+    function Confirm(CodBeneficio, CodTipoBenef) {
+
+        swal({
+            title: "¿Desea cancelar el beneficio?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#B4045F",
+            confirmButtonText: "Si",
+            cancelButtonText: "No",
+            closeOnConfirm: true,
+            closeOnCancel: true
+        },
+      function (isConfirm) {
+          if (isConfirm) {
+              $("#loader2").show();
+              var url = '@Url.Action("CancelarBeneficio","Promociones")';
+              console.log(CodBeneficio);
+              console.log(CodTipoBenef);
+              var codbenef = CodBeneficio;
+              var codtipobenef = CodTipoBenef;
+              $.ajax({
+
+                  url: url,
+                  type: "POST",
+                  data: function () {
+                      var data = new FormData();
+                      data.append("pCodBeneficio", parseInt(codbenef));
+                      data.append("CodtipoBenef", parseInt(codtipobenef));
+                      return data;
+                  }(),
+                  contentType: false,
+                  processData: false,
+                  dataType: "json",
+                  success: function (response) {
+                      if (response == 0) {
+                          msjs("Beneficio Cancelado", "", "success");
+                          location.href = '@Url.Action("Index","Default")';
+                      }
+                  },
+                  error: function (jqXHR, textStatus, errorMessage) {
+                      console.log(errorMessage);
+                      msjs("Error", errorMessage, "error");
+                  }
+              });
+
+          }
+          else {
+
+              pass = 0;
+          }
+
+      });
+    }
+
+    $(document).ready(function () {
+        initCarousel();
+        initPaginate();
+    });
+    //initCarousel();
+    //initPaginate();
+</script>
+

@@ -1,0 +1,478 @@
+﻿@{
+    ViewBag.Title = "Konecta | Default";
+    Layout = "~/Views/_Mercadeo.cshtml";
+}
+
+<section>
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+
+        <div class="col-lg-4 panel bg-Ktrans" style="border:hidden">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-12 padd bg-white text-center">
+                        <img src="~/Content/img/imagenesMercadeo/cliente.png" width="80" height="84" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 padd bg-white text-center">
+                        <h2>585458</h2>
+                        <h4 style="color: #1C1C1A"><strong>CLIENTES</strong></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 bg-Ktrans" style="border:hidden">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-12 text-center padd bg-white">
+                        <div class="row">
+                            <h4 class="" style="color: #1C1C1A">MARCA</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 padd bg-white">
+                        <div class="row">
+                            <div class="col-lg-3">
+                                <img src="~/Content/img/imagenesMercadeo/bsf.png" class="text-center" width="70" height="57" style="padding-left:10px; padding-right:10px;" />
+                            </div>
+                            <div class="col-lg-9">
+                                <h4 class="text-center">
+                                    91498,68 (BsF.)
+                                </h4>
+                                <h6 class="" style="color: #1C1C1A"><strong>PROMEDIO VENTAS X HORA</strong></h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 padd bg-white">
+                        <div class="row">
+                            <div class="col-lg-3">
+                                <img src="~/Content/img/imagenesMercadeo/unidades.png" class="text-center" width="70" height="57" style="padding-left:10px; padding-right:10px;" />
+                            </div>
+                            <div class="col-lg-9">
+                                <h4 class="text-center">1762  (Unidades)</h4>
+                                <h6 class="" style="color: #F19003"><strong>PROMEDIO VENTAS X HORA</strong></h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-lg-4 panel bg-Ktrans" style="border:hidden">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-12  text-center padd bg-white">
+                        <div class="row">
+                            <h4 class="" style="color: #1C1C1A">COMPAÑÍA</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 padd bg-white">
+                        <div class="row">
+                            <div class="col-lg-3">
+                                <img src="~/Content/img/imagenesMercadeo/bsf.png" class="text-center" width="70" height="57" style="padding-left:10px; padding-right:10px;" />
+                            </div>
+                            <div class="col-lg-9">
+                                <h4 class="text-center">
+                                    303354,38 (BsF.)
+                                </h4>
+                                <h6 class="" style="color: #1C1C1A"><strong>PROMEDIO VENTAS X HORA</strong></h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 padd bg-white">
+                        <div class="row">
+                            <div class="col-lg-3">
+                                <img src="~/Content/img/imagenesMercadeo/unidades.png" class="text-center" width="70" height="57" style="padding-left:10px; padding-right:10px;" />
+                            </div>
+                            <div class="col-lg-9">
+                                <h4 class="text-center">6187  (Unidades)</h4>
+                                <h6 class="" style="color: #F19003"><strong>PROMEDIO VENTAS X HORA</strong></h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-lg-12 panel bg-Ktrans" style="border:hidden;">
+            <div class="panel-body bg-white">
+                <header style="font-size: large; color: #008e78">VENTAS EN DINERO</header>
+                <div class="col-md-4 bg-white">
+                    <div class="row">
+                        <div class="col-lg-12 col-lg-offset-2">
+                            <h5 style="color: #1C1C1A">MARCA</h5>
+                            <canvas id="canvasxHora"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 bg-white">
+                    <div class="col-lg-12 padd">
+                        <h5 style="color: #1C1C1A">
+                            COMPAÑÍA
+                        </h5>
+                        <canvas id="canvasUn" height="180" width="300"></canvas>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="row">
+                        <div class="panel-body bg-white">
+                            <header style="color: #1C1C1A">RAMO</header>
+                            <div class="col-lg-6 padd text-left" style="padding-left:10px; padding-right:50px;">
+                                <h6><span class="label"><img src="~/Content/img/imagenesMercadeo/color1.png" width="20" height="22" /></span>RETAIL</h6>
+                                <h6><span class="label"><img src="~/Content/img/imagenesMercadeo/color2.png" width="20" height="22" /></span>SALUD</h6>
+                                <h6><span class="label"><img src="~/Content/img/imagenesMercadeo/color3.png" width="20" height="22" /></span>HOSPEDAJE</h6>
+                                <h6><span class="label"><img src="~/Content/img/imagenesMercadeo/color4.png" width="20" height="22" /></span>TRANSPORTE</h6>
+                            </div>
+                            <div class="col-lg-6 padd text-right">
+                                <canvas id="canvas3" height="160" width="160"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-lg-12 panel bg-Ktrans" style="border:hidden;">
+            <div class="panel-body bg-white">
+                <header style="font-size: large; color: #008e78">VENTAS EN UNIDADES</header>
+                <div class="col-md-4 bg-white">
+                    <div class="row">
+                        <div class="col-lg-12 col-lg-offset-2">
+                            <h5 style="color: #1C1C1A">MARCA</h5>
+                            <canvas id="canvasUnidadesxHora"></canvas>
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 bg-white">
+                    <div class="col-lg-12 padd">
+                        <h5 style="color: #1C1C1A">
+                            COMPAÑÍA
+                        </h5>
+                        <canvas id="canvasUnidades" height="180" width="300"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="row">
+                        <div class="panel-body bg-white">
+                            <header style="color: #1C1C1A">RAMO</header>
+                            <div class="col-lg-6 padd text-left" style="padding-left:10px; padding-right:50px;">
+                                <h6><span class="label"><img src="~/Content/img/imagenesMercadeo/color1.png" width="20" height="22" /></span>RETAIL</h6>
+                                <h6><span class="label"><img src="~/Content/img/imagenesMercadeo/color2.png" width="20" height="22" /></span>SALUD</h6>
+                                <h6><span class="label"><img src="~/Content/img/imagenesMercadeo/color3.png" width="20" height="22" /></span>HOSPEDAJE</h6>
+                                <h6><span class="label"><img src="~/Content/img/imagenesMercadeo/color4.png" width="20" height="22" /></span>TRANSPORTE</h6>
+                            </div>
+                            <div class="col-lg-6 padd text-right">
+                                <canvas id="canvasUnidades3" height="160" width="160"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @*<div class="row padd" style="padding-left:30px; padding-right:30px;">
+            <div class="col-lg-12 panel bg-Ktrans" style="border:hidden">
+                <div class="panel-body bg-white">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <td></td>
+                                <td><h5 class="list-group-item-heading text-center"><strong>COMPAÑÍA</strong></h5></td>
+                                <td><h5 class="list-group-item-heading text-center"><strong>CANT. VENTAS</strong></h5></td>
+                                <td><h5 class="list-group-item-heading text-center"><strong>PRIMERA FECHA</strong></h5></td>
+                                <td><h5 class="list-group-item-heading text-center"><strong>ÚLTIMA FECHA</strong></h5></td>
+                                <td><h5 class="list-group-item-heading text-center"><strong>ÚLTIMA ACTUALIZACION</strong></h5></td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><img src="~/Content/img/imagenesMercadeo/color2.png" width="20" height="22"/></td>
+                                <td><h6 class="list-group-item-heading text-center">COMPAÑÍA 1</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">5,66</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                            </tr>
+                            <tr>
+                                <td><img src="~/Content/img/imagenesMercadeo/color2.png" width="20" height="22" /></td>
+                                <td><h6 class="list-group-item-heading text-center">COMPAÑÍA 1</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">5,66</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                            </tr>
+                            <tr>
+                                <td><img src="~/Content/img/imagenesMercadeo/color2.png" width="20" height="22" /></td>
+                                <td><h6 class="list-group-item-heading text-center">COMPAÑÍA 1</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">5,66</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                            </tr>
+                            <tr>
+                                <td><img src="~/Content/img/imagenesMercadeo/color2.png" width="20" height="22" /></td>
+                                <td><h6 class="list-group-item-heading text-center">COMPAÑÍA 1</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">5,66</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                            </tr>
+                            <tr>
+                                <td><img src="~/Content/img/imagenesMercadeo/color2.png" width="20" height="22" /></td>
+                                <td><h6 class="list-group-item-heading text-center">COMPAÑÍA 1</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">5,66</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                            </tr>
+                            <tr>
+                                <td><img src="~/Content/img/imagenesMercadeo/color2.png" width="20" height="22" /></td>
+                                <td><h6 class="list-group-item-heading text-center">COMPAÑÍA 1</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">5,66</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                            </tr>
+                            <tr>
+                                <td><img src="~/Content/img/imagenesMercadeo/color2.png" width="20" height="22" /></td>
+                                <td><h6 class="list-group-item-heading text-center">COMPAÑÍA 1</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">5,66</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                            </tr>
+                            <tr>
+                                <td><img src="~/Content/img/imagenesMercadeo/color2.png" width="20" height="22" /></td>
+                                <td><h6 class="list-group-item-heading text-center">COMPAÑÍA 1</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">5,66</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                            </tr>
+                            <tr>
+                                <td><img src="~/Content/img/imagenesMercadeo/color2.png" width="20" height="22" /></td>
+                                <td><h6 class="list-group-item-heading text-center">COMPAÑÍA 1</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">5,66</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                                <td><h6 class="list-group-item-heading text-center">12/07/2014</h6></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>*@
+
+</section>
+
+<script src="~/Scripts/Chart.js"></script>
+<script>
+
+
+
+    var doughnutData = [
+      {
+          value: parseFloat("243310594"),
+          color: "#E10616"
+      },
+       {
+           value: parseFloat("1271239"),
+           color: "#008E78"
+       },
+       {
+           value: parseFloat("119409603"),
+           color: "#1C1C1A"
+       },
+       {
+           value: parseFloat("103597628"),
+           color: "#F19003"
+       },
+
+    ];
+
+    var myDoughnut = new Chart(document.getElementById("canvas3").getContext("2d")).Doughnut(doughnutData);
+
+
+    var doughnutDataUnidades = [
+      {
+          value: parseFloat("53572252.78"),
+          color: "#E10616"
+      },
+       {
+           value: parseInt("7042"),
+           color: "#008E78"
+       },
+       {
+           value: parseInt("81881"),
+           color: "#1C1C1A"
+       },
+       {
+           value: parseInt("542263"),
+           color: "#F19003"
+       },
+
+    ];
+
+    var myDoughnut = new Chart(document.getElementById("canvasUnidades3").getContext("2d")).Doughnut(doughnutDataUnidades);
+
+
+    var lineChartData2 = {
+        labels: ["SIGO, S.A.", "SIGO VENEZUELA, S.A", "INVERSIONES NAVIERA DEL CARIBE, C.A.", "PREVALER", "SUN SOL"],
+        datasets: [
+            {
+                fillColor: "#008e78",
+                strokeColor: "#F19003",
+                strokeWidth: 3,
+                pointColor: "#1C1C1A",
+                pointStrokeColor: "#F19003",
+                data: [2084602884.15, 348503059.46, 103597628.28, 1271239.64, 119409603.52]
+            }
+        ]
+
+    }
+
+    var myLine = new Chart(document.getElementById("canvasUn").getContext("2d")).Line(lineChartData2);
+
+    var lineChartDataUnidaes = {
+        labels: ["SIGO, S.A.", "SIGO VENEZUELA, S.A", "INVERSIONES NAVIERA DEL CARIBE, C.A.", "PREVALER", "SUN SOL"],
+        datasets: [
+            {
+                fillColor: "#008e78",
+                strokeColor: "#F19003",
+                strokeWidth: 3,
+                pointColor: "#1C1C1A",
+                pointStrokeColor: "#F19003",
+                data: [41920146.86, 11652105.92, 542263, 7042, 81881]
+            }
+        ]
+
+    }
+
+    var myLineUnidades = new Chart(document.getElementById("canvasUnidades").getContext("2d")).Line(lineChartDataUnidaes);
+
+    var data = {
+        labels: ["DIAGEO VENEZUELA, C.A.", "NAVIBUS", "NESTLE VENEZUELA, S.A.", "NOVARTIS NUTRITION DE VENEZUELA, S.A.", "PLUMROSE", "PURINA"],
+        datasets: [
+            {
+                label: "My First dataset",
+                fillColor: "#F19003",
+                strokeColor: "#F19003",
+                highlightFill: "#F19003",
+                highlightStroke: "#F19003",
+                data: [203643517.17, 103597628.28, 477142086.13, 3372486.95, 13638776.17, 133947.92]
+            }
+        ]
+    };
+    var myBarChart = new Chart(document.getElementById("canvasxHora").getContext("2d")).Bar(data, {
+        barShowStroke: true, barValueSpacing: 5
+    });
+
+    var dataU = {
+        labels: ["DIAGEO VENEZUELA, C.A.", "NAVIBUS", "NESTLE VENEZUELA, S.A.", "NOVARTIS NUTRITION DE VENEZUELA, S.A.", "PLUMROSE", "PURINA"],
+        datasets: [
+            {
+                label: "My First dataset",
+                fillColor: "#F19003",
+                strokeColor: "#F19003",
+                highlightFill: "#F19003",
+                highlightStroke: "#F19003",
+                data: [471690.12, 542263, 14082647.41, 41014, 303803.53, 1927]
+            }
+        ]
+    };
+    var myBarChart = new Chart(document.getElementById("canvasUnidadesxHora").getContext("2d")).Bar(dataU, {
+        barShowStroke: true, barValueSpacing: 5
+    });
+
+</script>
+
+@section Javascript{
+
+    <script src="~/Scripts/jquery.sparkline.min.js"></script>
+
+
+    <!--<script type="text/javascript">
+
+    </script>-->
+
+    <script>
+        $(function () {
+            /* Sparklines can also take their values from the first argument
+            passed to the sparkline() function */
+
+            var myvalues = [10, 8, 5, 7, 4, 2, 1, 10, 8, 5, 7, 4, 4, 3, 10, 8, 5, 7, 6, 4, 1, 10, 8, 5, 7, 6, 8, 10];
+            $('.dynamicsparkline').sparkline(myvalues, {
+                type: 'line',
+                lineColor: '#9d3e3e',
+                lineWidth: 2,
+                fillColor: '#ffffff',
+                spotColor: '#9d3e3e',
+                minSpotColor: '#9d3e3e',
+                maxSpotColor: '#9d3e3e',
+                highlightSpotColor: '#9d3e3e',
+                highlightLineColor: '#9d3e3e',
+                normalRangeColor: '#9d3e3e'
+            });
+
+            var myvalues3 = [6, 4, 3, 5, 3, 7, 3, 5, 6, 4, 2];
+            $('.dynamicsparkline2').sparkline(myvalues3, {
+                type: 'line',
+                lineColor: '#9d3e3e',
+                lineWidth: 2,
+                fillColor: '#ffffff',
+                spotColor: '#9d3e3e',
+                minSpotColor: '#9d3e3e',
+                maxSpotColor: '#9d3e3e',
+                highlightSpotColor: '#9d3e3e',
+                highlightLineColor: '#9d3e3e',
+                normalRangeColor: '#9d3e3e'
+            });
+
+            /* The second argument gives options such as chart type */
+            var myvalues2 = [0, 3, 4, 4, 5, 4, 6, 8];
+            $('.dynamicbar').sparkline(myvalues2, {
+                type: 'bar',
+                height: '150',
+                barWidth: 20,
+                barColor: '#4c8770',
+                negBarColor: '#9d3e3e'
+            });
+        });
+
+
+        /*var barChartData = {
+            labels: ["1", "2", "3", "4", "5", "6", "7"],
+            datasets: [
+				{
+				    fillColor: "rgba(76,135,112,1)",
+				    strokeColor: "rgba(76,135,112,1)",
+				    data: [5, 9, 2, 8, 6, 5, 4]
+				}
+            ]
+
+        }
+
+        var myLine = new Chart(document.getElementById("canvas").getContext("2d")).Bar(barChartData);
+        var myBar2 = new Chart(document.getElementById("canvas2").getContext("2d")).Bar(barChartData);*/
+
+        $("#navValor").addClass("active");
+    </script>
+
+}
+

@@ -1,0 +1,216 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <meta name="author" content="Osmary Figuera, Elvis Gonzalez, Willian Servigna, Leonidas Cerna" />
+    <title>@ViewBag.Konecta | Registrarse </title>
+    <link href="@Url.Content("~/Content/base.css")" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.css" rel="stylesheet" />
+    <link href="~/Content/extra.css" rel="stylesheet" />
+</head>
+<body>
+    <div>
+        <section id="content" class="m-t-lg wrapper-md animated">
+            <a class="nav-brand logoText " style="font-size:50px; font-weight:500;" href="@Url.Action("Index", "Default")">@ViewBag.Konecta </a>
+            <div class="row m-n">
+                <div class="col-md-6 col-md-offset-3 m-t-lg">
+                    <section class="panel">
+                        <header class="panel-heading text-center">Registrarse</header>
+                        @* method="post" action="default/default" *@
+
+
+
+                        <form class="panel-body col-xs-12">
+                            <div class="row">
+                                <div class="form-group col-xs-12">
+                                    @*<label for="Correo" class="control-label">Email</label>*@
+                                    <input id="email" name="email" type="email" placeholder="Direccion de Correo Valida" class="form-control">
+                                </div>
+                            </div>
+
+                            <!---------------------------------------------------------------------------------------------------->
+                            <div class="row">
+                                <div class="form-group col-lg-4">
+                                    @*                                    <label for="Contrasenia" class="control-label">Nombre</label>*@
+                                    <input type="text" id="Nombre" name="inputPassword" placeholder="Nombre" class="form-control">
+                                </div>
+
+                                <div class="form-group col-lg-4">
+                                    @* <label><i></i>Apellido </label>*@
+                                    <input type="text" placeholder="Apellido" class="form-control" id="Apellido" />
+                                </div>
+
+                                <div class="form-group col-lg-4">
+                                    @*<label for="Contrasenia" class="control-label">Ciudad Residencia</label>*@
+                                    <select id="e2" style="width: 100%;">
+                                        <option value="0">Seleccione Residencia</option>
+                                        <optgroup label="Nueva Esparta">
+                                            <option value="1">Porlamar</option>
+                                            <option value="2">La Asuncion</option>
+                                        </optgroup>
+                                        <optgroup label="Zulia">
+                                            <option value="1">Maracaibo</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-lg-4">
+                                    @*<label for="Contrasenia" class="control-label">Documento Identificacion</label>*@
+                                    <input type="text" id="docID" name="inputPassword" placeholder="Cedula o Pasaporte" class="form-control">
+                                </div>
+
+                                <div class="form-group col-lg-4">
+                                    @* <label><i></i>Fecha Nacimiento</label>*@
+                                    <input type="text" class="form-control" id="datepicker3" placeholder="Fecha de Nacimiento" />
+                                </div>
+                                <div class="form-group col-lg-4">
+                                    @*<label for="Contrasenia" class="control-label">Sexo</label>*@
+                                    <select id="e1" style="width: 100%">
+                                        <option value="0" style="cursor: no-drop;">Seleccione Sexo</option>
+                                        <option value="1">Femenino</option>
+                                        <option value="2">Masculino</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                            <!---------------------------------------------------------------------------------------------------->
+
+                            <!---------------------------------------------------------------------------------------------------->
+                            <div class="row">
+
+                                <div class="form-group col-lg-6">
+                                    @*                                    <label for="Contrasenia" class="control-label">Contraseña</label>*@
+                                    <input type="password" id="inputPassword" name="inputPassword" placeholder="Contraseña" class="form-control">
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    @*                                    <label for="Contrasenia" class="control-label">Confirme Contraseña</label>*@
+                                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirmar Contraseña" class="form-control">
+                                </div>
+                            </div>
+                            <button id="btnRegistrarseSesion" type="button" class="btn btn-success btn-block">Registrarte</button>
+
+                            <div class="line line-dashed"></div>
+
+                            <div class="row">
+                                <div class="col-xs-6"><a href="@Url.Action("RegistroOAuth", "Autenticacion", new { Provider = "facebook" })" class="btn btn-facebook btn-block"><i class="fa fa-facebook pull-left"></i>Ingresa con Facebook</a></div>
+                                <div class="col-xs-6"><a href="@Url.Action("RegistroOAuth", "Autenticacion", new { Provider = "twitter" })" class="btn btn-twitter btn-block"><i class="fa fa-twitter pull-left"></i>Ingresa con Twitter</a></div>
+                            </div>
+
+                            <div class="line line-dashed"></div>
+                            <div class="row">
+                                <div class="col-xs-12"><a id="btnAliados" href="#" class="btn btn-primary btn-block"><i class="fa fa-info pull-left"></i>¿Formas parte de Nuestros Aliados?</a></div>
+                            </div>
+
+                            <div class="line line-dashed"></div>
+
+                            <div class="text-muted text-center padded"><small>¿Ya posees una cuenta?</small></div>
+                            <a href="@Url.Action("Index", "Home")" class="btn btn-white btn-block">Inicia Sesion</a>
+                        </form>
+
+
+
+                    </section>
+                </div>
+            </div>
+            <div id="registroAliados" class="modal fade">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header bg-primary-alt">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+
+                            <h3 class="modal-title">Registrate con nuestros socios de Negocios</h3>
+                        </div>
+                        <div class="modal-body">
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="form-group col-xs-12">
+                                        @*<label for="Correo" class="control-label">Email</label>*@
+                                        <input id="CedulaSocio" name="email" type="text" placeholder="Ingresa tu Numero de Cedula" class="form-control">
+                                        <div class="clearfix pull-right">
+                                            <input type="checkbox" />
+                                            Aceptas Nuestros <a class="text-info" href="#">Terminos y Condiciones</a>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="row text-center">
+                                    <h4 class="">Estos son nuestros aliados</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button id="btnCrearTarea" type="button" class="btn btn-primary" data-dismiss="modal">Crear Tarea</button>
+                        </div>
+                    </div>
+                    <!-- /.modal-content -->
+                </div>
+                <!-- /.modal-dialog -->
+            </div>
+        </section>
+    </div>
+
+    <script src="@Url.Content("~/Scripts/jquery-2.1.0.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/jquery-ui-1.10.4.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/bootstrap.min.js")"></script>
+    <script src="~/Scripts/select2.min.js"></script>
+    <script>
+        jQuery(function ($) {
+            $.datepicker.regional['es'] = {
+                closeText: 'Cerrar',
+                prevText: '&#x3c;Ant',
+                nextText: 'Sig&#x3e;',
+                currentText: 'Hoy',
+                monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+                'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+                'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                dayNames: ['Domingo', 'Lunes', 'Martes', 'Mi&eacute;rcoles', 'Jueves', 'Viernes', 'S&aacute;bado'],
+                dayNamesShort: ['Dom', 'Lun', 'Mar', 'Mi&eacute;', 'Juv', 'Vie', 'S&aacute;b'],
+                dayNamesMin: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'S&aacute;'],
+                weekHeader: 'Sm',
+                dateFormat: 'dd/mm/yy',
+                firstDay: 1,
+                isRTL: false,
+                showMonthAfterYear: false,
+                yearSuffix: ''
+            };
+            $.datepicker.setDefaults($.datepicker.regional['es']);
+        });
+    </script>
+    <script>
+        $(function () {
+
+            $("#datepicker3").datepicker();
+            $("#e1").select2({
+                placeholder: "Seleccione Sexo",
+                allowClear: true
+            });
+
+            $("#e2").select2({
+                placeholder: "Cuidad Residencia",
+                allowClear: true
+            });
+        });
+
+        $("#btnAliados").click(function myfunction() {
+
+            $('#registroAliados').modal({
+                show: true,
+                width: '100%'
+            });
+
+        });
+
+
+    </script>
+
+</body>
+
+</html>

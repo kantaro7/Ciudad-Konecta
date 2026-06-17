@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.aragmedia.apps.norkut.base.view.RoundedImageView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/category_icon"
+    android:orientation="vertical"
+    android:layout_width="@dimen/category_size"
+    android:layout_height="@dimen/category_size"
+    android:contentDescription="@string/home"
+    android:layout_margin="2dp"
+    android:padding="1dp"
+    />

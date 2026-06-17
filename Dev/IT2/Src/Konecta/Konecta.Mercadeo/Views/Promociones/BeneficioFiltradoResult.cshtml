@@ -1,0 +1,220 @@
+﻿@{
+    ViewBag.Title = "Beneficios";
+    Layout = "~/Views/_Mercadeo.cshtml";
+}
+
+<h2></h2>
+
+
+<section>
+
+    <div class="row" style="padding-left:30px; padding-right:30px;">
+        <header style="padding-left:10px; padding-right:10px; padding-top:10px">
+            <div class="col-lg-10 ">
+                <a id="drop" role="button" data-toggle="dropdown" href="#"><h2>PROMOCIONES</h2> <b class="carousel"></b></a>
+                <div class="row" style="margin-bottom:25px;">
+
+                    @using (Ajax.BeginForm("BeneficioFiltradoResult", "Promociones",
+                            new AjaxOptions { UpdateTargetId = "divInterestDeatils" }))
+                    {
+
+                        <div class="col-md-2">
+
+
+                            <center><label class="text-center">EMPRESA</label></center>
+                            <select name="descripcion" class="form-control" onchange="ListaCategoria(this.value)">
+                                @foreach (var lBen in ViewBag.ListEmpresas)
+                                {
+                                    <option value="@lBen.Codigo">@lBen.Descripcion</option>
+
+                                }
+
+                            </select>
+
+
+                        </div>
+                        <div class="col-md-2">
+                            <center><label class="text-center">BENEFICIO</label></center>
+                            <select name="beneficio" class="form-control" onchange="ListaCategoria(this.value)">
+                                @foreach (var lBen in ViewBag.lstBeneficios)
+                                {
+                                    <option value="@lBen.Codigo">@lBen.Descripcion</option>
+                                }
+                            </select>
+
+
+                        </div>
+                        <div class="col-md-2">
+                            <center><label class="text-center">ESTATUS</label></center>
+                            <select name="estatus" class="form-control" onchange="ListaCategoria(this.value)">
+                                @foreach (var lBen in ViewBag.listestatus)
+                                {
+                                    <option value="@lBen.Codigo">@lBen.Descripcion</option>
+                                }
+                            </select>
+
+                        </div>
+                        <div class="col-md-2">
+                            <center><label class="text-center">FECHA INICIO</label></center>
+                            @if (ViewBag.SolicitudBeneficio != null)
+                            {
+                                <input type="text" name:"fechainicio" class="form-control " id="datepicker" placeholder="" value="">
+                            }
+                            else
+                            {
+                                <input type="text" name:"fechainicio" class="form-control " id="datepicker" placeholder="">
+                            }
+                            <p class="help-block"><center>Fecha tentativa.</center></p>
+
+                        </div>
+                        <div class="col-md-2">
+                            <center><label class="text-center">FECHA FIN</label></center>
+
+                            @if (ViewBag.SolicitudBeneficio != null)
+                            {
+                                <input type="text" name:"fechafin" class="form-control " id="datepicker2" placeholder="" value="">
+                            }
+                            else
+                            {
+                                <input type="text" name:"fechafin" class="form-control " id="datepicker2" placeholder="">
+                            }
+                            <p class=" help-block"><center>Fecha tentativa.</center></p>
+
+                        </div>
+
+
+                        <div class="col-md-2">
+                            <button id="siguientePrimero" type="submit" class="btn bg-Kaqua" style="margin-top:18px">BUSCAR </button>
+                        </div>
+
+
+                    }
+                </div>
+
+
+
+                @*<ul id="menu1" class="dropdown-menu" role="menu" aria-labelledby="drop">
+                        <li role="presentation"><a role="menuitem" tabindex="-1">Activos</a></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1">Inactivos</a></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1">Recientes</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1">Todos</a></li>
+                    </ul>*@
+            </div>
+
+
+            <div class="col-lg-2 text-right">
+                <a class="btn bg-Kaqua" href="@Url.Action("NuevaPromocion", "Promociones", new { pSolicitud = 0 })">
+                    <img src="~/Content/img/imagenesMercadeo/Nueva.png" width="30" height="30" />
+                </a>
+            </div>
+
+
+
+            <div class="row">
+                <div class="list-group-item text-center col-lg-10" style="text-align:center; background:#ed8b03; color:#ffffff; ">
+                    <h5>@ViewData["NombEmpresa"]</h5>
+                </div>
+            </div>
+        </header>
+        <div class="espacio40"></div>
+        <ul class="list-inline dl-horizontal" style="padding-left:10px; padding-right:10px;">
+            @foreach (var lBen in ViewBag.beneficios)
+            {
+                <li id="navSolProm" class="list-group-item text-center col-sm-3 bg-Kaqua" style=" height:300px;">
+                    <img src="~/Content/img/imagenesMercadeo/Producto.png" width="20" height="20" />
+                    <h3><a href="@Url.Action("DetallePromocion", "Promociones", new { pPromocion = lBen.Codigo })">@lBen.Descripcion</a></h3>
+                    <h2></h2>
+                    <p>@lBen.Descripcion</p>
+                    <h1></h1>
+                    <p>@lBen.FechaInicio</p>
+                    <p>@lBen.FechaVencimiento</p>
+                    <h5>@lBen.Estatus.Descripcion</h5>
+                </li>
+            }
+
+
+        </ul>
+    </div>
+    <div style="text-align: center;">
+        <span style="font-weight-bold; color:red;">@ViewBag.Message</span>
+    </div>
+
+</section>
+
+
+
+
+@section Javascript{
+    <script src="~/Scripts/select2.js"></script>
+    <script src="~/Scripts/jquery.dataTables.js"></script>
+    <script src="~/Scripts/jquery.slimscroll.js"></script>
+    <script>
+
+
+        $("#navProm").addClass("active");
+
+        //Configuración de los tab a la izquierda
+        $('#myTabs a').click(function (e) {
+            e.preventDefault()
+            $(this).tab('show')
+        });
+
+        //Inicilizacion de Componentes
+
+
+
+
+        $(function () {
+
+            //Configuración de select2
+            $("#e9").select2();
+            $("#e10").select2();
+
+
+            $("#datepicker").datepicker({
+                altField: "#fechainicio",
+                dateFormat: " dd/mm/yy",
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                onClose: function (selectedDate) {
+                    if (($("#datepicker").val() != "")) {
+                        $("#datepicker2").datepicker("option", "minDate", selectedDate);
+                    } else {
+                        $('#datepicker').datepicker();
+                        $('#datepicker').datepicker('setDate', 'today');
+                        $("#datepicker2").datepicker("option", "minDate", selectedDate);
+                    }
+                }
+            });
+            //estableciendo fecha actual al datepicker
+            $(document).ready(function () {
+                $('#datepicker').datepicker();
+                $('#datepicker').datepicker('setDate', 'today');
+            });
+            $("#datepicker2").datepicker({
+                altField: "#fechafin",
+                dateFormat: " dd/mm/yy",
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                onClose: function (selectedDate) {
+                    if (($("#datepicker2").val() != "")) {
+                        $("#datepicker").datepicker("option", "maxDate", selectedDate);
+                    } else {
+                        $('#datepicker2').datepicker();
+                        $('#datepicker2').datepicker('setDate', 'today');
+                        $("#datepicker").datepicker("option", "maxDate", selectedDate);
+                    }
+                }
+            });
+        });
+        //estableciendo fecha actual al datepicker
+        $(document).ready(function () {
+            $('#datepicker2').datepicker();
+            $('#datepicker2').datepicker('setDate', 'today');
+        });
+
+    </script>
+}

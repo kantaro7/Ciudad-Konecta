@@ -1,0 +1,1401 @@
+﻿@{
+    ViewBag.Title = "Aliados";
+    Layout = "~/Views/_Mercadeo.cshtml";
+}
+@model Konecta.Modelo.Empresa
+
+<style>
+    #map_canvas img {
+        max-width: none;
+    }
+</style>
+
+
+<!-- This css is to give a nice big popup "info window" when a marker is clicked on the map -->
+<style>
+    .infoDiv {
+        height: 200px;
+        width: 300px;
+        -webkit-user-select: none;
+        background-color: white;
+    }
+</style>
+
+<section>
+    <div class="row">
+      
+        <div class="col-md-12">
+            <h3><strong class="second-header">Editar aliado</strong></h3>
+        </div>
+        @*<div class="widget-header block-header">
+                <ul class="widget-action-bar">
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="zmdi zmdi-more"></i></a>
+                        <ul class="dropdown-menu">
+                            <li class="widget-reload"><a href="#"><i class="zmdi zmdi-refresh-alt"></i></a></li>
+                            <li class="widget-toggle"><a href="#"><i class="zmdi zmdi-chevron-down"></i></a></li>
+                            <li class="widget-fullscreen"><a href="#"><i class="zmdi zmdi-fullscreen"></i></a></li>
+                            <li class="widget-exit"><a href="#"><i class="zmdi zmdi-power"></i></a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+            </div>*@
+
+        <div class="col-md-7">
+            <form action="#" class="j-forms" novalidate="" id="editaraliado">
+                <div class="form-content">
+
+                    <!-- Nav tabs -->
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li role="presentation" class="active"><a href="#datos">Datos básicos</a></li>
+                        <li role="presentation" class="bla">
+                            <label class="checkbox" id="LabelDispVenta">
+                                <input type="checkbox" id="GuiaUrbana" value="false" onclick="MostrarFormGuia()" checked="@Model.guiaurbana">
+                                <i></i>
+                                Perfil aliado
+                            </label>
+                            <a href="#activo" class="hidden"></a>
+                        </li>
+                    </ul>
+
+                    <!-- Tab panes -->
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="datos">
+                            <!--ramo -->
+                            <div class="col-md-6 unit">
+                                <label class="label">Ramo</label>
+
+                                <select id="ramo" class="form-control" style="-webkit-appearance:menulist-button;">
+
+                                    @foreach (var lBen in ViewBag.Listaramo)
+                                    {
+                                        <option value="@lBen.Codigo">@lBen.Descripcion</option>
+                                    }
+                                </select>
+                            </div>
+                            <!--nombre-->
+                            <div class="col-md-6 unit">
+                                <label class="label">Nombre</label>
+                                <div class="input">
+                                    <label class="icon-left" for="left-bottom">
+                                        <i class="fa fa-user"></i>
+                                    </label>
+                                    <input class="form-control" type="text" id="nombre" required name="nombre" value="@Model.Descripcion" size="30" maxlength="50">
+                                    <span class="tooltip tooltip-left-bottom">Nombre del aliado</span>
+                                </div>
+                            </div>
+                            <!--rif-->
+                            <div class="col-md-6 unit">
+                                <label class="label">Id de empresa</label>
+                                <div class="input">
+                                    <label class="icon-left" for="left-bottom">
+                                        <i class="fa fa-user"></i>
+                                    </label>
+                                    <input class="form-control" type="text" id="rif" required name="rif" value="@Model.Rif" size="12" maxlength="12" @*onblur="validarif(this)"*@>
+                                    <span class="tooltip tooltip-left-bottom">Id de empresa</span>
+                                </div>
+                            </div>
+                            <!--telefono-->
+                            <div class="col-md-6 unit">
+                                <label class="label">Teléfono</label>
+                                <div class="input">
+                                    <label class="icon-right" for="right-bottom">
+                                        <i class="fa fa-phone"></i>
+                                    </label>
+                                    <input class="form-control" type="text" id="telefono" required name="telefono" value="@(Model.Telefono.Replace("-",""))" size="14" maxlength="14" onkeypress="return aceptNum(event)" @*onblur="validarformatotel(this)"*@>
+                                    <span class="tooltip tooltip-right-bottom">Teléfono</span>
+                                </div>
+                            </div>
+
+                            <!--direccion-->
+                            <div class="col-md-12 unit">
+                                <label class="label">Dirección</label>
+                                <div class="input">
+                                    <label class="icon-left" for="right-bottom">
+                                        <i class="fa fa-file-text-o"></i>
+                                    </label>
+                                    <textarea class="form-control" spellcheck="false" id="descripcion" required name="descripcion" placeholder="Descripción...">@Model.Direccion</textarea>
+                                    <span class="tooltip tooltip-right-bottom">Descripción</span>
+                                </div>
+                            </div>
+
+                                <div class="col-sm-6">
+                                    <h3>Agregar Geolocalización<a onclick="llamarVistaParcial()" href="#" class="btn btn-default colorbtn"><i class="fa fa-plus"></i></a></h3>
+                            </div>
+                               <div class="col-md-12 unit">
+                                   <br />
+                                   <div id="Divtablasucursales">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered table-striped telefonos" id="tablasucursales">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Nombre</th>
+                                                        <th>Editar</th>
+                                                        <th>Principal</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="rows">
+                                                    @foreach (var itx in Model.Sucursales)
+                                                    {
+                                                        <tr>
+                                                            <td>
+                                                                <input type="hidden" value="@itx.Codigo" name="codigosucursal"/>
+                                                                <input type="hidden" value="@itx.Ciudad.Codigo" name="codigociudad" />
+                                                                <input type="hidden" value="@itx.Descripcion" name="sucursal" />
+                                                                @itx.Descripcion
+                                                            </td>
+                                                            <td>
+                                                                <button id="EditarSucursal" type="button" class="btn btn-default colorbtn EditarSucursal"><i class="fa fa-pencil"></i></button>
+                                                            </td>
+                                                            <td>
+                                                                <div class="inline-group">
+                                                                    <label class="checkbox">
+                                                                        <input type="radio" disabled name="sucursal" id="option1" class="op @itx.Codigo" />
+                                                                        <i></i>
+                                                                    </label>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                       
+
+                                                    }
+
+                                                 
+                                              
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                 </div>
+
+                            <!--botones para actualizar y cargar una nueva sucursal a la empresa-->
+                            @*<div class="row">
+                                    <div class="col-md-7 pull-right">
+                                        <button type="button" class="btn btn-default colorbtn" onclick="llamarVistaParcial();"><i class="fa fa-plus"></i></button>
+                                        <button type="button" class="btn btn-default colorbtn " onclick="borrarelemento()"><i class="fa fa-minus"></i></button>
+                                    </div>
+
+                                </div>*@
+                                
+                            <!--beneficio activo-->
+                            <div class="col-md-6">
+                                <div class="inline-group">
+                                    <label class="checkbox">
+                                        <input type="checkbox" id="esactivo" checked="@Model.EsActiva">
+                                        <i></i>
+                                        Mostrar Aliado Activo
+                                    </label>
+                                </div>
+                            </div>
+                            <!--Guia Urbana-->
+                            @*<div class="col-md-6">
+                                        <div class="inline-group">
+                                            <label class="checkbox">
+                                                <input type="checkbox" id="GuiaUrbana" onclick="MostrarFormGuia()" checked="@Model.guiaurbana">
+                                                <i></i>
+                                                Perfil Aliado
+                                            </label>
+                                        </div>
+
+                                    </div>
+                                </div>*@
+                        </div>
+
+                        <div role="tabpanel" class="tab-pane" id="activo">
+                                @{
+                                    var Instagram = "";
+                                    var Face = "";
+                                    var Twitter = "";
+                                    var Descripcion = "";
+                                    var Correo = "";
+                                    var SitioWeb = "";
+                                    var Publicidad = "";
+                                    var URL = "";
+                                    if (Model.MiPerfilAliado.Codigo != 0)
+                                    {
+                                        Instagram = Model.MiPerfilAliado.InformacionContacto.Instagram;
+                                        Face = Model.MiPerfilAliado.InformacionContacto.Facebook;
+                                        Twitter = Model.MiPerfilAliado.InformacionContacto.Twitter;
+                                        Descripcion = Model.MiPerfilAliado.Descripcion;
+                                        Correo = Model.MiPerfilAliado.InformacionContacto.Correo;
+                                        SitioWeb = Model.MiPerfilAliado.InformacionContacto.SitioWeb;
+                                        URL = Model.MiPerfilAliado.URL;
+                                    }
+                                }
+                                
+                                <!--desactivar checkbox-->
+                                <div class="col-md-12 unit">
+                                    <button type="button" class="btn btn-default colorbtn2 pull-right" id="desactivar">Desactivar</button>
+                                </div>
+                                <!--sitio web -->
+                            <div class="row" style="margin-left: 2px; margin-right: 2px;">
+                                <div class="col-md-6 unit">
+                                    <label class="label">Sitio web</label>
+                                    <div class="input">
+                                        <label class="icon-left" for="left-bottom">
+                                            <i class="fa fa-globe"></i>
+                                        </label>
+                                        <input class="form-control"  id="sitioweb" placeholder="Sitio web" value="@SitioWeb" onblur="validarurl(this)" size="200" maxlength="200">
+                                        <span class="tooltip tooltip-left-bottom">Sitio web</span>
+                                    </div>
+                                </div>
+
+                                <!--correo electronico-->
+                                <div class="col-md-6 unit">
+                                    <label class="label">Correo</label>
+                                    <div class="input">
+                                        <label class="icon-left" for="left-bottom">
+                                            <i class="fa fa-envelope"></i>
+                                        </label>
+                                        <input class="form-control"  id="correo" placeholder="Correo" value="@Correo" onblur="validarcorreo(this)" size="200" maxlength="200">
+                                        <span class="tooltip tooltip-left-bottom">Correo</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-left: 2px; margin-right: 2px;">
+                                <!--twitter-->
+                                <div class="col-md-6 unit">
+                                    <label class="label">Twitter</label>
+                                    <div class="input">
+                                        <label class="icon-left" for="left-bottom">
+                                            <i class="fa fa-hashtag"></i>
+                                        </label>
+                                        <input class="form-control" type="text" id="twitter" placeholder="Twitter" value="@Twitter" size="200" maxlength="200">
+                                        <span class="tooltip tooltip-left-bottom">Twitter</span>
+                                    </div>
+                                </div>
+
+                                <!--informacion de empresa-->
+                                <div class="col-md-6 unit">
+                                    <label class="label">Facebook</label>
+                                    <div class="input">
+                                        <label class="icon-left" for="left-bottom">
+                                            <i class="fa fa-file-text-o"></i>
+                                        </label>
+
+                                        <input id="Facebook" class="form-control" type="text" value="@Face" placeholder="Facebook..." size="200" maxlength="200">
+                                        <span class="tooltip tooltip-left-bottom">Facebook</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 unit">
+                                <label class="label">Instagram</label>
+                                <div class="input">
+                                    <label class="icon-left" for="left-bottom">
+                                        <i class="fa fa-file-text-o"></i>
+                                    </label>
+
+                                    <input id="Instagram" class="form-control" type="text" value="@Instagram"
+                                           placeholder="Instagram..." size="200" maxlength="200">
+                                    <span class="tooltip tooltip-left-bottom">Instagram</span>
+                                </div>
+                            </div>
+                            <div class="col-md-12 unit">
+                                <label class="label">Información de la Empresa</label>
+                                <div class="input">
+                                    <label class="icon-left" for="left-bottom">
+                                        <i class="fa fa-user"></i>
+                                    </label>
+
+                                    <textarea class="form-control" placeholder="Información..." spellcheck="false" maxlength="70" id="inf_empresa">@Descripcion</textarea>
+                                    <span class="tooltip tooltip-left-bottom">Información de la empresa</span>
+                                </div>
+                            </div>
+
+                                <div style="display:none;" id="DatosGuia">                            
+                                <!--cargar imagen-->
+                                <div class="col-md-12 unit">
+                                    <button id="btnCargarImg" type="button" class="btn btn-default btn-block"><i class="fa fa-upload"></i> Cargar Imagen</button>
+                                    <input id="cargaimg" type='file' onchange="readURL(this);" accept="image/*" style="display:none" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="label">Teléfonos</label>
+                                        <input id="telefonoNuevo" class="form-control" type="text" value="" placeholder="Teléfono..." maxlength="11">
+                                    <span class="tooltip tooltip-left-bottom">Teléfono</span>
+                                </div>
+                                <div class="col-md-6">
+                                    <div style="padding-top: 20px;  margin-bottom: 20px;">
+                                        <button type="button" class="btn btn-default colorbtn center-block" onclick="AgregarTelefono()"><i class="fa fa-plus"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <br />
+                                    <div id="Divtablatelefonos">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered table-striped telefonos" id="tablatelefonos">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Número</th>
+                                                        <th>Acciones</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @if (ViewBag.TelefonosAliado != null)
+                                                    {
+                                                        foreach (var item in ViewBag.TelefonosAliado)
+                                                        {
+                                                            <tr>
+                                                                <td>
+                                                                    @item
+                                                                </td>
+                                                                <td>
+                                                                    <button id="QuitarTelefono" type="button" class="btn btn-default colorbtn color-q"><i class="fa fa-minus"></i></button>
+                                                                    <button id="EditarTelefono" type="button" class="btn btn-default colorbtn "><i class="fa fa-pencil"></i></button>
+                                                                    @*<button id="otroidmas" type="button" class="btn btn-default colorbtn color-c"><i class="fa fa-check"></i></button>*@
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="inline-group">
+                                        <label class="checkbox">
+                                            <input type="checkbox" id="Publicidad" checked="@Publicidad">
+                                            <i></i>
+                                            Publicidad
+                                        </label>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--guardar aliado-->
+                        @*<div class="col-md-8">
+                                <button id="btnGuardar" type="button" onclick="guardar()" class="btn btn-default colorbtn">Guardar</button>
+                            </div>*@
+                        <!--cancelar beneficio aliado-->
+                        @*<div class="col-md-3">
+                                <a class="btn btn-default colorbtn2" href="@Url.Action("Index","Aliado")">Cerrar</a>
+                            </div>*@
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!--vista del aliado-->
+        <div class="col-md-5">
+            <div class="well preview" style="width:520px; height: auto;">
+                <center><h5 class="benef_tittle" style="font-weight:bold">
+    Vista previa del aliado
+</h5></center>
+             
+                <hr class="view_benef">
+                <div class="row margins scrollbar default-skin" >
+                    <div class="col-md-10 col-md-offset-1">
+                        <div class="thumbnail img-prev" style="background-color: #343F4B!important; display:none;" id="DivVisorImagen">
+                            @{
+                                var imagen2 = "";
+                                if (Model.MiPerfilAliado.img == null || Model.MiPerfilAliado.img.ValorImagen == null)
+                                {
+                                    imagen2 = "";
+                                }
+                                else
+                                {
+                                    imagen2 = "data:image/jpeg;base64," + Convert.ToBase64String(Model.MiPerfilAliado.img.ValorImagen);
+                                }
+
+                            }
+                            <img id="visorimagen" src="@imagen2" style="height:240px!important;" />
+                            <div class="caption text-center">
+                                <h4 id="visordescripcion">@Model.Descripcion</h4>
+                                <strong id="visordireccion">@Model.Direccion</strong>
+                            </div>
+                        </div>
+                        <div class="panel panel-default">
+                            <div class="panel-body text-center">
+                                <h3>Información</h3>
+                                <div class="caption text-center">
+                                    <label id="visorinfempresa"> @Model.infempresa</label>
+                                </div>
+                                <div class="caption text-center">
+                                    <label id="visorweb"> @SitioWeb</label>
+                                </div>
+                                <p id="visorinfempresa" class="text-justify">
+                                    @Model.infempresa
+                                </p>
+                                <p id="visorweb" class="text-center">
+                                    @SitioWeb
+                                </p>
+                                <div class="widget-stats-list">
+                                    <div class="col-md-3 text-right">
+                                        <i class="fa fa-phone fa-lg text-primary text-right"></i>
+                                    </div>
+                                    <div class="col-md-9 text-left">
+                                        <label id="visortelefono">@Model.Telefono</label>
+                                    </div>
+                                    <div class="col-md-3 text-right">
+                                        <i class="fa fa-envelope fa-lg text-primary text-right"></i>
+                                    </div>
+                                    <div class="col-md-9 text-left">
+                                        <label id="visorcorreo">@Correo</label>
+                                    </div>
+
+                                    <div class="col-md-3 text-right">
+                                        <i class="fa fa-twitter fa-lg text-primary text-right"></i>
+                                    </div>
+                                    <div class="col-md-9 text-left">
+                                        <label id="visortwittwer">@Twitter</label>
+                                    </div>
+
+                                    <div class="col-md-3 text-right">
+                                        <i class="fa fa-facebook-square fa-lg text-primary text-right"></i>
+                                    </div>
+                                    <div class="col-md-9 text-left">
+                                        <label id="visorFacebook"></label>
+                                    </div>
+
+                                    <div class="col-md-3 text-right">
+                                        <i class="fa fa-instagram fa-lg text-primary text-right"></i>
+                                    </div>
+                                    <div class="col-md-9 text-left">
+                                        <label id="visorInstagram"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--mapa google map-->
+                        <div>
+                            <div id="map_canvas" style="height: 173px;"> </div>
+                        </div>
+                    </div>
+                </div>
+            <div class="row space">
+                <!--boton guardar/cancelar-->
+                <div class="col-md-5 pull-right">
+                    <button type="button" onclick="guardar()" class="btn btn-default colorbtn2">Guardar</button>
+                    <a class="btn btn-default colorbtn" href="@Url.Action("Index","Aliado")">Cancelar</a>
+                </div>
+            </div>
+            </div>
+
+        </div>
+    </div>
+    <!--modal para agregar un nueva sucursal-->
+    <!-- Modal -->
+    <div id="dialog" title="Nueva Sucursal" class="modal" style="text-align:center; z-index:99;">
+        <!-- Modal content -->
+        <div class="modal-content" style="margin-bottom:120px;">
+            <!--<span class="close">x</span>-->
+            <div id="resultado"></div>
+        </div>
+    </div>
+    <!--modal para actualizar una sucursal-->
+    <!-- Modal -->
+    <div id="dialog1" title="Actualizar Sucursal" class="modal" style="text-align:center; z-index:99;">
+        <!-- Modal content -->
+        <div class="modal-content" style="margin-bottom:120px;">
+            <!--<span class="close">x</span>-->
+            <div id="resultado1"></div>
+        </div>
+    </div>
+
+    <div id="dialogEditarTlf" title="Actualizar Teléfono" class="modal" style="text-align:center; z-index:99;">
+        <!-- Modal content -->
+        <div class="modal-content" style="margin-bottom:120px;">
+            <!--<span class="close">x</span>-->
+            <div id="resultado1">
+                <div class="container">
+                        <div class="container" style="margin-bottom:15px; margin-left:-25px;">
+                            <div class="pull-left">
+                                <h3>Editar</h3>
+                            </div>
+                            <div>
+                         
+                                    <form method="POST" action="#" class="j-forms" novalidate="">
+                                        <div class="form-content">
+                                            <div>
+                                                <input type="tel" id="txtEditTelefono" class="form-control" />
+                                            </div>
+                                            <div class="row pull-right" style="width:200px; margin-right:10px; margin-top:25px;">
+                                                <div class="col-md-6">
+                                                    <button id="btnGuardarEditTlf"  type="button" class="btn btn-default colorbtn">CARGAR</button>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <button id="btnCancelarEditTlf" type="button" style="text-align:center; background:#dd2727; color:#ffffff;" class="btn btn-default colorbtn2" onclick="CerrarModalEditTlf()">CANCELAR</button>
+                                                </div>
+                                            </div>
+                                            </div>
+                                        </form>
+                               
+                        
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--Container-->
+<style>
+    /* The Modal (background) */
+    .modal {
+        display: none; /* Hidden by default */
+        position: fixed; /* Stay in place */
+        z-index: 1; /* Sit on top */
+        padding-top: 100px; /* Location of the box */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow: auto; /* Enable scroll if needed */
+        background-color: rgb(0,0,0); /* Fallback color */
+        background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    }
+
+    /* Modal Content */
+    .modal-content {
+        background-color: #fefefe;
+        margin: auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 80%;
+    }
+</style>
+
+@section JavaScript{
+
+<script src="../Content/js/jquery.js"></script>
+<script src="../Content/bootstrap-3.3.6/js/bootstrap.js"></script>
+<script src="../Content/js/jquery.ui.js"></script>
+<script src="../Content/js/jRespond.js"></script>
+<script src="../Content/js/nav.accordion.js"></script>
+<script src="../Content/js/hover.intent.js"></script>
+<script src="../Content/js/hammerjs.js"></script>
+<script src="../Content/js/jquery.hammer.js"></script>
+<script src="../Content/js/scrollup.js"></script>
+<script src="../Content/js/smoothscroll.js"></script>
+<script src="../Content/js/jquery.slimscroll.js"></script>
+<script src="../Content/js/smart-resize.js"></script>
+<script src="../Content/js/apps.js"></script>
+<script src="../Scripts/Funciones.js"></script>
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDaMvzTKRBc9KUIUIYTV-U2jeK2tb_RnAs&callback=Initialize"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+
+<script>
+    $('.nav-tabs a').click(function(){
+        $(this).tab('show');
+    })
+    $('.nav-tabs .bla').click(function(){
+        // Select tab by name
+        $('a[href="#activo"]').tab('show')
+    })
+    $('#LabelDispVenta').click(function () {
+        setTimeout(function () { $('#GuiaUrbana').attr('disabled', 'disabled'); },200);
+    });
+
+    $('#desactivar').click(function () {
+        $('#GuiaUrbana').removeAttr('disabled');
+        $('#GuiaUrbana').prop('checked', false);
+    });
+    function CerrarModalEditTlf() {
+        var modal = document.getElementById('dialogEditarTlf');
+        modal.style.display = "none";
+    }
+    function actualizartelefono(e){
+        var TR = e.target;
+        while (TR.nodeType == 1 && TR.tagName.toUpperCase() != "TR")
+            TR = TR.parentNode;
+        var celdas = TR.getElementsByTagName("TD");
+        // cogemos la primera celda TD del tr (si existe)
+        if (celdas.length != 0) {
+            // devolvemos su contenido
+            var Telefono = parseInt(celdas[0].textContent.toString());
+            for (var i = 0; i < arrayListTelefono.length; i++) {
+                if (Telefono == (celdas[0].innerHTML)) {
+                    arrayListTelefono[i].value = Telefono;
+                    celdas[0].innerHTML = Telefono;
+                    break;
+                }
+            }
+        }
+    }
+</script>
+
+
+    
+<script type="text/javascript">
+        ////script par el map de ggoogle map
+        var _map = null;
+        var _c = null;
+        var geocoder;
+        var markersArray = [];
+        var geoMarker;
+    
+        var map;
+        var marker;
+        function buscarcoordenadas() {
+            var lat = document.getElementById("latitud_suc").value.replace(",", ".");
+            var lng = document.getElementById("longitud_suc").value.replace(",", ".");
+            var panPoint = new google.maps.LatLng(lat, lng);
+            map.panTo(panPoint);
+            marker.setPosition(panPoint);
+            //map.setCenter(new google.maps.LatLng(document.getElementById("latitud_suc").value, document.getElementById("longitud_suc").value));
+
+        }
+        //var bomb = new google.maps.MarkerImage('http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
+        //new google.maps.Size(32, 37),
+        //new google.maps.Point(0, 0),
+        //new google.maps.Point(22, 44)
+        //);
+        
+        
+        function ActPrincipal(elemento){
+            if( $(elemento).is(':checked') ){
+             
+                var $row = $(elemento).parents('tr');
+                var codigoSuc = $row.find('input[name=codigosucursal]').val();
+
+                $.ajax({
+                    url: '@Url.Action("ActualizarPrincipal", "Aliado")',
+                    type: "POST",
+                    data: function () {
+                        var data = new FormData();
+                        data.append("pCantidadSuc", codigoSuc);
+                        return data;
+                    }(),
+                    contentType: false,
+                    processData: false,
+                    dataType: 'json',
+                    success: function (response) {
+                        if (response[0] == "1") {
+                            msjs("Advertencia", "No se pudieron guardar los cambios", "warning");
+                        }
+                          
+                    }
+                    ,
+                    error: function (jqXHR, textStatus, errorMessage) {
+                        console.log(errorMessage);
+                        msjs("Error", "No se logro agregar la sucursal", "error");
+                    }
+                });
+            }
+        }
+
+        $(document).ready(function () {
+            cantidadSuc = @ViewBag.LastSuc;
+            validarDatosBasicos();
+            var sucursal = @ViewBag.SucPrincipal;
+              
+
+            var $radios = $('input:radio[name=sucursal]');
+            if(sucursal!=0)
+             $('.'+sucursal).prop('checked', true);
+
+            
+            if($("#GuiaUrbana").is(':checked'))
+                $("#GuiaUrbana").prop('disabled', true);
+
+            $("select#ramo").val("@Model.Ramo.Codigo");
+            var imagenVisor = document.getElementById("visorimagen").getAttribute('src');
+
+            if (document.getElementById('GuiaUrbana').checked) {
+                $("#DivVisorImagen").show('slow');
+                $("#DatosGuia").show('slow');
+            } else {
+                $("#DivVisorImagen").hide('slow');
+                $("#DatosGuia").hide('slow');
+
+            }
+            if (imagenVisor != "") {
+                $("#DivVisorImagen").show('slow');
+            }
+            var arrayListTelefonoTemp = @Html.Raw(Json.Encode(ViewBag.TelefonosAliado));
+
+            if (arrayListTelefonoTemp != null) {
+
+
+                for (var i = 0; i < arrayListTelefonoTemp.length; i++) {
+                    arrayListTelefono.push({ "Telefono":arrayListTelefonoTemp[i] });
+                }
+            }
+            console.log(arrayListTelefono);
+
+
+            //Initialize();
+        });
+
+
+    var cantidadSuc = 0;
+    function EditarSucursal0(sucursal, ciudad, codSucursal) {
+
+
+        var url = '@Url.Action("ActSucursalNuevoAliado","Aliado")';
+        $.ajax({
+            type: "GET",
+            url: url,
+            data: { pNombreSuc: sucursal, pCodCiudad: ciudad, pCantidadSuc: cantidadSuc, pCodSuc: codSucursal },
+            success: function (response) {
+                var modal = document.getElementById('dialog1');
+                modal.style.display = "block";
+                $('#resultado1').html('');
+                $('#resultado1').html(response);
+            },
+            error: function (jqXHR, textStatus, errorMessage) {
+            }
+        });
+
+    }
+
+    $('.EditarSucursal').click(function(event){
+        var $row = $(this).parents('tr');
+        var codigo = $row.find('input[name=codigociudad]').val();
+        var sucursal = $row.find('input[name=sucursal]').val();
+        var codigoSuc = $row.find('input[name=codigosucursal]').val();
+        EditarSucursal0(sucursal, codigo, codigoSuc);
+    });
+
+    function validarMostrarAliadoActivo() {
+        $("#editaraliado").validate({
+            rules: {
+                telefono: {
+                    isPhone: true
+                },
+                rif: {
+                    isRif: true
+                },
+                direccion: {
+                    customRequired: true
+                },
+                telefonoNuevo: {
+                    isPhone: true
+                },
+                twitter: {
+                    isTwitter: true
+                }
+            }
+        });
+    }
+
+    function validarDatosBasicos() {
+        $("#editaraliado").validate({
+            rules: {
+                telefono: {
+                    isPhone: true
+                },
+                rif: {
+                    isRif: true
+                },
+                direccion: {
+                    customRequired: true
+                },
+                telefonoNuevo: {
+                    isPhone: true
+                },
+                twitter: {
+                    isTwitter: true
+                }
+                ,
+                    
+                Mail: {
+
+                    isEmail: true
+                },
+                Web: {
+
+                    isWeb: true
+                }
+            }
+        });
+    }
+
+    function AgregarSucursal(){
+
+    }
+
+    function AgregarTelefono() {
+
+
+            if ($("#telefonoNuevo").val() != "") {
+                var telefonoNuevoContent = $("#telefonoNuevo").val();
+
+                var tabla = document.getElementById("tablatelefonos");
+                var tbody = document.createElement("tbody");
+                var tr = document.createElement("TR");
+
+                var td = document.createElement("TD");
+                var td3 = document.createElement("TD");
+
+                td.innerHTML = $("#telefonoNuevo").val();
+                td3.innerHTML = '<button id="QuitarTelefono" type="button" class="btn btn-default colorbtn color-q"><i class="fa fa-minus"></i></button><button id="EditarTelefono" type="button" class="btn btn-default colorbtn "><i class="fa fa-pencil"></i></button>';
+                tr.appendChild(td);
+                tr.appendChild(td3);
+                tbody.appendChild(tr);
+                tabla.appendChild(tbody);
+                arrayListTelefono.push({ "Telefono": telefonoNuevoContent });
+                console.log(arrayListTelefono);
+                $("#telefonoNuevo").val("");
+            } else {
+                msjs("Advertencia", "Debe agregar un telefono.", "warning");
+            }
+
+
+        }
+
+    function EditarTelefono(telefono,celda,itemarray){
+
+        var modal = document.getElementById('dialogEditarTlf');
+        $("#txtEditTelefono").val(telefono);
+        modal.style.display = "block";
+        document.getElementById('btnGuardarEditTlf').onclick = function(e){
+            if(validarformatotel($("#txtEditTelefono"))){
+                celda.innerHTML = $("#txtEditTelefono").val();
+                itemarray = parseInt(telefono);
+                CerrarModalEditTlf();
+            }else{
+                sweetAlert('Telefono Incorrecto. Formato valido 00000000000');
+            }
+
+        }
+    }
+
+        //TABLA TELEFONOS
+        document.getElementById("tablatelefonos").onclick = function (e) {
+            // obtenemos el elemento sobre el que se ha hecho click
+            if (!e) e = window.event;
+            if (!e.target) e.target = e.srcElement;
+            if (e.target.id == "QuitarTelefono") {
+                // e.target ahora simboliza la celda en la que hemos hecho click
+                // subimos de nivel hasta encontrar un tr
+                var TR = e.target;
+                while (TR.nodeType == 1 && TR.tagName.toUpperCase() != "TR")
+                    TR = TR.parentNode;
+                var celdas = TR.getElementsByTagName("TD");
+                // cogemos la primera celda TD del tr (si existe)
+                if (celdas.length != 0) {
+                    // devolvemos su contenido
+                    var TelefonoaBorrar = parseInt(celdas[0].textContent.toString());
+                    for (var i = 0; i < arrayListTelefono.length; i++) {
+                        if (TelefonoaBorrar == (celdas[0].innerHTML)) {
+                            arrayListTelefono.splice(i, 1);
+                            TR.remove();
+                            break;
+                        }
+                    }
+                }
+
+                }
+
+            if(e.target.id == "EditarTelefono"){
+                var TR = e.target;
+                while (TR.nodeType == 1 && TR.tagName.toUpperCase() != "TR")
+                    TR = TR.parentNode;
+                var celdas = TR.getElementsByTagName("TD");
+                if (celdas.length != 0) {
+                    for (var i = 0; i < arrayListTelefono.length; i++) {
+                        if (celdas[0].textContent.toString() == (celdas[0].innerHTML)) {
+                            EditarTelefono(celdas[0].textContent.toString().trim(),celdas[0],arrayListTelefono[i]);
+                            break;
+                        }
+            }
+
+        }
+
+            }
+        }
+        var cantidadSuc = 0;
+
+        function Initialize() {
+
+            google.maps.visualRefresh = true;
+            var SIGO = new google.maps.LatLng(10.9528246, -63.86830370);
+
+            // se detallan las opciones de zoom, donde estara centrado el mapa y el tipo de mapa que va obtener
+            var mapOptions = {
+                zoom: 10,
+                center: SIGO,
+                mapTypeId: google.maps.MapTypeId.G_NORMAL_MAP
+            };
+            var map = new google.maps.Map(document.getElementById("map_canvas"), mapOptions);
+
+
+            var myLatlng = new google.maps.LatLng(10.9528246, -63.86830370);
+
+            var marker = new google.maps.Marker({
+                position: myLatlng,
+                map: _map,
+
+            });
+            marker.setIcon('http://maps.google.com/mapfiles/ms/icons/green-dot.png')
+            //recoore la lista de sucursales que posee la empresa y las anade al mapa de google
+            @foreach (var item in ViewBag.empresa.Sucursales)
+           {
+            <text>
+            markersArray.push(new google.maps.Marker({
+                animation: google.maps.Animation.DROP,
+                position: new google.maps.LatLng('@item.Latitud'.replace(',', '.'), '@item.Longitud'.replace(',', '.'), false),
+                title: '@item.Descripcion',
+                map: _map
+            }));
+            </text>
+            }
+            geocoder = new google.maps.Geocoder();
+
+            for (var i = 0; i < markersArray.length; i++) {
+                markersArray[i].setMap(map);
+            }
+        }
+        function showAddress() {
+            alert("Vai navegar para outro endereço!");
+            var address = document.getElementById('txtAddress').value;
+            geocoder.geocode({ 'address': address }, function (results, status) {
+                if (status == google.maps.GeocoderStatus.OK) {
+                    map.setCenter(results[0].geometry.location);
+                    var marker = new google.maps.Marker({
+                        map: mp,
+                        position: results[0].geometry.location
+                    });
+                } else {
+                    sweetAlert('error: ' + status);
+                }
+            });
+        }
+        function addMarker(location) {
+            var marker = new google.maps.Marker({
+                draggable: true,
+                animation: google.maps.Animation.DROP,
+                position: location,
+                title: 'Bomba',
+                map: map,
+                icon: bomb
+            });
+            markersArray.push(marker);
+        }
+        function setAllMap(map) {
+            for (var i = 0; i < markersArray.length; i++) {
+                markersArray[i].setMap(map);
+            }
+        }
+        function clearMarkers() {
+            setAllMap(null);
+        }
+        function showMarkers() {
+            setAllMap(map);
+        }
+        function deleteMarkers() {
+            clearMarkers();
+            markersArray = [];
+        }
+        if (!navigator.geolocation) {
+            sweetAlert('tu browser no sopota geolocalizacion');
+        }
+
+
+        function MostrarFormGuia() {
+            if (document.getElementById('GuiaUrbana').checked) {
+                $("#DatosGuia").show('slow');
+                $("#DivVisorImagen").show('slow');
+                validarMostrarAliadoActivo();
+            } else {
+                $("#DatosGuia").hide('slow');
+                $("#DivVisorImagen").hide('slow');
+                validarDatosBasicos();
+            }
+        }
+        //llamar al modal de agregar nueva sucursal
+        function llamarVistaParcial() {
+          var modal = document.getElementById('dialog');
+            modal.style.display = "block";
+            var laURLDeLaVista = '@Url.Action("NuevaSucursalPop", "aliado")';
+            $.ajax({
+                cache: false,
+                async: true,
+                type: "GET",
+                url: laURLDeLaVista,
+                data: {},
+                success: function (response) {
+
+                    //$("#geolocalizacion").append('<option value='+response[1]+'>'+response[0]+'</option>');
+
+                    $('#resultado').html('');
+                    $('#resultado').html(response);
+                }
+            });
+        }
+
+        //borrar sucursal
+        function borrarelemento() {
+
+            var suc = $('#geolocalizacion option:selected').val();
+            var Nombresuc = $('#geolocalizacion option:selected').text();
+            var url = '@Url.Action("EliminarSucursalEditMode", "Aliado")';
+            $.ajax({
+                url: url,
+                type: "POST",
+                data: function () {
+                    var data = new FormData();
+                    data.append("pCiudad", suc);
+                    data.append("pNombre", Nombresuc);
+                    return data;
+                }(),
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    if (response == 0) {
+                        var x = document.getElementById("geolocalizacion");
+                        x.remove(x.selectedIndex);
+                    }
+                    else {
+                        var suc2 = $('#geolocalizacion option:selected').val();
+                        var url2 = '@Url.Action("EliminarSucursalBD", "Aliado")';
+                        $.ajax({
+                            url: url2,
+                            type: "POST",
+                            data: function () {
+                                var data = new FormData();
+                                data.append("codSuc", suc2);
+                                return data;
+                            }(),
+                            contentType: false,
+                            processData: false,
+                            success: function (response) {
+                                var x = document.getElementById("geolocalizacion");
+                                x.remove(x.selectedIndex);
+                            },
+                            error: function (jqXHR, textStatus, errorMessage) {
+                                console.log(errorMessage);
+                            }
+
+                        });
+                    }
+                },
+                error: function (jqXHR, textStatus, errorMessage) {
+                    console.log(errorMessage);
+                }
+            });
+
+
+        }
+
+        function llamarVistaEditarTlf() {
+            var modal = document.getElementById('dialogEditarTlf');
+            modal.style.display = "block";
+            //var slect = [];
+            var tlf = docume
+            .getele
+            console.log(empresa);
+            console.log(seleccion);
+            //slect.push({ pEmpresa: empresa, pSucursal: seleccion });
+            var laURLDeLaVista = '@Url.Action("ActualizarSucursal", "aliado")';
+            $.ajax({
+                cache: false,
+                async: true,
+                type: "GET",
+                url: laURLDeLaVista,
+                data: { pEmpresa: empresa, pSucursal: seleccion },
+                success: function (response) {
+                    $('#resultado1').html('');
+                    $('#resultado').html('');
+                    $('#resultado1').html(response);
+                    validarDatosBasicos();
+                }
+            });
+        }
+        //cargar imagen
+        $("#btnCargarImg").click(function () {
+            $("#cargaimg").trigger('click');
+        });
+
+        $('#esactivo').change(function () {
+            var checkboxValue = $(this).prop('checked');
+        });
+        $("#nombre").keyup(function () {
+            $("#visordescripcion").text($("#nombre").val().toUpperCase());
+        });
+        $("#descripcion").keyup(function () {
+            $("#visordireccion").text($("#descripcion").val().toUpperCase());
+        });
+        $("#telefono").keyup(function () {
+            $("#visortelefono").text($("#telefono").val().toUpperCase());
+        });
+        $("#sitioweb").keyup(function () {
+            $("#visorweb").text($("#sitioweb").val().toUpperCase());
+        });
+        $("#twitter").keyup(function () {
+            $("#visortwittwer").text($("#twitter").val().toUpperCase());
+        });
+        $("#correo").keyup(function () {
+            $("#visorcorreo").text($("#correo").val().toUpperCase());
+        });
+        // funcion para cargar imagen
+        function readURL(input) {
+            var fileName = document.getElementById("cargaimg").value
+            if (input.files && input.files[0]) {
+                var inputPathImg = document.getElementById('PathImg');
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#visorimagen').attr('src', e.target.result)
+                };
+                reader.readAsDataURL(input.files[0]);
+
+                $.ajax({
+                    url: "CargarImagenAliado",
+                    type: "POST",
+                    data: function () {
+                        var data = new FormData();
+                        data.append("Imagen", $("#cargaimg").get(0).files[0]);
+                        return data;
+                    }(),
+                    contentType: false,
+                    dataType: false,
+                    processData: false,
+                    success: function (response) {
+                        if (response == 1) {
+                            msjs("Advertencia", "Error al cargar Imagen", "warning");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorMessage) {
+                        console.log(errorMessage);
+                        msjs("Error", "Error al cargar Imagen", "error")
+                    }
+                });
+            }
+        }
+
+        function getParameterByName(name) {
+            name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+            var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+            results = regex.exec(location.search);
+            return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+        }
+
+
+        var arrayListTelefono = [];
+        //boton guardar los cambios del aliado
+        function guardar() {
+            validarDatosBasicos();
+            var bandera = false;
+            //var imagen = @imagen2;
+            if (($("#ramo").val() != "") && ($("#nombre").val() != "") && ($("#rif").val() != "") && ($("#telefono").val() != "") && ($("#descripcion").val() != "")) {
+                //if ($("#GuiaUrbana").is(':checked') == true) {
+                //    if (imagen == "") {
+                //        msjs("Advertencia", "Se debe agregar una imagen", "warning");
+                //        bandera = true;
+                //    }
+                //}
+                if (arrayListTelefono != null) {
+                    if (arrayListTelefono.length == 0) {
+                        arrayListTelefono = null;
+                    }
+                }
+                var obj2 = { Datos: arrayListTelefono }
+                if (bandera == false) {
+                    var prodId = getParameterByName('pempresa');
+                    $.ajax({
+                        url: "EditarAliados",
+                        type: "POST",
+                        data:// function () {
+                        //    var data = new FormData();
+                        //    data.append("pRamo", $("#ramo").val());
+                        //    data.append("pNombre", $("#nombre").val());
+                        //    data.append("pRif", $("#rif").val());
+                        //    data.append("pEsactiva", $("#esactivo").is(':checked'));
+                        //    data.append("pTelefono", $("#telefono").val());
+                        //    data.append("pDireccion", $("#descripcion").val());
+                        //    data.append("pWeb", $("#sitioweb").val());
+                        //    data.append("pCorreo", $("#correo").val());
+                        //    data.append("pTwitter", $("#twitter").val());
+                        //    data.append("pDescripcionAliado", $("#DescripcionAliado").val());
+                        //    data.append("pFacebook", $("#Facebook").val());
+                        //    data.append("pInstagram", $("#Instagram").val());
+                        //    data.append("pPublicidad", $("#Publicidad").is(':checked'));
+                        //    data.append("pCodEmpresa", parseInt(prodId));
+                        //    data.append("Imagen", $("#cargaimg").get(0).files[0]);
+                        //    data.append("pGuiaUrbana", $("#GuiaUrbana").is(':checked'));
+                        //    data.append("pCodEmpresa", prodId);
+                        //    data.append("InfEmpresa", $("#inf_empresa").val());
+                        //    return data;
+                        //}(),
+                        JSON.stringify({
+                            pRamo: $("#ramo").val(),
+                            pNombre: $("#nombre").val(),
+                            pRif: $("#rif").val(),
+                            pEsactiva: $("#esactivo").is(':checked'),
+                            pTelefono: $("#telefono").val(),
+                            pDireccion: $("#descripcion").val(),
+                            pGuiaUrbana: $("#GuiaUrbana").is(':checked'),
+                            pCorreo: $("#correo").val(),
+                            pTwitter:$("#twitter").val(),
+                            pWeb: $("#sitioweb").val(),
+                            pDescripcionAliado: $("#descripcion").val(),
+                            pFacebook: $("#Facebook").val(),
+                            pInstagram: $("#Instagram").val(),
+                            pPublicidad: $("#Publicidad").is(':checked'),
+                            InfEmpresa: $("#inf_empresa").val(),
+                            pCodEmpresa: parseInt(prodId),
+                            Datos: obj2
+                        }),
+                        contentType: 'application/json',
+                        dataType: "json",
+                        success: function (response) {
+
+                            if (response == "1") {
+                                msjs("Guardado con Exito", "", "success");
+
+                                var redirect = '@Url.Action("Index", "Aliado")';
+                                location.href = redirect;
+                            }
+                            else {
+                                if (response == "5") {
+                                    msjs("Advertencia", "Se tiene que seleccionar una sucursal por defecto o quitar perfil aliado.", "warning");
+                                } else {
+                                    if (response == "6") {
+                                        msjs("Advertencia", "Se debe ingresar una imagen", "warning");
+                                    }
+                                }
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorMessage) {
+                            console.log(errorMessage);
+                        }
+                    });
+                }
+            } else {
+                msjs("Advertencia", "Debe llenar todos los campos", "warning");
+                location.reload();
+            }
+           
+        }
+</script>
+
+<script>
+        // validar campo telefono
+
+        function aceptNum(evt) {
+            var code = (evt.which) ? evt.which : evt.keyCode;
+            if (code == 8) {
+                //backspace
+                return true;
+            }
+            else if (code >= 48 && code <= 57) {
+                //is a number
+                return true;
+            }
+            else {
+                return false;
+            }
+        }
+        //function validarformatotel(campo) {
+        //    var RegExPattern = /^\d{11}$/;
+        //    var errorMessage = 'Telefono Incorrecto. Formato valido 00000000000';
+        //    if (campo.value == "") {
+        //        return;
+        //    }
+        //    else {
+        //        if (!campo.value.match(RegExPattern)) {
+        //            msjs("Advertencia", errorMessage, "warning");
+        //            campo.focus();
+        //        }
+
+        //    }
+        //}
+        ////validar campo rif
+        //function validarif(campo) {
+        //    var RegExPattern = /^[JVEG]-\d{8}-\d$/;
+        //    var errorMessage = 'Rif Incorrecto. formato válido J-12345678-1';
+        //    if (campo.value == "") {
+        //        return;
+        //    }
+        //    else {
+        //        if (!campo.value.match(RegExPattern)) {
+        //            msjs("Advertencia", errorMessage, "warning");
+        //            campo.focus();
+        //        }
+
+        //    }
+        //}
+        ////validar correo
+        //function validarcorreo(campo) {
+        //    // Expresion regular para validar el correo\
+
+        //    var regex = /^([a-zA-Z0-9_\.\-])+\@@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+        //    // Se utiliza la funcion test() nativa de JavaScript
+        //    var errorMessage = 'Direccion de Email Incorrecto. formato válido sderty@dominio.com';
+        //    if (campo.value == "") {
+        //        return;
+        //    }
+        //    else {
+        //        if (!campo.value.match(regex)) {
+        //            msjs("Advertencia", errorMessage, "warning");
+        //            campo.focus();
+        //        }
+
+        //    }
+        //}
+        ////validar sitio web
+        //function validarurl(campo) {
+        //    // Expresion regular para validar el correo\
+
+        //    var regex = /^([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \?=.-]*)*\/?$/;
+        //    // Se utiliza la funcion test() nativa de JavaScript
+        //    var errorMessage = 'sitio web  Incorrecto. formato válido "wwww.dominio.com"';
+        //    if (campo.value == "") {
+        //        return;
+        //    }
+        //    else {
+        //        if (!campo.value.match(regex)) {
+        //            msjs("Advertencia", errorMessage, "warning");
+        //            campo.focus();
+        //        }
+
+        //    }
+        //}
+        //validar twitter
+        function validarTwitter(campo) {
+            expresion = /^@@?(\w){1,15}$/
+            var errorMessage = 'twitter incorrecto. Formato válido "@@soy0000"';
+            if (campo.value == "") {
+                return;
+            }
+            else {
+                if (!campo.value.match(expresion)) {
+                    msjs("Advertencia", errorMessage, "warning");
+                    campo.focus();
+                }
+
+            }
+        }
+
+        function validarformatotel(campo) {
+            var RegExPattern = /^\d{11}$/;
+            var errorMessage = 'Telefono Incorrecto. Formato valido 00000000000';
+            if (campo == "") {
+                return false;
+            }
+            else {
+                if (!campo.value.match(RegExPattern)) {
+                    //msjs("Advertencia", errorMessage, "warning");
+                    //campo.focus();
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+
+            //
+        }
+</script>
+
+<script type="text/javascript">
+
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-1749329-1']);
+        _gaq.push(['_trackPageview']);
+
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+
+</script>
+}

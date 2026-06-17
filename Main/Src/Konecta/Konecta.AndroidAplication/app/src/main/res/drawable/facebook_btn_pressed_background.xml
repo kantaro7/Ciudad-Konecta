@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/facebook_blue_accent" />
+    <corners android:radius="@dimen/login_shape_background_radius" />
+    <padding
+        android:left="@dimen/login_shape_background_padding"
+        android:right="@dimen/login_shape_background_padding" />
+</shape>

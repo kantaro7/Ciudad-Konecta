@@ -1,0 +1,110 @@
+﻿@{
+    ViewBag.Title = "Promociones";
+    Layout = "~/Views/_Empresas.cshtml";
+}
+
+<section>
+    <div>
+        <header style="padding-left:10px; padding-right:10px; padding-top:10px">
+            <nav class="navbar bg-white" role="navigation">
+                <div class="container-fluid">
+                    <form class="navbar-form navbar-left" role="search">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Buscar">
+                        </div>
+                        <button type="submit" class="btn btn-default">Buscar</button>
+                    </form>
+                    <ul class="nav navbar-nav navbar-right">
+                        <li class="checkbox">
+                            <label>
+                                <input type="checkbox" value="">Estado
+                            </label>
+                        </li>
+                        <li>
+                            <select class="form-control">
+                                <option value="one">Relevante</option>
+                                <option value="two">Reciente</option>
+                                <option value="three">Antiguo</option>
+                            </select>
+                        </li>
+                    </ul>
+                </div><!-- /.container-fluid -->
+            </nav>
+        </header>
+        <!--<div class="list-group dl-horizontal"  style="padding-left:10px; padding-right:10px;">
+            <a href=" #" class="list-group-item active text-center" style="width:300px; height:300px;">
+                <img src="~/Content/img/imagenesEmpresas/Arriba.png" />
+                <h2>Promoción1</h2>
+                <h2></h2>
+                <p>Descripción</p>
+                <h1></h1>
+                <p>Fecha</p>
+            </a>
+            <a href=" #" class="list-group-item active text-center" style="width:300px; height:300px;">
+                <img src="~/Content/img/imagenesEmpresas/Arriba.png" />
+                <h2>Promoción2</h2>
+                <h2></h2>
+                <p>Descripción</p>
+                <h1></h1>
+                <p>Fecha</p>
+            </a>
+        </div>-->
+        <ul class="list-inline dl-horizontal" style="padding-left:10px; padding-right:10px;">
+            <li id="navSolProm" class="list-group-item text-center bg-Kvinotinto" style="width:300px; height:300px;">
+                <img src="~/Content/img/imagenesEmpresas/Arriba.png" />
+                <h2><a href="@Url.Action("DetallePromociones", "Empresas")">Promoción 1</a></h2>
+                <h2></h2>
+                <p>Descripción</p>
+                <h1></h1>
+                <p>Fecha</p>
+            </li>
+            <li class="list-group-item text-center bg-Kverde" style="width:300px; height:300px;">
+                <img src="~/Content/img/imagenesEmpresas/Arriba.png" />
+                <h2>Promoción2</h2>
+                <h2></h2>
+                <p>Descripción</p>
+                <h1></h1>
+                <p>Fecha</p>
+            </li>
+            <li class="list-group-item text-center bg-Kmandarina" style="width:300px; height:300px;">
+                <img src="~/Content/img/imagenesEmpresas/Arriba.png" />
+                <h2>Promoción3</h2>
+                <h2></h2>
+                <p>Descripción</p>
+                <h1></h1>
+                <p>Fecha</p>
+            </li>
+            <li class="list-group-item text-center bg-Kazul" style="width:300px; height:300px;">
+                <img src="~/Content/img/imagenesEmpresas/Arriba.png" />
+                <h2>Promoción4</h2>
+                <h2></h2>
+                <p>Descripción</p>
+                <h1></h1>
+                <p>Fecha</p>
+            </li>
+            <li class="list-group-item text-center bg-Kvinotinto" style="width:300px; height:300px;">
+                <img src="~/Content/img/imagenesEmpresas/Arriba.png" />
+                <h2>Promoción5</h2>
+                <h2></h2>
+                <p>Descripción</p>
+                <h1></h1>
+                <p>Fecha</p>
+            </li>
+            <li class="list-group-item text-center bg-Kverde" style="width:300px; height:300px;">
+                <img src="~/Content/img/imagenesEmpresas/Arriba.png" />
+                <h2>Promoción6</h2>
+                <h2></h2>
+                <p>Descripción</p>
+                <h1></h1>
+                <p>Fecha</p>
+            </li>
+        </ul>
+    </div>
+</section>
+
+
+@section Javascript{
+    <script>
+        $("#navProm").addClass("active");
+    </script>
+}

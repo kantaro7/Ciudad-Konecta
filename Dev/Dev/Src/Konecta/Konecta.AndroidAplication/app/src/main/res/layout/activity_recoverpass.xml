@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:background="@drawable/fondo"
+    tools:context="com.aragmedia.apps.norkut.app.RecoverPasswordActivity">
+
+    <ImageView
+        android:layout_gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:src="@drawable/logo_new"
+        android:layout_marginBottom="@dimen/login_logo_margin_bot"
+        android:layout_marginTop="@dimen/login_logo_margin_top"
+        android:padding="@dimen/new_logo_padding"
+        android:contentDescription="@string/image_content_description"/>
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/main_fragment_list_title_lef_margin"
+        android:layout_marginRight="@dimen/main_fragment_list_title_lef_margin"
+        android:orientation="horizontal">
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:src="@drawable/ic_userop"
+            android:id="@+id/sad"/>
+        <EditText
+            android:id="@+id/email_recovery_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textEmailAddress"
+            android:layout_toRightOf="@+id/sad"
+            android:background="@android:drawable/edit_text"
+            android:textColor="@color/konecta_gray_dark"
+            />
+    </RelativeLayout>
+
+    <Button
+        android:id="@+id/btn_recovery_email"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/login_btn_topmargin"
+        android:layout_marginLeft="@dimen/main_fragment_list_title_lef_margin"
+        android:layout_marginRight="@dimen/main_fragment_list_title_lef_margin"
+        android:background="@drawable/email_btn_background_selector"
+        android:text="@string/recovery_password_botton"
+        android:onClick="onRecoveryEmailPressed"/>
+</LinearLayout>
+</LinearLayout>

@@ -1,0 +1,166 @@
+.html
+{
+	background-color: #1C1C1A;
+}
+
+#page
+{
+	z-index: 1;
+	width: 1104px;
+	min-height: 828px;
+	border-style: none;
+	border-color: transparent;
+	margin-left: auto;
+	margin-right: auto;
+	background: #1C1C1A url("../images/fondoingrafiavertical.jpg") no-repeat center top;
+}
+
+#page_position_content
+{
+	margin-top: -17px;
+	margin-bottom: 62px;
+}
+
+#u176-4
+{
+	z-index: 13;
+	width: 401px;
+	min-height: 42px;
+	font-size: 28px;
+	line-height: 34px;
+	color: #029476;
+	font-weight: bold;
+	margin-left: 198px;
+	position: relative;
+}
+
+#u155
+{
+	z-index: 7;
+	width: 350px;
+	height: 197px;
+	margin-left: 552px;
+	margin-top: 65px;
+	position: relative;
+}
+
+#u156
+{
+	z-index: 8;
+	width: 495px;
+	height: 136px;
+	margin-left: 343px;
+	margin-top: 149px;
+	position: relative;
+}
+
+.ie #u155,.ie #u156
+{
+	background-color: #FFFFFF;
+	opacity: 0.01;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=1)";
+	filter: alpha(opacity=1);
+}
+
+#u93
+{
+	z-index: 2;
+	width: 689px;
+	border-style: none;
+	border-color: transparent;
+	margin-left: 185px;
+	margin-top: 50px;
+	position: relative;
+	padding: 105px 86px 19px 35px;
+	background: #FFFFFF url("../images/cajapatrones.png") no-repeat center top;
+}
+
+#u148-4
+{
+	z-index: 3;
+	width: 58px;
+	min-height: 32px;
+	line-height: 30px;
+	color: #FFFFFF;
+	text-align: center;
+	font-size: 25px;
+	margin-left: 91px;
+	position: relative;
+}
+
+#u175-4
+{
+	z-index: 9;
+	width: 193px;
+	min-height: 8px;
+	font-size: 24px;
+	line-height: 29px;
+	color: #008E78;
+	font-weight: bold;
+	margin-left: 495px;
+	top: -8px;
+	margin-bottom: -8px;
+	position: relative;
+}
+
+#pu178-4
+{
+	width: 0.01px;
+	margin-top: 37px;
+	position: relative;
+}
+
+#u178-4
+{
+	z-index: 17;
+	width: 67px;
+	min-height: 29px;
+	font-size: 27px;
+	line-height: 32px;
+	color: #2D677C;
+	text-align: center;
+	font-weight: bold;
+	position: relative;
+	margin-right: -10000px;
+}
+
+#u179-4
+{
+	z-index: 21;
+	width: 67px;
+	min-height: 29px;
+	font-size: 27px;
+	line-height: 32px;
+	color: #EB3D66;
+	text-align: center;
+	font-weight: bold;
+	position: relative;
+	margin-right: -10000px;
+	left: 171px;
+}
+
+#u192
+{
+	z-index: 25;
+	width: 635px;
+	height: 155px;
+	border-width: 1px;
+	border-style: solid;
+	border-color: #000000;
+	background-color: #FFFFFF;
+	margin-left: 52px;
+	margin-top: 120px;
+	position: relative;
+}
+
+body
+{
+	padding-top: 36px;
+	padding-bottom: 36px;
+}
+
+#page .verticalspacer
+{
+	clear: both;
+}
+

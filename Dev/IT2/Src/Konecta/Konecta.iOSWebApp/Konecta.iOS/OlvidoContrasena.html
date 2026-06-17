@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+
+    <meta name="viewport" content="width=device-width" />
+    <link href="/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="/Content/base.css" rel="stylesheet" />
+
+
+    <link href="/Content/idangerous.swiper.css" rel="stylesheet" />
+    <link href="/Content/idangerous.swiper.scrollbar.css" rel="stylesheet" />
+
+    <style>
+    </style>
+
+
+    <title>Index</title>
+    <!--[if lt IE 9]>
+        <script src="/Scripts/modernizr-2.8.3.js"></script>
+    <script src="/Scripts/html5shiv.js"></script>
+    <![endif]-->
+
+</head>
+<body style="background:url(Content/img/fondo2.gif) repeat-y #999">
+    <div id="main" class="container-fluid">
+        <div class="row">
+
+            <div style="height:100px;">
+
+                <div class="col-xs-12  text-center" style="height:110px;">
+                    <div class="panel-body">
+                        <img src="/Content/img/CiudadKonectaLogomin.png" width="280" height="110" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 text-center">
+                <div class="panel-body">
+
+                    <div role="form">
+
+                        <div class="form-group">
+
+                            <div class="input-group rounded">
+                                <span class="input-group-addon"> <i><img src="/Content/img/ic_user.png" width="25" height="25" /></i></span>
+                                <input type="email" class="form-control  input-lg m-b" id="txtEmail" placeholder="email@konecta.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <a href="#" id="BtnRestablecerContrasena" type="button" class="btn btn-block bg-Kaqua">Restablecer Contraseña</a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <script src="/Scripts/jquery-2.1.1.min.js"></script>
+    <script src="Scripts/Global.js"></script>
+    <script src="/Scripts/bootstrap.min.js"></script>
+    <script src="/Scripts/jquery.slimscroll.js"></script>
+    <script src="/Scripts/idangerous.swiper.js"></script>
+    <script src="/Scripts/idangerous.swiper.scrollbar.min.js"></script>
+    <script src="/Scripts/index.js"></script>
+    <script>
+
+        function getVarsUrl() {
+            var url = location.search.replace("?", "");
+
+            var arrUrl = url.split("&");
+            var urlObj = {};
+            for (var i = 0; i < arrUrl.length; i++) {
+                var x = arrUrl[i].split("=");
+                urlObj[x[0]] = x[1]
+            }
+            return urlObj;
+        }
+
+        $(document).ready(function () {
+
+            var Parametros = getVarsUrl();
+            if (Parametros["email"] != null)
+            {
+                $('#txtEmail').val(Parametros["email"]);
+            }
+
+
+
+        });
+
+        $("#BtnRestablecerContrasena").click(function () {
+                       
+
+            var Email = $('#txtEmail').val();
+
+            if (Email != "") {
+
+                var jobject = { Email: Email };
+
+                $.ajax({
+                    type: "POST",
+                    url: "services.aspx/RestablecerContrasena",
+                    data: JSON.stringify(jobject),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (data) {
+
+                        if (data.d === null) { alert("Mensaje Equivocado favor revisar") }
+                        else {
+                            alert("Su clave será enviada a su correo." + data.d);
+                            window.close();
+                            var is_chrome = navigator.userAgent.toLowerCase().indexOf('chrome') > -1;
+                            if (is_chrome) {
+                                window.open("intent://login/#Intent;scheme=konecta;package=com.aragmedia.apps.norkut;end");
+                            } else {
+                                window.location.href = "konecta://login/";
+                            }
+
+                            window.location.replace("http://google.com");
+                        }
+                    }
+
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>

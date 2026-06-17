@@ -1,0 +1,1605 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{71BEE8DD-8055-4148-BDE2-55E2699BCF56}</ProjectGuid>
+    <ProjectTypeGuids>{E3E379DF-F4C6-4180-9B81-6769533ABE47};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Konecta.Mercadeo</RootNamespace>
+    <AssemblyName>Konecta.Mercadeo</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>12.0</OldToolsVersion>
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Bootstrap.Pagination">
+      <HintPath>packages\Bootstrap.Pagination.1.0.14\lib\net45\Bootstrap.Pagination.dll</HintPath>
+    </Reference>
+    <Reference Include="GoogleMapsApi">
+      <HintPath>packages\GoogleMapsApi.0.54.0\lib\net45\GoogleMapsApi.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="PagedList, Version=1.17.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.1.17.0.0\lib\net40\PagedList.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="PagedList.Mvc">
+      <HintPath>packages\PagedList.Mvc.4.5.0.0\lib\net40\PagedList.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Pagination">
+      <HintPath>packages\Pagination.1.0.3\lib\net45\Pagination.dll</HintPath>
+    </Reference>
+    <Reference Include="Paging">
+      <HintPath>packages\Paging.1.0.1\lib\net40\Paging.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Mvc.FixedDisplayModes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.FixedDisplayModes.1.0.0\lib\net40\Microsoft.Web.Mvc.FixedDisplayModes.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.4.5.11\lib\net40\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.4.0.30506.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.4.0.30506.0\lib\net40\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.4.0.30506.0\lib\net40\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.4.0.30506.0\lib\net40\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.2.0.30506.0\lib\net40\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\AdminMaestroController.cs" />
+    <Compile Include="Controllers\AliadoController.cs" />
+    <Compile Include="Controllers\AliadosController.cs" />
+    <Compile Include="Controllers\ConfiguracionController.cs" />
+    <Compile Include="Controllers\DefaultController.cs" />
+    <Compile Include="Controllers\GuiaUrbanaController.cs" />
+    <Compile Include="Controllers\PromocionesController.cs" />
+    <Compile Include="Controllers\ServicioController.cs" />
+    <Compile Include="Controllers\UsuarioController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\ProveedorAcciones.cs" />
+    <Compile Include="Helpers\ProveedoresRoles.cs" />
+    <Compile Include="Helpers\ProveedorSeguridad.cs" />
+    <Compile Include="Models\cArrayListTelefono.cs" />
+    <Compile Include="Models\cArrayTipoEntrada.cs" />
+    <Compile Include="Models\cTempInforVenta.cs" />
+    <Compile Include="Models\LibreriaClasesAux.cs" />
+    <Compile Include="obj\Debug\TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs" />
+    <Compile Include="obj\Debug\TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs" />
+    <Compile Include="obj\Debug\TemporaryGeneratedFile_E7A71F73-0F8D-4B9B-B56E-8E70B10BC5D3.cs" />
+    <Compile Include="packages\SweetAlert.1.0.0\content\Controllers\SweetController.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Content Include="bin\GoogleMapsApi.dll" />
+    <Content Include="bin\Konecta.Mercadeo.dll" />
+    <Content Include="bin\Konecta.Mercadeo.dll.config" />
+    <Content Include="bin\Konecta.Mercadeo.pdb" />
+    <Content Include="bin\Konecta.Modelo.dll" />
+    <Content Include="bin\Konecta.Modelo.pdb" />
+    <Content Include="bin\Konecta.ReglasNegocio.dll" />
+    <Content Include="bin\Konecta.ReglasNegocio.pdb" />
+    <Content Include="bin\Microsoft.Web.Infrastructure.dll" />
+    <Content Include="bin\Microsoft.Web.Mvc.FixedDisplayModes.dll" />
+    <Content Include="bin\Newtonsoft.Json.dll" />
+    <Content Include="bin\PagedList.dll" />
+    <Content Include="bin\PagedList.xml" />
+    <Content Include="bin\Pagination.dll" />
+    <Content Include="bin\Paging.dll" />
+    <Content Include="bin\System.Net.Http.Formatting.dll" />
+    <Content Include="bin\System.Web.Helpers.dll" />
+    <Content Include="bin\System.Web.Http.dll" />
+    <Content Include="bin\System.Web.Http.WebHost.dll" />
+    <Content Include="bin\System.Web.Mvc.dll" />
+    <Content Include="bin\System.Web.Razor.dll" />
+    <Content Include="bin\System.Web.WebPages.Deployment.dll" />
+    <Content Include="bin\System.Web.WebPages.dll" />
+    <Content Include="bin\System.Web.WebPages.Razor.dll" />
+    <Content Include="bin\System.Windows.Controls.DataVisualization.Toolkit.dll" />
+    <Content Include="bin\System.Windows.Controls.Input.Toolkit.dll" />
+    <Content Include="bin\System.Windows.Controls.Layout.Toolkit.dll" />
+    <Content Include="bin\WPFToolkit.dll" />
+    <Content Include="bootstrap-3.3.6\css\bootstrap-theme.css" />
+    <Content Include="bootstrap-3.3.6\css\bootstrap-theme.min.css" />
+    <Content Include="bootstrap-3.3.6\css\bootstrap.css" />
+    <Content Include="bootstrap-3.3.6\css\bootstrap3.min.css" />
+    <Content Include="bootstrap-3.3.6\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="bootstrap-3.3.6\js\bootstrap.js" />
+    <Content Include="bootstrap-3.3.6\js\bootstrap.min.js" />
+    <Content Include="bootstrap-3.3.6\js\npm.js" />
+    <Content Include="Content\aliados.css" />
+    <Content Include="Content\base.css" />
+    <Content Include="Content\baseColor.css" />
+    <Content Include="Content\beneficios.css" />
+    <Content Include="Content\bootstrap-3.3.6\css\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-3.3.6\css\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap-3.3.6\css\bootstrap.css" />
+    <Content Include="Content\bootstrap-3.3.6\css\bootstrap3.min.css" />
+    <Content Include="Content\bootstrap-3.3.6\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Content\bootstrap-3.3.6\js\bootstrap.js" />
+    <Content Include="Content\bootstrap-3.3.6\js\bootstrap.min.js" />
+    <Content Include="Content\bootstrap-3.3.6\js\npm.js" />
+    <Content Include="Content\bootstrap-datetimepicker.css" />
+    <Content Include="Content\bootstrap-datetimepicker.min.css" />
+    <Content Include="Content\bootstrap-dialog.css" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\css\aliados.css" />
+    <Content Include="Content\css\animate.css" />
+    <Content Include="Content\css\beneficios.css" />
+    <Content Include="Content\css\bootstrap-extend.css" />
+    <Content Include="Content\css\common.css" />
+    <Content Include="Content\css\components.css" />
+    <Content Include="Content\css\directorio.css" />
+    <Content Include="Content\css\editar-beneficio.css" />
+    <Content Include="Content\css\editar-perfil-aliado.css" />
+    <Content Include="Content\css\eventos.css" />
+    <Content Include="Content\css\ie.css" />
+    <Content Include="Content\css\index.css" />
+    <Content Include="Content\css\layout.css" />
+    <Content Include="Content\css\master_a-p_g_-maestra.css" />
+    <Content Include="Content\css\master_b-p_g_-maestra.css" />
+    <Content Include="Content\css\reportes.css" />
+    <Content Include="Content\css\responsive.css" />
+    <Content Include="Content\css\revista.css" />
+    <Content Include="Content\css\sin-t_tulo-8.css" />
+    <Content Include="Content\css\site_global.css" />
+    <Content Include="Content\css\sweetalert.css" />
+    <Content Include="Content\css\widgets.css" />
+    <Content Include="Content\d3.css" />
+    <Content Include="Content\DataTables-1.9.4\docs\media\css\doc.css" />
+    <Content Include="Content\DataTables-1.9.4\docs\media\css\shCore.css" />
+    <Content Include="Content\DataTables-1.9.4\docs\media\css\shThemeDataTables.css" />
+    <Content Include="Content\DataTables-1.9.4\docs\media\images\arrow.jpg" />
+    <Content Include="Content\DataTables-1.9.4\docs\media\images\arrow.png" />
+    <Content Include="Content\DataTables-1.9.4\docs\media\images\extended.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\AutoFill\media\css\AutoFill.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\css\doc.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\css\shCore.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\css\shThemeDataTables.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\images\arrow.jpg" />
+    <Content Include="Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\images\arrow.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\images\extended.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\AutoFill\media\images\filler.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColReorder\media\css\ColReorder.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\css\doc.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\css\shCore.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\css\shThemeDataTables.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\images\arrow.jpg" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\images\arrow.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\images\extended.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColReorder\media\images\insert.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColVis\media\css\ColVis.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColVis\media\css\ColVisAlt.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColVis\media\docs\media\css\doc.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColVis\media\docs\media\css\shCore.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColVis\media\docs\media\css\shThemeDataTables.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColVis\media\docs\media\images\arrow.jpg" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColVis\media\docs\media\images\arrow.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColVis\media\docs\media\images\extended.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\ColVis\media\images\button.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\FixedColumns\docs\media\css\doc.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\FixedColumns\docs\media\css\shCore.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\FixedColumns\docs\media\css\shThemeDataTables.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\FixedColumns\docs\media\images\arrow.jpg" />
+    <Content Include="Content\DataTables-1.9.4\extras\FixedColumns\docs\media\images\arrow.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\FixedColumns\docs\media\images\extended.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\Scroller\media\css\dataTables.scroller.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\Scroller\media\docs\media\css\doc.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\Scroller\media\docs\media\css\shCore.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\Scroller\media\docs\media\css\shThemeDataTables.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\Scroller\media\docs\media\images\arrow.jpg" />
+    <Content Include="Content\DataTables-1.9.4\extras\Scroller\media\docs\media\images\arrow.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\Scroller\media\docs\media\images\extended.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\Scroller\media\images\loading-background.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\css\TableTools.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\css\TableTools_JUI.css" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\background.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\collection.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\collection_hover.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\copy.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\copy_hover.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\csv.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\csv_hover.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\pdf.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\pdf_hover.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\print.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\print_hover.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\xls.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\xls_hover.png" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\swf\copy_csv_xls.swf" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\swf\copy_csv_xls_pdf.swf" />
+    <Content Include="Content\DataTables-1.9.4\media\css\demo_page.css" />
+    <Content Include="Content\DataTables-1.9.4\media\css\demo_table.css" />
+    <Content Include="Content\DataTables-1.9.4\media\css\demo_table_jui.css" />
+    <Content Include="Content\DataTables-1.9.4\media\css\jquery.dataTables.css" />
+    <Content Include="Content\DataTables-1.9.4\media\css\jquery.dataTables_themeroller.css" />
+    <Content Include="Content\DataTables-1.9.4\media\images\back_disabled.png" />
+    <Content Include="Content\DataTables-1.9.4\media\images\back_enabled.png" />
+    <Content Include="Content\DataTables-1.9.4\media\images\back_enabled_hover.png" />
+    <Content Include="Content\DataTables-1.9.4\media\images\favicon.ico" />
+    <Content Include="Content\DataTables-1.9.4\media\images\forward_disabled.png" />
+    <Content Include="Content\DataTables-1.9.4\media\images\forward_enabled.png" />
+    <Content Include="Content\DataTables-1.9.4\media\images\forward_enabled_hover.png" />
+    <Content Include="Content\DataTables-1.9.4\media\images\sort_asc.png" />
+    <Content Include="Content\DataTables-1.9.4\media\images\sort_asc_disabled.png" />
+    <Content Include="Content\DataTables-1.9.4\media\images\sort_both.png" />
+    <Content Include="Content\DataTables-1.9.4\media\images\sort_desc.png" />
+    <Content Include="Content\DataTables-1.9.4\media\images\sort_desc_disabled.png" />
+    <Content Include="Content\directorio.css" />
+    <Content Include="Content\editar-beneficio.css" />
+    <Content Include="Content\editar-perfil-aliado.css" />
+    <Content Include="Content\eventos.css" />
+    <Content Include="Content\font-awesome-4.5.0\css\font-awesome.css" />
+    <Content Include="Content\font-awesome-4.5.0\css\font-awesome.min.css" />
+    <Content Include="Content\font-awesome-4.5.0\fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\font-awesome-4.5.0\HELP-US-OUT.txt" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Content\images\1.jpg" />
+    <Content Include="Content\images\3d.jpg" />
+    <Content Include="Content\images\a champaña lob bar.jpg" />
+    <Content Include="Content\images\amarkdalen.jpg" />
+    <Content Include="Content\images\apple-touch-icon-114-precomposed.png" />
+    <Content Include="Content\images\apple-touch-icon-57-precomposed.png" />
+    <Content Include="Content\images\apple-touch-icon-72-precomposed.png" />
+    <Content Include="Content\images\arrow.png" />
+    <Content Include="Content\images\baja 10.jpg" />
+    <Content Include="Content\images\baja 5.jpg" />
+    <Content Include="Content\images\blank.gif" />
+    <Content Include="Content\images\bobbyjkane.jpg" />
+    <Content Include="Content\images\checkboxchecked.jpg" />
+    <Content Include="Content\images\checkboxcheckedmousedown.jpg" />
+    <Content Include="Content\images\checkboxcheckedrollover.jpg" />
+    <Content Include="Content\images\checkboxunchecked.jpg" />
+    <Content Include="Content\images\checkboxuncheckedmousedown.jpg" />
+    <Content Include="Content\images\checkboxuncheckedrollover.jpg" />
+    <Content Include="Content\images\ciudad.jpg" />
+    <Content Include="Content\images\coreyweb.jpg" />
+    <Content Include="Content\images\cubos2.png" />
+    <Content Include="Content\images\dropdown-button.png" />
+    <Content Include="Content\images\dropup-button.png" />
+    <Content Include="Content\images\favicon.ico" />
+    <Content Include="Content\images\fondo.jpg" />
+    <Content Include="Content\images\iconos menu.png" />
+    <Content Include="Content\images\iconos.png" />
+    <Content Include="Content\images\ic_1.png" />
+    <Content Include="Content\images\ic_1n.png" />
+    <Content Include="Content\images\ic_action_cart-u1205.png" />
+    <Content Include="Content\images\ic_cupon.png" />
+    <Content Include="Content\images\ic_edit.png" />
+    <Content Include="Content\images\ic_edit2.png" />
+    <Content Include="Content\images\ic_mail.png" />
+    <Content Include="Content\images\ic_phone.png" />
+    <Content Include="Content\images\ic_server.png" />
+    <Content Include="Content\images\ic_twitter.png" />
+    <Content Include="Content\images\ima.jpg" />
+    <Content Include="Content\images\img-1-thumb.jpg" />
+    <Content Include="Content\images\img-2-thumb.jpg" />
+    <Content Include="Content\images\img-3-thumb.jpg" />
+    <Content Include="Content\images\joostvanderree.jpg" />
+    <Content Include="Content\images\kevinthompson.jpg" />
+    <Content Include="Content\images\kurafire.jpg" />
+    <Content Include="Content\images\loading.gif" />
+    <Content Include="Content\images\logo.png" />
+    <Content Include="Content\images\logo300.png" />
+    <Content Include="Content\images\logo302.png" />
+    <Content Include="Content\images\logonuevos.png" />
+    <Content Include="Content\images\mds.jpg" />
+    <Content Include="Content\images\michael-owens.jpg" />
+    <Content Include="Content\images\mikeluby.jpg" />
+    <Content Include="Content\images\mko.jpg" />
+    <Content Include="Content\images\next.png" />
+    <Content Include="Content\images\open close.png" />
+    <Content Include="Content\images\oykun.jpg" />
+    <Content Include="Content\images\prev.png" />
+    <Content Include="Content\images\propaganda.jpg" />
+    <Content Include="Content\images\radiobuttonchecked.png" />
+    <Content Include="Content\images\radiobuttoncheckedmousedown.png" />
+    <Content Include="Content\images\radiobuttoncheckedrollover.png" />
+    <Content Include="Content\images\radiobuttonunchecked.png" />
+    <Content Include="Content\images\radiobuttonuncheckedmousedown.png" />
+    <Content Include="Content\images\radiobuttonuncheckedrollover.png" />
+    <Content Include="Content\images\robertoortiz.jpg" />
+    <Content Include="Content\images\shutterstock_152093753.jpg" />
+    <Content Include="Content\images\u1725-17-fs.png" />
+    <Content Include="Content\images\u1725-17-m.png" />
+    <Content Include="Content\images\u1725-17-r.png" />
+    <Content Include="Content\images\u1725-17.png" />
+    <Content Include="Content\images\u2007-17-fs.png" />
+    <Content Include="Content\images\u2007-17-m.png" />
+    <Content Include="Content\images\u2007-17-r.png" />
+    <Content Include="Content\images\u2007-17.png" />
+    <Content Include="Content\images\u966-17-fs.png" />
+    <Content Include="Content\images\u966-17-m.png" />
+    <Content Include="Content\images\u966-17-r.png" />
+    <Content Include="Content\images\u966-17.png" />
+    <Content Include="Content\img\iconos\ajax-loader.gif" />
+    <Content Include="Content\img\iconos\Chart Axes.png" />
+    <Content Include="Content\img\iconos\Configuracion.png" />
+    <Content Include="Content\img\iconos\Cubo.png" />
+    <Content Include="Content\img\iconos\Etiqueta.png" />
+    <Content Include="Content\img\iconos\Filter.png" />
+    <Content Include="Content\img\iconos\GrapBarra.png" />
+    <Content Include="Content\img\iconos\icConfig.fw.png" />
+    <Content Include="Content\img\iconos\icCubo.fw.png" />
+    <Content Include="Content\img\iconos\icFiltros.fw.png" />
+    <Content Include="Content\img\iconos\icPatron.fw.png" />
+    <Content Include="Content\img\iconos\icPoblacion.fw.png" />
+    <Content Include="Content\img\iconos\icPromocion.fw.png" />
+    <Content Include="Content\img\iconos\Poblacion.png" />
+    <Content Include="Content\img\imagenesConfiguraciones\Save.png" />
+    <Content Include="Content\img\imagenesEmpresas\Abajo.png" />
+    <Content Include="Content\img\imagenesEmpresas\Analisis.png" />
+    <Content Include="Content\img\imagenesEmpresas\Arriba.png" />
+    <Content Include="Content\img\imagenesEmpresas\BajaAzul.png" />
+    <Content Include="Content\img\imagenesEmpresas\BajaRojo.png" />
+    <Content Include="Content\img\imagenesEmpresas\bsf.png" />
+    <Content Include="Content\img\imagenesEmpresas\CarritoFondo.png" />
+    <Content Include="Content\img\imagenesEmpresas\color1.png" />
+    <Content Include="Content\img\imagenesEmpresas\color2.png" />
+    <Content Include="Content\img\imagenesEmpresas\Cuadro1.png" />
+    <Content Include="Content\img\imagenesEmpresas\Detalle.png" />
+    <Content Include="Content\img\imagenesEmpresas\Facebook.png" />
+    <Content Include="Content\img\imagenesEmpresas\Informacion1.png" />
+    <Content Include="Content\img\imagenesEmpresas\KonectaWhite.png" />
+    <Content Include="Content\img\imagenesEmpresas\Promociones.png" />
+    <Content Include="Content\img\imagenesEmpresas\Solicitud.png" />
+    <Content Include="Content\img\imagenesEmpresas\SubeAmarillo.png" />
+    <Content Include="Content\img\imagenesEmpresas\SubeAmarilloLg.png" />
+    <Content Include="Content\img\imagenesEmpresas\SubeVerde.png" />
+    <Content Include="Content\img\imagenesEmpresas\ticket.jpg" />
+    <Content Include="Content\img\imagenesEmpresas\TicketsFondo.png" />
+    <Content Include="Content\img\imagenesEmpresas\unidades.png" />
+    <Content Include="Content\img\imagenesInfografia\aereo.png" />
+    <Content Include="Content\img\imagenesInfografia\anterior.png" />
+    <Content Include="Content\img\imagenesInfografia\bread4.png" />
+    <Content Include="Content\img\imagenesInfografia\brush18.png" />
+    <Content Include="Content\img\imagenesInfografia\candy8.png" />
+    <Content Include="Content\img\imagenesInfografia\cheese2.png" />
+    <Content Include="Content\img\imagenesInfografia\chicken7.png" />
+    <Content Include="Content\img\imagenesInfografia\circulo_mandarina.png" />
+    <Content Include="Content\img\imagenesInfografia\computacion.png" />
+    <Content Include="Content\img\imagenesInfografia\consultas.png" />
+    <Content Include="Content\img\imagenesInfografia\cooking1.png" />
+    <Content Include="Content\img\imagenesInfografia\deportes.png" />
+    <Content Include="Content\img\imagenesInfografia\dishwashing.png" />
+    <Content Include="Content\img\imagenesInfografia\ferreteria.png" />
+    <Content Include="Content\img\imagenesInfografia\food28.png" />
+    <Content Include="Content\img\imagenesInfografia\fried.png" />
+    <Content Include="Content\img\imagenesInfografia\glass4.png" />
+    <Content Include="Content\img\imagenesInfografia\hogar.png" />
+    <Content Include="Content\img\imagenesInfografia\huespedes.png" />
+    <Content Include="Content\img\imagenesInfografia\ic_down.png" />
+    <Content Include="Content\img\imagenesInfografia\ic_num.png" />
+    <Content Include="Content\img\imagenesInfografia\ic_up.png" />
+    <Content Include="Content\img\imagenesInfografia\imagenologia.png" />
+    <Content Include="Content\img\imagenesInfografia\jugueteria.png" />
+    <Content Include="Content\img\imagenesInfografia\laboratorio.png" />
+    <Content Include="Content\img\imagenesInfografia\lamparas.png" />
+    <Content Include="Content\img\imagenesInfografia\mapa.png" />
+    <Content Include="Content\img\imagenesInfografia\maritimo.png" />
+    <Content Include="Content\img\imagenesInfografia\mayores.png" />
+    <Content Include="Content\img\imagenesInfografia\medicinas.png" />
+    <Content Include="Content\img\imagenesInfografia\menores.png" />
+    <Content Include="Content\img\imagenesInfografia\pet22.png" />
+    <Content Include="Content\img\imagenesInfografia\pintura.png" />
+    <Content Include="Content\img\imagenesInfografia\Relojes.png" />
+    <Content Include="Content\img\imagenesInfografia\repuestos.png" />
+    <Content Include="Content\img\imagenesInfografia\restaurante.png" />
+    <Content Include="Content\img\imagenesInfografia\ropa.png" />
+    <Content Include="Content\img\imagenesInfografia\siguiente.png" />
+    <Content Include="Content\img\imagenesInfografia\sinimagen.png" />
+    <Content Include="Content\img\imagenesInfografia\sonido.png" />
+    <Content Include="Content\img\imagenesInfografia\Terrestre.png" />
+    <Content Include="Content\img\imagenesInfografia\watermelon1.png" />
+    <Content Include="Content\img\imagenesInfografia\wm.png" />
+    <Content Include="Content\img\imagenesMercadeo\AbajoAmarillo.png" />
+    <Content Include="Content\img\imagenesMercadeo\AdultoJoven.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaAzulMedio.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaMostaza.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaRojo.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaTurquesa.png" />
+    <Content Include="Content\img\imagenesMercadeo\bsf.png" />
+    <Content Include="Content\img\imagenesMercadeo\Buscar.png" />
+    <Content Include="Content\img\imagenesMercadeo\cliente.png" />
+    <Content Include="Content\img\imagenesMercadeo\color1.png" />
+    <Content Include="Content\img\imagenesMercadeo\color2.png" />
+    <Content Include="Content\img\imagenesMercadeo\color3.png" />
+    <Content Include="Content\img\imagenesMercadeo\color4.png" />
+    <Content Include="Content\img\imagenesMercadeo\FrutasBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\Hombre.png" />
+    <Content Include="Content\img\imagenesMercadeo\Ingresar3.png" />
+    <Content Include="Content\img\imagenesMercadeo\JueguestesBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\LicoresBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\MueblesBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\Mujer.png" />
+    <Content Include="Content\img\imagenesMercadeo\Nueva.png" />
+    <Content Include="Content\img\imagenesMercadeo\Producto.png" />
+    <Content Include="Content\img\imagenesMercadeo\Quitar.png" />
+    <Content Include="Content\img\imagenesMercadeo\RopaBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\SonidoVideoBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\TerceraEdad.png" />
+    <Content Include="Content\img\imagenesMercadeo\unidades.png" />
+    <Content Include="Content\img\KnLgBl.png" />
+    <Content Include="Content\index.css" />
+    <Content Include="Content\jquery.dataTables.css" />
+    <Content Include="Content\jquery.jgrowl.css" />
+    <Content Include="Content\jquery.jgrowl.min.css" />
+    <Content Include="Content\js\apps.js" />
+    <Content Include="Content\js\base64.js" />
+    <Content Include="Content\js\bootstrap.js" />
+    <Content Include="Content\js\dataTables.bootstrap.js" />
+    <Content Include="Content\js\dataTables.responsive.js" />
+    <Content Include="Content\js\dataTables.tableTools.js" />
+    <Content Include="Content\js\footable.all.js" />
+    <Content Include="Content\js\hammerjs.js" />
+    <Content Include="Content\js\hover.intent.js" />
+    <Content Include="Content\js\jquery-3.0.0.js" />
+    <Content Include="Content\js\jquery.base64.js" />
+    <Content Include="Content\js\jquery.dataTables.js" />
+    <Content Include="Content\js\jquery.hammer.js" />
+    <Content Include="Content\js\jquery.js" />
+    <Content Include="Content\js\jquery.slimscroll.js" />
+    <Content Include="Content\js\jquery.ui.js" />
+    <Content Include="Content\js\jquery.validate.unobtrusive.js" />
+    <Content Include="Content\js\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Content\js\jRespond.js" />
+    <Content Include="Content\js\jspdf.js" />
+    <Content Include="Content\js\nav.accordion.js" />
+    <Content Include="Content\js\scrollup.js" />
+    <Content Include="Content\js\select2.full.js" />
+    <Content Include="Content\js\smart-resize.js" />
+    <Content Include="Content\js\smoothscroll.js" />
+    <Content Include="Content\js\sprintf.js" />
+    <Content Include="Content\js\sweet-alert.js" />
+    <Content Include="Content\js\sweetalert.css" />
+    <Content Include="Content\js\sweetalert.min.js" />
+    <Content Include="Content\js\tableExport.js" />
+    <Content Include="Content\master_a-p_g_-maestra.css" />
+    <Content Include="Content\master_b-p_g_-maestra.css" />
+    <Content Include="Content\material-design-iconic-font\css\material-design-iconic-font.css" />
+    <Content Include="Content\material-design-iconic-font\css\material-design-iconic-font.min.css" />
+    <Content Include="Content\material-design-iconic-font\fonts\Material-Design-Iconic-Font.svg" />
+    <Content Include="Content\prettify.css" />
+    <Content Include="Content\reportes.css" />
+    <Content Include="Content\revista.css" />
+    <Content Include="Content\select2-spinner.gif" />
+    <Content Include="Content\select2.css" />
+    <Content Include="Content\select2.png" />
+    <Content Include="Content\select2x2.png" />
+    <Content Include="Content\sin-t_tulo-8.css" />
+    <Content Include="Content\site_global.css" />
+    <Content Include="Content\style.css" />
+    <Content Include="Content\themes\base\images\animated-overlay.gif" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\jquery-ui.css" />
+    <Content Include="Content\themes\base\jquery.ui.accordion.css" />
+    <Content Include="Content\themes\base\jquery.ui.all.css" />
+    <Content Include="Content\themes\base\jquery.ui.autocomplete.css" />
+    <Content Include="Content\themes\base\jquery.ui.base.css" />
+    <Content Include="Content\themes\base\jquery.ui.button.css" />
+    <Content Include="Content\themes\base\jquery.ui.core.css" />
+    <Content Include="Content\themes\base\jquery.ui.datepicker.css" />
+    <Content Include="Content\themes\base\jquery.ui.dialog.css" />
+    <Content Include="Content\themes\base\jquery.ui.menu.css" />
+    <Content Include="Content\themes\base\jquery.ui.progressbar.css" />
+    <Content Include="Content\themes\base\jquery.ui.resizable.css" />
+    <Content Include="Content\themes\base\jquery.ui.selectable.css" />
+    <Content Include="Content\themes\base\jquery.ui.slider.css" />
+    <Content Include="Content\themes\base\jquery.ui.spinner.css" />
+    <Content Include="Content\themes\base\jquery.ui.tabs.css" />
+    <Content Include="Content\themes\base\jquery.ui.theme.css" />
+    <Content Include="Content\themes\base\jquery.ui.tooltip.css" />
+    <Content Include="Content\themes\base\minified\images\animated-overlay.gif" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\minified\jquery-ui.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.accordion.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.autocomplete.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.button.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.core.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.datepicker.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.dialog.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.menu.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.progressbar.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.resizable.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.selectable.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.slider.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.spinner.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.tabs.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.theme.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.tooltip.min.css" />
+    <Content Include="Content\toastr.css" />
+    <Content Include="Content\toastr.min.css" />
+    <Content Include="Content\ui.notify.css" />
+    <Content Include="font-awesome-4.5.0\css\font-awesome.css" />
+    <Content Include="font-awesome-4.5.0\css\font-awesome.min.css" />
+    <Content Include="font-awesome-4.5.0\fonts\fontawesome-webfont.svg" />
+    <Content Include="font-awesome-4.5.0\HELP-US-OUT.txt" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="images\1.jpg" />
+    <Content Include="images\3d.jpg" />
+    <Content Include="images\a champaña lob bar.jpg" />
+    <Content Include="images\amarkdalen.jpg" />
+    <Content Include="images\apple-touch-icon-114-precomposed.png" />
+    <Content Include="images\apple-touch-icon-57-precomposed.png" />
+    <Content Include="images\apple-touch-icon-72-precomposed.png" />
+    <Content Include="images\arrow.png" />
+    <Content Include="images\baja 10.jpg" />
+    <Content Include="images\baja 5.jpg" />
+    <Content Include="images\bobbyjkane.jpg" />
+    <Content Include="images\coreyweb.jpg" />
+    <Content Include="images\cubos2.png" />
+    <Content Include="images\favicon.ico" />
+    <Content Include="images\ima.jpg" />
+    <Content Include="images\img-1-thumb.jpg" />
+    <Content Include="images\img-2-thumb.jpg" />
+    <Content Include="images\img-3-thumb.jpg" />
+    <Content Include="images\joostvanderree.jpg" />
+    <Content Include="images\kevinthompson.jpg" />
+    <Content Include="images\kurafire.jpg" />
+    <Content Include="images\logo.png" />
+    <Content Include="images\mds.jpg" />
+    <Content Include="images\michael-owens.jpg" />
+    <Content Include="images\mikeluby.jpg" />
+    <Content Include="images\mko.jpg" />
+    <Content Include="images\oykun.jpg" />
+    <Content Include="images\propaganda.jpg" />
+    <Content Include="images\robertoortiz.jpg" />
+    <Content Include="images\SeleccioneMedio.png" />
+    <Content Include="js\apps.js" />
+    <Content Include="js\base64.js" />
+    <Content Include="js\bootstrap.js" />
+    <Content Include="js\dataTables.bootstrap.js" />
+    <Content Include="js\dataTables.responsive.js" />
+    <Content Include="js\dataTables.tableTools.js" />
+    <Content Include="js\footable.all.js" />
+    <Content Include="js\hammerjs.js" />
+    <Content Include="js\hover.intent.js" />
+    <Content Include="js\jquery-1.3.2.js" />
+    <Content Include="js\jquery-1.4.2.min.js" />
+    <Content Include="js\jquery.base64.js" />
+    <Content Include="js\jquery.dataTables.js" />
+    <Content Include="js\jquery.dataTables.min.js" />
+    <Content Include="js\jquery.hammer.js" />
+    <Content Include="js\jquery.js" />
+    <Content Include="js\jquery.paginate.js" />
+    <Content Include="js\jquery.slimscroll.js" />
+    <Content Include="js\jquery.ui.js" />
+    <Content Include="js\jRespond.js" />
+    <Content Include="js\jspdf.js" />
+    <Content Include="js\nav.accordion.js" />
+    <Content Include="js\scrollup.js" />
+    <Content Include="js\select2.full.js" />
+    <Content Include="js\smart-resize.js" />
+    <Content Include="js\smoothscroll.js" />
+    <Content Include="js\sprintf.js" />
+    <Content Include="js\table.js" />
+    <Content Include="js\tableExport.js" />
+    <Content Include="material-design-iconic-font\css\material-design-iconic-font.css" />
+    <Content Include="material-design-iconic-font\css\material-design-iconic-font.min.css" />
+    <Content Include="material-design-iconic-font\fonts\Material-Design-Iconic-Font.svg" />
+    <Content Include="packages.config" />
+    <Content Include="packages\bootstrap-dialog.3.3.4.1\content\content\bootstrap-dialog.css" />
+    <Content Include="packages\bootstrap-dialog.3.3.4.1\content\scripts\bootstrap-dialog.js" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net35\WPFToolkit.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net35\Xceed.Wpf.Toolkit.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\de\Xceed.Wpf.AvalonDock.resources.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\es\Xceed.Wpf.AvalonDock.resources.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\fr\Xceed.Wpf.AvalonDock.resources.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\hu\Xceed.Wpf.AvalonDock.resources.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\it\Xceed.Wpf.AvalonDock.resources.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\pt-BR\Xceed.Wpf.AvalonDock.resources.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\ro\Xceed.Wpf.AvalonDock.resources.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\ru\Xceed.Wpf.AvalonDock.resources.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\sv\Xceed.Wpf.AvalonDock.resources.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\Xceed.Wpf.AvalonDock.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\Xceed.Wpf.AvalonDock.Themes.Aero.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\Xceed.Wpf.AvalonDock.Themes.Metro.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\Xceed.Wpf.AvalonDock.Themes.VS2010.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\Xceed.Wpf.DataGrid.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\Xceed.Wpf.Toolkit.dll" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\lib\net40\zh-Hans\Xceed.Wpf.AvalonDock.resources.dll" />
+    <Content Include="packages\GoogleMapsApi.0.54.0\GoogleMapsApi.0.54.0.nupkg" />
+    <Content Include="packages\GoogleMapsApi.0.54.0\GoogleMapsApi.0.54.0.nuspec" />
+    <Content Include="packages\GoogleMapsApi.0.54.0\lib\net45\GoogleMapsApi.dll" />
+    <Content Include="packages\GoogleMapsApi.0.54.0\lib\net45\GoogleMapsApi.xml" />
+    <Content Include="packages\jGrowl.1.2.13\content\Content\jquery.jgrowl.css" />
+    <Content Include="packages\jGrowl.1.2.13\content\Content\jquery.jgrowl.min.css" />
+    <Content Include="packages\jGrowl.1.2.13\content\Scripts\jquery.jgrowl.js" />
+    <Content Include="packages\jGrowl.1.2.13\content\Scripts\jquery.jgrowl.min.js" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap\wells.less" />
+    <Content Include="Content\bootstrap\utilities.less" />
+    <Content Include="Content\bootstrap\type.less" />
+    <Content Include="Content\bootstrap\tooltip.less" />
+    <Content Include="Content\bootstrap\thumbnails.less" />
+    <Content Include="Content\bootstrap\theme.less" />
+    <Content Include="Content\bootstrap\tables.less" />
+    <Content Include="Content\bootstrap\scaffolding.less" />
+    <Content Include="Content\bootstrap\responsive-utilities.less" />
+    <Content Include="Content\bootstrap\responsive-embed.less" />
+    <Content Include="Content\bootstrap\progress-bars.less" />
+    <Content Include="Content\bootstrap\print.less" />
+    <Content Include="Content\bootstrap\popovers.less" />
+    <Content Include="Content\bootstrap\panels.less" />
+    <Content Include="Content\bootstrap\pagination.less" />
+    <Content Include="Content\bootstrap\pager.less" />
+    <Content Include="Content\bootstrap\normalize.less" />
+    <Content Include="Content\bootstrap\navs.less" />
+    <Content Include="Content\bootstrap\navbar.less" />
+    <Content Include="Content\bootstrap\modals.less" />
+    <Content Include="Content\bootstrap\mixins\vendor-prefixes.less" />
+    <Content Include="Content\bootstrap\mixins\text-overflow.less" />
+    <Content Include="Content\bootstrap\mixins\text-emphasis.less" />
+    <Content Include="Content\bootstrap\mixins\table-row.less" />
+    <Content Include="Content\bootstrap\mixins\tab-focus.less" />
+    <Content Include="Content\bootstrap\mixins\size.less" />
+    <Content Include="Content\bootstrap\mixins\responsive-visibility.less" />
+    <Content Include="Content\bootstrap\mixins\resize.less" />
+    <Content Include="Content\bootstrap\mixins\reset-text.less" />
+    <Content Include="Content\bootstrap\mixins\reset-filter.less" />
+    <Content Include="Content\bootstrap\mixins\progress-bar.less" />
+    <Content Include="Content\bootstrap\mixins\panels.less" />
+    <Content Include="Content\bootstrap\mixins\pagination.less" />
+    <Content Include="Content\bootstrap\mixins\opacity.less" />
+    <Content Include="Content\bootstrap\mixins\nav-vertical-align.less" />
+    <Content Include="Content\bootstrap\mixins\nav-divider.less" />
+    <Content Include="Content\bootstrap\mixins\list-group.less" />
+    <Content Include="Content\bootstrap\mixins\labels.less" />
+    <Content Include="Content\bootstrap\mixins\image.less" />
+    <Content Include="Content\bootstrap\mixins\hide-text.less" />
+    <Content Include="Content\bootstrap\mixins\grid-framework.less" />
+    <Content Include="Content\bootstrap\mixins\grid.less" />
+    <Content Include="Content\bootstrap\mixins\gradients.less" />
+    <Content Include="Content\bootstrap\mixins\forms.less" />
+    <Content Include="Content\bootstrap\mixins\clearfix.less" />
+    <Content Include="Content\bootstrap\mixins\center-block.less" />
+    <Content Include="Content\bootstrap\mixins\buttons.less" />
+    <Content Include="Content\bootstrap\mixins\border-radius.less" />
+    <Content Include="Content\bootstrap\mixins\background-variant.less" />
+    <Content Include="Content\bootstrap\mixins\alerts.less" />
+    <Content Include="Content\bootstrap\media.less" />
+    <Content Include="Content\bootstrap\list-group.less" />
+    <Content Include="Content\bootstrap\labels.less" />
+    <Content Include="Content\bootstrap\jumbotron.less" />
+    <Content Include="Content\bootstrap\input-groups.less" />
+    <Content Include="Content\bootstrap\grid.less" />
+    <Content Include="Content\bootstrap\glyphicons.less" />
+    <Content Include="Content\bootstrap\forms.less" />
+    <Content Include="Content\bootstrap\dropdowns.less" />
+    <Content Include="Content\bootstrap\component-animations.less" />
+    <Content Include="Content\bootstrap\code.less" />
+    <Content Include="Content\bootstrap\close.less" />
+    <Content Include="Content\bootstrap\carousel.less" />
+    <Content Include="Content\bootstrap\buttons.less" />
+    <Content Include="Content\bootstrap\button-groups.less" />
+    <Content Include="Content\bootstrap\breadcrumbs.less" />
+    <Content Include="Content\bootstrap\bootstrap.less" />
+    <Content Include="Content\bootstrap\badges.less" />
+    <Content Include="Content\bootstrap\alerts.less" />
+    <Content Include="Content\bootstrap-datetimepicker-build.less" />
+    <Content Include="Content\_bootstrap-datetimepicker.less" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <None Include="packages\jQuery.1.6.4\Content\Scripts\jquery-1.6.4-vsdoc.js" />
+    <Content Include="packages\jQuery.1.6.4\Content\Scripts\jquery-1.6.4.js" />
+    <Content Include="packages\jQuery.1.6.4\Content\Scripts\jquery-1.6.4.min.js" />
+    <Content Include="packages\jQuery.1.6.4\Tools\jquery-1.6.4-vsdoc-para.js" />
+    <None Include="packages\jQuery.1.8.3\Content\Scripts\jquery-1.8.3-vsdoc.js" />
+    <Content Include="packages\jQuery.1.8.3\Content\Scripts\jquery-1.8.3.js" />
+    <Content Include="packages\jQuery.1.8.3\Content\Scripts\jquery-1.8.3.min.js" />
+    <None Include="packages\jQuery.1.8.3\Tools\jquery-1.8.3.intellisense.js" />
+    <None Include="packages\jQuery.3.0.0.1\Content\Scripts\jquery-3.0.0-vsdoc.js" />
+    <Content Include="packages\jQuery.3.0.0.1\Content\Scripts\jquery-3.0.0.js" />
+    <Content Include="packages\jQuery.3.0.0.1\Content\Scripts\jquery-3.0.0.min.js" />
+    <Content Include="packages\jQuery.3.0.0.1\Content\Scripts\jquery-3.0.0.slim.js" />
+    <Content Include="packages\jQuery.3.0.0.1\Content\Scripts\jquery-3.0.0.slim.min.js" />
+    <None Include="packages\jQuery.3.0.0.1\Tools\jquery-3.0.0.intellisense.js" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\autoFill.bootstrap.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\autoFill.bootstrap.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\autoFill.dataTables.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\autoFill.dataTables.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\autoFill.foundation.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\autoFill.foundation.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\autoFill.jqueryui.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\autoFill.jqueryui.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\buttons.bootstrap.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\buttons.bootstrap.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\buttons.bootstrap4.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\buttons.bootstrap4.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\buttons.dataTables.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\buttons.dataTables.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\buttons.foundation.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\buttons.foundation.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\buttons.jqueryui.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\buttons.jqueryui.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\colReorder.bootstrap.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\colReorder.bootstrap.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\colReorder.dataTables.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\colReorder.dataTables.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\colReorder.foundation.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\colReorder.foundation.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\colReorder.jqueryui.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\colReorder.jqueryui.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.bootstrap.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.bootstrap.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.bootstrap4.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.bootstrap4.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.foundation.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.foundation.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.jqueryui.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.jqueryui.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.material.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.material.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.semanticui.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.semanticui.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.uikit.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\dataTables.uikit.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedColumns.bootstrap.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedColumns.bootstrap.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedColumns.dataTables.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedColumns.dataTables.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedColumns.foundation.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedColumns.foundation.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedColumns.jqueryui.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedColumns.jqueryui.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedHeader.bootstrap.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedHeader.bootstrap.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedHeader.dataTables.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedHeader.dataTables.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedHeader.foundation.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedHeader.foundation.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedHeader.jqueryui.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\fixedHeader.jqueryui.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\jquery.dataTables.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\jquery.dataTables.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\jquery.dataTables_themeroller.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\keyTable.bootstrap.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\keyTable.bootstrap.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\keyTable.dataTables.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\keyTable.dataTables.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\keyTable.foundation.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\keyTable.foundation.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\keyTable.jqueryui.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\keyTable.jqueryui.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\responsive.bootstrap.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\responsive.bootstrap.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\responsive.dataTables.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\responsive.dataTables.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\responsive.foundation.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\responsive.foundation.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\responsive.jqueryui.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\responsive.jqueryui.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\rowReorder.bootstrap.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\rowReorder.bootstrap.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\rowReorder.dataTables.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\rowReorder.dataTables.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\rowReorder.foundation.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\rowReorder.foundation.min.css" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\rowReorder.jqueryui.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\docs\media\css\doc.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\docs\media\css\shCore.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\docs\media\css\shThemeDataTables.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\docs\media\images\arrow.jpg" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\docs\media\images\arrow.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\docs\media\images\extended.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\AutoFill\media\css\AutoFill.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\css\doc.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\css\shCore.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\css\shThemeDataTables.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\images\arrow.jpg" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\images\arrow.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\AutoFill\media\docs\media\images\extended.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\AutoFill\media\images\filler.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColReorder\media\css\ColReorder.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\css\doc.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\css\shCore.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\css\shThemeDataTables.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\images\arrow.jpg" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\images\arrow.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColReorder\media\docs\media\images\extended.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColReorder\media\images\insert.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColVis\media\css\ColVis.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColVis\media\css\ColVisAlt.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColVis\media\docs\media\css\doc.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColVis\media\docs\media\css\shCore.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColVis\media\docs\media\css\shThemeDataTables.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColVis\media\docs\media\images\arrow.jpg" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColVis\media\docs\media\images\arrow.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColVis\media\docs\media\images\extended.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\ColVis\media\images\button.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\FixedColumns\docs\media\css\doc.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\FixedColumns\docs\media\css\shCore.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\FixedColumns\docs\media\css\shThemeDataTables.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\FixedColumns\docs\media\images\arrow.jpg" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\FixedColumns\docs\media\images\arrow.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\FixedColumns\docs\media\images\extended.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\Scroller\media\css\dataTables.scroller.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\Scroller\media\docs\media\css\doc.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\Scroller\media\docs\media\css\shCore.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\Scroller\media\docs\media\css\shThemeDataTables.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\Scroller\media\docs\media\images\arrow.jpg" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\Scroller\media\docs\media\images\arrow.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\Scroller\media\docs\media\images\extended.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\Scroller\media\images\loading-background.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\css\TableTools.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\css\TableTools_JUI.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\background.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\collection.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\collection_hover.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\copy.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\copy_hover.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\csv.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\csv_hover.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\pdf.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\pdf_hover.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\print.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\print_hover.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\xls.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\xls_hover.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\swf\copy_csv_xls.swf" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\swf\copy_csv_xls_pdf.swf" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\css\demo_page.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\css\demo_table.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\css\demo_table_jui.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\css\jquery.dataTables.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\css\jquery.dataTables_themeroller.css" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\back_disabled.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\back_enabled.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\back_enabled_hover.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\favicon.ico" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\forward_disabled.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\forward_enabled.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\forward_enabled_hover.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\sort_asc.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\sort_asc_disabled.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\sort_both.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\sort_desc.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\sort_desc_disabled.png" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\docs\media\js\doc.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\docs\media\js\jquery.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\docs\media\js\shBrushJScript.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\docs\media\js\shCore.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\AutoFill\media\docs\media\js\doc.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\AutoFill\media\docs\media\js\jquery.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\AutoFill\media\docs\media\js\shBrushJScript.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\AutoFill\media\docs\media\js\shCore.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\AutoFill\media\js\AutoFill.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\AutoFill\media\js\AutoFill.min.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColReorder\media\docs\media\js\doc.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColReorder\media\docs\media\js\jquery.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColReorder\media\docs\media\js\shBrushJScript.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColReorder\media\docs\media\js\shCore.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColReorder\media\js\ColReorder.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColReorder\media\js\ColReorder.min.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColVis\media\docs\media\js\doc.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColVis\media\docs\media\js\jquery.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColVis\media\docs\media\js\shBrushJScript.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColVis\media\docs\media\js\shCore.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColVis\media\js\ColVis.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColVis\media\js\ColVis.min.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\FixedColumns\docs\media\js\doc.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\FixedColumns\docs\media\js\jquery.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\FixedColumns\docs\media\js\shBrushJScript.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\FixedColumns\docs\media\js\shCore.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\FixedColumns\media\js\FixedColumns.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\FixedColumns\media\js\FixedColumns.min.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\Scroller\media\docs\media\js\doc.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\Scroller\media\docs\media\js\jquery.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\Scroller\media\docs\media\js\shBrushJScript.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\Scroller\media\docs\media\js\shCore.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\Scroller\media\js\dataTables.scroller.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\Scroller\media\js\dataTables.scroller.min.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\TableTools\media\js\TableTools.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\TableTools\media\js\TableTools.min.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\TableTools\media\js\ZeroClipboard.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\media\js\jquery.dataTables.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\media\js\jquery.dataTables.min.js" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\media\js\jquery.js" />
+    <Content Include="packages\jquery.dataTables.columnFilter.1.0.2\content\Scripts\jquery.dataTables.columnFilter.js" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\pager\first.png" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\pager\last.png" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\pager\next.png" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\pager\pager.css" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\pager\prev.png" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\Scripts\jquery.tablesorter.min.js" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\Scripts\jquery.tablesorter.pager.js" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\sorter\asc.gif" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\sorter\bg.gif" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\sorter\desc.gif" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\sorter\style.css" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\content\tablesorter.txt" />
+    <None Include="packages\jQuery.Validation.1.8.0.1\Content\Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="packages\jQuery.Validation.1.8.0.1\Content\Scripts\jquery.validate.js" />
+    <Content Include="packages\jQuery.Validation.1.8.0.1\Content\Scripts\jquery.validate.min.js" />
+    <None Include="packages\jQuery.Validation.1.8.1\Content\Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="packages\jQuery.Validation.1.8.1\Content\Scripts\jquery.validate.js" />
+    <Content Include="packages\jQuery.Validation.1.8.1\Content\Scripts\jquery.validate.min.js" />
+    <Content Include="packages\Microsoft.AspNet.Mvc.4.0.30506.0\lib\net40\System.Web.Mvc.dll" />
+    <Content Include="packages\Microsoft.AspNet.Mvc.4.0.30506.0\lib\net40\System.Web.Mvc.xml" />
+    <Content Include="packages\Microsoft.AspNet.Mvc.FixedDisplayModes.1.0.0\lib\net40\Microsoft.Web.Mvc.FixedDisplayModes.dll" />
+    <Content Include="packages\Microsoft.AspNet.Razor.2.0.30506.0\lib\net40\System.Web.Razor.dll" />
+    <Content Include="packages\Microsoft.AspNet.Razor.2.0.30506.0\lib\net40\System.Web.Razor.xml" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.Client.4.0.30506.0\lib\net40\System.Net.Http.Formatting.dll" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.Client.4.0.30506.0\lib\net40\System.Net.Http.Formatting.xml" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.Core.4.0.30506.0\lib\net40\System.Web.Http.dll" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.Core.4.0.30506.0\lib\net40\System.Web.Http.xml" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.WebHost.4.0.30506.0\lib\net40\System.Web.Http.WebHost.dll" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.WebHost.4.0.30506.0\lib\net40\System.Web.Http.WebHost.xml" />
+    <Content Include="packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.Helpers.dll" />
+    <Content Include="packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.Helpers.xml" />
+    <Content Include="packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Deployment.dll" />
+    <Content Include="packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Deployment.xml" />
+    <Content Include="packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.dll" />
+    <Content Include="packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Razor.dll" />
+    <Content Include="packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Razor.xml" />
+    <Content Include="packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.xml" />
+    <Content Include="packages\Microsoft.jQuery.Unobtrusive.Ajax.3.2.3\Content\Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="packages\Microsoft.jQuery.Unobtrusive.Ajax.3.2.3\Content\Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="packages\Microsoft.jQuery.Unobtrusive.Validation.3.2.3\Content\Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="packages\Microsoft.jQuery.Unobtrusive.Validation.3.2.3\Content\Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="packages\Microsoft.Maps.MapControl.WPF.1.0.0.3\lib\net40-Client\Microsoft.Maps.MapControl.WPF.dll" />
+    <Content Include="packages\Microsoft.Maps.MapControl.WPF.1.0.0.3\lib\net40-Client\Microsoft.Maps.MapControl.WPF.xml" />
+    <Content Include="packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.dll" />
+    <Content Include="packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.WebRequest.dll" />
+    <Content Include="packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.WebRequest.xml" />
+    <Content Include="packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.xml" />
+    <Content Include="packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\lib\net20\Microsoft.Office.Interop.Excel.dll" />
+    <Content Include="packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\net20\Newtonsoft.Json.dll" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\net20\Newtonsoft.Json.xml" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\net35\Newtonsoft.Json.dll" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\net35\Newtonsoft.Json.xml" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\net40\Newtonsoft.Json.dll" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\net40\Newtonsoft.Json.xml" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\portable-net40+sl4+wp7+win8\Newtonsoft.Json.dll" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\portable-net40+sl4+wp7+win8\Newtonsoft.Json.xml" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\sl3-wp\Newtonsoft.Json.dll" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\sl3-wp\Newtonsoft.Json.xml" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\sl4-windowsphone71\Newtonsoft.Json.dll" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\sl4-windowsphone71\Newtonsoft.Json.xml" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\sl4\Newtonsoft.Json.dll" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\sl4\Newtonsoft.Json.xml" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\winrt45\Newtonsoft.Json.dll" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\lib\winrt45\Newtonsoft.Json.xml" />
+    <Content Include="packages\Pagination.1.0.3\lib\net40\Pagination.dll" />
+    <Content Include="packages\Pagination.1.0.3\lib\net40\Pagination.pdb" />
+    <Content Include="packages\Pagination.1.0.3\lib\net40\Pagination.xml" />
+    <Content Include="packages\Pagination.1.0.3\lib\net451\Pagination.dll" />
+    <Content Include="packages\Pagination.1.0.3\lib\net451\Pagination.pdb" />
+    <Content Include="packages\Pagination.1.0.3\lib\net451\Pagination.xml" />
+    <Content Include="packages\Pagination.1.0.3\lib\net45\Pagination.dll" />
+    <Content Include="packages\Pagination.1.0.3\lib\net45\Pagination.pdb" />
+    <Content Include="packages\Pagination.1.0.3\lib\net45\Pagination.xml" />
+    <Content Include="packages\Pagination.1.0.3\Printing-One-Page-icon.png" />
+    <Content Include="packages\Paging.1.0.1\lib\net40\Paging.dll" />
+    <Content Include="packages\Paging.1.0.1\lib\net40\Paging.pdb" />
+    <Content Include="packages\SweetAlert.1.0.0\content\Content\sweetalert\bootstrap-sweetalert.png" />
+    <Content Include="packages\SweetAlert.1.0.0\content\Content\sweetalert\docs.css" />
+    <Content Include="packages\SweetAlert.1.0.0\content\Content\sweetalert\sweet-alert.css" />
+    <Content Include="packages\SweetAlert.1.0.0\content\Content\sweetalert\thumbs-up.jpg" />
+    <Content Include="packages\SweetAlert.Base.1.1.3\content\Scripts\sweetalert-dev.js" />
+    <Content Include="packages\SweetAlert.Base.1.1.3\content\Scripts\sweetalert.min.js" />
+    <Content Include="packages\SweetAlert.Base.1.1.3\content\Styles\sweetalert.css" />
+    <Content Include="packages\Tablesorter.2.25.4\content\Scripts\tablesorter\jquery.tablesorter.combined.js" />
+    <Content Include="packages\Tablesorter.2.25.4\content\Scripts\tablesorter\jquery.tablesorter.combined.min.js" />
+    <Content Include="packages\toastr.2.1.1\content\content\toastr.css" />
+    <Content Include="packages\toastr.2.1.1\content\content\toastr.min.css" />
+    <Content Include="packages\toastr.2.1.1\content\scripts\toastr.js" />
+    <Content Include="packages\toastr.2.1.1\content\scripts\toastr.min.js" />
+    <Content Include="packages\WPFToolkit.3.5.50211.1\lib\System.Windows.Controls.Input.Toolkit.dll" />
+    <Content Include="packages\WPFToolkit.3.5.50211.1\lib\System.Windows.Controls.Layout.Toolkit.dll" />
+    <Content Include="packages\WPFToolkit.3.5.50211.1\lib\WPFToolkit.dll" />
+    <Content Include="packages\WPFToolkit.DataVisualization.3.5.50211.1\lib\System.Windows.Controls.DataVisualization.Toolkit.dll" />
+    <Content Include="pager\first.png" />
+    <Content Include="pager\last.png" />
+    <Content Include="pager\next.png" />
+    <Content Include="pager\pager.css" />
+    <Content Include="pager\prev.png" />
+    <Content Include="Content\bootstrap-3.3.6\css\bootstrap-theme.css.map" />
+    <Content Include="Content\bootstrap-3.3.6\css\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-3.3.6\css\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-3.3.6\css\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap-3.3.6\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap-3.3.6\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Content\bootstrap-3.3.6\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Content\bootstrap-3.3.6\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Content\font-awesome-4.5.0\fonts\fontawesome-webfont.eot" />
+    <Content Include="Content\font-awesome-4.5.0\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\font-awesome-4.5.0\fonts\fontawesome-webfont.woff" />
+    <Content Include="Content\font-awesome-4.5.0\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Content\font-awesome-4.5.0\fonts\FontAwesome.otf" />
+    <Content Include="Content\font-awesome-4.5.0\less\animated.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\bordered-pulled.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\core.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\fixed-width.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\font-awesome.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\icons.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\larger.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\list.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\mixins.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\path.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\rotated-flipped.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\stacked.less" />
+    <Content Include="Content\font-awesome-4.5.0\less\variables.less" />
+    <Content Include="Content\font-awesome-4.5.0\scss\font-awesome.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_animated.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_bordered-pulled.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_core.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_fixed-width.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_icons.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_larger.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_list.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_mixins.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_path.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_rotated-flipped.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_stacked.scss" />
+    <Content Include="Content\font-awesome-4.5.0\scss\_variables.scss" />
+    <Content Include="Content\material-design-iconic-font\fonts\Material-Design-Iconic-Font.eot" />
+    <Content Include="Content\material-design-iconic-font\fonts\Material-Design-Iconic-Font.ttf" />
+    <Content Include="Content\material-design-iconic-font\fonts\Material-Design-Iconic-Font.woff" />
+    <Content Include="Content\material-design-iconic-font\fonts\Material-Design-Iconic-Font.woff2" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\Extended.Wpf.Toolkit.2.3.nupkg" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\Extended.Wpf.Toolkit.2.3.nuspec" />
+    <Content Include="packages\Extended.Wpf.Toolkit.2.3\tools\install.ps1" />
+    <Content Include="packages\jGrowl.1.2.13\jGrowl.1.2.13.nupkg" />
+    <Content Include="packages\jGrowl.1.2.13\jGrowl.1.2.13.nuspec" />
+    <Content Include="packages\Microsoft.AspNet.Mvc.4.0.30506.0\Microsoft.AspNet.Mvc.4.0.30506.0.nupkg" />
+    <Content Include="packages\Microsoft.AspNet.Mvc.4.0.30506.0\Microsoft.AspNet.Mvc.4.0.30506.0.nuspec" />
+    <Content Include="packages\Microsoft.AspNet.Mvc.FixedDisplayModes.1.0.0\Microsoft.AspNet.Mvc.FixedDisplayModes.1.0.0.nupkg" />
+    <Content Include="packages\Microsoft.AspNet.Mvc.FixedDisplayModes.1.0.0\Microsoft.AspNet.Mvc.FixedDisplayModes.1.0.0.nuspec" />
+    <Content Include="packages\Microsoft.AspNet.Razor.2.0.30506.0\Microsoft.AspNet.Razor.2.0.30506.0.nupkg" />
+    <Content Include="packages\Microsoft.AspNet.Razor.2.0.30506.0\Microsoft.AspNet.Razor.2.0.30506.0.nuspec" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.4.0.30506.0\Microsoft.AspNet.WebApi.4.0.30506.0.nupkg" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.4.0.30506.0\Microsoft.AspNet.WebApi.4.0.30506.0.nuspec" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.Client.4.0.30506.0\Microsoft.AspNet.WebApi.Client.4.0.30506.0.nupkg" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.Client.4.0.30506.0\Microsoft.AspNet.WebApi.Client.4.0.30506.0.nuspec" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.Core.4.0.30506.0\content\web.config.transform" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.Core.4.0.30506.0\Microsoft.AspNet.WebApi.Core.4.0.30506.0.nupkg" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.Core.4.0.30506.0\Microsoft.AspNet.WebApi.Core.4.0.30506.0.nuspec" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.WebHost.4.0.30506.0\Microsoft.AspNet.WebApi.WebHost.4.0.30506.0.nupkg" />
+    <Content Include="packages\Microsoft.AspNet.WebApi.WebHost.4.0.30506.0\Microsoft.AspNet.WebApi.WebHost.4.0.30506.0.nuspec" />
+    <Content Include="packages\Microsoft.AspNet.WebPages.2.0.30506.0\Microsoft.AspNet.WebPages.2.0.30506.0.nupkg" />
+    <Content Include="packages\Microsoft.AspNet.WebPages.2.0.30506.0\Microsoft.AspNet.WebPages.2.0.30506.0.nuspec" />
+    <Content Include="packages\Microsoft.Maps.MapControl.WPF.1.0.0.3\Microsoft.Maps.MapControl.WPF.1.0.0.3.nupkg" />
+    <Content Include="packages\Microsoft.Maps.MapControl.WPF.1.0.0.3\Microsoft.Maps.MapControl.WPF.1.0.0.3.nuspec" />
+    <Content Include="packages\Microsoft.Net.Http.2.0.20710.0\lib\net45\_._" />
+    <Content Include="packages\Microsoft.Net.Http.2.0.20710.0\Microsoft.Net.Http.2.0.20710.0.nupkg" />
+    <Content Include="packages\Microsoft.Net.Http.2.0.20710.0\Microsoft.Net.Http.2.0.20710.0.nuspec" />
+    <Content Include="packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\Microsoft.Office.Interop.Excel.15.0.4795.1000.nupkg" />
+    <Content Include="packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\Microsoft.Office.Interop.Excel.15.0.4795.1000.nuspec" />
+    <Content Include="packages\Microsoft.Web.Infrastructure.1.0.0.0\Microsoft.Web.Infrastructure.1.0.0.0.nupkg" />
+    <Content Include="packages\Microsoft.Web.Infrastructure.1.0.0.0\Microsoft.Web.Infrastructure.1.0.0.0.nuspec" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\Newtonsoft.Json.4.5.11.nupkg" />
+    <Content Include="packages\Newtonsoft.Json.4.5.11\Newtonsoft.Json.4.5.11.nuspec" />
+    <Content Include="packages\repositories.config" />
+    <Content Include="packages\WPFToolkit.3.5.50211.1\WPFToolkit.3.5.50211.1.nupkg" />
+    <Content Include="packages\WPFToolkit.3.5.50211.1\WPFToolkit.3.5.50211.1.nuspec" />
+    <Content Include="packages\WPFToolkit.DataVisualization.3.5.50211.1\WPFToolkit.DataVisualization.3.5.50211.1.nupkg" />
+    <Content Include="packages\WPFToolkit.DataVisualization.3.5.50211.1\WPFToolkit.DataVisualization.3.5.50211.1.nuspec" />
+    <Content Include="Content\toastr.scss" />
+    <Content Include="Content\toastr.less" />
+    <Content Include="Content\bootstrap-dialog.less" />
+    <Content Include="packages\bootstrap-dialog.3.3.4.1\bootstrap-dialog.3.3.4.1.nupkg" />
+    <Content Include="packages\bootstrap-dialog.3.3.4.1\bootstrap-dialog.3.3.4.1.nuspec" />
+    <Content Include="packages\bootstrap-dialog.3.3.4.1\content\content\bootstrap-dialog.less" />
+    <Content Include="packages\SweetAlert.1.0.0\content\Content\bootstrap\mixins.less" />
+    <Content Include="packages\SweetAlert.1.0.0\content\Content\bootstrap\variables.less" />
+    <Content Include="packages\SweetAlert.1.0.0\content\Content\sweetalert\sweet-alert-animations.less" />
+    <Content Include="packages\SweetAlert.1.0.0\content\Content\sweetalert\sweet-alert-combine.less" />
+    <Content Include="packages\SweetAlert.1.0.0\content\Content\sweetalert\sweet-alert.less" />
+    <Content Include="packages\SweetAlert.1.0.0\content\Views\Sweet\Alert.cshtml" />
+    <Content Include="packages\SweetAlert.1.0.0\SweetAlert.1.0.0.nupkg" />
+    <Content Include="bootstrap-3.3.6\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="bootstrap-3.3.6\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="bootstrap-3.3.6\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="bootstrap-3.3.6\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="bootstrap-3.3.6\css\bootstrap-theme.css.map" />
+    <Content Include="bootstrap-3.3.6\css\bootstrap-theme.min.css.map" />
+    <Content Include="bootstrap-3.3.6\css\bootstrap.css.map" />
+    <Content Include="bootstrap-3.3.6\css\bootstrap.min.css.map" />
+    <Content Include="Content\DataTables-1.9.4\media\images\Sorting icons.psd" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\psd\printer.psd" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\psd\file_types.psd" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\psd\copy document.psd" />
+    <Content Include="Content\DataTables-1.9.4\extras\TableTools\media\images\psd\collection.psd" />
+    <Content Include="font-awesome-4.5.0\fonts\fontawesome-webfont.eot" />
+    <Content Include="font-awesome-4.5.0\fonts\fontawesome-webfont.ttf" />
+    <Content Include="font-awesome-4.5.0\fonts\fontawesome-webfont.woff" />
+    <Content Include="font-awesome-4.5.0\fonts\fontawesome-webfont.woff2" />
+    <Content Include="font-awesome-4.5.0\fonts\FontAwesome.otf" />
+    <Content Include="font-awesome-4.5.0\less\animated.less" />
+    <Content Include="font-awesome-4.5.0\less\bordered-pulled.less" />
+    <Content Include="font-awesome-4.5.0\less\core.less" />
+    <Content Include="font-awesome-4.5.0\less\fixed-width.less" />
+    <Content Include="font-awesome-4.5.0\less\font-awesome.less" />
+    <Content Include="font-awesome-4.5.0\less\icons.less" />
+    <Content Include="font-awesome-4.5.0\less\larger.less" />
+    <Content Include="font-awesome-4.5.0\less\list.less" />
+    <Content Include="font-awesome-4.5.0\less\mixins.less" />
+    <Content Include="font-awesome-4.5.0\less\path.less" />
+    <Content Include="font-awesome-4.5.0\less\rotated-flipped.less" />
+    <Content Include="font-awesome-4.5.0\less\stacked.less" />
+    <Content Include="font-awesome-4.5.0\less\variables.less" />
+    <Content Include="font-awesome-4.5.0\scss\font-awesome.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_animated.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_bordered-pulled.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_core.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_fixed-width.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_icons.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_larger.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_list.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_mixins.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_path.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_rotated-flipped.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_stacked.scss" />
+    <Content Include="font-awesome-4.5.0\scss\_variables.scss" />
+    <Content Include="Content\bootstrap\mixins.less" />
+    <Content Include="Content\bootstrap\variables.less" />
+    <Content Include="material-design-iconic-font\fonts\Material-Design-Iconic-Font.eot" />
+    <Content Include="material-design-iconic-font\fonts\Material-Design-Iconic-Font.ttf" />
+    <Content Include="material-design-iconic-font\fonts\Material-Design-Iconic-Font.woff" />
+    <Content Include="material-design-iconic-font\fonts\Material-Design-Iconic-Font.woff2" />
+    <Content Include="packages\jQuery.1.6.4\jQuery.1.6.4.nupkg" />
+    <Content Include="packages\jQuery.1.6.4\jQuery.1.6.4.nuspec" />
+    <Content Include="packages\jQuery.1.6.4\Tools\install.ps1" />
+    <Content Include="packages\jQuery.1.6.4\Tools\uninstall.ps1" />
+    <Content Include="packages\jQuery.1.8.3\jQuery.1.8.3.nupkg" />
+    <Content Include="packages\jQuery.1.8.3\jQuery.1.8.3.nuspec" />
+    <Content Include="packages\jQuery.1.8.3\Tools\common.ps1" />
+    <Content Include="packages\jQuery.1.8.3\Tools\install.ps1" />
+    <Content Include="packages\jQuery.1.8.3\Tools\uninstall.ps1" />
+    <Content Include="packages\jQuery.3.0.0.1\Content\Scripts\jquery-3.0.0.min.map" />
+    <Content Include="packages\jQuery.3.0.0.1\Content\Scripts\jquery-3.0.0.slim.min.map" />
+    <Content Include="packages\jQuery.3.0.0.1\jQuery.3.0.0.1.nupkg" />
+    <Content Include="packages\jQuery.3.0.0.1\jQuery.3.0.0.1.nuspec" />
+    <Content Include="packages\jQuery.3.0.0.1\Tools\common.ps1" />
+    <Content Include="packages\jQuery.3.0.0.1\Tools\install.ps1" />
+    <Content Include="packages\jQuery.3.0.0.1\Tools\uninstall.ps1" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\common.scss" />
+    <Content Include="packages\jquery.datatables.1.10.11\Content\Content\DataTables\css\mixins.scss" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\psd\collection.psd" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\psd\copy document.psd" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\psd\file_types.psd" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\extras\TableTools\media\images\psd\printer.psd" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Content\DataTables-1.9.4\media\images\Sorting icons.psd" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\AutoFill\media\js\AutoFill.min.js.gz" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColReorder\media\js\ColReorder.min.js.gz" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\ColVis\media\js\ColVis.min.js.gz" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\FixedColumns\media\js\FixedColumns.min.js.gz" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\Scroller\media\js\dataTables.scroller.min.js.gz" />
+    <Content Include="packages\jquery.datatables.1.9.4\Content\Scripts\DataTables-1.9.4\extras\TableTools\media\js\TableTools.min.js.gz" />
+    <Content Include="packages\jquery.datatables.1.9.4\jquery.datatables.1.9.4.nupkg" />
+    <Content Include="packages\jquery.datatables.1.9.4\jquery.datatables.1.9.4.nuspec" />
+    <Content Include="packages\jquery.dataTables.columnFilter.1.0.2\jquery.dataTables.columnFilter.1.0.2.nupkg" />
+    <Content Include="packages\jquery.dataTables.columnFilter.1.0.2\jquery.dataTables.columnFilter.1.0.2.nuspec" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\jquery.tablesorter.1.0.3.nupkg" />
+    <Content Include="packages\jquery.tablesorter.1.0.3\jquery.tablesorter.1.0.3.nuspec" />
+    <Content Include="packages\jQuery.Validation.1.8.0.1\jQuery.Validation.1.8.0.1.nupkg" />
+    <Content Include="packages\jQuery.Validation.1.8.0.1\jQuery.Validation.1.8.0.1.nuspec" />
+    <Content Include="packages\jQuery.Validation.1.8.1\jQuery.Validation.1.8.1.nupkg" />
+    <Content Include="packages\jQuery.Validation.1.8.1\jQuery.Validation.1.8.1.nuspec" />
+    <Content Include="packages\Microsoft.jQuery.Unobtrusive.Ajax.3.2.3\Microsoft.jQuery.Unobtrusive.Ajax.3.2.3.nupkg" />
+    <Content Include="packages\Microsoft.jQuery.Unobtrusive.Ajax.3.2.3\Microsoft.jQuery.Unobtrusive.Ajax.3.2.3.nuspec" />
+    <Content Include="packages\Microsoft.jQuery.Unobtrusive.Validation.3.2.3\Microsoft.jQuery.Unobtrusive.Validation.3.2.3.nupkg" />
+    <Content Include="packages\Microsoft.jQuery.Unobtrusive.Validation.3.2.3\Microsoft.jQuery.Unobtrusive.Validation.3.2.3.nuspec" />
+    <Content Include="packages\Pagination.1.0.3\Pagination.1.0.3.nupkg" />
+    <Content Include="packages\Pagination.1.0.3\Pagination.1.0.3.nuspec" />
+    <Content Include="packages\Paging.1.0.1\LICENSE.md" />
+    <Content Include="packages\Paging.1.0.1\Paging.1.0.1.nupkg" />
+    <Content Include="packages\Paging.1.0.1\Paging.1.0.1.nuspec" />
+    <Content Include="packages\Paging.1.0.1\README.md" />
+    <Content Include="packages\SweetAlert.Base.1.1.3\SweetAlert.Base.1.1.3.nupkg" />
+    <Content Include="packages\SweetAlert.Base.1.1.3\SweetAlert.Base.1.1.3.nuspec" />
+    <Content Include="packages\Tablesorter.2.25.4\Tablesorter.2.25.4.nupkg" />
+    <Content Include="packages\Tablesorter.2.25.4\Tablesorter.2.25.4.nuspec" />
+    <Content Include="packages\toastr.2.1.1\content\content\toastr.less" />
+    <Content Include="packages\toastr.2.1.1\content\content\toastr.scss" />
+    <Content Include="packages\toastr.2.1.1\toastr.2.1.1.nupkg" />
+    <Content Include="packages\toastr.2.1.1\toastr.2.1.1.nuspec" />
+    <None Include="Properties\PublishProfiles\local.pubxml" />
+    <Content Include="Scripts\bootstrap-datetimepicker.js" />
+    <Content Include="Scripts\bootstrap-datetimepicker.min.js" />
+    <Content Include="Scripts\bootstrap-dialog.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\Chart.js" />
+    <Content Include="Scripts\config.js" />
+    <Content Include="Scripts\d3\backbone.js" />
+    <Content Include="Scripts\d3\d3.csv.js" />
+    <Content Include="Scripts\d3\d3.js" />
+    <Content Include="Scripts\d3\d3.layout.js" />
+    <Content Include="Scripts\d3\d3.parcoords\d3.parcoords.css" />
+    <Content Include="Scripts\d3\d3.parcoords\d3.parcoords.js" />
+    <Content Include="Scripts\d3\d3.parcoords\nutrients.csv" />
+    <Content Include="Scripts\d3\d3.v3.js" />
+    <Content Include="Scripts\d3\data\datajs.js" />
+    <Content Include="Scripts\d3\data\datajs2.js" />
+    <Content Include="Scripts\d3\data\data_heatmap.tsv" />
+    <Content Include="Scripts\d3\data\journal.js" />
+    <Content Include="Scripts\d3\data\journal1.js" />
+    <Content Include="Scripts\d3\event.drag.js" />
+    <Content Include="Scripts\d3\filter.js" />
+    <Content Include="Scripts\d3\grid.js" />
+    <Content Include="Scripts\d3\jquery.js" />
+    <Content Include="Scripts\d3\jquery.ui.js" />
+    <Content Include="Scripts\d3\options.js" />
+    <Content Include="Scripts\d3\parallel-coordinates-veggie.js" />
+    <Content Include="Scripts\d3\pie.js" />
+    <Content Include="Scripts\d3\slickgrid\slick.core.js" />
+    <Content Include="Scripts\d3\slickgrid\slick.dataview.js" />
+    <Content Include="Scripts\d3\slickgrid\slick.grid.css" />
+    <Content Include="Scripts\d3\slickgrid\slick.grid.js" />
+    <Content Include="Scripts\d3\slickgrid\slick.pager.js" />
+    <Content Include="Scripts\d3\underscore.js" />
+    <Content Include="Scripts\datajs2.js" />
+    <Content Include="Scripts\DataTables-1.9.4\docs\media\js\doc.js" />
+    <Content Include="Scripts\DataTables-1.9.4\docs\media\js\jquery.js" />
+    <Content Include="Scripts\DataTables-1.9.4\docs\media\js\shBrushJScript.js" />
+    <Content Include="Scripts\DataTables-1.9.4\docs\media\js\shCore.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\AutoFill\media\docs\media\js\doc.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\AutoFill\media\docs\media\js\jquery.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\AutoFill\media\docs\media\js\shBrushJScript.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\AutoFill\media\docs\media\js\shCore.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\AutoFill\media\js\AutoFill.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\AutoFill\media\js\AutoFill.min.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\AutoFill\media\js\AutoFill.min.js.gz" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColReorder\media\docs\media\js\doc.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColReorder\media\docs\media\js\jquery.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColReorder\media\docs\media\js\shBrushJScript.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColReorder\media\docs\media\js\shCore.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColReorder\media\js\ColReorder.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColReorder\media\js\ColReorder.min.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColReorder\media\js\ColReorder.min.js.gz" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColVis\media\docs\media\js\doc.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColVis\media\docs\media\js\jquery.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColVis\media\docs\media\js\shBrushJScript.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColVis\media\docs\media\js\shCore.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColVis\media\js\ColVis.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColVis\media\js\ColVis.min.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\ColVis\media\js\ColVis.min.js.gz" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\FixedColumns\docs\media\js\doc.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\FixedColumns\docs\media\js\jquery.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\FixedColumns\docs\media\js\shBrushJScript.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\FixedColumns\docs\media\js\shCore.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\FixedColumns\media\js\FixedColumns.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\FixedColumns\media\js\FixedColumns.min.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\FixedColumns\media\js\FixedColumns.min.js.gz" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\Scroller\media\docs\media\js\doc.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\Scroller\media\docs\media\js\jquery.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\Scroller\media\docs\media\js\shBrushJScript.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\Scroller\media\docs\media\js\shCore.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\Scroller\media\js\dataTables.scroller.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\Scroller\media\js\dataTables.scroller.min.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\Scroller\media\js\dataTables.scroller.min.js.gz" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\TableTools\media\js\TableTools.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\TableTools\media\js\TableTools.min.js" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\TableTools\media\js\TableTools.min.js.gz" />
+    <Content Include="Scripts\DataTables-1.9.4\extras\TableTools\media\js\ZeroClipboard.js" />
+    <Content Include="Scripts\DataTables-1.9.4\media\js\jquery.dataTables.js" />
+    <Content Include="Scripts\DataTables-1.9.4\media\js\jquery.dataTables.min.js" />
+    <Content Include="Scripts\DataTables-1.9.4\media\js\jquery.js" />
+    <Content Include="Scripts\form-u1719.php" />
+    <Content Include="Scripts\form-u2006.php" />
+    <Content Include="Scripts\form-u939.php" />
+    <Content Include="Scripts\form_check.php" />
+    <Content Include="Scripts\form_process.php" />
+    <Content Include="Scripts\form_throttle.php" />
+    <Content Include="Scripts\Funciones.js" />
+    <Content Include="Scripts\jquery-1.6.4.js" />
+    <Content Include="Scripts\jquery-1.6.4.min.js" />
+    <Content Include="Scripts\jquery-1.8.0.js" />
+    <Content Include="Scripts\jquery-1.8.0.min.js" />
+    <Content Include="Scripts\jquery-1.8.3.js" />
+    <Content Include="Scripts\jquery-1.8.3.min.js" />
+    <Content Include="Scripts\jquery-1.9.1.min.js" />
+    <Content Include="Scripts\jquery-2.1.0.js" />
+    <Content Include="Scripts\jquery-2.1.0.min.js" />
+    <Content Include="Scripts\jquery-3.0.0.js" />
+    <Content Include="Scripts\jquery-3.0.0.min.js" />
+    <Content Include="Scripts\jquery-3.0.0.slim.js" />
+    <Content Include="Scripts\jquery-3.0.0.slim.min.js" />
+    <Content Include="Scripts\jquery-ui-1.10.4.js" />
+    <Content Include="Scripts\jquery-ui-1.10.4.min.js" />
+    <Content Include="Scripts\jquery.bootstrap.wizard.js" />
+    <Content Include="Scripts\jquery.dataTables.columnFilter.js" />
+    <Content Include="Scripts\jquery.dataTables.js" />
+    <Content Include="Scripts\jquery.jgrowl.js" />
+    <Content Include="Scripts\jquery.jgrowl.min.js" />
+    <Content Include="Scripts\jquery.msgBox.js" />
+    <Content Include="Scripts\jquery.museoverlay.js" />
+    <Content Include="Scripts\jquery.musepolyfill.bgsize.js" />
+    <Content Include="Scripts\jquery.notify.js" />
+    <Content Include="Scripts\jquery.slimscroll.js" />
+    <Content Include="Scripts\jquery.sparkline.min.js" />
+    <Content Include="Scripts\jquery.tablesorter.min.js" />
+    <Content Include="Scripts\jquery.tablesorter.pager.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\jquery.watch.js" />
+    <Content Include="Scripts\modernizr-2.7.2.js" />
+    <Content Include="Scripts\moment-with-locales.js" />
+    <Content Include="Scripts\moment-with-locales.min.js" />
+    <Content Include="Scripts\moment.js" />
+    <Content Include="Scripts\moment.min.js" />
+    <Content Include="Scripts\museutils.js" />
+    <Content Include="Scripts\musewpslideshow.js" />
+    <Content Include="Scripts\Notificaciones.js" />
+    <Content Include="Scripts\npm.js" />
+    <Content Include="Scripts\paging.js" />
+    <Content Include="Scripts\pie.js" />
+    <Content Include="Scripts\prettify.js" />
+    <Content Include="Scripts\select2.js" />
+    <Content Include="Scripts\sweet-alert.js" />
+    <Content Include="Scripts\sweetalert-dev.js" />
+    <Content Include="Scripts\sweetalert.css" />
+    <Content Include="Scripts\sweetalert.min.js" />
+    <Content Include="Scripts\tablesorter\jquery.tablesorter.combined.js" />
+    <Content Include="Scripts\tablesorter\jquery.tablesorter.combined.min.js" />
+    <Content Include="Scripts\toastr.js" />
+    <Content Include="Scripts\toastr.min.js" />
+    <Content Include="Scripts\touchswipe.js" />
+    <Content Include="Scripts\webpro.js" />
+    <Content Include="sorter\asc.gif" />
+    <Content Include="sorter\bg.gif" />
+    <Content Include="sorter\desc.gif" />
+    <Content Include="sorter\style.css" />
+    <Content Include="Styles\sweetalert.css" />
+    <Content Include="tablesorter.txt" />
+    <Content Include="Views\Aliado\ActualizarSucursal.cshtml" />
+    <Content Include="Views\Aliado\AgregarSucursal.cshtml" />
+    <Content Include="Views\Aliado\EditarAliados.cshtml" />
+    <Content Include="Views\Aliado\Index.cshtml" />
+    <Content Include="Views\Aliado\NuevaSucursalPop.cshtml" />
+    <Content Include="Views\Aliado\NuevoAliado.cshtml" />
+    <Content Include="Views\Default\TipoBeneficio.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_Mercadeo.cshtml" />
+    <Content Include="Views\Default\PatronConsumo.cshtml" />
+    <Content Include="Views\Promociones\Index.cshtml" />
+    <Content Include="Views\Default\AnalisisPoblacion.cshtml" />
+    <Content Include="Views\Default\FiltrosPoblacion.cshtml" />
+    <Content Include="Views\Configuracion\Index.cshtml" />
+    <Content Include="Views\Promociones\NuevaPromocion.cshtml" />
+    <Content Include="Views\Promociones\DetallePromocion.cshtml" />
+    <Content Include="Views\Default\AnalisisInfografia.cshtml" />
+    <Content Include="Views\Default\Index.cshtml" />
+    <Content Include="Views\Promociones\CrearPromocion.cshtml" />
+    <Content Include="Views\Usuario\Ingresar.cshtml" />
+    <Content Include="Views\Default\Default.cshtml" />
+    <Content Include="Views\Default\DetallePatron.cshtml" />
+    <Content Include="Views\Promociones\BeneficioFiltradoResult.cshtml" />
+    <Content Include="Views\Aliados\Index.cshtml" />
+    <Content Include="Views\Aliados\EditarAliados.cshtml" />
+    <Content Include="Views\AdminMaestro\VistaMaestro.cshtml" />
+    <Content Include="Views\AdminMaestro\cargaTabla.cshtml" />
+    <Content Include="Views\Promociones\ModificarPromocion.cshtml" />
+    <Content Include="Views\AdminMaestro\_VistaParcial.cshtml" />
+    <Content Include="Views\Default\_TipoBeneficioCupon.cshtml" />
+    <Content Include="Views\Servicio\Index.cshtml" />
+    <Content Include="Views\Servicio\nuevoServicio.cshtml" />
+    <Content Include="Views\Servicio\ModificarServicio.cshtml" />
+    <Content Include="Views\Servicio\CargarCoordenadas.cshtml" />
+    <Content Include="Views\Servicio\cargarcoordenadase.cshtml" />
+    <Content Include="Views\GuiaUrbana\Index.cshtml" />
+    <Content Include="Views\Servicio\EditarServicios.cshtml" />
+    <Content Include="Views\AdminMaestro\Vistaparcial.cshtml" />
+    <Content Include="Views\AdminMaestro\cargaTablaTentrada.cshtml" />
+    <Content Include="Views\AdminMaestro\cargaTablaCiudad.cshtml" />
+    <Content Include="Views\AdminMaestro\cargaTablaMarca.cshtml" />
+    <Content Include="Views\AdminMaestro\cargaTablaRoles.cshtml" />
+    <None Include="Scripts\jquery-1.6.4-vsdoc.js" />
+    <None Include="Scripts\jquery-1.8.0.intellisense.js" />
+    <None Include="Scripts\jquery-1.8.3.intellisense.js" />
+    <None Include="Scripts\jquery-2.1.0.intellisense.js" />
+    <Content Include="Scripts\jquery-2.1.0.min.map" />
+    <None Include="Scripts\jquery-3.0.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.0.0.min.map" />
+    <Content Include="Scripts\jquery-3.0.0.slim.min.map" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="bin\Scripts\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-theme.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Konecta.Modelo\Konecta.Modelo.csproj">
+      <Project>{2e8cc28b-d035-49f5-b1c7-5b1537dc8b9b}</Project>
+      <Name>Konecta.Modelo</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Konecta.ReglasNegocio\Konecta.ReglasNegocio.csproj">
+      <Project>{de98cf1f-13d1-485e-882e-e961fd2b8553}</Project>
+      <Name>Konecta.ReglasNegocio</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>17044</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:17044/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

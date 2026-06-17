@@ -1,0 +1,210 @@
+﻿@{
+    ViewBag.Title = "SolicitudPromociones";
+    Layout = "~/Views/_Empresas.cshtml";
+}
+
+<section>
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-lg-12 panel bg-Ktrans" style="border:hidden">
+            <div class="panel-heading bg-white">
+                <h1>SOLICITUD DE PROMOCIÓN</h1>
+            </div>
+            <div class="panel-body bg-white">
+                <!--Información solicitada para crear una promoción-->
+                @*<div>
+                @using (Html.BeginForm("Upload", "Default", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <div class="col-lg-10">
+                        <input type="text" name="nombre" />
+                    </div>
+                    <input type="file" name="file" />
+                    <input type="submit" name="Submit" id="Submit" value="Upload" />
+                }
+
+            </div>*@
+
+                <div class="form-horizontal" role="form">
+                    @using (Html.BeginForm("CrearSolicitud", "Default", new { pCodProducto = ViewBag.CodPoducto, pPeriodo = ViewBag.Periodo, pCodPatron = ViewBag.CodPatron }, FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">NOMBRE</label>
+                            <div class="col-sm-10">
+                                <input id="nombre" maxlength="150" name="nombre" class="form-control" placeholder="NOMBRE" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">DESCRIPCIÓN</label>
+                            <div class="col-sm-10">
+                                <textarea id="descripcion" maxlength="500" name="descripcion" class="form-control" placeholder="DESCRIPCIÓN" required></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">FECHA INICIO</label>
+                            <div class="col-sm-4">
+                                <input type="datetime" class="form-control" id="datepicker" name="datepicker" placeholder="" required>
+                                <p class="help-block">Fecha tentativa.</p>
+                            </div>
+                            <label class="col-sm-2 control-label">FECHA FIN</label>
+                            <div class="col-sm-4">
+                                <input type="datetime" class="form-control" id="datepicker2" name="datepicker2" placeholder="" required>
+                                <p class="help-block">Fecha tentativa.</p>
+                            </div>
+                            @*<label class="col-sm-2 control-label">CANT. DE PERSONAS</label>
+                        <div class="col-sm-2">
+                            <input id="cantidadpersonas" class="form-control" placeholder="CANT" type="number" onkeypress='return validarNumero(event)' required>
+                        </div>*@
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="exampleInputFile">CARGAR IMAGEN</label>
+                            <div class="col-sm-10">
+                                <input id="archivoImagen" name="archivoImagen" type="file" class="file" accept=".JPG,.JPEG" data-show-upload="false" data-show-caption="true">
+                                <p class="help-block">La imagen a subir debe ser en formato JPEG.</p>
+                            </div>
+                        </div>
+                        @*<div class="form-group">
+                        <label class="col-sm-2 control-label">CANT. DE PERSONAS</label>
+                        <div class="col-sm-2">
+                            <input id="cantidadpersonas" class="form-control" placeholder="CANT" type="number" onkeypress='return validarNumero(event)'>
+                        </div>
+                        <div class="col-sm-8">
+                            <div class="input-group">
+                                <input id="imagen" type="file">
+                                <span class="input-group-btn">
+                                    <button class="btn bg-Kazul" type="button">+ARCHIVO</button>
+                                </span>
+                            </div><!-- /input-group -->
+                            <p class="help-block">Cargue imágenes en formatos "JPEG"</p>
+                        </div>
+                    </div>*@
+                    <!--Guardar la promoción-->
+                        <div class="form-group">
+                            <div class="col-sm-offset-2 col-sm-10 text-right">
+                                @*<div class="text-center">*@
+                                <input class="btn bg-Kaqua btn-s-md" type="submit" name="Submit" id="Submit" value="ENVIAR" />
+                                @*<button id="crearSolicitud" type="button" class="btn bg-Kaqua btn-s-md">ENVIAR</button>*@
+                                @*onclick="SolicitarPromociones(document.getElementById('nombre').value, document.getElementById('descripcion').value, document.getElementById('datepicker').value, document.getElementById('datepicker2').value, document.getElementById('cantidadpersonas').value, null)"*@
+                                <button type="button" onclick="Cancelar();" class="btn bg-Krojo btn-s-md">CANCELAR</button>                                
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section Javascript{
+    
+    @if (ViewBag.Mensaje == "Guardado exitoso")
+    {
+        <script>
+            $.growl.notice({ title: "Exito!!!", message: "La Solicitud ha sido Guardado!" });
+        </script>
+    }
+    @if (ViewBag.Mensaje == "Ingrese todos los datos requeridos")
+    {
+        <script>
+            $.growl.error({ title: "Error!!!", message: "Ingrese todos los datos requeridos" });
+        </script>
+    }
+
+    <script type="text/javascript">
+        function Cancelar() {
+            document.location.reload();            
+        }
+        $(document).ready(function () {
+            $("#input-1").fileinput({
+                browseClass: "btn btn-primary",
+                browseIcon: '<i class="glyphicon glyphicon-download"></i>'                
+            });
+        });
+        
+        $("#navSoli").addClass("active");
+
+        $(function () {
+            $("#datepicker").datepicker({
+                altField: "#fechainicio",
+                altFormat: " dd/mm/yy",
+                minDate:"+0D",
+                //defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                onClose: function (selectedDate) {
+                    $("#datepicker2").datepicker("option", "minDate", selectedDate);
+                }
+            });
+            $("#datepicker2").datepicker({
+                altField: "#fechafin",
+                altFormat: " dd/mm/yy",
+                minDate:"+0D",
+                //defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                onClose: function (selectedDate) {
+                    $("#datepicker").datepicker("option", "maxDate", selectedDate);
+                }
+            });
+        });
+
+        function validarNumero(evt) {
+
+            evt = (evt) ? evt : event;
+            var charCode = (evt.charCode) ? evt.charCode : ((evt.keyCode) ? evt.keyCode :
+               ((evt.which) ? evt.which : 0));
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+                alert("Solo ingrese números.");
+                return false;
+            }
+            return true;
+        }
+
+        function verificarImagen(e) {
+            if (e.files[0].size > 256000) {
+                alert('The file size is too large for upload');
+                e.preventDefault();
+                return false;
+            }
+        }
+
+        //$("#crearSolicitud").click(function () {
+            
+        //    var file = document.getElementById('archivoImagen').files[0];
+        //    if (file) {
+        //        alert("Name: " + file.name + "\n" + "Last Modified Date :" + file.lastModifiedDate);
+        //    }
+
+        //    var jobject = {
+        //        pNombre: $("#nombre").val(),
+        //        pDescripcion: $("#descripcion").val(),
+        //        pFechaInicio: $("#datepicker").val(),
+        //        pFechaFin: $("#datepicker2").val(),
+        //        pImagen: document.getElementById('archivoImagen').files[0],//file,
+        //        //pCantidad: $("#cantidadpersonas").val()
+        //    }
+
+        //    if (($("#nombre").val() != "") && ($("#descripcion").val() != "") && ($("#datepicker").val() != "") && ($("#datepicker2").val() != "") && (file.size != 0)) {
+        //        var url = '';
+        //        $.ajax({
+        //            url: 'crearSolicitud',
+        //            //url: 'Default/LlenarMarcaKonecta',
+        //            cache: false,
+        //            type: "POST",
+        //            contentType: 'application/json; charset=utf-8',
+        //            data: JSON.stringify(jobject),
+        //            success: function (data) {
+        //                alert("Solicitud Creada con Exito");
+        //                location.reload();
+        //            }
+        //        });
+        //    } else {
+        //        alert("Debe llenar todos los campos");
+        //    }
+        //});
+
+        //function SolicitarPromociones(nombre, descripcion, fechainicio, fechafin, cantidad, imagen) {
+           
+        //}
+
+    </script>
+}

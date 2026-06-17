@@ -1,0 +1,351 @@
+﻿@{
+    ViewBag.Title = "AnalisisPoblacion";
+    Layout = "~/Views/_Mercadeo.cshtml";
+}
+
+<section>
+    <div class="col-lg-8">
+        <div class="row padd" style="padding-left:30px; padding-right:30px;">
+            <div class="col-lg-6 panel" >
+                <div class="panel-body bg-white">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <h4>INFORMACIÓN</h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <span class="dynamicbar">Cargando...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 panel">
+                <div class="panel-body bg-white">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <h4>INFORMACIÓN</h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                            <canvas id="canvas2" height="200" width="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row padd" style="padding-left:30px; padding-right:30px;">
+            <div class="col-lg-6 panel" >
+                <div class="panel-body bg-white">
+                    <div class="col-lg-8">
+                        <span class="dynamicbar2">Cargando...</span>
+                    </div>
+                    <div class="col-lg-4 text-right">
+                        <div class="espacio20"></div>
+                        <div class="row">
+                            <h3><img src="~/Content/img/imagenesMercadeo/ArribaMostaza.png" width="35" height="35" />50%</h3>
+                        </div>
+                        <div class="row">
+                            <h3><img src="~/Content/img/imagenesMercadeo/AbajoAmarillo.png" width="35" height="35" />50%</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 panel">
+                <div class="panel-body bg-white">
+                    <div class="col-lg-8">
+                        <canvas id="canvas3" height="200" width="160"></canvas>
+                    </div>
+                    <div class="col-lg-4 text-right">
+                        <div class="espacio20"></div>
+                            <h3><img src="~/Content/img/imagenesMercadeo/ArribaTurquesa.png" width="50" height="50" />50%</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row padd" style="padding-left:30px; padding-right:30px;">
+            <div class="col-lg-6 bg-Ktrans">
+                <div class="panel-body bg-white">
+                    <!-- Tab panes -->
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="opc1">
+                            <h4>INFORMACIÓN</h4>
+                            <canvas id="canvas4" height="200" width="210"></canvas>
+                        </div>
+                        <div class="tab-pane" id="opc2">
+                            <h4>INFORMACIÓN</h4>
+                            <canvas id="canvas6" height="200" width="210"></canvas>
+                        </div>
+                        <div class="tab-pane" id="opc3">
+                            <h4>INFORMACIÓN</h4>
+                            <canvas id="canvas5" height="200" width="210"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Nav tabs -->
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a href="#opc1" data-toggle="tab">Opc1</a></li>
+                        <li><a href="#opc2" data-toggle="tab">Opc2</a></li>
+                        <li><a href="#opc3" data-toggle="tab">Opc3</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6 bg-Ktrans">
+                <div class="panel-body bg-white">
+                    <h4>INFORMACIÓN</h4>
+                    <div class="row panel bg-white" style="border-top:hidden">
+                        <div class="col-lg-6">
+                            <h5 class="text-left">INCREMENTO</h5>
+                            <div class="espacio12"></div>
+                            <h2 class="text-right"><img src="~/Content/img/imagenesMercadeo/ArribaRojo.png" width="30" height="30" /><span class="text-right">145</span></h2>
+                            <div class="progress">
+                                <div class=" progress-bar bg-Krojo" style="width: 40%">
+                                    <span class="sr-only">40% Complete (success)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 ">
+                            <h5 class="text-right">Descripción</h5>
+                            <h6 class="text-right">Sub-Descripción</h6>
+                            <h2 class="text-right">98%</h2>
+                            <div class="progress">
+                                <div class=" progress-bar bg-Kmostaza" style="width: 40%">
+                                    <span class="sr-only">40% Complete (success)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row panel bg-white" style="border:hidden">
+                        <div class="col-lg-6 ">
+                            <h5 class="text-left">INCREMENTO</h5>
+                            <div class="espacio12"></div>
+                            <h2 class="text-right"><img src="~/Content/img/imagenesMercadeo/ArribaAzulMedio.png" width="30" height="30" /><span class="text-right">145</span></h2>
+                            <div class="progress">
+                                <div class=" progress-bar bg-Kazulmedio" style="width: 40%">
+                                    <span class="sr-only">40% Complete (success)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 ">
+                            <h5 class="text-right">Descripción</h5>
+                            <h6 class="text-right">Sub-Descripción</h6>
+                            <h2 class="text-right">98%</h2>
+                            <div class="progress">
+                                <div class=" progress-bar bg-Krojo" style="width: 40%">
+                                    <span class="sr-only">40% Complete (success)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="col-lg-12 padd" style="padding-left:30px; padding-right:30px;">
+            <div class="panel-body bg-white">
+                <h4>CONSUMO</h4>
+                <div class="row panel text-center" style="border-top:hidden; border-left:hidden; border-right:hidden;">
+                    <div class="espacio15"></div>
+                    <div class="row text-center">
+                        <div class="col-lg-6 text-center">
+                            <img src="~/Content/img/imagenesMercadeo/Hombre.png" width="40" height="100" />
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <img src="~/Content/img/imagenesMercadeo/ArribaAzulMedio.png" width="50" height="50" />
+                            <h3>50%</h3>
+                        </div>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-lg-6 text-center">
+                            <img src="~/Content/img/imagenesMercadeo/Mujer.png" width="50" height="100" />
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <img src="~/Content/img/imagenesMercadeo/ArribaRojo.png" width="50" height="50" />
+                            <h3>50%</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="row text-center" style="border-top: hidden; border-bottom: hidden;">
+                    <div class="espacio15"></div>
+                    <div class="row text-center">
+                        <div class="col-lg-6 text-center">
+                            <img src="~/Content/img/imagenesMercadeo/AdultoJoven.png" width="30" height="80" />
+                            <h6>20-30 años</h6>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <img src="~/Content/img/imagenesMercadeo/ArribaTurquesa.png" width="50" height="50" />
+                            <h3>50%</h3>
+                        </div>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-lg-6 text-center">
+                            <img src="~/Content/img/imagenesMercadeo/TerceraEdad.png" width="40" height="80" />
+                            <h6>60-70 años</h6>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <img src="~/Content/img/imagenesMercadeo/ArribaMostaza.png" width="50" height="50" />
+                            <h3>50%</h3>
+                        </div>
+                    </div>
+                </div>
+             </div>
+        </div>
+    </div>
+</section>
+
+@section Javascript{
+
+    <script src="~/Scripts/jquery.sparkline.min.js"></script>
+    <script src="~/Scripts/Chart.js"></script>
+
+    <script>
+        $(function () {
+
+            //********Gráficos con Sparklines**********//
+
+            var myvalues2 = [10, 8, 5, 7, 4, 8, 6, 7, 5, 10];
+            $('.dynamicbar').sparkline(myvalues2, {
+                type: 'bar',
+                height: '204',
+                barWidth: 20,
+                barColor: '#1D6FB6',
+                negBarColor: '#1D6FB6'
+            });
+
+            var myvalues2 = [10, 8, 5, 7, 4, 6, 3];
+            $('.dynamicbar2').sparkline(myvalues2, {
+                type: 'bar',
+                height: '204',
+                barWidth: 20,
+                barColor: '#F19003',
+                negBarColor: '#F19003'
+            });
+
+            var valores = [5,6,7,3,4,6,8];
+            $('.dynamicbar3').sparkline(valores, {
+                type: 'bar',
+                height: '200',
+                barWidth: 20,
+                barColor: '#656E70',
+                negBarColor: '#656E70'
+            });
+
+            var myvalues = [10, 8, 5, 7, 4, 2, 1, 10, 8, 5, 7, 4, 4, 3, 10, 8, 5, 7, 6, 4, 1, 10, 8, 5, 7, 6, 8, 10];
+            $('.dynamicsparkline').sparkline(myvalues, {
+                type: 'line',
+                lineColor: '#9d3e3e',
+                lineWidth: 2,
+                fillColor: '#ffffff',
+                spotColor: '#9d3e3e',
+                minSpotColor: '#9d3e3e',
+                maxSpotColor: '#9d3e3e',
+                highlightSpotColor: '#9d3e3e',
+                highlightLineColor: '#9d3e3e',
+                normalRangeColor: '#9d3e3e'
+            });
+
+            var myvalues3 = [6, 4, 3, 5, 3, 7, 3, 5, 6, 4, 2];
+            $('.dynamicsparkline2').sparkline(myvalues3, {
+                type: 'line',
+                lineColor: '#9d3e3e',
+                lineWidth: 2,
+                fillColor: '#ffffff',
+                spotColor: '#9d3e3e',
+                minSpotColor: '#9d3e3e',
+                maxSpotColor: '#9d3e3e',
+                highlightSpotColor: '#9d3e3e',
+                highlightLineColor: '#9d3e3e',
+                normalRangeColor: '#9d3e3e'
+            });
+
+            var myvalues4 = [6, 4, 3, 5, 3, 7, 3, 5, 6, 4, 2];
+            $('.dynamicsparkline3').sparkline(myvalues4, {
+                type: 'line',
+                lineColor: '#008E78',
+                lineWidth: 2,
+                height: '100',
+                fillColor: '#008E78',
+                spotColor: '#008E78',
+                minSpotColor: '#008E78',
+                maxSpotColor: '#008E78',
+                highlightSpotColor: '#008E78',
+                highlightLineColor: '#008E78',
+                normalRangeColor: '#008E78'
+            });
+
+
+
+
+        });
+
+        //******************//
+
+        $("#navIndex").addClass("active");
+
+        //********Gráficos con Chartjs**********//
+
+        var lineChartData2 = {
+            labels: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio"],
+            datasets: [
+				{
+				    fillColor: "#F19003",
+				    data: [1, 3, 6, 3, 7, 8, 4]
+				}
+            ]
+
+        }
+
+        var myLine = new Chart(document.getElementById("canvas2").getContext("2d")).Line(lineChartData2);
+
+        var doughnutData = [
+        {
+            value: 30,
+            color: "#1D6FB6"
+        },
+        {
+            value: 50,
+            color: "#E10616"
+        },
+        {
+            value: 80,
+            color: "#2C677C"
+        },
+        {
+            value: 100,
+            color: "#f19003"
+        },
+
+        ];
+
+        var myDoughnut = new Chart(document.getElementById("canvas3").getContext("2d")).Doughnut(doughnutData);
+        var myDoughnut = new Chart(document.getElementById("canvas4").getContext("2d")).Doughnut(doughnutData);
+
+        var data = {
+            labels: ["January", "February", "March", "April", "May", "June", "July"],
+            datasets: [
+                {
+                    fillColor: "#656e70",
+                    strokeColor: "#656e70",
+                    data: [65, 59, 90, 81, 56, 55, 40]
+                }
+            ]
+        }
+        var myBarra = new Chart(document.getElementById("canvas6").getContext("2d")).Bar(data);
+
+        var lineChartData = {
+            labels: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio"],
+            datasets: [
+				{
+				    fillColor: "#2C677C",
+				    data: [5, 6, 9, 8, 5, 4, 10]
+				}
+            ]
+
+        }
+
+        var myLine = new Chart(document.getElementById("canvas5").getContext("2d")).Line(lineChartData);
+
+
+
+        
+
+    </script>
+}

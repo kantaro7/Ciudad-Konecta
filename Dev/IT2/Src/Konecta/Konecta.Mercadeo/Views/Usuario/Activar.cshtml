@@ -1,0 +1,71 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <link href="../Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="../Content/prettify.css" rel="stylesheet" />
+    <link href="../Content/select2.css" rel="stylesheet" />
+    <link href="../Content/base.css" rel="stylesheet" />
+    <link href="../Content/baseColor.css" rel="stylesheet" />
+    <link href="../Content/jquery.jgrowl.min.css" rel="stylesheet" />
+    <link href="//cdn.datatables.net/1.10.0/css/jquery.dataTables.css" rel="stylesheet" />
+    <script src="../Scripts/modernizr-2.7.2.js"></script>
+
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="../images/apple-touch-icon-114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="../images/apple-touch-icon-72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="../images/apple-touch-icon-57-precomposed.png">
+    <link rel="shortcut icon" href="../images/favicon.ico">
+
+
+    <link href="../Content/font-awesome-4.5.0/css/font-awesome.min.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="../Content/material-design-iconic-font/css/material-design-iconic-font.css" />
+    <link href="../Content/bootstrap-3.3.6/css/bootstrap.css" rel="stylesheet" />
+    <!--<link type="text/css" rel="stylesheet" href="../Content/css/animate.css">-->
+    <link type="text/css" rel="stylesheet" href="../Content/css/layout.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/components.css">
+    <!--<link type="text/css" rel="stylesheet" href="../Content/css/widgets.css">-->
+    <link type="text/css" rel="stylesheet" href="../Content/css/bootstrap-extend.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/common.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/responsive.css">
+    <link href="../Content/css/sweetalert.css" rel="stylesheet" />
+
+    <link href="../Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <link href="../Content/style.css" rel="stylesheet" />
+    <link href="../Content/ui.notify.css" rel="stylesheet" />
+</head>
+<body style="background-color: black">
+    <div id="img_area" style="padding-top: 25px">
+        <img class="center-block" id="u1656_img" src="../Content/images/login_img.png" alt="" width="240" height="242"> 
+        <div id="textcontect-area" class="center-block" style="margin-top: 20px">
+            @if (ViewBag.Activado)
+            {
+                <p style="text-align:center;  font-size: 24px">
+                    <big style="color: white;">TU CUENTA HA SIDO</big>
+                    <br />
+                    <big style="color: #FF4081;">REGISTRADA</big>
+                    <img class="center-block" id="u321_img" src="../Content/images/ic_check.png" alt="" width="70" height="70" />
+                    <ins style="color: white; font-size: 18px">Ingresa en la aplicación para completar tu perfil y disfrutar de los beneficios que ofrecemos</ins>
+                </p>
+            }
+            else
+            {
+                <p style="text-align:center;  font-size: 24px">
+                    <big style="color: white;">DATOS ESPECIFICADOS</big>
+                    <br />
+                    <big style="color: #FF4081;">INCORRECTOS</big>
+                    <!--<img class="center-block" id="u321_img" src="../Content/images/ic_check.png" alt="" width="70" height="70" />-->
+                    <br />
+                    <ins style="color: white; font-size: 18px">Los datos especificados son incorrectos</ins>
+                </p>
+            }
+
+        </div>
+    </div>
+</body>
+</html>

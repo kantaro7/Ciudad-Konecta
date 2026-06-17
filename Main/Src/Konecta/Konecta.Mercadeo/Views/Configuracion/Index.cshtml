@@ -1,0 +1,523 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/_Mercadeo.cshtml";
+}
+
+<section>
+   
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-xs-8 panel" style="border:none">
+            <div class="panel-heading">
+                <h2>CONFIGURACIONES</h2>
+                <h3>Campos de la tabla:</h3>
+            </div>
+            <div class="panel-body bg-white" id="accordion">
+                <div class="col-lg-12">
+                    <div class="panel-group">
+                        <div class="panel panel-kdanger">
+                            <div class="panel-heading ">
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <h4 class="panel-title ">
+                                            <a class="marca" href="#">
+                                                Marca
+                                            </a>
+                                        </h4>
+                                    </div>
+                                    <div class="col-lg-7">
+                                        <div class="panel-title progress">
+                                            <div class="progress-bar bg-Kazulmedio" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width: 50%">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 text-right">
+                                        <h5 class="panel-title">50</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="collapseOne" class="panel-collapse collapse ">
+                                <div class="panel-body">
+                                    <table class="table">
+                                        <thead class="bg-Kaqua">
+                                            <tr>
+                                                <th>Empresa</th>
+                                                <th colspan="2">Descripcion</th>
+                                                <th>Marca Konecta</th>
+                                                <th> </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in ViewBag.ListaMarcaDiccionario)
+                                            {
+                                                var ind = 0;
+                                                <tr id="diccionarioMarca-@item.Codigo" class="content-">
+                                                    <td><h6 id="diccionarioMarcaEmpresa-@item.Codigo" class="list-group-item-heading">@item.Empresa.Descripcion</h6></td>
+                                                    <td colspan="2"><h6 id="diccionarioMarcaNombre-@item.Codigo" class="list-group-item-heading">@item.DescripcionEmpresa</h6></td>
+                                                    <td><div id="marcaAsociada-@item.Codigo" class="hidden"></div><div id="txtmarcaAsociada-@item.Codigo"></div></td>
+                                                    <td class="pull-right">
+                                                        <button type="submit" class="btn bg-Kaqua" id="buscarMarca-@item.Codigo" onclick="buscarMarcas('@item.Codigo');">
+                                                            <img src="~/Content/img/iconos/icFiltros.fw.png" width="20" height="20" />
+                                                        </button>
+                                                        <button type="submit" class="btn bg-Kaqua" id="botonMarca-@item.Codigo" onclick="guardarMarcaAsociada('@item.Codigo');">
+                                                            <img src="~/Content/img/imagenesConfiguraciones/Save.png" width="20" height="20" />
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                ind = ind + 1;
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel panel-kdanger">
+                            <div class="panel-heading">
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <h4 class="panel-title">
+                                            <a class="categoria" href="#">
+                                                Categoría
+                                            </a>
+                                        </h4>
+                                    </div>
+                                    <div class="col-lg-7">
+                                        <div class="progress panel-title">
+                                            <div class="progress-bar  bg-Krojo" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width: 70%">
+                                                <span class="sr-only">70% Completado</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 text-right">
+                                        <h5 class="panel-title">20</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="collapseTwo" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <table class="table">
+                                        <thead class="bg-Kaqua">
+                                            <tr>
+                                                <th>Empresa</th>
+                                                <th colspan="2">Descripcion</th>
+                                                <th>Categoria Konecta</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in ViewBag.ListaCategoriaDiccionario)
+                                            {
+                                                <tr id="diccionarioCategoria-@item.Codigo">
+                                                    <td><h6 id="diccionarioCategoriaEmpresa" class="list-group-item-heading">@item.Empresa.Descripcion</h6></td>
+                                                    <td colspan="2"><h6 id="diccionarioCategoriaNombre" class="list-group-item-heading">@item.DescripcionEmpresa</h6></td>
+                                                    <td>
+                                                        <div id="categoriaAsociada-@item.Codigo" class="hidden"></div><div id="txtcategoriaAsociada-@item.Codigo"></div>
+                                                    </td>
+                                                    <td class="pull-right">
+                                                        <button type="submit" class="btn bg-Kaqua" id="buscarCategoria-@item.Codigo">
+                                                            <img src="~/Content/img/iconos/icFiltros.fw.png" width="20" height="20" />
+                                                        </button>
+                                                        <button type="submit" class="btn bg-Kaqua" id="botonCategoria-@item.Codigo">
+                                                            <img src="~/Content/img/imagenesConfiguraciones/Save.png" width="20" height="20" />
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel panel-kdanger">
+                            <div class="panel-heading">
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <h4 class="panel-title">
+                                            <a class="producto" href="#">
+                                                Producto
+                                            </a>
+                                        </h4>
+                                    </div>
+                                    <div class="col-lg-7">
+                                        <div class="progress panel-title">
+                                            <div class="progress-bar  bg-Kmostaza" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" style="width: 30%">
+                                                <span class="sr-only">30% Completado</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 text-right">
+                                        <h5 class="panel-title">70</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="collapseThree" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <table class="table">
+                                        <thead class="bg-Kaqua">
+                                            <tr>
+                                                <th>Empresa</th>
+                                                <th>Descripcion</th>
+                                                <th>Codigo Konecta</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in ViewBag.ListaProductosDiccionario)
+                                            {
+                                                <tr id="diccionarioProducto-@item.Codigo">
+                                                    <td><h6 id="diccionarioEmpresa" class="list-group-item-heading">@item.Empresa.Descripcion</h6></td>
+                                                    <td><h6 class="list-group-item-heading">@item.DescripcionEmpresa</h6></td>
+                                                    <td>
+                                                        <div id="categoriaProducto-@item.Codigo" class="col-sm-6">
+                                                            <select id="selectCategoriaProducto-@item.Codigo" class="e3" style="width:250px">
+                                                                @*@foreach (var DiccionarioCategoria in ViewBag.ListCategoriaKonecta)
+                                                                    {
+                                                                        <option value="@DiccionarioCategoria.Codigo">@DiccionarioCategoria.DescripcionEmpresa</option>
+                                                                    }*@
+                                                            </select>
+
+                                                        </div>
+                                                        <div id="containerSelectProducto-@item.Codigo" class="col-sm-6">
+
+
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <button type="submit" class="btn bg-Kaqua" id="botonProducto-@item.Codigo">
+                                                            <img src="~/Content/img/imagenesConfiguraciones/Save.png" width="20" height="20" />
+                                                        </button>
+                                                    </td>
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div id="tbLoader" class="col-lg-12  center hidden">
+                <h2 class="text-center"><img src="~/Content/img/iconos/ajax-loader.gif" /></h2>
+            </div>
+            <div id="tbMarcasKonecta" class="hidden">
+                <div id=marcaActiva class="hidden"></div>
+                <table id="example" class="display col-xs-12" cellspacing="0">
+                    <thead class="bg-Kaqua">
+                        <tr>
+                            <th>Seleccione las Marca</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="marcaskonecta"></tbody>
+                </table>
+            </div>
+            <div id="tbCategoriasKonecta" class="hidden">
+                <div id=marcaActiva class="hidden"></div>
+                <table id="example" class="display col-xs-12" cellspacing="0">
+                    <thead class="bg-Kaqua">
+                        <tr>
+                            <th>Seleccione las Marca</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="marcaskonecta"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+@section JavaScript{
+    <script src="~/Scripts/config.js"></script>
+    <script src="~/Scripts/select2.js"></script>
+    <script src="~/Scripts/jquery.dataTables.js"></script>
+    <script>
+        $("#navConfig").addClass("active");
+        var jobject = "";
+
+        function buscarMarcas(codigo) {
+
+            if ($("#tbMarcasKonecta").hasClass('Existe')) {
+
+            }
+            else {
+                $("#tbLoader").removeClass('hidden');
+                $.ajax({
+                    //url: 'LlenarMarcaKonecta',
+                    url: 'Configuracion/LlenarMarcaKonecta',
+                    cache: false,
+                    type: "POST",
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify(jobject),
+                    success: function (data) {
+                        var html = "";
+                        $.each(data, function (i, Marca) {
+                            html = html + '<tr><td id="marcaKonecta-' + Marca.Codigo + '">' + Marca.DescripcionEmpresa + '</td><td>';
+                            html = html + '<button type="submit" class="btn bg-Ktrans" onclick="asociarMarcas(' + Marca.Codigo + ');" ><img src="/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" /></button></td></tr>';
+                        });
+                        $("#marcaskonecta").append(html);
+                        $('#example').dataTable({
+                            "info": false,
+                            "paging": true
+                        });
+                        $("#tbLoader").addClass('hidden');
+                        $("#tbMarcasKonecta").removeClass('hidden');
+                        $("#tbMarcasKonecta").addClass('Existe');
+                    }
+                })
+
+            }
+            $("#marcaActiva").text(codigo);
+            $("#diccionarioMarca-" + codigo).addClass("bg-Kgris");
+
+        }
+
+        function asociarMarcas(codigoMarca) {
+            $("#txtmarcaAsociada-" + $("#marcaActiva").text()).text($("#marcaKonecta-" + codigoMarca).text());
+            $("#marcaAsociada-" + $("#marcaActiva").text()).text(codigoMarca);
+            $("#diccionarioMarca-" + $("#marcaActiva").text()).removeClass("bg-Kgris");
+            $("#diccionarioMarca-" + $("#marcaActiva").text()).addClass("bg-success");
+        }
+
+        function guardarMarcaAsociada(codigoMarca) {
+            alert(codigoMarca);
+            if ($("#txtmarcaAsociada-" + codigoMarca).text() == "") {
+                alert("Debe Asociar una marca a la marca: " + $("#diccionarioMarcaNombre-" + codigoMarca).text() + " de la empresa: " + $("#diccionarioMarcaEmpresa-" + codigoMarca).text());
+                return;
+            }
+            var jobject = {
+                pCodigoMarca: codigoMarca,
+                pCodigoMarcaKonecta: $("#marcaAsociada-" + codigoMarca).text()
+
+            }
+            $.ajax({
+                url: 'GuardarConfiguracionMarca',
+                //url: 'Configuracion/GuardarConfiguracionMarca',
+                cache: false,
+                type: "POST",
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(jobject),
+                success: function (data) {
+                    $("#diccionarioMarca-" + codigoMarca).slideToggle();
+                    NotificacionExito("Se ha guardado la configuracion de marca");
+                }
+
+            });
+
+        }
+
+    </script>
+
+    @*@foreach (var dicMar in ViewBag.ListaMarcaDiccionario)
+        {
+                <script>
+                $("#selectMarca-@dicMar.Codigo").select2({
+                        placeholder: "Seleccione",
+                        allowClear: true
+                });
+
+                $("#botonMarca-@dicMar.Codigo").click(function () {
+                    var jobject = {
+                        pCodigoMarca: "@dicMar.Codigo",
+                        pCodigoMarcaKonecta: $("#selectMarca-@dicMar.Codigo").val()
+
+                    }
+
+                    var vl = $("#selectMarca-@dicMar.Codigo").val();
+                    if (vl == null) {
+                        NotificacionExito("Seleccione la marca");
+                        return;
+                    }
+
+
+                    $.ajax({
+                        url: 'GuardarConfiguracionMarca',
+                        //url: 'Configuracion/GuardarConfiguracionMarca',
+                        cache: false,
+                        type: "POST",
+                        contentType: 'application/json; charset=utf-8',
+                        data: JSON.stringify(jobject),
+                        success: function (data) {
+                            $("#diccionarioMarca-@dicMar.Codigo").slideToggle();
+                            NotificacionExito("Se ha guardado la configuracion de marca");
+                        }
+
+                    })
+
+                });
+
+                </script>
+        }
+
+            @foreach (var dicCat in ViewBag.ListaCategoriaDiccionario)
+        {
+                <script>
+                $("#selectCategoria-@dicCat.Codigo").select2({
+                placeholder: "Seleccione",
+                allowClear: true
+                });
+
+                $("#botonCategoria-@dicCat.Codigo").click(function () {
+                    var jobject = {
+                        pCodigoCategoria: "@dicCat.Codigo",
+                        pCodigoCategoriaKonecta: $("#selectCategoria-@dicCat.Codigo").val()
+
+                    }
+
+                    var vl = $("#selectCategoria-@dicCat.Codigo").val();
+                    if (vl == null) {
+                        NotificacionExito("Seleccione la categoría");
+                        return;
+                    }
+
+                    $.ajax({
+                        url: 'GuardarConfiguracionCategoria',
+                        //url: 'Configuracion/GuardarConfiguracionCategoria',
+                        cache: false,
+                        type: "POST",
+                        contentType: 'application/json; charset=utf-8',
+                        data: JSON.stringify(jobject),
+                        success: function (data) {
+                            $("#diccionarioCategoria-@dicCat.Codigo").slideToggle();
+                            NotificacionExito("Se ha guardado la configuración de categoría");
+                        }
+
+                    })
+
+                });
+                </script>
+        }
+
+            @foreach (var dicPro in ViewBag.ListaProductosDiccionario)
+            {
+                <script>
+                    $("#selectCategoriaProducto-@dicPro.Codigo").select2({
+                        placeholder: "Seleccione",
+                        allowClear: true
+                    });
+                    $("#selectCategoriaProducto-@dicPro.Codigo").on("change", function (e) {
+                        var jobject = {
+                            pCodigoCategoria: $("#selectCategoriaProducto-@dicPro.Codigo").val()
+
+                            //Avance: {
+                            //    Observacion: $("#TituloTareaAvance").val(),
+                            //    Fecha: desde,
+                            //    Duracion: $("#avTiempo").val(),
+                            //    Estatus: { Codigo: parseInt(Estatus) }
+                            //}
+                        }
+                        alert("pCodigoCategoria");
+                        $.ajax({
+                            url: 'ExisteCategoriaxCategoria',
+                            //url: 'Configuracion/ExisteCategoriaxCategoria',
+                            cache: false,
+                            type: "POST",
+                            contentType: 'application/json; charset=utf-8',
+                            data: JSON.stringify(jobject),
+                            success: function (data) {
+                                if (data==false){
+
+
+
+                                    //--------Cargar Select Producto--------------------
+                                    $("#containerSelectProducto-@dicPro.Codigo").html("");
+                                    var vl = $("#selectCategoriaProducto-@dicPro.Codigo").val();
+                                    if(vl==null){
+                                        return;
+                                    }
+                                    $.ajax({
+                                        url: 'LlenarProductosxCategoria',
+                                        //url: 'Configuracion/LlenarProductosxCategoria',
+                                        cache: false,
+                                        type: "POST",
+                                        contentType: 'application/json; charset=utf-8',
+                                        data: JSON.stringify(jobject),
+                                        success: function (data) {
+                                            var html = '<select id="selectProducto-' +@dicPro.Codigo +'" style="width:150px">';
+                                            $.each(data, function (i, producto) {
+                                                html = html + '<option value="' + producto.Codigo + '">' + producto.Descripcion + '</option>';
+
+                                            });
+                                            html = html + '</select>';
+                                            $("#containerSelectProducto-@dicPro.Codigo").append(html);
+                                            $("#selectProducto-@dicPro.Codigo").select2({
+                                                placeholder: "Seleccione",
+                                                allowClear: true
+                                            });
+
+                                        }
+                                    })
+                                    //------------------------------------------------
+                                }else{
+                                    //------------Cargar otro select con categorias----------------
+                                    $("#selectCategoriaProducto-@dicPro.Codigo").remove();
+                                    $.ajax({
+                                        url: 'LlenarCategoriaxCategoria',
+                                        //url: 'Configuracion/LlenarCategoriaxCategoria',
+                                        cache: false,
+                                        type: "POST",
+                                        contentType: 'application/json; charset=utf-8',
+                                        data: JSON.stringify(jobject),
+                                        success: function (data) {
+                                            var html = '<select id="selectCategoriaProducto-' +@dicPro.Codigo +'" style="width:250px">';
+                                            $.each(data, function (i, categoria) {
+                                                html = html + '<option value="' + categoria.Codigo + '">' + categoria.Descripcion + '</option>';
+                                            });
+                                            html = html + '</select>';
+                                            $("#containerSelectProducto-@dicPro.Codigo").append(html);
+                                            $("#selectCategoriaProducto-@dicPro.Codigo").select2({
+                                                placeholder: "Seleccione",
+                                                allowClear: true
+                                            });
+
+                                        }
+                                    })
+                                    //-----------------------------------------------------
+                                }
+                            }
+                    })
+
+                    });
+
+                    $("#botonProducto-@dicPro.Codigo").click(function () {
+                        var jobject = {
+                            pCodigoProducto: "@dicPro.Codigo",
+                            pCodigoKonecta: $("#selectProducto-@dicPro.Codigo").val()
+
+                        }
+                        //alert('KOnecta' + jobject.pCodigoKonecta+ "---" + "Producto" + jobject.pCodigoProducto);
+                        var vl = $("#selectCategoriaProducto-@dicPro.Codigo").val();
+                        if (vl == null) {
+                            NotificacionExito("Seleccione la categoria");
+                            return;
+                        } else {
+                            var vl1 = $("#selectProducto-@dicPro.Codigo").val();
+                            if (vl1 == null) {
+                                NotificacionExito("Seleccione un producto");
+                                return;
+                            }
+                        }
+
+                        $.ajax({
+                            url: 'GuardarConfiguracionProductos',
+                            //url: 'Configuracion/GuardarConfiguracionProductos',
+                            cache: false,
+                            type: "POST",
+                            contentType: 'application/json; charset=utf-8',
+                            data: JSON.stringify(jobject),
+                            success: function (data) {
+                                $("#diccionarioProducto-@dicPro.Codigo").slideToggle();
+                                NotificacionExito("Se ha guardado la configuracion");
+                            }
+
+                        })
+
+                    });
+                </script>
+            }*@
+
+}

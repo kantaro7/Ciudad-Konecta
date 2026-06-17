@@ -1,0 +1,236 @@
+﻿@using System.Data;
+@using Konecta.Modelo;
+@using System.Web.Mvc.Ajax;
+@model System.Data.DataSet
+
+<script>
+    active_master("#p_territorio");
+</script>
+<style type="text/css">
+    .pag_btn {
+        border: solid 1px;
+        border-color: #04B431;
+        color: green;
+        text-align: center;
+        background-color: #EFFBF5;
+        cursor: pointer;
+    }
+
+    .pag_btn_des {
+        border: solid 1px;
+        border-color: #04B431;
+        color: green;
+        text-align: center;
+        background-color: #EFFBF5;
+        cursor: pointer;
+    }
+
+    .pag_num {
+        border: solid 1px;
+        border-color: #04B431;
+        color: #fff;
+        text-align: center;
+        width: 1.5em;
+        background-color: #04B431;
+        margin-left: 0.5em;
+        margin-right: 0.5em;
+    }
+</style>
+
+
+<div class="col-md-12" style="margin-bottom:15px;">
+    <div class="data-align-right">
+        <div class="tbl-action-toolbar">
+            <ul>
+                <li><b>&nbsp;&nbsp;&nbsp; NUEVO </b></li>
+                <li>@Ajax.ActionLink(" ", "_NuevoTerritorio", "AdminMaestro", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "divEditarTerritorio", OnSuccess = "successEditrRegistro" }, new { @class = "btn btn-default colorbtn btnnuevo" })</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<table id="tabla" class="table foo-data-table-filterable footable-loaded footable tablet" data-page-size="10" data-limit-navigation="100" data-pagination="true" data-toggle="table" data-page-navigation=".pagination">
+    <thead>
+        <tr class="text-center">
+            <!--columnas-->
+            <td><b>Código</b></td>
+            <td><b>País</b></td>
+            <td><b>Territorio</b></td>
+            <td><b>Activo</b></td>
+            <td><b></b></td>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="tr_clone" style="display: table-row;">
+            <!--filas-->
+            @foreach (var Territorio in ViewBag.ListaTerritorios)
+            {
+            <tr class="footable-filtered footable-odd text-center">
+                <td id="filas">
+                    @Territorio.Codigo
+                </td>
+                <td id="filas">
+                    @Territorio.Pais.Descripcion
+                <input type="hidden" name="Codigo" value="@Territorio.Codigo">
+            </td>
+            <td id="filas">@Territorio.Descripcion</td>
+            <td id="filas">
+                <label id="LabelKonectada">
+                    <input type="checkbox" id="Konectada" disabled value="false" onclick="Konectada(this)" checked="@Territorio.Activo">
+                    <i></i>
+                    Activa
+                </label>
+            </td>
+            <td class="footable-visible footable-last-column">
+                @Ajax.ActionLink(" ", "EditarTerritorio", "AdminMaestro", new { pCodigo = Territorio.Codigo, pPais = Territorio.Pais.Codigo, pDescripcion = Territorio.Descripcion, pActivo = Territorio.Activo }, new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "divEditarTerritorio", OnSuccess = "successEditrRegistro" }, new { @class = "row-edit", @title = "Editar" })
+                @*<a class="row-edit" onclick="successEditrRegistro(this)">
+                        <span class="zmdi zmdi-edit"></span>
+                    </a>*@
+            </td>
+            @*<td class="td-right footable-visible footable-last-column"><a class="row-delete" href="#" onclick="borrar(this)"><span class="zmdi zmdi-close"></span></a></td>*@
+        </tr>
+            }
+        </tbody>
+    </table>
+    <div class="center">
+    </div>
+    <div class="col-md-12">
+        <div class="data-align-right">
+            <input type="button" class="btn btn-info dropdown-toggle" id="guardar" onclick="guardar()" value="Guardar" disabled />
+        </div>
+    </div>
+
+    <div id="divEditarTerritorio">
+    </div>
+
+    <script type="text/javascript">
+
+        
+
+        $(document).ready(function () {
+            console.log('s');
+            initIconos();
+            if ((nombre == "Estatus") || (nombre == "TiposBeneficios") || (nombre == "TiposEventos") || (nombre == "TipoEntrada")) {
+                $(this).attr("disabled", true);
+                //$(".row-edit").hide();
+                $(".use-address").hide();
+            }
+        });
+
+        function Buscar() {
+            var tableReg = document.getElementById('tabla');
+            var searchText = document.getElementById('busqueda').value.toLowerCase();
+            var cellsOfRow = "";
+            var found = false;
+            var compareWith = "";
+
+            // Recorremos todas las filas con contenido de la tabla
+            for (var i = 1; i < tableReg.rows.length; i++) {
+                cellsOfRow = tableReg.rows[i].getElementsByTagName('td');
+                found = false;
+                // Recorremos todas las celdas
+                for (var j = 0; j < cellsOfRow.length && !found; j++) {
+                    compareWith = cellsOfRow[j].innerHTML.toLowerCase();
+                    // Buscamos el texto en el contenido de la celda
+                    if (searchText.length == 0 || (compareWith.indexOf(searchText) > -1)) {
+                        found = true;
+                    }
+                }
+                if (found) {
+                    tableReg.rows[i].style.display = '';
+                } else {
+                    // si no ha encontrado ninguna coincidencia, esconde la
+                    // fila de la tabla
+                    tableReg.rows[i].style.display = 'none';
+                }
+            }
+        }
+        ///editar tablas
+
+        var id = 0;
+       
+        /// guardar resultados del nuevo registro insertado
+        function guardar() {
+            var botonpresionado = boton;
+            var i, j
+            var ncolumnas = $("#tabla > tbody> tr:last td").length;
+            var Ncolumnas = $("#tabla > thead> tr td").length;
+            var nFilas = $("#tabla > tbody> tr").length;
+            var celda = $("#tabla>  tbody> tr:last td");
+            var campo = {};
+            if ((nombre == "Ciudades")) {
+                value = $("#tabla> tbody> tr:last td:eq(1)").text();
+                if (!isNaN(value)) {
+                    if (value == 1) {
+                        if (nFilas == 1) {
+                            for (i = 0; i < Ncolumnas; ++i) {
+                                campo[i] = $(celda)[i].innerText;
+                            }
+                        }
+                        else {
+                            for (i = 0; i < ncolumnas; ++i) {
+                                campo[i] = $(celda)[i].innerText;
+                            }
+                        }
+                        $.ajax({
+                            type: "post",
+                            url: '@Url.Action("Insertar","AdminMaestro")',
+                            data: { pNombre: nombre, Campos: campo },
+                            success: function (data) {
+                                msjs("Exito, guardado exitosamente", "", "success");
+                                $('#resultado1').html('');
+                            },
+                            error: function (xhr, ajaxOptions, thrownError) {
+                                msjs("Error", "Error:fallo al insertar registro", "error");
+                            }
+                        });
+                    }
+                    else {
+                        msjs("Advertencia", "Valor de Código Inválido", "warning")
+                    }
+                }
+                else {
+                    msjs("Advertencia", "Valor de Código Inválido", "warning")
+                }
+
+            }
+        }
+        // guardar registro  modificado
+        var nombre = "@ViewBag.Maestros"
+        var i, j;
+        var campo, x;
+        var ncolumnas;
+        $('.use-address').click(function (value) {
+            if ((nombre =="Ciudades")) {
+                value = $(this).closest("tr").find('td:nth-child(2)').text();
+                if (isNaN(value)) {
+                    msjs("Advertencia", "Valor  de Código Inválido", "warning");
+                    //$(this).closest("tr").find('td:nth-child(2)').text(valor);
+                }
+                else {
+                    if (value == 1) {
+                        campo = $(this).closest("tr").find('td:nth-child(1)').text() + "," + $(this).closest("tr").find('td:nth-child(2)').text() + "," + $(this).closest("tr").find('td:nth-child(3)').text();
+                        $.ajax({
+                            type: "post",
+                            url: '@Url.Action("modificar","AdminMaestro")',
+                            data: { pNombre: nombre, Campos: campo },
+                            success: function (response) {
+                                msjs("Exito, guardado exitosamente", "", "success");
+                                //$('#resultado1').load();
+                                $('#resultado1').html('');
+                                //$("#tabla").load(response);
+
+
+                            },
+                            error: function (xhr, ajaxOptions, thrownError) {
+                                msjs("'Error", "Fallo al modificar registro", "Error");
+                            }
+                        });
+                    }
+                    else {
+                        msjs("Advertencia", "Valor  de Código Inválido", "warning");
+                    }
+                }
+            }
+        });
+</script>

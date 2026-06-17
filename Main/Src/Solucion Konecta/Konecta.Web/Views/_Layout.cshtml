@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="~/Content/base.css" rel="stylesheet" />
+    <link href="~/Content/baseColor.css" rel="stylesheet" />
+    <script src="~/Scripts/modernizr-2.7.2.js"></script>
+
+</head>
+<body>
+    <section class="hbox stretch">
+        
+        <aside class="bg-Knegro aside-lg" id="nav">
+            <section class="vbox">
+                <header id="head" class="nav-bar" style="margin-left:2px;">
+                    <div class="espacio12"></div>
+                    <img src="~/Content/img/KnLgBl.png" class="text-center" width="180" height="40" />
+                    <a class="btn btn-link visible-xs" data-toggle="class:show" data-target=".nav-user">
+                        <i class="icon-comment-alt"></i>
+                    </a>
+                </header>
+                <section id="menu" >
+                    <div class="espacio80"></div>
+                    <!-- nav -->
+                    <nav class="nav-primary hidden-xs">
+                        <ul class="nav">
+                            <li id="navValor" class="menuitem">
+                                <a href="@Url.Action("Valor", "Prototipo")">
+                                    <i><img src="~/Content/img/iconos/icPatron.fw.png" width="25" height="25" /></i>
+                                    <span class="menu-text">Patron de Consumo</span>
+                                </a>
+                            </li>
+                            <li id="navIndex" class="menuitem">
+                                <a href="@Url.Action("Index", "Prototipo")">
+                                    <i><img src="~/Content/img/iconos/icPoblacion.fw.png" width="25" height="25" /></i>
+                                    <span class="menu-text">Analisis de Población</span>
+                                </a>
+                            </li>
+                            <li id="navValue" class="menuitem">
+                                <a href="@Url.Action("Index", "Usuario")">
+                                    <i><img src="~/Content/img/iconos/icFiltros.fw.png" width="25" height="25" /></i>
+                                    <span class="menu-text">Filtros de Población</span>
+                                </a>
+                            </li>
+                            <li id="navValue" class="menuitem">
+                                <a href="@Url.Action("Index", "Usuario")">
+                                    <i><img src="~/Content/img/iconos/icPromocion.fw.png" width="25" height="30" /> </i>
+                                    <span class="menu-text">Promociones</span>
+                                </a>
+                            </li>
+                            <li id="navValue" class="menuitem">
+                                <a href="@Url.Action("Index", "Usuario")">
+                                    <i><img src="~/Content/img/iconos/icCubo.fw.png" width="25" height="25" /></i>
+                                    <span class="menu-text">Cubo de Información</span>
+                                </a>
+                            </li>
+                            <li id="navValue" class="menuitem">
+                                <a href="@Url.Action("Index", "Usuario")">
+                                    <i><img src="~/Content/img/iconos/icConfig.fw.png" width="27" height="27" /></i>
+                                    <span class="menu-text">Configuración</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <!-- / nav -->
+
+                </section>
+
+                <footer class="footer hidden-xs">
+                    <a id="Min" href="#">Aqui</a>
+                    <a href="@Url.Action("Logout", "Usuario")" class="btn btn-sm btn-link m-r-n-xs pull-right"><i class="icon-off"></i>Cerrar Sesión</a>
+                </footer>
+            </section>
+        </aside>
+
+        <section>
+            <div class="row bg-Kaqua header" style="height:53px;">
+
+                <div class="col-xs-9" style="height:50px">
+                    <div class="aside padd pull-right">
+                        <form role="form">
+                            <div class="form-group">
+                                <input class="form-control" type="text" name="name" value=" " />
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+                <div class="col-xs-3 pull-right bg-Knegro text-right" style="height:53px">Vianney Gutierrez</div>
+
+
+            </div>
+
+            @RenderBody()
+
+        </section>
+    </section>
+    <script src="~/Scripts/jquery-2.1.0.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.10.4.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script>       
+        
+            $("#Min").click(function () {
+                if ($("#head").hasClass("bg-Kaqua")) {
+                    $(".menu-text").css("display", "visible");
+                    $("#head").removeClass("bg-Kaqua");
+                    $("#nav").removeClass("aside-xs");
+                    $("#nav").css("width", "250px");
+                    $("#nav").addClass("aside-lg");
+                    $("#menu").css("width", "100%");
+                }
+                else {
+
+                    $("#head").addClass("bg-Kaqua");
+                    $(".menu-text").css("display", "none");
+                    $("#nav").removeClass("aside-lg");
+                    $("#nav").addClass("aside-xs");
+                    $("#nav").css("width", "60px");
+                    $("#menu").css("width", "60px");
+                }
+            });
+
+    </script>
+
+    @RenderSection("Javascript", false)
+
+</body>
+</html>

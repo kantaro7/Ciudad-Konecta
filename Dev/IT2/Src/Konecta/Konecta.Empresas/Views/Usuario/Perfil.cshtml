@@ -1,0 +1,140 @@
+﻿@{
+    ViewBag.Title = "Perfil";
+    Layout = "~/Views/_Empresas.cshtml";
+}
+
+<section>
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-lg-12 panel bg-Ktrans" style="border:hidden">
+            <div class="row">
+                <!--Datos principales del usuario-->
+                <div class="panel-body">
+                    <div class="col-lg-3 text-left">
+                        @*<img class="img-thumbnail" src="~/Content/images/InfografiaVS.png" width="200" height="200" />*@
+                        <img class="img-circle" src="http://www.sorainen.com/UserFiles/Image/Persons/400x539_person4.jpg" width="200" height="200" />
+                    </div>
+                    <div class="col-lg-3 text-left">
+                        <h3><strong>@ViewBag.DatosUsuario.Nombre @ViewBag.DatosUsuario.Apellido</strong></h3>
+                        <div class="espacio20"></div>
+                        <h5 class="kT_aqua">@ViewBag.DatosEmpresa.Descripcion</h5>
+                        <p>@ViewBag.DatosEmpresa.Rif</p>
+                        <p><strong>@ViewBag.DatosEmpresa.Telefono</strong></p>                      
+                        <p class="espacio40"></p>
+                        <p class="kT_aqua"><span><img src="~/Content/img/imagenesEmpresas/min_loc.png" /></span>@ViewBag.DatosEmpresa.Direccion</p>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="espacio20"></div>
+                        <h4><strong>Estatus</strong></h4>
+                        <div class="espacio15"></div>
+                        @if (@ViewBag.DatosUsuario.Activo == true) { 
+                            <img src="~/Content/img/imagenesEmpresas/estatus_act.jpg" />
+                        }
+                        else { 
+                        
+                            <img src="~/Content/img/imagenesEmpresas/estatus_inact.png" />
+                        }
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="espacio20"></div>
+                        <h4><strong>Tipo Licencia</strong></h4>
+                        <div class="espacio15">
+                            <h3 class="kT_aqua">@ViewBag.DatosUsuario.Roles[0].Descripcion</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <!--Detalle de actividades del usuario-->
+                <div id="wizard" class="panel-body bg-white">
+                    <!-- Nav tabs -->
+                    <ul class="nav nav-kpills nav-justified thumbnail setup-panel">
+                        <li class="active" id="litab1">
+                            <a href="#tab1" data-toggle="tab">
+                                <h4 class="list-group-item-heading">@ViewBag.Promociones[4]</h4>
+                                <h5 class="list-group-item-heading">Promociones</h5>
+                            </a>
+                        </li>
+                        <li id="litab2">
+                            @*<a href="#tab2" data-toggle="tab">
+                                <h4 class="list-group-item-heading">10</h4>
+                                <h5 class="list-group-item-heading">Auditoría</h5>
+                            </a>*@
+                            <a href="#tab2" data-toggle="tab">
+                                <h4 class="list-group-item-heading">@ViewBag.Consultorias[5]</h4>
+                                <h5 class="list-group-item-heading">Consultorias</h5>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Tab panes -->
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab1">
+                            <ul class="list-group">
+                                <li class="list-group-item"><span class="badge">@ViewBag.Promociones[0]</span>Promociones Creadas</li>
+                                <li class="list-group-item"><span class="badge">@ViewBag.Promociones[1]</span>Promociones Actualizadas</li>
+                                <li class="list-group-item"><span class="badge">@ViewBag.Promociones[2]</span>Promociones Procesadas por Mercadeo</li>
+                                <li class="list-group-item"><span class="badge">@ViewBag.Promociones[3]</span>Promociones Rechazadas</li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="tab2">
+                            <!--<table class="table">
+                                <thead>
+                                    <tr class="active">
+                                        <td><h6 class="list-group-item-heading">Descripción</h6></td>
+                                        <td><h6 class="list-group-item-heading">Fecha</h6></td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><h6 class="list-group-item-heading">Ingreso</h6></td>
+                                        <td><h6 class="list-group-item-heading">20/08/2014</h6></td>
+                                    </tr>
+                                    <tr>
+                                        <td><h6 class="list-group-item-heading">Patrón de consumo</h6></td>
+                                        <td><h6 class="list-group-item-heading">21/08/2014</h6></td>
+                                    </tr>
+                                </tbody>
+                            </table>-->
+                            <ul class="list-group">
+                                <li class="list-group-item"><span class="badge">@ViewBag.Consultorias[0]</span>Consultorias Creadas</li>
+                                <li class="list-group-item"><span class="badge">@ViewBag.Consultorias[1]</span>Consultorias Actualizadas</li>
+                                <li class="list-group-item"><span class="badge">@ViewBag.Consultorias[2]</span>Consultorias Enviadas a Mercadeo</li>
+                                <li class="list-group-item"><span class="badge">@ViewBag.Consultorias[3]</span>Consultorias Procesadas por Mercadeo</li>
+                                <li class="list-group-item"><span class="badge">@ViewBag.Consultorias[4]</span>Consultorias Rechazadas</li>                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Javascript{
+
+
+    <script src="~/Scripts/select2.js"></script>
+    <script src="~/Scripts/jquery.dataTables.js"></script>
+    <script src="~/Scripts/jquery.slimscroll.js"></script>
+
+    <script>
+        //$("#navProm").addClass("active");
+
+        //Configuración de los tab a la izquierda
+        $('#myTabs a').click(function (e) {
+            e.preventDefault()
+            $(this).tab('show')
+        });
+
+        //Inicilizacion de Componentes
+
+
+
+    </script>
+
+    
+
+
+}
+
+

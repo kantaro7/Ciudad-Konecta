@@ -1,0 +1,36 @@
+﻿@{
+    Layout = "~/Views/_Mercadeo.cshtml";
+}
+
+<div class="row">
+    <div class="widget-wrap" style="background:none">
+        <div class="widget-header">
+            <div class="col-md-6"><h6><a href="@Url.Action("Nuevoservicio", "Servicio")" class="btn btn-default colorbtn"><i class="fa fa-plus"></i></a>&nbsp;&nbsp;&nbsp;AGREGAR UN NUEVO SERVICIO</h6></div>          
+        </div>
+        <br />
+        <div class="widget-container" >
+            <div class="widget-content" style="height: 400px; width: 100%; overflow-y: scroll; ">
+                <div class="row">
+                    @foreach (var lBen in ViewBag.servicios)
+                    {
+                        <div class="col-md-4">
+                            <div class="col-md-12">
+                                <div class="row thumbnail">
+                                    <div class="col-md-7">
+                                        <strong><a href="@Url.Action("ModificarServicio", "servicio", new { pservicio = lBen.Codigo })"> @lBen.Nombre</a></strong>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <label class="checkbox">
+                                            
+                                        </label>                                       
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

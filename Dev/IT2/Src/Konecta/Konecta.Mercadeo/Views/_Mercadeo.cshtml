@@ -1,0 +1,724 @@
+﻿<!DOCTYPE html>
+@*@{  IEnumerable<Konecta.Modelo.TipoBeneficio> list = Html.Action("Default", "_Layout");}*@
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Konecta</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <meta name="keywords" content="Konecta, Eventos, Aplicacion,Norkut" />
+    <meta name="description" content="Konecta, Eventos, Aplicacion,Norkut">
+    <meta name="author" content="Maquetado por A.S.M, Diseñado por: B.S">
+
+    <title>@ViewBag.Title</title>
+    <link href="../Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="../Content/prettify.css" rel="stylesheet" />
+    <link href="../Content/select2.css" rel="stylesheet" />
+
+    <link href="../Content/baseColor.css" rel="stylesheet" />
+    <link href="../Content/jquery.jgrowl.min.css" rel="stylesheet" />
+    @*<link href="//cdn.datatables.net/1.10.0/css/jquery.dataTables.css" rel="stylesheet" />*@
+    <link href="../Content/DataTables-1.10.18/datatables.min.css" rel="stylesheet" />
+    <script src="../Scripts/modernizr-2.7.2.js"></script>
+
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="../images/apple-touch-icon-114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="../images/apple-touch-icon-72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="../images/apple-touch-icon-57-precomposed.png">
+    <link rel="shortcut icon" href="../images/favicon.ico">
+
+    @*<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">*@
+    <link href="../Content/font-awesome-4.5.0/css/font-awesome.min.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="../Content/material-design-iconic-font/css/material-design-iconic-font.css" />
+    <link href="../Content/bootstrap-3.3.6/css/bootstrap.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="../Content/css/animate.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/layout.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/components.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/widgets.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/bootstrap-extend.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/common.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/responsive.css">
+    <link href="../Content/css/sweetalert.css" rel="stylesheet" />
+    <link href="~/Content/css/materialize.css" rel="stylesheet" />
+    @*<link href="../Content/base.css" rel="stylesheet" />*@
+    <link href="../Content/themes/base/jquery-ui.css" rel="stylesheet" />
+    <link href="../Content/style.css" rel="stylesheet" />
+    <link href="../Content/ui.notify.css" rel="stylesheet" />
+    <link href="../Content/jquery.custom-scrollbar.css" rel="stylesheet" />
+
+    <link href="~/bootstrap-3.3.6/css/bootstrap-datetimepicker.css" rel="stylesheet" />
+
+    <link href="~/bootstrap-3.3.6/css/clockpicker.css" rel="stylesheet" />
+    @*<script src="https://www.gstatic.com/firebasejs/4.12.1/firebase.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/4.12.1/firebase-messaging.js"></script>*@
+
+
+
+    <style type="text/css">
+
+        #contenidoTresPuntos {
+            width: 120%;
+            color: white;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+
+        #titleBeneficio1 {
+            width: 200%;
+            /*overflow:hidden;*/
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+
+        #DescripcionBeneficio1 {
+            width: 200px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+    </style>
+
+
+
+
+
+    <script>
+        function active_page(id) {
+            $(id).attr('class', 'active');
+        }
+    </script>
+    @RenderSection("Css", false)
+    <script src="../Content/js/jquery.js"></script>
+
+    <script src="~/Content/js/materialize.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('select').formSelect();
+
+            $.validator.setDefaults({
+                ignore: []
+            });
+
+
+
+        });
+
+
+    </script>
+</head>
+
+
+<body class="leftbar-view iconic-view" >
+
+        <!--Topbar Start Here-->
+        <header class="topbar clearfix">
+            <!--Top Search Bar Start Here
+            <div class="top-search-bar">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6 col-md-offset-3">
+                            <div class="search-input-addon">
+                                <span class="addon-icon"><i class="zmdi zmdi-search"></i></span>
+                                <input type="text" class="form-control top-search-input" placeholder="Search">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>-->
+            <!--Top Search Bar End Here-->
+            <!--Topbar Left Branding With Logo Start
+            <div class="topbar-left pull-left">
+                <div class="clearfix">
+                    <ul class="branding-right pull-right">
+                        <li><a href="#" class="btn-mobile-search btn-top-search"><i class="zmdi zmdi-search"></i></a></li>
+                        <li><a href="#" class="btn-mobile-bar"><i class="zmdi zmdi-menu"></i></a></li>
+                    </ul>
+                </div>
+            </div>-->
+            <!--Topbar Left Branding With Logo End-->
+            <!--Topbar Right Start-->
+
+            <div class="pull-left" style="color:white; font-weight:bold; color:#e4e9f0 !important; padding-left:70px; padding-top:20px; font-size:2.3rem">
+                <strong id="TituloTopHeader">@ViewBag.Title</strong> 
+            </div>
+            <div class="topbar-right pull-right">
+                <div class="clearfix">
+                    <!--Mobile View Leftbar Toggle
+                        //seccion comentada por WS
+                    <ul class="left-bar-switch pull-left">
+                        <li><span class="left-toggle-switch"><i class="zmdi zmdi-menu"></i></span></li>
+                    </ul>-->
+
+
+                    <ul class="pull-right top-right-icons">
+                        @*<li><a href="#" class="btn-top-search"><i class="zmdi zmdi-search"></i></a></li>*@
+                        <li class="dropdown notifications-dropdown">
+                            @* <a href="#" class="btn-notification dropdown-toggle" data-toggle="dropdown"><span class="noty-bubble">10</span><i class="fa fa-bell fa-3x"></i></a>*@
+                            <div class="dropdown-menu notifications-tabs">
+                                <div>
+                                    <ul class="nav material-tabs nav-tabs" role="tablist">
+                                        <li class="active"><a href="#message" aria-controls="message" role="tab" data-toggle="tab">Message</a></li>
+                                        <li><a href="#notifications" aria-controls="notifications" role="tab" data-toggle="tab">Notifications</a></li>
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div role="tabpanel" class="tab-pane active" id="message">
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            @if (Convert.ToInt32(Session["Rol"]) == 1)
+                            {
+                                <a href="@Url.Action("CambiarCiudad", "Default")" data-ajax="true" data-ajax-method="Post" data-ajax-mode="replace" data-ajax-update="#divCambiarSubDiv" style="line-height: 65px;" title="Cambiar territorio" data-ajax-success="successCambiar">
+                                    <svg id="capa_1" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="30.926px" height="21.991px" viewBox="0 0 30.926 21.991" enable-background="new 0 0 30.926 21.991" xml:space="preserve">
+                                    <g xmlns="http://www.w3.org/2000/svg">
+                                    <path fill="#d60465" d="M14.259,13.465c0.074,0.133,0.217,0.217,0.372,0.219h0.001c0.153,0,0.286-0.078,0.376-0.224   c0.551-0.906,3.329-5.519,4.063-7.286c0.474-1.138,0.275-2.727-0.492-3.954c-0.835-1.333-2.229-2.121-3.923-2.217   c-1.413-0.071-2.901,0.758-3.821,2.134c-0.885,1.319-1.063,2.862-0.488,4.243L14.259,13.465z M14.671,2.415   c1.3,0,2.354,1.053,2.354,2.354s-1.055,2.354-2.354,2.354c-1.301,0-2.354-1.054-2.354-2.354S13.371,2.415,14.671,2.415z" />
+
+
+
+                                    <path fill="#d60465" d="M30.875,20.731l-4.295-9.551c-0.058-0.133-0.168-0.242-0.303-0.301l-6.257-2.654   c-0.259,0.497-0.552,1.036-0.859,1.589l2.017,7.415l-6.022,3.27v-4.932c-0.17,0.049-0.345,0.076-0.525,0.076h-0.018   c-0.211-0.002-0.413-0.049-0.607-0.114v4.884l-5.793-3.076l2.28-7.104L9.585,8.585l-5.507,2.557   c-0.13,0.061-0.231,0.165-0.284,0.293L0.05,20.131C-0.045,20.343,0,20.597,0.163,20.763c0.157,0.162,0.406,0.219,0.625,0.136   l6.696-2.647l6.918,3.675c0.082,0.042,0.174,0.064,0.266,0.064c0.098,0,0.193-0.023,0.274-0.069l6.854-3.719l8.343,3.298   c0.066,0.026,0.136,0.04,0.208,0.04c0.159,0,0.312-0.064,0.42-0.177C30.929,21.194,30.972,20.945,30.875,20.731z M7.054,17.186   L1.65,19.321l3.115-7.232l4.612-2.141L7.054,17.186z M22.362,17.19l-2.07-7.601l5.331,2.263l3.625,8.06L22.362,17.19z" />
+
+
+
+                                        </g>
+                                        </svg>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="#" style="line-height: 65px;">
+                                    <svg id="capa_1" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="30.926px" height="21.991px" viewBox="0 0 30.926 21.991" enable-background="new 0 0 30.926 21.991" xml:space="preserve">
+                                    <g xmlns="http://www.w3.org/2000/svg">
+                                    <path fill="#d60465" d="M14.259,13.465c0.074,0.133,0.217,0.217,0.372,0.219h0.001c0.153,0,0.286-0.078,0.376-0.224   c0.551-0.906,3.329-5.519,4.063-7.286c0.474-1.138,0.275-2.727-0.492-3.954c-0.835-1.333-2.229-2.121-3.923-2.217   c-1.413-0.071-2.901,0.758-3.821,2.134c-0.885,1.319-1.063,2.862-0.488,4.243L14.259,13.465z M14.671,2.415   c1.3,0,2.354,1.053,2.354,2.354s-1.055,2.354-2.354,2.354c-1.301,0-2.354-1.054-2.354-2.354S13.371,2.415,14.671,2.415z" />
+
+                                    <path fill="#d60465" d="M30.875,20.731l-4.295-9.551c-0.058-0.133-0.168-0.242-0.303-0.301l-6.257-2.654   c-0.259,0.497-0.552,1.036-0.859,1.589l2.017,7.415l-6.022,3.27v-4.932c-0.17,0.049-0.345,0.076-0.525,0.076h-0.018   c-0.211-0.002-0.413-0.049-0.607-0.114v4.884l-5.793-3.076l2.28-7.104L9.585,8.585l-5.507,2.557   c-0.13,0.061-0.231,0.165-0.284,0.293L0.05,20.131C-0.045,20.343,0,20.597,0.163,20.763c0.157,0.162,0.406,0.219,0.625,0.136   l6.696-2.647l6.918,3.675c0.082,0.042,0.174,0.064,0.266,0.064c0.098,0,0.193-0.023,0.274-0.069l6.854-3.719l8.343,3.298   c0.066,0.026,0.136,0.04,0.208,0.04c0.159,0,0.312-0.064,0.42-0.177C30.929,21.194,30.972,20.945,30.875,20.731z M7.054,17.186   L1.65,19.321l3.115-7.232l4.612-2.141L7.054,17.186z M22.362,17.19l-2.07-7.601l5.331,2.263l3.625,8.06L22.362,17.19z" />
+
+                                        </g>
+                                        </svg>
+                                </a>
+                            }
+
+                        </li>
+                        <li><a href="#" class="dropdown-toggle user-drop" style="line-height: 60px; margin-right: 25px;" id="subdivisionlb">@Session["NombreConfig"]</a>
+                        </li>
+                        <li >
+                            <a href="#">
+                                <i class="fa fa-user-circle-o fa-3x"></i>
+                                @*<img src="~/Content/images/robertoortiz.jpg" alt="admin">*@
+                            </a>
+                        </li>
+                        
+                        <li style="line-height: 60px; margin-right: 5px;">
+                            <a href="#" class="dropdown-toggle user-drop">@User.Identity.Name<span class="icono-cerrar-sesion"></span></a>
+                            
+                            @*<div class="dropdown-menu more-apps">
+                                <div class="user-profile-container">
+                                    <div class="user-profile clearfix">
+                                        <div class="admin-user-thumb">
+                                            <img src="~/Content/images/robertoortiz.jpg" alt="admin">
+
+                                        </div>
+                                        <div class="admin-user-info">
+                                            <ul>
+                                                <li><a href="#">@User.Identity.Name</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="admin-bar">
+                                        <ul>
+                                            <li>
+                                                <a href="@Url.Action("CerrarSesion","Usuario")" data -toggle="tooltip" data-placement="right" title="Cerrar sesión">
+                                                    <i class="zmdi zmdi-power"></i>
+                                                </a>
+                                            </li>
+
+
+
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>*@
+                        </li>
+
+                        
+                        <li style="margin-top: -1px;"><a class="userDrop" onclick="CerrarSesion()" href="#"><i class="zmdi zmdi-power"></i></a></li>
+                </ul>
+
+
+
+
+                </div>
+            </div>
+            <!--Topbar Right End-->
+        </header>
+        <!--Topbar End Here-->
+        <!--Leftbar Start Here-->
+        <aside class="iconic-leftbar" style="z-index:9999999;">
+            <div class="clearfix icono">
+
+                <div class="logo left-branding pull-left">
+                    <a href="@Url.Action("Index", "Default")" title="Admin Template"><img src="../Content/images/logonuevos.png" style="width: 58%; margin-left: 5px;" alt="logo"></a>
+                </div>
+
+
+            </div>
+
+            <div class="iconic-aside-container">
+
+
+                <ul class="list-accordion">
+                    <li id="p_ben">
+                        <a href="@Url.Action("Index", "Default")"><i class="zmdi zmdi-label"></i><span class="list-label">Beneficios</span></a>
+
+                    </li>
+                    @if (Convert.ToInt32(Session["Rol"]) < 3)
+                    {
+                        <li id="p_ali">
+                            <a href="@Url.Action("Index", "Aliado")"><i class="material-icons">business</i><span class="list-label">Aliados</span></a>
+
+                        </li>
+                    }
+                    <li id="p_ser">
+                        <a href="@Url.Action("Index","Servicio")"><i class="zmdi zmdi-airplay"></i><span class="list-label">Guía Urbana</span></a>
+                    </li>
+
+                    @if (Convert.ToInt32(Session["Rol"]) < 2)
+                    {
+
+
+                        <li id="p_mae">
+                            <a href="@Url.Action("VistaMaestro","AdminMaestro")"><i class="zmdi zmdi-file-text"></i><span class="list-label">Maestros</span></a>
+
+                        </li>
+                    }
+
+                    @if (Convert.ToInt32(Session["Rol"]) < 3)
+                    {
+                        <li id="p_config">
+                            <a href="@Url.Action("IndexUsuarios","Usuario")"><i class="zmdi zmdi-account"></i><span class="list-label">Usuarios</span></a>
+
+                        </li>
+                    }
+
+
+
+                </ul>
+            </div>
+         
+        </aside>
+
+        <!--Leftbar End Here-->
+        <!--Container-->
+        <section class="main-container">
+            <div class="container-fluid" >
+                <!--CONTENIDO DE LA PAGINA-->
+
+                @RenderBody()
+                <!-- FIN CONTENIDO DE LA PAGINA-->
+                <div id="divCambiarSubDiv">
+                    @if (Convert.ToInt32(Session["Rol"]) == 1 && Session["subdivision"] == null)
+                    {
+                        @Html.Action("CambiarCiudad", "Default")
+                    }
+
+                </div>
+            </div>
+        <!--Footer  -->
+            <footer class="footer-container" style="position:fixed;width:96.5%;bottom:0px; margin-top:50px; z-index:999999;">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6 col-sm-6">
+                            <div class="footer-left">
+                                <span>© @DateTime.Now.Year <a href="@Url.Action("Index","Default")">Konecta</a></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <div class="footer-right">
+                                <span class="footer-meta">Creado &nbsp;<i class="fa fa-map-marker "></i>&nbsp;por&nbsp;<a href="@Url.Action("Index","Default")">Norkut</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        <!--Footer -->
+        </section>
+
+        <!--Rightbar Start Here-->
+
+        <aside class="rightbar" style="height: 602px;">
+            <div class="rightbar-container">
+                <ul class="nav nav-tabs material-tabs rightbar-tab nav-tabs-lateral" role="tablist">
+                    <li class="active"><a href="#chat" aria-controls="message" role="tab" data-toggle="tab">Trafico de Cupones</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div role="tabpanel" class="tab-pane active" id="chat">
+                        <div class="well-lg">
+                            <span class="textoblue">4500</span>
+                            <span class="w-meta-title">Total de Cupones</span>
+                            <hr>
+                            <div class="progress-wrap">
+                                <div class="row">
+                                    <div class="col-md-1">
+                                        <i class="fa fa-database textoblue"></i>
+                                    </div>
+                                    <div class="col-md-11">
+                                        <div class="clearfix progress-meta">
+                                            <span class="pull-left progress-label">Total de cupones <strong> ASIGNADOS</strong></span><span class="pull-right progress-percent label label-primary">1500</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-primary" data-progress="20" style="width: 20%;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="row">
+                                    <div class="col-md-1">
+
+                                        <i class="fa fa-tags textoverde"></i>
+                                    </div>
+                                    <div class="col-md-11">
+                                        <div class="clearfix progress-meta">
+                                            <span class="pull-left progress-label">Total de cupones <strong>DISPONIBLES</strong> </span><span class="pull-right progress-percent label label-success">1000</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-success" data-progress="10" style="width: 10%;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="row">
+                                    <div class="col-md-1">
+
+                                        <i class="fa fa-tag textoamarillo"></i>
+                                    </div>
+                                    <div class="col-md-11">
+                                        <div class="clearfix progress-meta">
+                                            <span class="pull-left progress-label">Total de cupones <strong>RESERVADOS</strong></span><span class="pull-right progress-percent label label-warning">1000</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-warning" data-progress="5" style="width: 5%;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="row">
+                                    <div class="col-md-1">
+
+                                        <i class="fa fa-street-view textored"></i>
+                                    </div>
+                                    <div class="col-md-11">
+                                        <div class="clearfix progress-meta">
+                                            <span class="pull-left progress-label">Total de cupones <strong>ACTIVADOS</strong></span><span class="pull-right progress-percent label label-danger">1000</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-danger" data-progress="25" style="width: 25%;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </aside>
+        <!--Rightbar End Here-->
+        
+
+
+   
+    <script src="../Content/bootstrap-3.3.6/js/bootstrap.js"></script>
+    <script src="../Content/js/jquery.ui.js"></script>
+    <script src="../Content/js/jRespond.js"></script>
+    <script src="../Content/js/nav.accordion.js"></script>
+    <script src="../Content/js/hover.intent.js"></script>
+    <script src="../Content/js/hammerjs.js"></script>
+    <script src="../Content/js/jquery.hammer.js"></script>
+    <script src="../Content/js/scrollup.js"></script>
+    <script src="../Content/js/smoothscroll.js"></script>
+    <script src="../Content/js/jquery.slimscroll.js"></script>
+    <script src="../Content/js/smart-resize.js"></script>
+    <script src="../Content/js/apps.js"></script>
+    <script src="../Content/js/sweetalert.min.js"></script>
+    @*<script src="../Scripts/jquery.validate.js"></script>*@
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    @*<script src="../Content/js/jquery.validate.unobtrusive.min.js"></script>*@
+    <script src="../Content/jquery.custom-scrollbar.js"></script>
+
+    <!--Container-->
+    @*<script src="../Content/js/jquery.js"></script>
+    <script src="../Content/bootstrap-3.3.6/js/bootstrap.js"></script>
+    <script src="../Content/js/jquery.ui.js"></script>
+    <script src="../Content/js/jRespond.js"></script>
+    <script src="../Content/js/nav.accordion.js"></script>
+    <script src="../Content/js/hover.intent.js"></script>
+    <script src="../Content/js/hammerjs.js"></script>
+    <script src="../Content/js/jquery.hammer.js"></script>
+    <script src="../Content/js/scrollup.js"></script>
+    <script src="../Content/js/smoothscroll.js"></script>
+
+    <script src="../Content/js/jquery.slimscroll.js"></script>*@
+    <script src="../Content/js/jquery.hammer.js"></script>
+    @*<script src="../Content/js/smart-resize.js"></script>*@
+    <script src="../Content/js/jquery.dataTables.js"></script>
+    <script src="../Content/js/dataTables.responsive.js"></script>
+    <script src="../Content/js/dataTables.tableTools.js"></script>
+    <script src="../Content/js/dataTables.bootstrap.js"></script>
+    <script src="../Content/DataTables-1.10.18/datatables.min.js"></script>
+    <!--Exportable Data Tables-->
+    <script src="../Content/js/tableExport.js"></script>
+    <script src="../Content/js/jquery.base64.js"></script>
+    <script src="../Content/js/sprintf.js"></script>
+    <script src="../Content/js/jspdf.js"></script>
+    <script src="../Content/js/base64.js"></script>
+    <script src="../Content/js/apps.js"></script>
+    <script src="../Scripts/Funciones.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/bootstrap-3.3.6/js/bootstrap-datetimepicker.js"></script>
+    <script src="~/bootstrap-3.3.6/js/bootstrap-datetimepicker.es.js"></script>
+
+    <script src="~/bootstrap-3.3.6/js/clockpicker.js"></script>
+
+
+    <script type="text/javascript">
+
+
+
+        $(function () {
+
+                $('#datetimepicker4').datetimepicker({
+                    language: 'es',
+                    format: 'dd-mm-yyyy',
+                    pickTime: false,
+                    startDate: '-0d',
+                    minView: 2
+
+                }).on('changeDate', function (ev) {
+                    console.log($('#datetimepicker5'));
+                    $('#datetimepicker5').data("datetimepicker").startDate = ev.date;
+                    $('#datetimepicker6').data("datetimepicker").startDate = ev.date;
+
+                });
+
+
+                $('#datetimepicker5').datetimepicker({
+                    language: 'es',
+                    format: 'dd-mm-yyyy',
+                    pickTime: false,
+
+                    minView: 2
+
+                }).on('changeDate', function (ev) {
+                    $('#datetimepicker4').data("datetimepicker").endDate = ev.date;
+                    $('#datetimepicker6').data("datetimepicker").endDate = ev.date;
+                    var fechavisor = $("#datetimepicker5").val();
+                    $("#visorfecha").text(fechavisor);
+                    
+                });
+
+
+
+                $('#datetimepicker6').datetimepicker({
+                    language: 'es',
+                    format: 'dd-mm-yyyy',
+                    pickTime: false,
+                    minView: 2,
+
+
+
+                });
+                $("#datetimepicker7").clockpicker({
+                    language: 'es',
+                    autoclose: true
+                });
+
+
+
+
+            });
+
+
+
+
+
+
+    </script>
+
+    @RenderSection("Javascript", false)
+    <script>
+        $(document).ready(function () {
+
+            var nom = "@Session["NombreConfig"]";
+            var cod = "@Session["Territorio"]";
+
+            var rol = @Session["Rol"];
+
+            if (rol == 1) {
+                if (cod == undefined || cod == 0) {
+                    $("#btnCerrarModal").hide();
+                    successCambiar();
+                } else {
+                    $("#btnCerrarModal").show();
+
+                }
+            }
+
+            
+            
+
+        
+            //if ($("#cbDivision").val() == "" || $("#cbDivision").val() == 0 || $("#cbDivision").val() == null)
+            //    $("#contenedor-divisiones").hide();
+            //if ($("#cbSubDivision").val() == "" || $("#cbSubDivision").val() == 0 || $("#cbSubDivision").val() == null)
+            //    $("#contenedor-subdivisiones").hide();
+
+            @*$("#cbPais").change(function () {
+                $("#cbDivision").empty();
+                $("#cbSubDivision").empty();
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("GetDivisionesXIdPais", "Default")',
+                    data: { pIdPais: $("#cbPais").val() },
+                    begin: function () {
+
+                    },
+                    success: function (Divisiones) {
+                        if (Divisiones.length == 0) {
+                            $("#cbDivision").append('<option value=""></option>');
+                            $("#contenedor-divisiones").hide();
+                            $("#contenedor-subdivisiones").hide();
+                            sweetAlert('Atención', 'No hay  divisiones territoriales para el país seleccionado', 'warning');
+                        } else {
+                            // $("#cbDivision").append('<option value=""></option>');
+                            $.each(Divisiones, function (i, Division) {
+                                $("#contenedor-divisiones").show();
+                                $("#contenedor-subdivision").show();
+                                $("#cbDivision").append('<option value="' + Division.Value + '">' + Division.Text + '</option>');
+
+                            });
+                            ObtenerSubdivisiones();
+                        }
+
+                        //$("Codigo").select2({ placeholder: "<--Seleccione un estado-->" , width: "20%" });
+                    },
+                    error: function (ex) {
+                        sweetAlert('Error', 'Ha ocurrido un problema ' + ex, 'error');
+                    }
+                });
+
+
+                return false;
+            });
+            function ObtenerSubdivisiones() {
+                $("#cbSubDivision").empty();
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("GetSubDivisionesXIdDivision", "Default")',
+                    data: { pCodigoDiv: $("#cbDivision").val() },
+                    begin: function () {
+
+                    },
+                    success: function (subDivisiones) {
+                        if (subDivisiones.length == 0) {
+                            $("#cbSubDivision").append('<option value=""></option>');
+                            $("#contenedor-subdivisiones").hide();
+                            sweetAlert('Atención', 'No hay subdivisiones territoriales para la división seleccionada', 'warning');
+                        } else {
+                            // $("#cbDivision").append('<option value=""></option>');
+                            $.each(subDivisiones, function (i, subDivision) {
+                                $("#contenedor-subdivisiones").show();
+                                $("#cbSubDivision").append('<option value="' + subDivision.Value + '">' + subDivision.Text + '</option>');
+
+                            });
+
+                        }
+
+                        //$("Codigo").select2({ placeholder: "<--Seleccione un estado-->" , width: "20%" });
+                    },
+                    error: function (ex) {
+                        sweetAlert('Error', 'Ha ocurrido un problema ' + ex, 'error');
+                    }
+                });
+
+            }
+            $("#cbDivision").change(function () {
+
+                ObtenerSubdivisiones();
+
+                return false;
+
+            });*@
+            //$("Codigo").select2({ placeholder: "<--Seleccione un estado-->", width: "20%" });
+            //$("CbPais").select2({ placeholder: "<--Seleccione un pais-->", width: "20%" });
+
+            //localStorage.setItem('ciudades', 'hola');
+        });
+        function CerrarSesion() {
+
+            window.location = "@Url.Action("CerrarSesion","Usuario")";
+        }//fin funcion
+        var Cupones;
+        var Entradas;
+        var Revistas;
+        //$(function () {
+
+        //    $('#Cupones').click(function () {
+        //        //$('.li.active').removeClass('active');
+        //        //$(this).addClass('active');
+        //        Funciones.Cupones = true;
+        //    });
+
+        //    $('#Eventos').click(function () {
+
+        //        Funciones.Eventos = true;
+
+        //        //$('.li.active').removeClass('active');
+        //        //$(this).addClass('active');
+        //        Eventos = true;
+        //    });
+
+        //    $('#Revistas').click(function () {
+        //        //$('.li.active').removeClass('active');
+        //        //$(this).addClass('active');
+        //        Funciones.Revistas= true;
+        //    });
+
+        //});
+
+        function successCambiar(Data) {
+            var modal = document.getElementById('ModalConfigSubDivision');
+            modal.style.display = "block";
+        }//fin funcion
+        function successCerrar(Data) {
+            var modal = document.getElementById('ModalConfigSubDivision');
+            modal.style.display = "none";
+        }//fin funcion
+        function cerrarswalmodal(Data) {
+            var modal = document.getElementsByClassName("sweet-alert");
+
+            modal[0].style.display = "none";
+        }//fin funcion
+
+    </script>
+</body>
+</html>

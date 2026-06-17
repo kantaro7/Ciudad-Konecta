@@ -1,0 +1,156 @@
+﻿@model Konecta.Modelo.Usuario
+@{
+
+    ViewBag.Title = "Ingresar";
+    var message = TempData["AlertMessage"] ?? string.Empty;
+}
+
+
+<!DOCTYPE html>
+<html class="html" lang="es-ES">
+<head>
+
+    <script type="text/javascript">
+        if (typeof Muse == "undefined") window.Muse = {}; window.Muse.assets = { "required": ["jquery-1.8.3.min.js", "museutils.js", "webpro.js", "musewpslideshow.js", "jquery.museoverlay.js", "touchswipe.js", "jquery.watch.js", "index.css"], "outOfDate": [] };
+    </script>
+    <link href="http://mercadeo.konecta.com.ve/konecta/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="http://mercadeo.konecta.com.ve/konecta/Content/base.css" rel="stylesheet" />
+    <link href="http://mercadeo.konecta.com.ve/konecta/Content/baseColor.css" rel="stylesheet" />
+    <script src="http://mercadeo.konecta.com.ve/konecta/Scripts/modernizr-2.7.2.js"></script>
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
+    <meta name="generator" content="2015.0.0.309" />
+    <title>Ingresar</title>
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" href="http://mercadeo.konecta.com.ve/konecta/Content/css/site_global.css?3854026573" />
+    @*<link rel="stylesheet" type="text/css" href="http://mercadeo.konecta.com.ve/konecta/Content/css/index.css?457348670" id="pagesheet" />*@
+    <!-- Other scripts -->
+    <script type="text/javascript">
+        document.documentElement.className += ' js';
+    </script>
+    <script src="http://mercadeo.konecta.com.ve/konecta/Content/js/sweetalert.min.js"></script>
+    <link href="http://mercadeo.konecta.com.ve/konecta/Content/js/sweetalert.css" rel="stylesheet" />
+</head>
+<body class="body-back">
+    <div class="row" id="page">
+        <!-- group -->
+        @*<div class="SlideShowWidget clearfix grpelem" id="slideshowu1669">
+            <!-- none box -->
+            &nbsp;
+            <div class="popup_anchor" id="u1672popup">
+                <div class="SlideShowContentPanel clearfix fullscreen" id="u1672">
+                    <!-- stack box -->
+
+                    <div class="SSSlide rgba-background clip_frame fullscreen" id="u1675">
+                        <!-- image -->
+                        <img class="ImageInclude" id="u1675_img" data-src="http://mercadeo.konecta.com.ve/konecta/Content/images/fondo_nuevo.png" src="http://mercadeo.konecta.com.ve/konecta/Content/images/blank.gif" alt="" data-width="1566" data-height="1018" />
+
+                    </div>
+                </div>
+            </div>
+        </div>*@
+        <div class="row">
+            <!-- group -->
+            <!-- group -->
+            <!-- none box -->
+            
+            <div class="col-sm-4 col-sm-offset-4 blurnes text-center" role="form">
+                <!-- image -->
+                <img src="@Url.Content("http://mercadeo.konecta.com.ve/konecta/Content/images/login_img.png")" alt="" width="180" style="margin-bottom:35px; margin-top:35px;" />
+                
+                <!-- group -->
+                @using (Html.BeginForm("InicioSesion", "Usuario", FormMethod.Post))
+                {
+                    <form>
+                        <div class="form-group">
+                            <label for="exampleInputEmail1" style="color: white" id="usuarios">Usuario:</label>
+                                
+                            @Html.TextBoxFor(m => Model.UserName, new { @class = "form-control", id = "u1727-4" })
+                         </div>
+
+                        <div class="form-group">
+                            <label id="contrasenas" style="color:white">Contraseña:</label>
+                            @Html.PasswordFor(m => Model.Clave, new { @class = "form-control", id = "u1733-4" })
+
+                        </div>
+                        <br/>
+                        <div class="form-group text-center">
+                            <button id="u1725-17" type="submit" class="btn btn-entrar" >Entrar</button>
+                        </div>
+                        @*<div class="form-group text-center">
+                            <button  id="u1725-17" type="submit" class="btn btn-registrar" >Registrarse</button>
+                        </div>*@
+                    </form>
+
+                    <div id="loader2" style="width: 100%;  height: 100%; background-color: #fff;  z-index: 99; display:none;  text-align:left;">
+                            <img id="loading-image" src="http://mercadeo.konecta.com.ve/konecta/Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+                        </div>
+                }
+        </div>
+    </div>
+
+    
+    <div class="verticalspacer"></div>
+    <div class="preload_images">
+        <img class="preload" src="http://mercadeo.konecta.com.ve/konecta/Content/images/u1725-17-r.png" alt="" />
+        <img class="preload" src="http://mercadeo.konecta.com.ve/konecta/Content/images/u1725-17-m.png" alt="" />
+        <img class="preload" src="http://mercadeo.konecta.com.ve/konecta/Content/images/u1725-17-fs.png" alt="" />
+    </div>
+    </div>
+    <!-- JS includes -->
+    <script type="text/javascript">
+        if (document.location.protocol != 'https:') document.write('\x3Cscript src="http://musecdn2.businesscatalyst.comhttp://mercadeo.konecta.com.ve/konecta/Scripts/4.0/jquery-1.8.3.min.js" type="text/javascript">\x3C/script>');
+    </script>
+    <script type="text/javascript">
+        window.jQuery || document.write('\x3Cscript src="scripts/jquery-1.8.3.min.js" type="text/javascript">\x3C/script>');
+    </script>
+    @*<script src="scripts/museutils.js?183364071" type="text/javascript"></script>*@
+    <script src="http://mercadeo.konecta.com.ve/konecta/Scripts/museutils.js"></script>
+    @*<script src="scripts/webpro.js?3803554875" type="text/javascript"></script>*@
+    <script src="http://mercadeo.konecta.com.ve/konecta/Scripts/webpro.js"></script>
+    @*<script src="scripts/musewpslideshow.js?242596657" type="text/javascript"></script>*@
+    <script src="http://mercadeo.konecta.com.ve/konecta/Scripts/musewpslideshow.js"></script>
+    @*<script src="scripts/jquery.museoverlay.js?493285861" type="text/javascript"></script>*@
+    <script src="http://mercadeo.konecta.com.ve/konecta/Scripts/jquery.museoverlay.js"></script>
+    @*<script src="scripts/touchswipe.js?4038331989" type="text/javascript"></script>*@
+    <script src="http://mercadeo.konecta.com.ve/konecta/Scripts/touchswipe.js"></script>
+    @*<script src="scripts/jquery.watch.js?71412426" type="text/javascript"></script>*@
+    <script src="http://mercadeo.konecta.com.ve/konecta/Scripts/jquery.watch.js"></script>
+    @*<script src="http://mercadeo.konecta.com.ve/konecta/Scripts/jquery-2.1.0.min.js"></script>*@
+    <script src="http://mercadeo.konecta.com.ve/konecta/Scripts/jquery-ui-1.10.4.min.js"></script>
+    <script src="http://mercadeo.konecta.com.ve/konecta/Scripts/bootstrap.min.js"></script>
+    <script src="http://mercadeo.konecta.com.ve/konecta/Content/js/sweet-alert.js"></script>
+    <script src="http://mercadeo.konecta.com.ve/konecta/Scripts/Funciones.js"></script>
+    <!-- Other scripts -->
+    <script type="text/javascript">
+
+        var message = '@message';
+        if (message)
+            msjs("Error", message, "error");
+
+        $(document).ready(function () {
+
+            try {
+                (function () {
+                    var a = {}, b = function (a) { if (a.match(/^rgb/)) return a = a.replace(/\s+/g, "").match(/([\d\,]+)/gi)[0].split(","), (parseInt(a[0]) << 16) + (parseInt(a[1]) << 8) + parseInt(a[2]); if (a.match(/^\#/)) return parseInt(a.substr(1), 16); return 0 }; (function () { $('link[type="text/css"]').each(function () { var b = ($(this).attr("href") || "").match(/\/?css\/([\w\-]+\.css)\?(\d+)/); b && b[1] && b[2] && (a[b[1]] = b[2]) }) })(); (function () {
+                        $("body").append('<div class="version" style="display:none; width:1px; height:1px;"></div>');
+                        for (var c = $(".version"), d = 0; d < Muse.assets.required.length;) {
+                            var f = Muse.assets.required[d], g = f.match(/([\w\-\.]+)\.(\w+)$/), k = g && g[1] ? g[1] : null, g = g && g[2] ? g[2] : null; switch (g.toLowerCase()) {
+                                case "css": k = k.replace(/\W/gi, "_").replace(/^([^a-z])/gi, "_$1"); c.addClass(k); var g = b(c.css("color")), h = b(c.css("background-color")); g != 0 || h != 0 ? (Muse.assets.required.splice(d, 1), "undefined" != typeof a[f] && (g != a[f] >>> 24 || h != (a[f] & 16777215)) && Muse.assets.outOfDate.push(f)) : d++; c.removeClass(k); break; case "js": k.match(/^jquery-[\d\.]+/gi) &&
+                                typeof $ != "undefined" ? Muse.assets.required.splice(d, 1) : d++; break; default: throw Error("Unsupported file type: " + g);
+                            }
+                        } c.remove(); if (Muse.assets.outOfDate.length || Muse.assets.required.length) c = "Puede que determinados archivos falten en el servidor o sean incorrectos. Limpie la cache del navegador e inténtelo de nuevo. Si el problema persiste, póngase en contacto con el administrador del sitio web.", (d = location && location.search && location.search.match && location.search.match(/muse_debug/gi)) && Muse.assets.outOfDate.length && (c += "\nOut of date: " + Muse.assets.outOfDate.join(",")), d && Muse.assets.required.length && (c += "\nMissing: " + Muse.assets.required.join(",")), alert(c)
+                    })()
+                })();
+                /* body */
+                Muse.Utils.transformMarkupToFixBrowserProblemsPreInit();/* body */
+                Muse.Utils.prepHyperlinks(true);/* body */
+                Muse.Utils.initWidget('#slideshowu1669', function (elem) { $(elem).data('widget', new WebPro.Widget.ContentSlideShow(elem, { heroFitting: 'fillFrameProportionally', autoPlay: true, displayInterval: 3500, slideLinkStopsSlideShow: false, transitionStyle: 'horizontal', lightboxEnabled_runtime: false, shuffle: false, transitionDuration: 500, enableSwipe: true, elastic: 'fullScreen', resumeAutoplay: true, resumeAutoplayInterval: 3000, playOnce: false, autoActivate_runtime: false })); });/* #slideshowu1669 */
+                Muse.Utils.initWidget('#widgetu1719', function (elem) { new WebPro.Widget.Form(elem, { validationEvent: 'submit', errorStateSensitivity: 'high', fieldWrapperClass: 'fld-grp', formSubmittedClass: 'frm-sub-st', formErrorClass: 'frm-subm-err-st', formDeliveredClass: 'frm-subm-ok-st', notEmptyClass: 'non-empty-st', focusClass: 'focus-st', invalidClass: 'fld-err-st', requiredClass: 'fld-err-st', ajaxSubmit: true }); });/* #widgetu1719 */
+                Muse.Utils.fullPage('#page');/* 100% height page */
+                Muse.Utils.showWidgetsWhenReady();/* body */
+                Muse.Utils.transformMarkupToFixBrowserProblems();/* body */
+            } catch (e) { if (e && 'function' == typeof e.notify) e.notify(); else Muse.Assert.fail('Error calling selector function:' + e); }
+        });
+    </script>
+</body>
+</html>

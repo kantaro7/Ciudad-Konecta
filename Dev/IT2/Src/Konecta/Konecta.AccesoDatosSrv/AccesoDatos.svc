@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="Konecta.AccesoDatosSrv.AccesoDatos" CodeBehind="AccesoDatos.svc.cs" %>

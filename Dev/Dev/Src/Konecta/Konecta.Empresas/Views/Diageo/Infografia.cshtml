@@ -1,0 +1,123 @@
+﻿@{
+    ViewBag.Title = "Infografia";
+    Layout = "~/Views/_Empresas.cshtml";
+}
+
+<section id="section1" class="slimscroll">
+    <div class="row padd bg-Knegro" style="padding-left:30px; padding-right:30px;">
+        <div class="col-xs-12 center">
+            <div class="text-center">
+                <img src="~/Content/Diageo/InfografiaVS.png" width="100%" />
+            </div>
+
+        </div>
+
+        @*<h2>NOMBRE DEL PRODUCTO</h2>
+            <h5>Descripción</h5>
+            <div class="row">
+                <div class="col-lg-6">
+
+                </div>
+                <div class="col-lg-6">
+                    <h6>Cifras en Bs.</h6>
+                    <h5>Mayo</h5>
+                    <canvas class="text-center" id="canvas" height="200" width="400"></canvas>
+                </div>
+            </div>
+            <div class="row">
+
+            </div>*@
+    </div>
+    <div class="row padd bg-Knegro" style="padding-left:30px; padding-right:30px;">
+        <div class="row">
+            <div class="pull-left col-lg-offset-2" style="position:relative; top:-20px;">
+            <!-- Controls -->
+                <a href="#carousel-example-generic" role="button" data-slide="prev">
+                    <img src="http://www.norkut.com.ve/Konecta/Content/Diageo/images/siguiente1.png" width="30" height="30" />
+                </a>
+            </div>
+            <div class="pull-right col-lg-pull-1" style="position:relative; top:-20px;">
+            <!-- Controls -->
+                <a href="#carousel-example-generic" role="button" data-slide="next">
+                    <img src="http://www.norkut.com.ve/Konecta/Content/Diageo/images/anterior1.png" width="30" height="30" />
+                </a>
+            </div>
+        </div>
+        <div id="carousel-example-generic" class="col-xs-12 carousel slide padder " data-ride="carousel" style="top:-20px;">
+            <!-- Indicators -->
+            <!-- Wrapper for slides -->
+            <div class="carousel-inner ">
+                <div class="item active center-block">
+                    <div class="text-center">
+                        <img src="~/Content/Diageo/images/cajapatrones0.png" width="90%" style="margin-left:35px">
+                    </div>
+                    <!--<img src="..." alt="...">-->
+                </div>
+                <div class="item center-block">
+                    <div class="text-center">
+                        <img src="~/Content/Diageo/images/cajapatrones1.png" width="90%" style="margin-left:35px">
+                    </div>
+                </div>
+                <div class="item center-block">
+                    <div class="text-center">
+                        <img src="~/Content/Diageo/images/cajapatrones2.png" width="90%" style="margin-left:35px">
+                    </div>
+                </div>
+                <div class="item center-block">
+                    <div class="text-center">
+                        <img src="~/Content/Diageo/images/cajapatrones3.png" width="90%" style="margin-left:35px">
+                    </div>
+                </div>
+                <div class="item center-block">
+                    <div class="text-center">
+                        <img src="~/Content/Diageo/images/cajapatrones4.png" width="90%" style="margin-left:35px">
+                    </div>
+                </div>
+                <div class="item center-block">
+                    <div class="text-center">
+                        <img src="~/Content/Diageo/images/cajapatrones5.png" width="90%" style="margin-left:35px">
+                    </div>
+                </div>
+                <div class="item center-block">
+                    <div class="text-center">
+                        <img src="~/Content/Diageo/images/cajapatrones6.png" width="90%" style="margin-left:35px">
+                    </div>
+                </div>
+                <div class="item center-block">
+                    <div class="text-center">
+                        <img src="~/Content/Diageo/images/cajapatrones7.png" width="90%" style="margin-left:35px">
+                    </div>
+                </div>
+                <div class="item center-block">
+                    <div class="text-center">
+                        <img src="~/Content/Diageo/images/cajapatrones8.png" width="90%" style="margin-left:35px">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+    </div>
+</section>
+@section Javascript{
+
+    <script src="~/Scripts/jquery.slimscroll.js"></script>
+    <script>
+
+        $(function () {
+            var tamaño = $(window).height();
+            tamaño = tamaño - 53;
+            tamaño = tamaño + "px";
+            $('#section1').slimScroll({
+                height: tamaño
+            });
+            $('#section2').slimScroll({
+                height: tamaño
+            });
+            $('.carousel').carousel({
+                interval:50000
+            });
+        });
+
+    </script>
+
+}

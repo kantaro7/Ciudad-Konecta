@@ -1,0 +1,312 @@
+﻿@{
+    ViewBag.Title = "EditarAliados";
+}
+
+<h2>EditarAliados</h2>
+<!DOCTYPE html>
+<html class="html" lang="es-ES">
+<head>
+
+    <script type="text/javascript">
+        if (typeof Muse == "undefined") window.Muse = {}; window.Muse.assets = { "required": ["jquery-1.8.3.min.js", "museutils.js", "webpro.js", "jquery.watch.js", "jquery.musepolyfill.bgsize.js", "editar-perfil-aliado.css"], "outOfDate": [] };
+    </script>
+
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
+    <meta name="generator" content="2015.0.0.309" />
+    <title>Editar perfil aliado</title>
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" href="/content/css/site_global.css?3854026573" />
+    <link rel="stylesheet" type="text/css" href="/content/css/master_a-p_g_-maestra.css?3773325186" />
+    <link rel="stylesheet" type="text/css" href="/content/css/editar-perfil-aliado.css?536296007" id="pagesheet" />
+    <!-- Other scripts -->
+    <script type="text/javascript">
+        document.documentElement.className += ' js';
+    </script>
+</head>
+<body>
+
+    <div class="clearfix" id="page">
+        <!-- group -->
+        <div class="clearfix grpelem" id="ppu676">
+            <!-- column -->
+            <div class="clearfix colelem" id="pu676">
+                <!-- group -->
+                <div id="u676"><!-- simple frame --></div>
+                <div class="browser_width" id="u674-bw">
+                    <div id="u674"><!-- simple frame --></div>
+                </div>
+                <div id="u675"><!-- simple frame --></div>
+                <a class="nonblock nontext clip_frame" id="u677" href="beneficios.html"><!-- image --><img class="block" id="u677_img" src="/content/images/cubos2.png" alt="" width="37" height="39" /></a>
+            </div>
+            <div class="clip_frame pinned-colelem" id="u1623">
+                <!-- image -->
+                <img class="block" id="u1623_img" src="/content/images/iconos%20menu.png" alt="" width="48" height="319" />
+            </div>
+            <div class="clearfix pinned-colelem" id="u1282">
+                <!-- group -->
+                <div class="clip_frame grpelem" id="u1276">
+                    <!-- image -->
+                    <img class="block" id="u1276_img" src="/content/images/arrow.png" alt="" width="31" height="34" />
+                </div>
+            </div>
+        </div>
+        <form class="form-grp clearfix grpelem" id="widgetu2006" method="post" enctype="multipart/form-data" action="scripts/form-u2006.php">
+            <!-- none box -->
+            <div class="fld-grp clearfix grpelem" id="widgetu2022" data-required="true">
+                <!-- none box -->
+                <label class="fld-label actAsDiv clearfix grpelem" id="u2024-4" for="widgetu2022_input"><!-- content --><span class="actAsPara">Ramo:</span></label>
+                @*<span class="fld-input NoWrap actAsDiv rounded-corners clearfix grpelem" id="u2025-3">*@
+                    <!-- content -->
+                <div class="caja" id="u2025-3">
+                    <select id="widgetu2022_input" name="descripcion" class="form-control" onchange="ListaCategoria(this.value)">
+                        @foreach (var lBen in ViewBag.Listaramo)
+                        {
+
+                            <option value="@lBen.Codigo">@lBen.Descripcion</option>
+                        }
+                    </select>
+                </div>
+                    @*<input class="wrapped-input" type="text" spellcheck="false" id="widgetu2022_input" name="custom_U2022" tabindex="1" />*@
+                @*</span>*@
+            </div>
+            <div class="fld-grp clearfix grpelem" id="widgetu2053" data-required="true" data-type="email">
+                <!-- none box -->
+                <label class="fld-label actAsDiv clearfix grpelem" id="u2056-4" for="widgetu2053_input"><!-- content --><span class="actAsPara">Nombre:</span></label>
+                <span class="fld-input NoWrap actAsDiv rounded-corners clearfix grpelem" id="u2055-4"><!-- content --><input class="wrapped-input" type="text" spellcheck="false" id="widgetu2053_input" name="Email" tabindex="2"  value="@ViewBag.Empresa.Descripcion"/><label class="wrapped-input fld-prompt" id="widgetu2053_prompt" for="widgetu2053_input"></label></span>
+            </div>
+            <div class="fld-grp clearfix grpelem" id="widgetu2035" data-required="true">
+                <!-- none box -->
+                <label class="fld-label actAsDiv clearfix grpelem" id="u2038-4" for="widgetu2035_input"><!-- content --><span class="actAsPara">RIF:</span></label>
+                <span class="fld-input NoWrap actAsDiv rounded-corners clearfix grpelem" id="u2036-4"><!-- content --><input class="wrapped-input" type="text" spellcheck="false" id="widgetu2035_input" name="custom_U2035" tabindex="3" value="@ViewBag.Empresa.Rif" /><label class="wrapped-input fld-prompt" id="widgetu2035_prompt" for="widgetu2035_input"></label></span>
+            </div>
+            <div class="fld-grp clearfix grpelem" id="widgetu2014" data-required="true">
+                <!-- none box -->
+                <label class="fld-label actAsDiv clearfix grpelem" id="u2017-4" for="widgetu2014_input"><!-- content --><span class="actAsPara">Teléfono:</span></label>
+                <span class="fld-input NoWrap actAsDiv rounded-corners clearfix grpelem" id="u2016-4"><!-- content --><input class="wrapped-input" type="text" spellcheck="false" id="widgetu2014_input" name="custom_U2014" tabindex="4" value="@ViewBag.Empresa.Telefono" /><label class="wrapped-input fld-prompt" id="widgetu2014_prompt" for="widgetu2014_input"><span class="actAsPara">0</span></label></span>
+            </div>
+            <div class="clearfix grpelem" id="u2039-4">
+                <!-- content -->
+                <p>Enviando formulario...</p>
+            </div>
+            <div class="clearfix grpelem" id="u2030-4">
+                <!-- content -->
+                <p>El servidor ha detectado un error.</p>
+            </div>
+            <div class="clearfix grpelem" id="u2040-4">
+                <!-- content -->
+                <p>Formulario recibido.</p>
+            </div>
+            <input class="submit-btn NoWrap grpelem" id="u2007-17" type="submit" value="" tabindex="12" /><!-- state-based BG images -->
+            <div class="fld-grp clearfix grpelem" id="widgetu2031" data-required="true">
+                <!-- none box -->
+                <label class="fld-label actAsDiv clearfix grpelem" id="u2034-4" for="widgetu2031_input"><!-- content --><span class="actAsPara">Dirección:</span></label>
+                <span class="fld-textarea actAsDiv rounded-corners clearfix grpelem" id="u2033-4"><!-- content --><textarea class="wrapped-input" id="widgetu2031_input" name="custom_U2031" tabindex="5">@ViewBag.Empresa.Direccion</textarea><label class="wrapped-input fld-prompt" id="widgetu2031_prompt" for="widgetu2031_input"><span class="actAsPara"></span></label></span>
+            </div>
+            <div class="fld-grp clearfix grpelem" id="widgetu2095" data-required="true">
+                <!-- none box -->
+                <label class="fld-label actAsDiv clearfix grpelem" id="u2098-4" for="widgetu2095_input"><!-- content --><span class="actAsPara">Geolocalización de Sucursales:</span></label>
+                <span class="fld-textarea actAsDiv rounded-corners clearfix grpelem" id="u2096-3"><!-- content --><textarea class="wrapped-input" id="widgetu2095_input" name="custom_U2095" tabindex="7"></textarea></span>
+            </div>
+            <div class="fld-grp clearfix grpelem" id="widgetu2118" data-required="true">
+                <!-- none box -->
+                <label class="fld-label actAsDiv clearfix grpelem" id="u2121-4" for="widgetu2118_input"><!-- content --><span class="actAsPara">Sitio web:</span></label>
+                <span class="fld-input NoWrap actAsDiv rounded-corners clearfix grpelem" id="u2119-5"><!-- content --><input class="wrapped-input" type="text" spellcheck="false" id="widgetu2118_input" name="custom_U2118" tabindex="8" /><label class="wrapped-input fld-prompt" id="widgetu2118_prompt" for="widgetu2118_input"><span class="actAsPara">Introducir sitio web</span></label></span>
+            </div>
+            <div class="fld-grp clearfix grpelem" id="widgetu2122" data-required="true">
+                <!-- none box -->
+                <label class="fld-label actAsDiv clearfix grpelem" id="u2125-4" for="widgetu2122_input"><!-- content --><span class="actAsPara">Correo:</span></label>
+                <span class="fld-input NoWrap actAsDiv rounded-corners clearfix grpelem" id="u2124-4"><!-- content --><input class="wrapped-input" type="text" id="widgetu2122_input" name="custom_U2122" tabindex="9" /><label class="wrapped-input fld-prompt" id="widgetu2122_prompt" for="widgetu2122_input"><span class="actAsPara">Introducir correo</span></label></span>
+            </div>
+            <div class="fld-grp clearfix grpelem" id="widgetu2126" data-required="true">
+                <!-- none box -->
+                <label class="fld-label actAsDiv clearfix grpelem" id="u2128-4" for="widgetu2126_input"><!-- content --><span class="actAsPara">Twitter:</span></label>
+                <span class="fld-input NoWrap actAsDiv rounded-corners clearfix grpelem" id="u2129-4"><!-- content --><input class="wrapped-input" type="text" id="widgetu2126_input" name="custom_U2126" tabindex="10" /><label class="wrapped-input fld-prompt" id="widgetu2126_prompt" for="widgetu2126_input"><span class="actAsPara"></span></label></span>
+            </div>
+            <div class="fld-grp clearfix grpelem" id="widgetu2178" data-required="true">
+                <!-- none box -->
+                <label class="fld-label actAsDiv clearfix grpelem" id="u2181-4" for="widgetu2178_input"><!-- content --><span class="actAsPara">Información de la empresa:</span></label>
+                <span class="fld-textarea actAsDiv rounded-corners clearfix grpelem" id="u2179-5"><!-- content --><textarea class="wrapped-input" id="widgetu2178_input" name="custom_U2178" tabindex="6"></textarea><label class="wrapped-input fld-prompt" id="widgetu2178_prompt" for="widgetu2178_input"><span class="actAsPara">Escriba su mensaje</span></label></span>
+            </div>
+            <div class="fld-grp clearfix grpelem" id="widgetu2182" data-required="true" data-type="checkbox">
+                <!-- none box -->
+                <label class="fld-label actAsDiv clearfix grpelem" id="u2185-4" for="widgetu2182_input"><!-- content --><span class="actAsPara">Mostrar Beneficio Activo</span></label>
+                <div class="fld-checkbox rounded-corners grpelem" id="u2186">
+                    <!-- simple frame -->
+                    <input class="wrapped-input" type="checkbox" value="1" id="widgetu2182_input" name="custom_U2182" tabindex="11" />
+                    <label for="widgetu2182_input"></label>
+                </div>
+            </div>
+        </form>
+        <div class="shadow rounded-corners clearfix grpelem" id="u2100">
+            <!-- group -->
+            <div class="clearfix grpelem" id="u2101-4">
+                <!-- content -->
+                <p>+</p>
+            </div>
+        </div>
+        <div class="shadow rounded-corners clearfix grpelem" id="u2102">
+            <!-- group -->
+            <div class="clearfix grpelem" id="u2103-4">
+                <!-- content -->
+                <p>-</p>
+            </div>
+        </div>
+        <div class="clearfix grpelem" id="pu2092">
+            <!-- column -->
+            <div class="rounded-corners colelem" id="u2092" >
+           <!-- simple frame --></div>
+            <div class="Button shadow rounded-corners clearfix colelem" id="buttonu2243">
+                <!-- container box -->
+                <div class="clearfix grpelem" id="u2244-4">
+                    <!-- content -->
+                    <p>CARGAR IMAGEN</p>
+                </div>
+            </div>
+        </div>
+        <a class="nonblock nontext clearfix" id="u690-4" href="beneficios.html"><!-- content --><p>Cupones</p></a>
+        <div id="u689"><!-- simple frame --></div>
+        <a class="nonblock nontext clearfix" id="u708-4" href="eventos.html"><!-- content --><p>Eventos</p></a>
+        <div class="clearfix" id="u2177">
+            <!-- column -->
+            <div class="clearfix colelem" id="u2176">
+                <!-- group -->
+                <div class="clearfix grpelem" id="u2105-4">
+                    <!-- content -->
+                    <p>Vista previa del Aliado:</p>
+                </div>
+            </div>
+            <div class="shadow colelem" id="u2106"><!-- simple frame --></div>
+        </div>
+        <div id="u2107"><!-- simple frame --></div>
+        <div class="clearfix grpelem" id="u2175">
+            <!-- column -->
+            <div class="museBGSize colelem" id="u2165"><!-- simple frame --></div>
+            <div class="clearfix colelem" id="pu2172">
+                <!-- group -->
+                <div class="clearfix grpelem" id="u2172">
+                    <!-- column -->
+                    <div class="colelem" id="u2164"><!-- simple frame --></div>
+                    <div class="clearfix colelem" id="u2157">
+                        <!-- column -->
+                        <div class="clearfix colelem" id="pu2130">
+                            <!-- group -->
+                            <div class="clearfix grpelem" id="u2130">
+                                <!-- column -->
+                                <div class="clearfix colelem" id="u2131-7">
+                                    <!-- content -->
+                                    <p id="u2131-2">Información:</p>
+                                    <p id="u2131-3">&nbsp;</p>
+                                    <p id="u2131-5">Unik es un hotel de ciudad, minimalista con mucho estilo y buen gusto. Es una armonía perfecta de lujo y naturaleza que brinda una hospitalidad única. Sensaciones de relax se funden en este lugar íntimo y ecléctico.</p>
+                                </div>
+                                <div class="clearfix colelem" id="u2132-4">
+                                    <!-- content -->
+                                    <p>www.unikhotel.com</p>
+                                </div>
+                                <div class="clearfix colelem" id="pu2133">
+                                    <!-- group -->
+                                    <div class="clip_frame grpelem" id="u2133">
+                                        <!-- image -->
+                                        <img class="block" id="u2133_img" src="/Content/images/ic_phone.png" alt="" width="20" height="25" />
+                                    </div>
+                                    <div class="clearfix grpelem" id="u2145-4">
+                                        <!-- content -->
+                                        <p>@ViewBag.Empresa.Telefono</p>
+                                    </div>
+                                </div>
+                                <div class="clip_frame colelem" id="u2139">
+                                    <!-- image -->
+                                    <img class="block" id="u2139_img" src="/Content/images/ic_mail.png" alt="" width="21" height="18" />
+                                </div>
+                                <div class="clip_frame colelem" id="u2147">
+                                    <!-- image -->
+                                    <img class="block" id="u2147_img" src="/Content/images/ic_twitter.png" alt="" width="21" height="18" />
+                                </div>
+                            </div>
+                            <div class="clearfix grpelem" id="u2146-4">
+                                <!-- content -->
+                                <p>info@unikhoteles.com</p>
+                            </div>
+                            <div class="clearfix grpelem" id="u2149-4">
+                                <!-- content -->
+                                <p>unikhoteles</p>
+                            </div>
+                        </div>
+                        <div class="colelem" id="u2155">
+                            <!-- custom html -->
+
+                            <iframe class="actAsDiv" width="335" height="173" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?f=q&amp;source=s_q&amp;hl=es&amp;q=norkut%2C%20isla%20de%20margarita%20venezuela&amp;aq=0&amp;ie=UTF8&amp;t=m&amp;z=12&amp;iwloc=A&amp;output=embed"></iframe>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix grpelem" id="u2173-4">
+                    <!-- content -->
+                    <p>@ViewBag.Empresa.Descripcion</p>
+                </div>
+                <div class="clearfix grpelem" id="u2174-6">
+                    <!-- content -->
+                    <p>@ViewBag.Empresa.Direccion</p>                    
+                </div>
+            </div>
+        </div>
+        <div class="clearfix grpelem" id="pu707">
+            <!-- group -->
+            <div id="u707"><!-- simple frame --></div>
+            <a class="nonblock nontext clearfix" id="u714-4" href="revista.html"><!-- content --><p>Revista</p></a>
+            <div class="clip_frame" id="u1557">
+                <!-- image -->
+                <img class="block" id="u1557_img" src="/content/images/iconos.png" alt="" width="179" height="33" />
+            </div>
+        </div>
+        <div class="verticalspacer"></div>
+    </div>
+    <div class="preload_images">
+        <img class="preload" src="/Content/images/u2007-17-r.png" alt="" />
+        <img class="preload" src="/Content/images/u2007-17-m.png" alt="" />
+        <img class="preload" src="/Content/images/u2007-17-fs.png" alt="" />
+        <img class="preload" src="/Content/images/checkboxunchecked.jpg" alt="" />
+        <img class="preload" src="/Content/images/checkboxuncheckedrollover.jpg" alt="" />
+        <img class="preload" src="/Content/images/checkboxuncheckedmousedown.jpg" alt="" />
+        <img class="preload" src="/Content/images/checkboxchecked.jpg" alt="" />
+        <img class="preload" src="/Content/images/checkboxcheckedrollover.jpg" alt="" />
+        <img class="preload" src="/Content/images/checkboxcheckedmousedown.jpg" alt="" />
+        <img class="preload" src="/Content/images/dropup-button.png" alt=""/>
+    </div>
+    <!-- JS includes -->
+    <script type="text/javascript">
+        if (document.location.protocol != 'https:') document.write('\x3Cscript src="http://musecdn2.businesscatalyst.com/scripts/4.0/jquery-1.8.3.min.js" type="text/javascript">\x3C/script>');
+    </script>
+    <script type="text/javascript">
+        window.jQuery || document.write('\x3Cscript src="scripts/jquery-1.8.3.min.js" type="text/javascript">\x3C/script>');
+    </script>
+    <script src="scripts/museutils.js?183364071" type="text/javascript"></script>
+    <script src="scripts/webpro.js?3803554875" type="text/javascript"></script>
+    <script src="scripts/jquery.musepolyfill.bgsize.js?4004268962" type="text/javascript"></script>
+    <script src="scripts/jquery.watch.js?71412426" type="text/javascript"></script>
+    <!-- Other scripts -->
+    <script type="text/javascript">
+        $(document).ready(function () {
+            try {
+                (function () {
+                    var a = {}, b = function (a) { if (a.match(/^rgb/)) return a = a.replace(/\s+/g, "").match(/([\d\,]+)/gi)[0].split(","), (parseInt(a[0]) << 16) + (parseInt(a[1]) << 8) + parseInt(a[2]); if (a.match(/^\#/)) return parseInt(a.substr(1), 16); return 0 }; (function () { $('link[type="text/css"]').each(function () { var b = ($(this).attr("href") || "").match(/\/?css\/([\w\-]+\.css)\?(\d+)/); b && b[1] && b[2] && (a[b[1]] = b[2]) }) })(); (function () {
+                        $("body").append('<div class="version" style="display:none; width:1px; height:1px;"></div>');
+                        for (var c = $(".version"), d = 0; d < Muse.assets.required.length;) {
+                            var f = Muse.assets.required[d], g = f.match(/([\w\-\.]+)\.(\w+)$/), k = g && g[1] ? g[1] : null, g = g && g[2] ? g[2] : null; switch (g.toLowerCase()) {
+                                case "css": k = k.replace(/\W/gi, "_").replace(/^([^a-z])/gi, "_$1"); c.addClass(k); var g = b(c.css("color")), h = b(c.css("background-color")); g != 0 || h != 0 ? (Muse.assets.required.splice(d, 1), "undefined" != typeof a[f] && (g != a[f] >>> 24 || h != (a[f] & 16777215)) && Muse.assets.outOfDate.push(f)) : d++; c.removeClass(k); break; case "js": k.match(/^jquery-[\d\.]+/gi) &&
+                                typeof $ != "undefined" ? Muse.assets.required.splice(d, 1) : d++; break; default: throw Error("Unsupported file type: " + g);
+                            }
+                        } c.remove(); if (Muse.assets.outOfDate.length || Muse.assets.required.length) c = "Puede que determinados archivos falten en el servidor o sean incorrectos. Limpie la cache del navegador e inténtelo de nuevo. Si el problema persiste, póngase en contacto con el administrador del sitio web.", (d = location && location.search && location.search.match && location.search.match(/muse_debug/gi)) && Muse.assets.outOfDate.length && (c += "\nOut of date: " + Muse.assets.outOfDate.join(",")), d && Muse.assets.required.length && (c += "\nMissing: " + Muse.assets.required.join(",")), alert(c)
+                    })()
+                })();
+                /* body */
+                Muse.Utils.transformMarkupToFixBrowserProblemsPreInit();/* body */
+                Muse.Utils.prepHyperlinks(true);/* body */
+                Muse.Utils.initWidget('#widgetu2006', function (elem) { new WebPro.Widget.Form(elem, { validationEvent: 'submit', errorStateSensitivity: 'high', fieldWrapperClass: 'fld-grp', formSubmittedClass: 'frm-sub-st', formErrorClass: 'frm-subm-err-st', formDeliveredClass: 'frm-subm-ok-st', notEmptyClass: 'non-empty-st', focusClass: 'focus-st', invalidClass: 'fld-err-st', requiredClass: 'fld-err-st', ajaxSubmit: true }); });/* #widgetu2006 */
+                Muse.Utils.fullPage('#page');/* 100% height page */
+                Muse.Utils.showWidgetsWhenReady();/* body */
+                Muse.Utils.transformMarkupToFixBrowserProblems();/* body */
+            } catch (e) { if (e && 'function' == typeof e.notify) e.notify(); else Muse.Assert.fail('Error calling selector function:' + e); }
+        });
+    </script>
+</body>
+</html>

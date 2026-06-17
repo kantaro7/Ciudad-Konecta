@@ -1,0 +1,480 @@
+﻿@using System.Data;
+@using Konecta.Modelo;
+@model System.Data.DataSet
+
+@{
+    Layout = "~/Views/_Mercadeo.cshtml";
+    ViewBag.Title = "Maestros";
+
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h1><strong class="top-header">Maestros</strong></h1>
+        <!--CONTENIDO DE LA PAGINA-->
+
+        <div class="widget-wrap">
+            <div class="widget-header">
+                <div class="row">
+                    <!-- lista de tablas-->
+                    <div class="col-md-7 maestros">
+                        <ul class="nav nav-tabs material-tabs rightbar-tab maestros" role="tablist">
+                          
+                            <li id="p_ciudad" class="nav-tabsUl"><button type="button" name="boton" value="Ciudades" id="Ciudades" onclick="mostrarCiudad(this.value)">@Session["subdivision"]</button> </li>
+                            @*<li class="nav-tabsUl"><button type="button" name="boton" value="Marcas" id="Marcas" onclick="mostrarMarca(this.value)">Marcas</button> </li>*@
+                            @*<li class="nav-tabsUl"><button  type="button" name="boton" value="Profesiones" id="Profesiones" onclick="mostrar(this.value)">Profesiones</button></li>*@
+                            <li id="p_ramos" class="nav-tabsUl"><button type="button" name="boton" value="Ramos" id="Ramos" onclick="mostrar(this.value)">Ramo</button></li>
+                            @*<li class="nav-tabsUl"><button  type="button" name="boton" value="Roles" id="Roles" onclick="mostrarRoles(this.value)">Roles</button> </li>*@
+                            @*<li class="nav-tabsUl"><button  type="button" name="boton" value="TiposRoles" id="Rol" onclick="mostrar(this.value)">Tipo Rol</button> </li>*@
+                            @*<li class="nav-tabsUl"><button  type="button" name="boton" value="TiposCategorias" id="Categorias" onclick="mostrar(this.value)">Tipo Categorías</button> </li>*@
+                            <li id="p_entrada" class="nav-tabsUl"><button type="button" name="boton" value="TipoEntrada" id="Entrada" onclick="mostrare(this.value)">Tipo entrada</button></li>
+                            <li id="p_territorio" class="nav-tabsUl"><button type="button" name="boton" value="Territorio" id="Territorio" onclick="mostrarTerritorio(this.value)">Territorios</button></li>
+                            @*<li id="Ciudades">"@Ajax.ActionLink("Ciudades", "cargarTabla", "AdminMaestro", new { nombreMaestro = "Ciudades" }, new AjaxOptions { UpdateTargetId = "resultado1", HttpMethod="Get", LoadingElementId = "loader2" }, new { nombreMaestro = "CiudadesAjax" })"</li>*@
+                            @*<button type="button" class="btn btn-defaultmenu" name="boton" value="TiposBeneficios" id="Beneficios" onclick="mostrar(this.value)">Tipo Beneficios</button>*@
+                            @*<button type="button" class="btn btn-defaultmenu" name="boton" value="TiposEventos" id="Eventos" onclick="mostrar(this.value)">Tipo Eventos</button>*@
+                            @*<button type="button" class="btn btn-defaultmenu" name="boton" value="Estatus" id="Estatus" onclick="mostrar(this.value)">Estatus</button>*@
+                        </ul>
+                    </div>
+
+                    <div class="col-sm-3 maestros">
+                        
+                    </div>
+                    <div class="col-sm-2 maestros">
+                        <div class="col-md pull-right">
+                            <div class="col-md-12">
+                                <form class="input-group">
+                                    <input type="text" id="busqueda" onkeyup="Buscar()" class="form-control" placeholder="Buscar" onkeypress="return isAlfa(event)" />
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-buscar" type="submit">
+                                            <i class="glyphicon glyphicon-search" title="Buscar"></i>
+                                        </button>
+                                    </span>
+                                </form>
+                            </div>
+                            @*<h6>&nbsp;&nbsp;&nbsp;Nuevo<button id="add" onclick="nuevoregistro()" class="btn btn-default colorbtn"><i class="fa fa-plus"></i></button></h6>*@
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:15px;">
+                    <div class="col-md-12">
+                        <!--tabla-->
+                        <div>
+                            @*<span id="contenido" class="label label-danger" title="Suspended"></span>*@
+                            <div id="loader2" style="width: 100%;  height: 100%;  opacity: 0.7;  background-color: #fff;  z-index: 99;  text-align: center; display: none;">
+                                <img id="loading-image" src="~/Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+                            </div>
+                        </div>
+                        <div id="resultado1" style="height: 425px;" class="scrollbar default-skin"></div>
+                        @*<div id="muestra" class="caption text-center" style="color: #2E2EFE !important">
+                                <label id="seleccionar">Seleccione La Tabla Maestro</label>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Javascript {
+
+
+    <script>
+        function active_master(id) {
+            $('#p_ciudad').removeClass('active');
+            $('#p_ramos').removeClass('active');
+            $('#p_entrada').removeClass('active');
+            $('#p_territorio').removeClass('active');
+            $(id).addClass('active');
+        }
+        
+    </script>
+    <script type="text/javascript">
+
+        function initIconos() {
+
+            $(".row-edit").html('<span class="fa fa-pencil fa-lg"></span>');
+            $(".btnnuevo").html('<i class="fa fa-plus"></i>');
+
+            //lert("HolaLider");
+        }//fin funcion
+
+        function isAlfa(evt) {
+            evt = (evt) ? evt : window.event;
+            //console.log(evt);
+            var charCode = (evt.which) ? evt.which : evt.keyCode;// || (charCode => 160 && charCode <= 163) || charCode == 130 || charCode == 181 || charCode == 144 || charCode == 214 || charCode == 255
+            if (charCode == 32) {
+                return true;
+            }
+            if (charCode > 31 && (charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122)) {
+                return false;
+            }
+
+
+            return true;
+        }
+
+
+        $(document).ready(function () {
+            $("#Estatus").hide();
+            $("#Beneficios").hide();
+            $("#Eventos").hide();
+            $("#Guardar").hide();
+            var modelDataJSON = '@Html.Raw(Json.Encode(Model))';
+
+            @*if ("@ViewBag.Konectada.Codigo" != "0") {
+                swal({
+                    title: "Se ha guardado la subdivisión @ViewBag.Konectada.Descripcion",
+                    text: "¿Desea que esta subdivision sea la seleccionada para la configuración?",
+                    type: "succes",
+                    showCancelButton: true,
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "Si, ¡Seleccionarla!",
+                    cancelButtonText: "No, ¡Cancelar!",
+                    closeOnConfirm: false,
+                    closeOnCancel: false
+                            },
+            function (isConfirm) {
+                if (isConfirm) {
+                    swal("¡Seleccionada!", "Se ha elejido la subdivisión @ViewBag.Konectada.Descripcion para la configuración.", "success");
+                    $.ajax({
+                        type: "post",
+                        url: '@Url.Action("GuardarConfiguracion", "Default")',
+                        data: { pConfiguracion: modelDataJSON },
+                        begin: function () {
+
+                        },
+                        success: function (response) {
+
+
+                        },
+                        error: function (xhr, ajaxOptions, thrownError) {
+                            msjs("Error", "No se pudo realizar el cambio", "error");
+                            var data = xhr.responseText;
+                            var jsonResponse = JSON.parse(data);
+                            //console.log(jsonResponse["Data"]);
+                        }
+                    });
+
+                }
+            });
+            }*@
+
+
+
+            @if(ViewBag.MensajeCiudad != null)
+            {
+            @:swal("Completado", "@ViewBag.MensajeCiudad", "success");
+            }
+            var mensajeCiudad = "@ViewBag.MensajeCiudad";
+            var tipo = "@ViewBag.Tipo";
+                if (tipo == "1") {
+                mostrarCiudad("Ciudades");
+                }
+                if (tipo == "2") {
+                    mostrar("Ramos");
+                }
+               if (tipo == "3") {
+                   mostrare("TipoEntrada");
+               }
+               if (tipo == "4") {
+                   mostrarTerritorio("Territorio");
+               }
+
+
+        });
+        var nombre = "@ViewBag.Maestros"
+        $(document).ready(function () {
+            if ((nombre == "Estatus") || (nombre == "TiposBeneficios") || (nombre == "TiposEventos") || (nombre == "TipoEntrada")) {
+                $(this).attr("disabled", true);
+                $(".row-edit").hide();
+                $(".use-address").hide();
+            }
+
+        });
+        var boton;
+        //mostar las tabla maestro seleccionada
+        function mostrarRoles(id) {
+            $("#loader2").show();
+            $("#contenido").text(id).css({
+                "color": "white",
+                'font-weight': 'bold',
+                'border': 'transparent'
+            }
+                );
+            $("#contenido").show();
+            $("#muestar").hide();
+            $("#seleccionar").hide();
+            boton = id;
+            $.ajax({
+                type: "get",
+                url: '@Url.Action("cargaTablaRoles","AdminMaestro")',
+                data: { nombreMaestro: id },
+                begin: function () {
+
+                },
+                success: function (response) {
+                    $("#loader2").hide();
+                    $('#resultado1').html('');
+                    $('#resultado1').html(response);
+                    $('#guardar').hide();
+
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    msjs("Error", "No se Pudo Cargar la tabla", "error");
+                    var data = xhr.responseText;
+                    var jsonResponse = JSON.parse(data);
+                    //console.log(jsonResponse["Data"]);
+                }
+            });
+        }
+        function mostrar(id) {
+            //console.log(id);
+            $("#loader2").show();
+            $("#contenido").text(id).css({
+                "color": "white",
+                'font-weight': 'bold',
+                'border': 'transparent'
+            }
+                );
+            $("#contenido").show();
+            $("#muestar").hide();
+            $("#seleccionar").hide();
+            boton = id;
+            $.ajax({
+                type: "get",
+                url: '@Url.Action("cargaTabla","AdminMaestro")',
+                data: { nombreMaestro: id },
+                begin: function () {
+
+                },
+                success: function (response) {
+                    $("#loader2").hide();
+                    $('#resultado1').html('');
+                    $('#resultado1').html(response);
+                    initIconos();
+                    $('#guardar').hide();
+
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    msjs("Error", "No se Pudo Cargar la tabla", "error");
+                    var data = xhr.responseText;
+                    var jsonResponse = JSON.parse(data);
+                    console.log(jsonResponse["Data"]);
+                }
+            });
+        }
+        function mostrarCiudad(id) {
+
+            $("#loader2").show();
+            $("#contenido").text(id).css({
+                "color": "white",
+                'font-weight': 'bold',
+                'border': 'transparent'
+            }
+                );
+            //console.log(id);
+            $("#contenido").show();
+            $("#muestar").hide();
+            $("#seleccionar").hide();
+            boton = id;
+            $.ajax({
+                type: "get",
+                url: '@Url.Action("cargaTablaCiudad","AdminMaestro")',
+                data: { nombreMaestro: id },
+                begin: function () {
+
+                },
+                success: function (response) {
+                    $("#loader2").hide();
+                    $('#resultado1').html(response);
+                    initIconos();
+                    $('#guardar').hide();
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    msjs("Error", "No se Pudo Cargar la tabla", "error");
+                    var data = xhr.responseText;
+                    var jsonResponse = JSON.parse(data);
+                    console.log(jsonResponse["Data"]);
+                }
+            });
+        }
+
+        function mostrarTerritorio(id) {
+
+            //console.log(id);
+            $("#loader2").show();
+            $("#contenido").text(id).css({
+                "color": "white",
+                'font-weight': 'bold',
+                'border': 'transparent'
+            }
+                );
+            $("#contenido").show();
+            $("#muestar").hide();
+            $("#seleccionar").hide();
+            boton = id;
+
+            $.ajax({
+                type: "get",
+                url: '@Url.Action("cargaTablaTerritorio", "AdminMaestro")',
+                data: { },
+                begin: function () {
+
+                },
+                success: function (response) {
+                    $("#loader2").hide();
+                    $('#resultado1').html(response);
+                    initIconos();
+                    $('#guardar').hide();
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    msjs("Error", "No se Pudo Cargar la tabla", "error");
+                    var data = xhr.responseText;
+                    var jsonResponse = JSON.parse(data);
+                    //console.log(jsonResponse["Data"]);
+                }
+            });
+        }
+
+
+        function mostrarMarca(id) {
+            $("#loader2").show();
+            $("#contenido").text(id).css({
+                "color": "white",
+                'font-weight': 'bold',
+                'border': 'transparent'
+            }
+                );
+            $("#contenido").show();
+            $("#muestar").hide();
+            $("#seleccionar").hide();
+            boton = id;
+            $.ajax({
+                type: "get",
+                url: '@Url.Action("cargaTablaMarca","AdminMaestro")',
+                data: { nombreMaestro: id },
+                begin: function () {
+
+                },
+                success: function (response) {
+                    $("#loader2").hide();
+                    $('#resultado1').html('');
+                    $('#resultado1').html(response);
+                    $('#guardar').hide();
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    msjs("Error", "No se Pudo Cargar la tabla", "error");
+                    var data = xhr.responseText;
+                    var jsonResponse = JSON.parse(data);
+                    console.log(jsonResponse["Data"]);
+                }
+            });
+        }
+        function mostrare(id) {
+            //console.log(id);
+            $("#loader2").show();
+            $("#contenido").text(id).css({
+                "color": "white",
+                'font-weight': 'bold',
+                'border': 'transparent'
+            }
+                );
+            $("#contenido").show();
+            $("#muestar").hide();
+            $("#seleccionar").hide();
+            boton = id;
+            $.ajax({
+                type: "get",
+                url: '@Url.Action("cargaTablaTentrada","AdminMaestro")',
+                data: { nombreMaestro: id },
+                begin: function () {
+
+                },
+                success: function (response) {
+                    $("#loader2").hide();
+                    $('#resultado1').html('');
+                    $('#resultado1').html(response);
+                    initIconos();
+                    $('#guardar').hide();
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    msjs("Error", "No se Pudo Cargar la tabla", "error");
+                    var data = xhr.responseText;
+                    var jsonResponse = JSON.parse(data);
+                    //console.log(jsonResponse["Data"]);
+                }
+            });
+        }
+
+
+        function successEditrRegistro(Data) {
+            var modal = document.getElementById('myModal');
+            modal.style.display = "block";
+        }//fin funcion
+
+        function successNuevoRegistro(Data) {
+            var modal = document.getElementById('ModalNuevaCiudad');
+            modal.style.display = "block";
+        }//fin funcion
+
+        function successNuevoRamo(Data) {
+            var modal = document.getElementById('ModalNuevaRamo');
+            modal.style.display = "block";
+        }//fin funcion
+
+        function successNuevoEntrada(Data) {
+            var modal = document.getElementById('ModalNuevaEntrada');
+            modal.style.display = "block";
+        }//fin funcion
+
+        function successeditarentrada(Data) {
+            var modal = document.getElementById('myModalEntrada');
+            modal.style.display = "block";
+        }//fin funcion
+
+        function FinalizarEditarEntrada(Data) {
+            var modal = document.getElementById('myModalEntrada');
+            modal.style.display = "none";
+        }//fin funcion
+
+        function FinalizarEditrRegistro(Data) {
+            var modal = document.getElementById('myModal');
+            modal.style.display = "none";
+        }//fin funcion
+
+        function FinalizarNuevoRamo(Data) {
+            var modal = document.getElementById('ModalNuevaRamo');
+            modal.style.display = "none";
+        }//fin funcion
+
+        function FinalizarNuevoRegistro(Data) {
+            var division = $("#cbDivision").val();
+         
+
+            var modal = document.getElementById('ModalNuevaCiudad');
+            modal.style.display = "none";
+        }//fin funcion
+
+        function successEditarRamo(Data) {
+            var modal = document.getElementById('myModalRamo');
+            modal.style.display = "block";
+        }//fin funcion
+
+        function FinalizarEditorRamo(Data) {
+            var modal = document.getElementById('myModalRamo');
+            modal.style.display = "none";
+        }//fin funcion
+
+        function FinalizarNuevoEntrada(Data) {
+            var modal = document.getElementById('ModalNuevaEntrada');
+            modal.style.display = "none";
+        }//fin funcion
+
+    </script>
+}

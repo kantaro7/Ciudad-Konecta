@@ -1,0 +1,414 @@
+﻿@using System.Data;
+@using Konecta.Modelo;
+@model System.Data.DataSet
+
+
+@{
+    ViewBag.Title = "VistaMaestro";
+}
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Konecta</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <meta name="keywords" content="Konecta, Eventos, Aplicacion,Norkut" />
+    <meta name="description" content="Konecta, Eventos, Aplicacion,Norkut">
+    <meta name="author" content="Maquetado por A.S.M, Diseñado por: B.S">
+    <script src="../Content/js/sweetalert.min.js"></script>
+    <script src="../Scripts/paging.js"></script>
+    <link href="../Content/js/sweetalert.css" rel="stylesheet" />
+    <!--Fav y táctiles iconos-->
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="../Content/images/apple-touch-icon-114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="../Content/images/apple-touch-icon-72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="../Content/images/apple-touch-icon-57-precomposed.png">
+    <link rel="shortcut icon" href="../Content/images/favicon.ico">
+
+    <link href="../Content/font-awesome-4.5.0/css/font-awesome.min.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="..//Content/material-design-iconic-font/css/material-design-iconic-font.css" />
+    <link href="../Content/bootstrap-3.3.6/css/bootstrap.css" rel="stylesheet" />
+    <link href="../Content/bootstrap-3.3.6/css/bootstrap.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="../Content/css/animate.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/layout.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/components.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/widgets.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/bootstrap-extend.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/common.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/responsive.css">
+</head>
+<body class="leftbar-view iconic-view">
+    <!--Topbar Start Here-->
+    <header class="topbar clearfix">
+        <!--Top Search Bar Start Here-->
+        <div class="top-search-bar">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6 col-md-offset-3">
+                        <div class="search-input-addon">
+                            <span class="addon-icon"><i class="zmdi zmdi-search"></i></span>
+                            <input type="text" class="form-control top-search-input" placeholder="Search">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Top Search Bar End Here-->
+        <!--Topbar Left Branding With Logo Start-->
+        <div class="topbar-left pull-left">
+            <div class="clearfix">
+                <!--<ul class="left-branding pull-left">
+                    <li><span class="left-toggle-switch"><i class="zmdi zmdi-menu"></i></span></li>
+                    <li>
+                        <div class="logo">
+                            <a href="index.html" title="Admin Template"><img src="images/logo.png" alt="logo"></a>
+                        </div>
+                    </li>
+                </ul>-->
+                <!--Mobile Search and Rightbar Toggle-->
+                <ul class="branding-right pull-right">
+                    <li><a href="#" class="btn-mobile-search btn-top-search"><i class="zmdi zmdi-search"></i></a></li>
+                    <li><a href="#" class="btn-mobile-bar"><i class="zmdi zmdi-menu"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <!--Topbar Left Branding With Logo End-->
+        <!--Topbar Right Start-->
+        <div class="topbar-right pull-right">
+            <div class="clearfix">
+            </div>
+        </div>
+
+        <!--Topbar Right End-->
+    </header>
+    <!--Topbar End Here-->
+    <!--Leftbar Start Here-->
+    <aside class="iconic-leftbar">
+        <div class="clearfix icono">
+
+            <div class="logo left-branding pull-left">
+                <a href="@Url.Action("Index", "Default")" title="Admin Template"><img src="../Content/images/logonuevos.png" alt="logo"></a>
+            </div>
+
+
+        </div>
+
+        <div class="iconic-aside-container">
+
+
+            <ul class="list-accordion">
+                <li>
+                    <a href="@Url.Action("Index","Default")"><i class="zmdi zmdi-label"></i><span class="list-label">Beneficios</span></a>
+                </li>
+                <li>
+                    <a href="@Url.Action("index","aliado")"><i class="zmdi zmdi-account"></i><span class="list-label">Aliados</span></a>
+
+                </li>
+                <li>
+                    <a href="@Url.Action("index","Servicio")"><i class="zmdi zmdi-airplay"></i><span class="list-label">Servicio</span></a>
+
+                </li>
+                <li>
+                    <a href="@Url.Action("vistamaestro","adminmaestro")"><i class="zmdi zmdi-file-text"></i><span class="list-label">Maestros</span></a>
+                </li>
+
+
+            </ul>
+        </div>
+    </aside>
+    <!--Leftbar End Here-->
+    <!--Container-->
+    <section class="main-container">
+        <div class="container-fluid">
+
+            <!--CONTENIDO DE LA PAGINA-->
+            <div class="widget-wrap">
+                <div class="row">
+                    <!-- lista de tablas-->
+                    <div class="col-md-2">
+                        <div class="btn-group-vertical" role="group" aria-label="Vertical button group">                           
+                            <button type="button" class="btn btn-defaultmenu" name="boton" value="Ciudades" id="Ciudades" onclick="mostrarCiudad(this.value)">Ciudades</button>
+                            @*<li id="Ciudades">"@Ajax.ActionLink("Ciudades", "cargarTabla", "AdminMaestro", new { nombreMaestro = "Ciudades" }, new AjaxOptions { UpdateTargetId = "resultado1", HttpMethod="Get", LoadingElementId = "loader2" }, new { nombreMaestro = "CiudadesAjax" })"</li>*@
+                            @*<button type="button" class="btn btn-defaultmenu" name="boton" value="Estatus" id="Estatus" onclick="mostrar(this.value)">Estatus</button>*@
+                            <button type="button" class="btn btn-defaultmenu" name="boton" value="Marcas" id="Marcas" onclick="mostrarMarca(this.value)">Marcas</button>
+                            <button type="button" class="btn btn-defaultmenu" name="boton" value="Profesiones" id="Profesiones" onclick="mostrar(this.value)">Profesiones</button>
+                            <button type="button" class="btn btn-defaultmenu" name="boton" value="Ramos" id="Ramos" onclick="mostrar(this.value)">Ramos</button>
+                            <button type="button" class="btn btn-defaultmenu" name="boton" value="Roles" id="Roles" onclick="mostrarRoles(this.value)">Roles</button>
+                            <button type="button" class="btn btn-defaultmenu" name="boton" value="TiposRoles" id="Rol" onclick="mostrar(this.value)">Tipo Rol</button>
+                            @*<button type="button" class="btn btn-defaultmenu" name="boton" value="TiposBeneficios" id="Beneficios" onclick="mostrar(this.value)">Tipo Beneficios</button>*@
+                            <button type="button" class="btn btn-defaultmenu" name="boton" value="TiposCategorias" id="Categorias" onclick="mostrar(this.value)">Tipo Categorias</button>
+                            <button type="button" class="btn btn-defaultmenu" name="boton" value="TipoEntrada" id="Entrada" onclick="mostrare(this.value)">Tipo Entrada</button>
+                            @*<button type="button" class="btn btn-defaultmenu" name="boton" value="TiposEventos" id="Eventos" onclick="mostrar(this.value)">Tipo Eventos</button>*@
+                            
+                        </div>
+                    </div>
+                    <div>
+                        <span id="contenido" class="label label-danger" title="Suspended"></span>
+                        <div id="loader2" style="width: 100%;  height: 100%;  opacity: 0.7;  background-color: #fff;  z-index: 99;  text-align: center; display: none;">
+                            <img id="loading-image" src="~/Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+                        </div>
+                    </div>
+                    <div class="col-md-10 well">
+                        <div class="row">
+
+                            <div class="col-md-12">
+                                <!--tabla-->
+                                <div id="resultado1"></div>
+                                <div id="muestra" class="caption text-center" style=" color: #2E2EFE !important">
+                                    <label id="seleccionar">Seleccione La Tabla Maestro</label>
+                                   
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      
+
+        <!--Footer  -->
+        <footer class="footer-container">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6 col-sm-6">
+                        <div class="footer-left">
+                            <span>© 2016 <a href="http:www.norkut.com">Konecta</a></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <div class="footer-right">
+                            <span class="footer-meta">Creado &nbsp;<i class="fa fa-map-marker "></i>&nbsp;por&nbsp;<a href="http:www.norkut.com">Norkut</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!--Footer -->
+    </section>
+    <!--Container-->
+    <script src="../Content/js/jquery.js"></script>
+    <script src="../Content/bootstrap-3.3.6/js/bootstrap.js"></script>
+    <script src="../Content/js/jquery.ui.js"></script>
+    <script src="../Content/js/jRespond.js"></script>
+    <script src="../Content/js/nav.accordion.js"></script>
+    <script src="../Content/js/hover.intent.js"></script>
+    <script src="../Content/js/hammerjs.js"></script>
+    <script src="../Content/js/jquery.hammer.js"></script>
+    <script src="../Content/js/scrollup.js"></script>
+    <script src="../Content/js/smoothscroll.js"></script>
+    <script src="../Content/js/jquery.slimscroll.js"></script>
+    <script src="../Content/js/jquery.hammer.js"></script>
+    <script src="../Content/js/smart-resize.js"></script>
+    <script src="../Content/js/jquery.dataTables.js"></script>
+    <script src="../Content/js/dataTables.responsive.js"></script>
+    <script src="../Content/js/dataTables.tableTools.js"></script>
+    <script src="../Content/js/dataTables.bootstrap.js"></script>
+
+    <!--Exportable Data Tables-->
+    <script src="../Content/js/tableExport.js"></script>
+    <script src="../Content/js/jquery.base64.js"></script>
+    <script src="../Content/js/sprintf.js"></script>
+    <script src="../Content/js/jspdf.js"></script>
+    <script src="../Content/js/base64.js"></script>
+    <script src="../Content/js/apps.js"></script>
+    <script src="../Scripts/Funciones.js"></script>
+
+    <script type="text/javascript">
+
+        
+        $(document).ready(function () {
+            $("#Estatus").hide();
+            $("#Beneficios").hide();         
+            $("#Eventos").hide();
+            $("#Guardar").hide();            
+        });
+        var nombre = "@ViewBag.Maestros"
+        $(document).ready(function () {
+            if ((nombre == "Estatus") || (nombre == "TiposBeneficios") || (nombre == "TiposEventos") || (nombre == "TipoEntrada")) {
+                $(this).attr("disabled", true);
+                $(".row-edit").hide();
+                $(".use-address").hide();
+            }
+
+        });
+        var boton;
+        //mostar las tabla maestro seleccionada
+        function mostrarRoles(id) {
+            $("#loader2").show();
+            $("#contenido").text(id).css({
+                "color": "white",
+                'font-weight': 'bold',
+                'border': 'transparent'
+            }
+                );
+            $("#contenido").show();
+            $("#muestar").hide();
+            $("#seleccionar").hide();
+            boton = id;
+            $.ajax({
+                type: "get",
+                url: '@Url.Action("cargaTablaRoles","AdminMaestro")',
+                data: { nombreMaestro: id },
+                begin: function () {
+
+                },
+                success: function (response) {
+                    $("#loader2").hide();
+                    $('#resultado1').html('');
+                    $('#resultado1').html(response);
+                    $('#guardar').hide();
+                 
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    msjs("Error", "No se Pudo Cargar la tabla", "error");
+                    var data = xhr.responseText;
+                    var jsonResponse = JSON.parse(data);
+                    console.log(jsonResponse["Data"]);
+                }
+            });
+        }
+        function mostrar(id) {
+            $("#loader2").show();
+            $("#contenido").text(id).css({
+                "color": "white",
+                'font-weight': 'bold',
+                'border': 'transparent'
+            }
+                );
+            $("#contenido").show();
+            $("#muestar").hide();
+            $("#seleccionar").hide();
+            boton = id;
+            $.ajax({
+                type: "get",
+                url: '@Url.Action("cargaTabla","AdminMaestro")',
+                data: { nombreMaestro: id },
+                begin: function () {
+
+                },
+                success: function (response) {
+                    $("#loader2").hide();
+                    $('#resultado1').html('');
+                    $('#resultado1').html(response);
+                    $('#guardar').hide();
+
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    msjs("Error", "No se Pudo Cargar la tabla", "error");
+                    var data = xhr.responseText;
+                    var jsonResponse = JSON.parse(data);
+                    console.log(jsonResponse["Data"]);
+                }
+            });
+        }
+        function mostrarCiudad(id) {
+            $("#loader2").show();
+            $("#contenido").text(id).css({
+                "color": "white",
+                'font-weight': 'bold',
+                'border': 'transparent'
+            }
+                );
+            $("#contenido").show();
+            $("#muestar").hide();
+            $("#seleccionar").hide();
+            boton = id;
+            $.ajax({
+                type: "get",
+                url: '@Url.Action("cargaTablaCiudad","AdminMaestro")',
+                data: { nombreMaestro: id },
+                begin: function () {
+
+                },
+                success: function (response) {
+                    $("#loader2").hide();
+                    $('#resultado1').html('');
+                    $('#resultado1').html(response);
+                    $('#guardar').hide();
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    msjs("Error", "No se Pudo Cargar la tabla", "error");
+                    var data = xhr.responseText;
+                    var jsonResponse = JSON.parse(data);
+                    console.log(jsonResponse["Data"]);
+                }
+            });
+        }
+        function mostrarMarca(id) {
+            $("#loader2").show();
+            $("#contenido").text(id).css({
+                "color": "white",
+                'font-weight': 'bold',
+                'border': 'transparent'
+            }
+                );
+            $("#contenido").show();
+            $("#muestar").hide();
+            $("#seleccionar").hide();
+            boton = id;
+            $.ajax({
+                type: "get",
+                url: '@Url.Action("cargaTablaMarca","AdminMaestro")',
+                data: { nombreMaestro: id },
+                begin: function () {
+
+                },
+                success: function (response) {
+                    $("#loader2").hide();
+                    $('#resultado1').html('');
+                    $('#resultado1').html(response);
+                    $('#guardar').hide();
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    msjs("Error", "No se Pudo Cargar la tabla", "error");
+                    var data = xhr.responseText;
+                    var jsonResponse = JSON.parse(data);
+                    console.log(jsonResponse["Data"]);
+                }
+            });
+        }
+        function mostrare(id) {
+            $("#loader2").show();
+            $("#contenido").text(id).css({
+                "color": "white",
+                'font-weight': 'bold',
+                'border': 'transparent'
+            }
+                );
+            $("#contenido").show();
+            $("#muestar").hide();
+            $("#seleccionar").hide();
+            boton = id;
+            $.ajax({
+                type: "get",
+                url: '@Url.Action("cargaTablaTentrada","AdminMaestro")',
+                data: { nombreMaestro: id },
+                begin: function () {
+
+                },
+                success: function (response) {
+                    $("#loader2").hide();
+                    $('#resultado1').html('');
+                    $('#resultado1').html(response);
+                    $('#guardar').hide();
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    msjs("Error", "No se Pudo Cargar la tabla", "error");
+                    var data = xhr.responseText;
+                    var jsonResponse = JSON.parse(data);
+                    console.log(jsonResponse["Data"]);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

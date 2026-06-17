@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
+  <metadata>
+    <id>Tablesorter</id>
+    <version>2.25.4</version>
+    <title>Tablesorter</title>
+    <authors>@Mottie, Christian Bach</authors>
+    <owners>@Mottie, Christian Bach</owners>
+    <projectUrl>https://github.com/Mottie/tablesorter</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>tablesorter is a jQuery plugin for turning a standard HTML table with THEAD and TBODY tags into a sortable table without page refreshes. tablesorter can successfully parse and sort many types of data including linked data in a cell.</description>
+    <summary />
+    <copyright>Dual licensed under the MIT and GPL licenses.</copyright>
+    <language>en-GB</language>
+    <dependencies>
+      <dependency id="jQuery" version="1.2.6" />
+    </dependencies>
+  </metadata>
+</package>

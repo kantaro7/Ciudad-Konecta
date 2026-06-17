@@ -1,0 +1,91 @@
+﻿<Window x:Class="PruebasKonecta.vwNuevaSucursalpop"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:m="clr-namespace:Microsoft.Maps.MapControl.WPF;assembly=Microsoft.Maps.MapControl.WPF"
+        Title="Nueva Sucursal" Height="650" Width="700"  ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <ScrollViewer x:Name="svScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Grid >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"></RowDefinition>
+                <RowDefinition Height="110"></RowDefinition>
+                <RowDefinition Height="30"></RowDefinition>
+                <RowDefinition Height="30"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="30"></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" TextAlignment="Center" Style="{StaticResource TextBlockDivisionSeccion}" ><Run Text="Datos Básicos"/></TextBlock>
+            <!--GRID DE PROMOCiONES-->
+            <Grid x:Name="gridDatos" VerticalAlignment="Top" Grid.Column="0"  Grid.Row="4" Height="Auto" Width="Auto" Margin="620,10,-620,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="520"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="132"/>
+                        <ColumnDefinition Width="388" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="txtTipoFormatoTienda" Grid.Row="1" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23"><Run Text="Tipo Tienda:"/></TextBlock>
+                    <ComboBox x:Name="cmbTipoFormatoTienda" Grid.Row="1" Grid.Column="1" Style="{StaticResource ComboBoxValor}" ItemsSource="{Binding Lis}" IsEnabled="False"/>
+                    <TextBlock x:Name="txtCiudad" Grid.Row="2" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23"><Run Text="Ciudad:"/></TextBlock>
+                    <ComboBox x:Name="cmbCiudad" Grid.Row="2" Grid.Column="1" Style="{StaticResource ComboBoxValor}" ItemsSource="{Binding Lis}"/>
+                    <TextBlock x:Name="txtNombreSucursal" Grid.Row="3" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23"><Run Text="Nombre:"/></TextBlock>
+                    <TextBox x:Name="txtBoxNombreSucursal" MaxLength="150" Grid.Row="3" Grid.Column="1" Style="{StaticResource TextBoxValor}" CharacterCasing="Upper" Text="NOMBRE DE LA SUCURSAL" GotFocus="TextBox_GotFocus"/>
+                </Grid>
+            </Grid>
+
+            <TextBlock x:Name="txtSucursalDireccion" TextAlignment="Justify" Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23"><Run Text="Dirección:"/></TextBlock>
+            <m:Map x:Name="MapSucursal" Grid.Row="4" Mode="AerialWithLabels" MouseDoubleClick="AddPunteroMap_MouseDoubleClick" Center="6.8,-65" ZoomLevel="5.5"/>
+
+            <Grid x:Name="gridLocation" VerticalAlignment="Top" Grid.Column="0"  Grid.Row="3" Height="26" Width="Auto" Margin="-1,4,1,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid Grid.RowSpan="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="150"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="txtLatitudSucursal" Grid.Row="3" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,0,150,0" Height="23"><Run Text="Latitud:"/></TextBlock>
+                    <TextBox x:Name="txtLatSucursal" MaxLength="18" Grid.Row="3" Grid.Column="0" Style="{StaticResource TextBoxValor}" Margin="110,0,0,0" Height="23"></TextBox>
+                    <TextBlock x:Name="txtLongitudSucursal" Grid.Row="3" Grid.Column="1" Style="{StaticResource TextBlockEtiqueta}" Margin="0,0,150,0" Height="23"><Run Text="Longitud:"/></TextBlock>
+                    <TextBox x:Name="txtLonSucursal" MaxLength="18" Grid.Row="3" Grid.Column="1" Style="{StaticResource TextBoxValor}" Margin="110,0,0,0" Height="23"></TextBox>
+                    <Button x:Name="btnCargarCoordenadas" Grid.Column="2" Grid.Row="0" Margin="10,0,10,0" Background="#FFF3F5F9" BorderBrush="#FF008E78" Click="btnCargarCoordenadas_Click" Content="Buscar"/>
+                </Grid>
+            </Grid>
+            <Grid x:Name="gridBoton" VerticalAlignment="Top" Grid.Column="0"  Grid.Row="5" Height="26" Width="Auto" Margin="-1,4,1,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid Grid.RowSpan="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="btnAgregarSucursal" Grid.Row="0" Margin="80,0,80,0" Background="#FFF3F5F9" BorderBrush="#FF008E78" Click="btnAgregarSucursal_Click" Content="Agregar" Grid.Column="0"/>
+                    <Button x:Name="btnCancelarSucursal" Grid.Row="0" Margin="80,0,80,0" Background="#FFF3F5F9" BorderBrush="#FF008E78" Click="btnCancelarSucursal_Click" Content="Cancelar" Grid.Column="1"/>
+                </Grid>
+            </Grid>
+
+        </Grid>
+    </ScrollViewer>
+</Window>

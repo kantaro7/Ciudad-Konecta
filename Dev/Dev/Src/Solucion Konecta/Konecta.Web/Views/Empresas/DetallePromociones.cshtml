@@ -1,0 +1,54 @@
+﻿@{
+    ViewBag.Title = "DetallePromociones";
+    Layout = "~/Views/_Empresas.cshtml";
+}
+
+<section class="bg-Kgris">
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-lg-12 panel bg-Ktrans" style="border:hidden">
+            <div class="panel-heading bg-white">
+                <h1>PROMOCIÓN 1</h1>
+            </div>
+            <div class="panel-body bg-white">
+                <div class="col-lg-4">
+                    <div class="well-lg bg-info">
+
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <form role="form">
+                        <div class="form-group">
+                            <h4>DESCRIPCIÓN</h4>
+                            <p> Descripción de la promoción</p>
+                        </div>
+                        <div class="form-group">
+                            <h4>CONDICIONES</h4>
+                            <p> Condiciones que aplican para participar</p>
+                        </div>
+                        <div class="form-group">
+                            <h4>PRODUCTOS</h4>
+                            <p> Productos incluidos en la promoción</p>
+                        </div>
+                        <div class="form-group">
+                            <h4>FECHAS</h4>
+                            <div class="col-lg-2">
+                                <h4>Inicio</h4>
+                                <p> 14/12/2014</p>
+                            </div>
+                            <div class="col-lg-2">
+                                <h4>Fin</h4>
+                                <p> 14/12/2014</p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Javascript{
+    <script>
+        $("#navProm").addClass("active");
+    </script>
+}

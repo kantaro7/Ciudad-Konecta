@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:65158/svcVirtualPrint.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Konecta.Modelo" />
+  <xs:element name="BuscarCliente">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="nDocumento" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuscarClienteResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="BuscarClienteResult" nillable="true" type="q1:Konectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuscarBeneficio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="konectado" nillable="true" type="q2:Konectado" />
+        <xs:element minOccurs="0" name="IdEmpresa" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuscarBeneficioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="BuscarBeneficioResult" nillable="true" type="q3:ArrayOfBeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuscarBeneficioKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="nDocumento" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="IdEmpresa" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuscarBeneficioKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="BuscarBeneficioKonectadoResult" nillable="true" type="q4:ArrayOfBeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CantidadBeneficios">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="nDocumento" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="IdEmpresa" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CantidadBeneficiosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CantidadBeneficiosResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotificarBeneficioKonectado">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="beneficioKonectado" nillable="true" type="q5:BeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotificarBeneficioKonectadoResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuscarBeneficioKonectadoTrivia">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="nDocumento" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="IdEmpresa" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuscarBeneficioKonectadoTriviaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="BuscarBeneficioKonectadoTriviaResult" nillable="true" type="q6:ArrayOfBeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuscarBeneficioTrivia">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="konectado" nillable="true" type="q7:Konectado" />
+        <xs:element minOccurs="0" name="IdEmpresa" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuscarBeneficioTriviaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="BuscarBeneficioTriviaResult" nillable="true" type="q8:ArrayOfBeneficioKonectado" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficioTrivia">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Konecta.Modelo" minOccurs="0" name="beneficioKonectado" nillable="true" type="q9:BeneficioKonectado" />
+        <xs:element minOccurs="0" name="Correcta" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActualizarBeneficioTriviaResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

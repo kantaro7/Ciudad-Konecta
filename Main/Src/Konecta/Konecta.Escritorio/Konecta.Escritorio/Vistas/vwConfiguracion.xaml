@@ -1,0 +1,49 @@
+﻿<Page x:Class="PruebasKonecta.vwConfiguracion"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+	Title="vwConfiguracion" Style="{StaticResource Pagina}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"></ColumnDefinition>
+            <ColumnDefinition Width="200"></ColumnDefinition>
+            <ColumnDefinition Width="200"></ColumnDefinition>
+            <ColumnDefinition Width="200"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"></RowDefinition>
+            <RowDefinition Height="30"></RowDefinition>
+            <RowDefinition Height="30"></RowDefinition>
+            <RowDefinition Height="300"></RowDefinition>
+            <RowDefinition Height="30"></RowDefinition>
+        </Grid.RowDefinitions>
+        <TextBox x:Name="txtFiltroEmpresa" Visibility="Hidden" Grid.Row="1" Grid.Column="0" Margin="0,0,41,0"></TextBox>
+        <Button x:Name="btnBuscarEmpresa" Visibility="Hidden" Grid.Row="1" Grid.Column="0" Style="{StaticResource Boton}" Click="btnBuscar_Click" Margin="164,0,0,0"></Button>
+        <TextBox x:Name="txtFiltroKonecta" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Margin="0,0,41,0"></TextBox>
+        <Button x:Name="btnBuscarKonecta" Visibility="Hidden" Grid.Row="1" Grid.Column="1" Style="{StaticResource Boton}" Margin="164,0,0,0" Click="btnBuscarKonecta_Click"></Button>
+        <Button x:Name="btnLimpiar"  Visibility="Hidden" Grid.Row="1" Grid.Column="2" Style="{StaticResource Boton}" Margin="10,0,61,0" Click="btnLimpiar_Click">Limpiar</Button>
+        <TextBlock Grid.Row="2" Grid.Column="0" TextAlignment="Center" Style="{StaticResource CabeceraColumnaTabla}" >Empresa</TextBlock>
+        <TextBlock Grid.Row="2" Grid.Column="1" TextAlignment="Center" Style="{StaticResource CabeceraColumnaTabla}" >Konecta</TextBlock>
+        <TextBlock Grid.Row="2" Grid.Column="2" TextAlignment="Center" Style="{StaticResource CabeceraColumnaTabla}" Grid.ColumnSpan="2" >Asociación</TextBlock>
+        <ListBox x:Name="listEmpresa" Grid.Row="3" Grid.Column="0" DisplayMemberPath="DescripcionEmpresa" SelectedValuePath="Codigo"></ListBox>
+        <ListBox x:Name="listKonecta" Grid.Row="3" Grid.Column="1" DisplayMemberPath="Descripcion" SelectedValuePath="Codigo"></ListBox>
+        <ListView x:Name="listAsociacion" ItemsSource="{Binding Items}" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Empresa" Width="200" DisplayMemberBinding="{Binding CodigoEmpresa}" />
+                    <GridViewColumn Header="Konecta" Width="200" DisplayMemberBinding="{Binding DescripcionEmpresa}" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <Button x:Name="btnAsociar" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource Boton}" Click="btnAsociar_Click" >Asociar</Button>
+        <Button x:Name="btnGuardar" Grid.Row="4" Grid.Column="2" Style="{StaticResource Boton}" Click="btnGuardar_Click" Background="#FF008E78" >Guardar</Button>
+        <Button x:Name="btnCancelar" Grid.Row="4" Grid.Column="3" Style="{StaticResource Boton}" Background="#FFE10616" Click="btnCancelar_Click" >Cancelar</Button>
+        <ComboBox  x:Name="cmbCategoria" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"  Style="{StaticResource ComboBoxValor}" SelectionChanged="cmbCategoria_SelectionChanged" Visibility="Hidden"/>
+        <TextBlock x:Name="txtDescripcion" Grid.Row="1" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23"><Run Text="Seleccione el maestro:"/></TextBlock>
+        <ComboBox  x:Name="cmbMaestro" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"  Style="{StaticResource ComboBoxValor}" SelectionChanged="cmbMaestro_SelectionChanged" IsEnabled="False"/>
+        <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23"><Run Text="Seleccione la empresa:"/></TextBlock>
+        <ComboBox  x:Name="cmbEmpresa" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3"  Style="{StaticResource ComboBoxValor}" SelectionChanged="cmbEmpresa_SelectionChanged"/>
+    </Grid>
+</Page>

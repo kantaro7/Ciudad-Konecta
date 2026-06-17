@@ -1,0 +1,404 @@
+﻿@{
+    ViewBag.Title = "Mapa";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link href="~/Content/mapa.css" rel="stylesheet" />
+    <link href="~/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="~/Content/base.css" rel="stylesheet" />
+    <link href="~/Content/baseColor.css" rel="stylesheet" />
+   
+    <link href="~/Content/fileinput.min.css" rel="stylesheet" />
+    <link href="~/Content/jquery.growl.css" rel="stylesheet" />
+    <link href="~/Content/jquery.dataTables.css" rel="stylesheet" />
+    <script src="~/Scripts/modernizr-2.7.2.js"></script>
+    <link href="~/Content/jquery.capty.css" rel="stylesheet" />
+
+    <link href='@Url.Content("~/Content/Carrusel/dist/css/slider-pro.min.css")' rel='stylesheet' />
+    <link href='@Url.Content("~/Content/Carrusel/carrusel.css")' rel='stylesheet' />
+    <title>Mapa</title>
+</head>
+<body>
+    <section class="hbox stretch">
+
+        <section>
+            <div class="row bg-Kaqua header hidden-xs" style="height:53px;">
+                <!--Información rápida del usuario en el menú superior-->
+                <div class="col-xs-9" style="height:50px;padding-top:5px;">
+
+                    <img src="~/Content/img/KnLgBl.png" class="text-center" width="180" height="40" />
+
+                </div>
+
+                <div class="col-xs-3 pull-right bg-Knegro text-right" style="height:53px">
+                    <!--Menú del usuario-->
+                    <div class="espacio15"></div>
+                    <a id="drop" role="button" data-toggle="dropdown" href="@Url.Action("Ingresar", "Usuario")">
+                        <i>
+                            <img class="img-circle" src="@Url.Content("~/Content/img/Inese_Heinacka.jpg")" width="30" height="30" />
+                        </i>
+                        <span class="menu-text">Mercadeo</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div id="loader" style="width: 100%;  height: 100%;  top: 0;  left: 0; position: fixed;  display: block;  opacity: 0.7;  background-color: #fff;  z-index: 99;  text-align: center;">
+                <img id="loading-image" src="~/Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+            </div>
+
+            <div class="col-sm-10" style="margin-left: 10%; border: 1px solid;">
+                <div id="panelBeneficio">
+                    <div class="row">
+                        <div class="col-md-6" style="color: #008F78; font-size:x-large"><p style="margin-top:25px">CAMPAÑAS</p></div>
+                        <div class="col-md-6">
+                            <button id="botonAgregar" data-toggle="modal" data-backdrop="static" data-target="#myModal1" title="Agregar Beneficio">
+                                <img style=" width:40px; height:40px; padding:6px; margin-top:6px; margin-bottom:6px " src='@Url.Content("~/Content/img/imagenMapa/Mas.png")' />
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row" style="height: 246px;">
+                        <div class ="row" style=" width: 92%; margin-left: 3%;">
+                            <div class="col-md-2"></div>
+                            <div class="col-md-4 font-bold" style="color:black" >DESCRIPCI&Oacute;N</div>
+                            <div class="col-md-2 font-bold" style="color:black">F. INICIO</div>
+                            <div class="col-md-2 font-bold" style="color:black">F. FIN</div>
+                            <div class="col-md-2"></div>
+                        </div>
+                        <div class="row" style="width: 92%; margin-left: 3%; ">
+                            <div class="col-md-2" > @*style="border-left: 3px solid #008F78; height: 70px;"*@
+
+                                <img style="width:60px; height:60px;" src='@Url.Content("~/Content/img/imagenMapa/prevaler_icono4.png")' />
+                            </div>
+                            <div class="col-md-4" style=" padding-top:10px">Consulta Gratuita en el &aacute;rea de Nutrici&oacute;n</div>
+                            <div class="col-md-2" style=" padding-top:10px">01/01/2015</div>
+                            <div class="col-md-2" style="padding-top: 10px;">31/01/2015</div> @*/*  */*@
+                            <div class="col-md-2" >
+                                <div class="radiobutton-1">
+                                    <input id="radio1" name="radiocampaña" type="radio" checked="checked" />
+                                        <label for="radio1"></label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row" style=" width:92%; margin-left:3%; background-color:#e9e5e5 ">
+                            <div class="col-md-2">  @*style="border-left: 3px solid #5ccbc0; height: 40px;"*@
+
+                                <img style=" width:60px; height:60px;" src='@Url.Content("~/Content/img/imagenMapa/sigo_icono4.png")' />
+                            </div>
+                            <div class="col-md-4" style=" padding-top:10px">Carrera SIGO de 10K </div>
+                            <div class="col-md-2" style=" padding-top:10px">01/11/2014</div>
+                            <div class="col-md-2" style="padding-top: 10px;">30/11/2014</div> @*/* border-right: 3px solid #008F78; height: 70px; */*@
+                            <div class="col-md-2" style="text-align:center" >
+                                <div class="radiobutton-1">
+                                    <input id="radio2" name="radiocampaña" type="radio" />
+                                    <label for="radio2"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="width: 92%; margin-left: 3%; ">
+                            <div class="col-md-2">
+                                @*style="border-left: 3px solid #008F78; height: 70px;"*@
+
+                                <img style="width:60px; height:60px;" src='@Url.Content("~/Content/img/imagenMapa/SunSol_icono4.png")' />
+                            </div>
+                            <div class="col-md-4" style=" padding-top:10px">Full Day totalmente gratis en SunSol Punta Blanca</div>
+                            <div class="col-md-2" style=" padding-top:10px">01/01/2015</div>
+                            <div class="col-md-2" style="padding-top: 10px;">15/01/2015</div> @*/*  */*@
+                            <div class="col-md-2">
+                                <div class="radiobutton-1">
+                                    <input id="radio3" name="radiocampaña" type="radio" />
+                                    <label for="radio3"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @*<img style="margin-left:100px; margin-top:10px; height:246px;" src='@Url.Content("~/Content/img/imagenMapa/Chat.png")' />*@
+                    
+                    <div id="panelpersonas">
+                        <img style=" width:55px;  height:130px; padding:6px; margin-top:20px; margin-left:15px; margin-bottom:6px " src='@Url.Content("~/Content/img/imagenMapa/Persona.png")' />
+                        <div style="position:relative; color:white; text-align:center; padding:0px; font-weight:bold; font-size:x-large; width:100px; max-width:100px; left:30%; top:-60%; text-align:center"><span style="font-size:60px; margin:0px; padding:0px">5</span>&nbsp; Personas</div>
+                    </div>
+                </div>
+                <div id="panelMedios">
+                    @*<div class="checkbox-1">
+                        <input type="checkbox" id="ejemplo-1" value="1" name="" />
+                        <label for="ejemplo-1"></label>
+                    </div>*@
+                    <ul class="tipo-beneficio">
+                        <li class="beneficio-movil">
+                            <div class="checkbox-1">
+                                <input id="checkmovil" class="chk-izq chk" type="checkbox" onchange="mostrarmarcas()" />
+                                <label for="checkmovil"></label>                          
+                            </div>
+                        </li>
+                
+                        <li class="beneficio-vp">
+                            <div class="checkbox-3">                              
+                                <input id="checkVitual" class="chk-der chk" type="checkbox" onchange="mostrarmarcas()" />
+                                <label for="checkVitual"></label>
+                            </div>
+                        </li>
+                        <li class="beneficio-kiosco">
+                            <div class="checkbox-2">                              
+                                <input id="checkKiosco" class="chk-der chk" type="checkbox" onchange="mostrarmarcas()" />
+                                <label for="checkKiosco"></label>
+                            </div>
+                        </li>
+                    </ul>
+            </div>
+                <div id="map">
+                </div>
+                @*<div><button onclick="limpiarmarcas()">limpiar</button></div>*@
+            </div>
+
+
+        </section>
+    </section>
+
+
+    <div id="myModal1" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="height: 850px; max-height: 850px">
+        <div class="modal-dialog modal-lg" style="height: 800px; max-height: 850px">
+            <div class="modal-content" style="background-color: black; height: 850px">
+            
+                <div class="modal-header" style="background-color: black;color:#ffffff; ">
+                    <button type="button" class="close" style="color: #ffffff;" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Cerrar</span></button>
+                    <h4 class="modal-title" id="myModalLabel">BENEFICIO CREADO</h4>
+                </div>
+                <div class="modal-body" style="color: #ffffff;">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <img style="height:100px;" src='@Url.Content("~/Content/img/imagenMapa/Gift.png")' />
+                                </div>
+                                <div class="col-sm-10">
+                                    <div class="form-group" style="margin-top: 35px; margin-left:20px; font-weight:bold">
+                                        <p style="font-size:large">FECHA INICIO:&nbsp;01/01/2015</p>
+                                        <p style="font-size:large">FECHA FIN:&nbsp;&nbsp;&nbsp;&nbsp;31/01/2015</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <br /><br />
+                            <div class="row">
+                                <div class="col-sm-12" style="height:200px">
+                                    <p style="font-size:x-large">
+                                        CONSULTA GRATUITA EN EL &Aacute;REA DE NUTRICI&Oacute;N
+                                    </p>
+                                    <p style="font-size:large">
+                                        Debe presentarse a nuestro centro de atención de Prevaler ubicado en el Centro Comercial Costazul y reserve su cita antes del 15/01/2015
+                                    </p>
+                                </div>
+                            </div>
+                            <br /><br />
+                            <div class="row">
+                             
+
+                                <div class="col-sm-12">
+                                    <label class="control-label" style="color:#c3c1c1;">MEDIO UTILIZADO</label>
+                                </div>
+                             
+
+                                <div class="col-sm-4">
+                                    <div class="checkbox-4" >
+                                        <input id="chMovil" type="checkbox" >
+                                        <label for="chMovil"></label>
+                                    </div>
+                                        <img style="float:left" src='@Url.Content("~/Content/img/imagenesMercadeo/movil_blanco.png")' />
+                               </div>
+
+                                <div class="col-sm-4">
+                                    <div class="checkbox-4">
+                                        <input id="chVirtual" type="checkbox">
+                                        <label for="chVirtual"></label>
+                                    </div>
+                                        <img src='@Url.Content("~/Content/img/imagenMapa/pos.png")' />
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <div class="checkbox-4">
+                                        <input id="chKiosco" type="checkbox">
+                                        <label for="chKiosco"></label>
+                                    </div>
+                                    <img src='@Url.Content("~/Content/img/imagenesMercadeo/kiosco_blanco.png")' />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6" style="height: 650px; max-height:650px">
+                            <div class="col-sm-12">
+                                <label class="control-label" style="color:#c3c1c1; padding-left:80px">SELECCIONE EL ARTE</label>
+                            </div>
+                            <div id="carousel">
+                                <ul>
+                                    <li><img alt="" src='@Url.Content("~/Content/img/imagenMapa/p1.jpg")' width="320" height="550" /></li>
+                                    <li><img alt="" src='@Url.Content("~/Content/img/imagenMapa/p2.jpg")' width="320" height="550" /></li>
+                                    <li><img alt="" src='@Url.Content("~/Content/img/imagenMapa/p3.jpg")' width="320" height="550" /></li>
+                                    <li><img alt="" src='@Url.Content("~/Content/img/imagenMapa/p4.jpg")' width="320" height="550" /></li>
+                                    <li><img alt="" src='@Url.Content("~/Content/img/imagenMapa/p5.jpg")' width="320" height="550" /></li>
+                                </ul>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    @*<button type="button" class="btn" data-dismiss="modal">CANCELAR</button>*@
+                    <button type="button" class="btn bg-Kaqua" data-dismiss="modal">ACEPTAR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @*<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.6.4/jquery.min.js"></script>*@
+    <script type="text/javascript" src="http://maps.google.com/maps/api/js?sensor=true"></script>
+    <script src="~/Scripts/jquery-2.1.0.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.10.4.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/gmaps.js"></script>    
+    <script src='@Url.Content("~/Content/Carrusel/jquery.infinitecarousel.js")'></script>
+    <script>
+        var map;
+        var latAct;
+        var lonAct;
+
+        var socios = [
+
+            ['PROVEDURIA', '-63.8683399000', '10.9529088000', '@Url.Content("~/Content/img/imagenMapa/sigo2.png")','80%'],
+            ['NAVIBUS', '-63.8683088000', '10.9529088000', '@Url.Content("~/Content/img/imagenMapa/Navibus3.png")', '12%'],
+            ['SAMBIL', '-63.8140237000', '10.9990637000', '@Url.Content("~/Content/img/imagenMapa/sigo2.png")', '80%'],
+            
+            ['BODEGON', '-63.8282559000', '10.9916439000', '@Url.Content("~/Content/img/imagenMapa/sigo2.png")', '60%'],
+            ['HOMEMARKET', '-63.8288594000', '10.9924839000', '@Url.Content("~/Content/img/imagenMapa/sigo2.png")', '65%'],
+            ['SUPERMAKET', '-63.8236567000', '10.9908284000', '@Url.Content("~/Content/img/imagenMapa/sigo2.png")', '82%'],
+            ['NAVIBUS', '-63.8277828000', '10.9914839000', '@Url.Content("~/Content/img/imagenMapa/Navibus3.png")', '5%'],
+            ['PREVALER', '-63.8288114000', '10.99188430000', '@Url.Content("~/Content/img/imagenMapa/prevaler3.png")', '3%'],
+            ['SUNSOL', '-63.8227634000', '10.9891963000', '@Url.Content("~/Content/img/imagenMapa/sun_sol_hoteles2.png")', '3%']
+
+        ]
+        var kiosco = [
+
+            @*['KIOSCO', '-63.8250111', '10.9904496', '@Url.Content("~/Content/img/imagenMapa/Kiosco2.png")'],
+            ['KIOSCO', '-63.8260357', '10.990755', '@Url.Content("~/Content/img/imagenMapa/Kiosco2.png")'],*@
+            ['KIOSCO', '-63.8282888', '10.9921505', '@Url.Content("~/Content/img/imagenMapa/Kiosco2.png")'],
+           
+
+        ]
+
+        var virtualP = [
+            ['VIRTUAL PRINT', '-63.8283639', '10.9916766', '@Url.Content("~/Content/img/imagenMapa/VirtualPrint.png")'],
+            ['VIRTUAL PRINT', '-63.8237567000', '10.9908484000', '@Url.Content("~/Content/img/imagenMapa/VirtualPrint.png")'],//'-63.823729', '10.9907866',
+        ]
+        $(window).load(function () {
+            $('#loader').hide();
+        });
+        $(document).ready(function () {
+
+            // Porlamar Lat-Long
+            var latAct = 10.956528;
+            var lonAct = -63.852192;
+            map = new GMaps({
+                div: '#map',
+                zoom: 12,
+                lat: latAct,
+                lng: lonAct
+            });
+
+            
+             mostrarSocios();
+
+
+            $('#carousel').infiniteCarousel({
+                displayTime: 6000,
+                textholderHeight: .25
+            });
+           
+
+        });
+
+        function mostrarSocios() {
+            $.each(socios, function (i, item) {
+                map.addMarker({
+                    id: item[0],
+                    lat: item[2],
+                    lng: item[1],
+                    title: item[0]
+                    , icon: item[3]
+                    ,click: function (e) {
+                        detalle(item[0],item[4], item[2], item[1]);
+                    }
+                });
+
+               
+            });
+
+           
+        }
+
+        function detalle(Sucursal, Frecuencia, ltd, lng) {       
+            var rutaimg='@Url.Content("~/Content/img/imagenMapa/frecuencia.png")';
+            var contenido = '<div class="overlay">';
+            contenido += '<div style="font-size:25px; width:100%;height:15px; margin-top:0px; clear:both;  text-align:left !important">' + Frecuencia + '</div>';
+            //contenido += '<div class="overlay_logo" style="float:left"><img style="width:50;height:50px;" src=' + rutaimg + ' /></div">';
+            contenido += '<div class="overlay_contenido">' +Sucursal + '<img style="width:60px;height:60px;" src=' + rutaimg + ' /></div"><div class="overlay_arrow above" style="clear:both"></div>';
+            contenido += '</div">';
+            borrarOverlay();
+            map.drawOverlay({
+                lat: ltd,
+                lng: lng,
+                content: contenido,//'<div class="overlay">' + Frecuencia + '<div class="overlay_arrow above"></div></div>',
+                verticalAlign: 'top',
+                horizontalAlign: 'center'
+            });
+           
+
+        }
+        function borrarOverlay() {
+            map.removeOverlays();
+        }
+        function mostrarmarcas(){
+           
+            map.removeMarkers();
+            mostrarSocios();
+            if ($("#checkKiosco").is(':checked')) {
+                $.each(kiosco, function (i, item) {
+                    map.addMarker({
+                        id: item[0],
+                        lat: item[2],
+                        lng: item[1],
+                        title: item[0]
+                        , icon: item[3]
+                        //click: function (e) {
+                        //    DetalleSucursal(item.Codigo, item.Descripcion, item.Latitud, item.Longitud);
+                        //}
+                    });
+                });
+            }
+            if ($("#checkVitual").is(':checked')) {
+                $.each(virtualP, function (i, item) {
+                    map.addMarker({
+                        id: item[0],
+                        lat: item[2],
+                        lng: item[1],
+                        title: item[0]
+                        , icon: item[3]
+                        //click: function (e) {
+                        //    DetalleSucursal(item.Codigo, item.Descripcion, item.Latitud, item.Longitud);
+                        //}
+                    });
+                });
+            }
+        }
+        function limpiarmarcas() {
+            map.removeMarkers();
+        }
+    </script>
+</body>
+
+</html>

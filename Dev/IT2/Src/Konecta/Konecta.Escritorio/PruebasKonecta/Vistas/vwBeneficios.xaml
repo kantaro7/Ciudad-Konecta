@@ -1,0 +1,168 @@
+﻿<Page x:Class="Konecta.Escritorio.vwBeneficios"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	Title="vwPromociones" Style="{StaticResource Pagina}" Height="650" Width="Auto"><!--ScrollViewer.CanContentScroll="True"-->
+
+        <!--<ScrollViewer  >-->
+    <ScrollViewer x:Name="svScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Grid >
+        <!--<Grid Height="Auto" Width="Auto">-->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <!--<ColumnDefinition Width="Auto"></ColumnDefinition>-->
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+
+        <!--<Button Grid.Column="1" Grid.Row="0" x:Name="btnNuevaPromocion" Style="{StaticResource Boton}"></Button>-->
+        <Button x:Name="btnAgregarPromocion" Click="btnAgregarPromocion_Click"  BorderBrush="#008E78"  Grid.Column="1" Grid.Row="0" Width="50" Height="50" VerticalAlignment="Top" Background="#008E78" Margin="0,0,6,0"  HorizontalAlignment="Right">
+            <Button.Content>
+                <Image Source="..\Contenido\Imagenes\Nueva.png" Width="45" Height="45"></Image>
+            </Button.Content>
+        </Button>
+        <!--GRID DE PROMOCiONES-->
+            <Grid x:Name="gridPromociones" Grid.Column="0"  Grid.Row="1" Height="Auto" Width="Auto"><!--Grid.ColumnSpan="2"-->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="380"></ColumnDefinition>
+                    <ColumnDefinition Width="380"></ColumnDefinition>
+                    <ColumnDefinition Width="380"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+            
+            
+            <!--<DockPanel Grid.Column="0" Grid.Row="0" Background="#008E78" Width="Auto" Height="Auto" >
+                <TextBlock Grid.Column="0" Grid.Row="3" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="20">1504</TextBlock>
+                <TextBlock Grid.Column="0" Grid.Row="3" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="20">1504</TextBlock>
+            </DockPanel>-->
+
+
+            <!--BorderBrush="Gray"-->
+
+            <!--BorderBrush="White"-->
+            <!--<DockPanel Margin="3" Grid.Column="0" Grid.Row="0" >
+                <Border CornerRadius="3" Background="#008E78" BorderThickness="2" Padding="3">
+                    <DockPanel  HorizontalAlignment="Center" >
+                    --><!--<StackPanel Orientation="Horizontal"
+                    DockPanel.Dock="Top"
+                    Height="25">--><!--
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="18" Foreground="White" Padding="0 0 8 0">Nombre Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Título Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Desde</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Hasta</TextBlock>
+                        <Image Source="..\Contenido\Imagenes\Nueva.png" Width="45" Height="45"></Image>
+                        --><!--<TextBox  >Título de la promoción</TextBox>
+                        <Image Source="/CarFinder;component/Images/Chrysanthemum.jpg" />-->
+                    <!--</StackPanel>--><!--
+                    </DockPanel>
+                </Border>              
+                --><!--<TextBlock DockPanel.Dock="Top" x:Name="blockToUnderline" Text="H" Width="76" />
+                <Rectangle DockPanel.Dock="Top" Fill="Black" />--><!--
+            </DockPanel>
+            <DockPanel Margin="3" Grid.Column="1" Grid.Row="0" >
+                <Border CornerRadius="3" Background="#008E78" BorderThickness="3" Padding="3">
+                    <DockPanel  HorizontalAlignment="Center">
+                        --><!--<StackPanel Orientation="Horizontal"
+                    DockPanel.Dock="Top"
+                    Height="25">--><!--
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="18" Foreground="White" Padding="0 0 8 0">Nombre Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Título Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Desde</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Hasta</TextBlock>
+                        --><!--<TextBox  >Título de la promoción</TextBox>
+                        <Image Source="/CarFinder;component/Images/Chrysanthemum.jpg" />-->
+                        <!--</StackPanel>--><!--
+                    </DockPanel>
+                </Border>
+                --><!--<TextBlock DockPanel.Dock="Top" x:Name="blockToUnderline" Text="H" Width="76" />
+                <Rectangle DockPanel.Dock="Top" Fill="Black" />--><!--
+            </DockPanel>
+            <DockPanel Margin="3" Grid.Column="2" Grid.Row="0">
+                <Border CornerRadius="3" Background="#008E78" BorderThickness="2" Padding="3">
+                    <DockPanel HorizontalAlignment="Center">
+                        --><!--<StackPanel Orientation="Horizontal"
+                    DockPanel.Dock="Top"
+                    Height="25">--><!--
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="18" Foreground="White" Padding="0 0 8 0">Nombre Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Título Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Desde</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Hasta</TextBlock>
+                        --><!--<TextBox  >Título de la promoción</TextBox>
+                        <Image Source="/CarFinder;component/Images/Chrysanthemum.jpg" />-->
+                        <!--</StackPanel>--><!--
+                    </DockPanel>
+                </Border>
+                --><!--<TextBlock DockPanel.Dock="Top" x:Name="blockToUnderline" Text="H" Width="76" />
+                <Rectangle DockPanel.Dock="Top" Fill="Black" />--><!--
+            </DockPanel>
+
+
+
+
+
+            <DockPanel Margin="3" Grid.Column="0" Grid.Row="1" >
+                <Border CornerRadius="3" Background="#008E78" BorderThickness="2" Padding="3">
+                    <DockPanel  HorizontalAlignment="Center" >
+                        --><!--<StackPanel Orientation="Horizontal"
+                    DockPanel.Dock="Top"
+                    Height="25">--><!--
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="18" Foreground="White" Padding="0 0 8 0">Nombre Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Título Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Desde</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Hasta</TextBlock>
+                        --><!--<TextBox  >Título de la promoción</TextBox>
+                        <Image Source="/CarFinder;component/Images/Chrysanthemum.jpg" />-->
+                        <!--</StackPanel>--><!--
+                    </DockPanel>
+                </Border>
+                --><!--<TextBlock DockPanel.Dock="Top" x:Name="blockToUnderline" Text="H" Width="76" />
+                <Rectangle DockPanel.Dock="Top" Fill="Black" />--><!--
+            </DockPanel>
+
+            <DockPanel Margin="3" Grid.Column="1" Grid.Row="1" >
+                <Border CornerRadius="3" Background="#008E78" BorderThickness="3" Padding="3">
+                    <DockPanel  HorizontalAlignment="Center">
+                        --><!--<StackPanel Orientation="Horizontal"
+                    DockPanel.Dock="Top"
+                    Height="25">--><!--
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="18" Foreground="White" Padding="0 0 8 0">Nombre Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Título Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Desde</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Hasta</TextBlock>
+                        --><!--<TextBox  >Título de la promoción</TextBox>
+                        <Image Source="/CarFinder;component/Images/Chrysanthemum.jpg" />-->
+                        <!--</StackPanel>--><!--
+                    </DockPanel>
+                </Border>
+                --><!--<TextBlock DockPanel.Dock="Top" x:Name="blockToUnderline" Text="H" Width="76" />
+                <Rectangle DockPanel.Dock="Top" Fill="Black" />--><!--
+            </DockPanel>
+            <DockPanel Margin="3" Grid.Column="2" Grid.Row="1">
+                <Border CornerRadius="3" Background="#008E78" BorderThickness="2" Padding="3">
+                    <DockPanel HorizontalAlignment="Center">
+                        --><!--<StackPanel Orientation="Horizontal"
+                    DockPanel.Dock="Top"
+                    Height="25">--><!--
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="18" Foreground="White" Padding="0 0 8 0">Nombre Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Título Promoción</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Desde</TextBlock>
+                        <TextBlock DockPanel.Dock="Top" FontStretch="Expanded" FontSize="14" Foreground="White" Padding="0 0 8 0">Hasta</TextBlock>
+                        --><!--<TextBox  >Título de la promoción</TextBox>
+                        <Image Source="/CarFinder;component/Images/Chrysanthemum.jpg" />-->
+                        <!--</StackPanel>--><!--
+                    </DockPanel>
+                </Border>
+                --><!--<TextBlock DockPanel.Dock="Top" x:Name="blockToUnderline" Text="H" Width="76" />
+                <Rectangle DockPanel.Dock="Top" Fill="Black" />--><!--
+            </DockPanel>-->
+        </Grid>
+    </Grid>
+    </ScrollViewer>
+</Page>

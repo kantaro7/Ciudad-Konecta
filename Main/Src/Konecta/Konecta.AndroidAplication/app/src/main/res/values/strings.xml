@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Ciudad Konecta</string>
+    <string name="hello_world">Hello world!</string>
+    <string name="action_settings">Settings</string>
+    <string name="title_activity_my">MyActivity</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="action_example">Example action</string>
+    <string name="title_activity_login">LoginActivity</string>
+    <string name="email">email</string>
+    <string name="email_allcaps">EMAIL</string>
+    <string name="password">password</string>
+    <string name="password_allcaps">PASSWORD</string>
+    <string name="sign_in">Iniciar Sesión</string>
+    <string name="sign_up">Regístrate</string>
+    <string name="forgot_password">Olvidé mi Contraseña</string>
+    <string name="email_sign_in">Iniciar con Email</string>
+    <string name="facebook_sign_in">Iniciar con Facebook</string>
+    <string name="twitter_sign_in">Iniciar con Twitter</string>
+    <string name="google_sign_in">Iniciar con Google+</string>
+    <string name="title_activity_social_login">SocialLoginActivity</string>
+    <string name="social_login_error">Error al conectar</string>
+    <string name="social_login_cancelled">Conexión cancelada</string>
+    <string name="social_login_not_browser_error">Para realizar la conexión se necesita un explorador</string>
+    <string name="app_not_oppened_error">Debe iniciar la aplicación primero</string>
+    <string name="main_fragment_list_one_label">Exclusivo para ti</string>
+    <string name="main_fragment_list_two_label">Beneficios</string>
+    <string name="main_fragment_list_three_label">Eventos</string>
+    <string name="main_fragment_list_four_label">Artículos</string>
+    <string name="title_activity_details">DetailsActivity</string>
+    <string name="title_activity_register">Registro</string>
+    <string name="image_content_description">Bienvenido a Ciudad Konecta</string>
+    <string name="refresh_profile">Actualizar Perfíl</string>
+    <string name="refresh_password">Actualizar Contraseña</string>
+    <string name="previous_password">Contraseña Anterior</string>
+    <string name="new_password">Contraseña Nueva</string>
+    <string name="repeat_new_password">Verificar Contraseña Nueva</string>
+    <!-- Register Texts -->
+    <string name="register_email">Email</string>
+    <string name="register_password">Contraseña</string>
+    <string name="register_repeat_pass">Repite la Contraseña</string>
+    <string name="register_name">Nombre</string>
+    <string name="register_lastname">Apellido</string>
+    <string name="register_phone">Teléfono</string>
+    <string name="register_n">Número de Cedula</string>
+
+    <!-- Common options -->
+    <string name="yes">Si</string>
+    <string name="no">No</string>
+    <string name="ok">Aceptar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="got_it">Entendido</string>
+
+    <!-- Logout Strings -->
+    <string name="logout">Salir</string>
+    <string name="logout_prompt">¿Cerrar sesión?</string>
+
+    <!-- Beneficios especiales Empty message -->
+    <string name="no_benefits_for_now">Deslízate en la aplicación para visualizar tus beneficios,
+        eventos y artículos, lo que te gusta te encuentra.</string>
+
+    <!-- Error al cargar datos o obtener datos Vacios del servicio -->
+    <string name="no_benefits_taken_from_service">En estos momentos, no posee beneficios disponibles</string>
+    <string name="no_events_taken_from_service">En estos momentos, no posee eventos disponibles</string>
+    <string name="no_articles_taken_from_service">En estos momentos, no hay articulos que mostrar</string>
+    <string name="can_not_connect_to_service">No se han podido cargar los Datos, haga click en éste texto para reintentar</string>
+    <string name="have_no_internet">No se ha podido conectar a internet, por favor verifique su conexión y haga click en éste texto para reintentar</string>
+    <string name="can_not_determinate_version">No se ha podido determinar la versión de la aplicacion, si esta seguro que posee la ultima versión de CiudadKonecta, presione aqui para entrar</string>
+
+    <!-- Benefits -->
+    <string name="added_to_favorites">Este beneficio está en tus Favoritos</string>
+    <string name="not_added_to_favorites">Oops! Ocurrió un error al otorgarte este beneficio</string>
+    <string name="not_showing_again">No se mostrará mas este Beneficio</string>
+    <string name="error_not_showing_again">Error, no se puedo ocultar el Beneficio</string>
+    <string name="removed_from_profile">¡Ya no disfrutarás de este beneficio!</string>
+    <string name="error_not_removed_from_profile">El Beneficio no pudo ser removido de tus Favoritos</string>
+    <string name="title_activity_message">MessageActivity</string>
+    <string name="title_dialog_add_benefit">¿Quieres reservar este beneficio en tu perfil de favoritos  ( cartera digital )?</string>
+    <string name="title_dialog_remove_benefit">"¿Desea Borrar este Beneficio (No volverá a aparecer en tu lista de Beneficios)?"</string>
+    <string name="title_dialog_delete_from_profile">¿Desea devolver este beneficio?</string>
+    <string name="title_dialog_apply_benefit">¿Quieres activar tu beneficio para usarlo en este momento?</string>
+    <string name="title_dialog_apply_benefit_success">Ciudad Konecta</string>
+    <string name="error_apply_benefit">No se pudo usar el Beneficio, intenta más tarde</string>
+    <string name="message_dialog_apply_benefit_success">Muéstrale este código al cajero (a)  para disfrutar tu beneficio %1$s</string>
+
+    <!--Login-->
+    <string name="login_message_empty_fields">Ingrese los datos obligatoarios(*)</string>
+    <string name="login_message_invalid_email">Correo electrónico con formato inválido</string>
+    <string name="login_message_invalid_email_or_password">Correo electrónico y/o contraseña incorrecto</string>
+    <string name="login_message_not_registered_email">Email no registrado</string>
+    <string name="recovery_password_botton">Restablecer Contraseña</string>
+
+    <!--Register new User-->
+    <string name="register_success">Usuario creado Correctamente, seenvió un e-mail de verificación de cuenta</string>
+    <string name="register_error_empty_email">Ingrese su correo electrónico</string>
+    <string name="register_error_invalid_email">Correo electrónico con formato incorrecto</string>
+    <string name="register_error_empty_password">Crea una contraseña</string>
+    <string name="register_error_verify_password">Verifique la contraseña</string>
+    <string name="register_error_invalid_password">La contraseña debe tener entre 8 y 12 caracteres</string>
+    <string name="register_error_password_not_match">Las contraseñas no coinciden</string>
+    <string name="register_error_empty">No puedes dejar este dato en blanco</string>
+    <string name="register_message_server_error">Ooops! ocurrió un error al registrar tú usuario</string>
+    <string name="title_activity_tutorial">Tutorial</string>
+    <string name="recover_pass_hint">Usuario@tucorreo.com</string>
+
+    <!--Guide Botons-->
+    <string name="next">Siguiente</string>
+    <string name="back">Volver</string>
+    <string name="understood">Entendido</string>
+
+    <!--NavigationFragments Options-->
+    <string name="home">Inicio</string>
+    <string name="profile">Perfil</string>
+    <string name="map">Ubicar mis Beneficios</string>
+    <string name="setting">Configuración</string>
+    <string name="help">¿Como usar tus beneficios?</string>
+
+    <!--Profile Options-->
+    <string name="favorites">Mis Favoritos</string>
+    <string name="events">Mis Eventos</string>
+
+    <!-- Preferences -->
+    <string name="notify_push_tytle">Notificaciones Push</string>
+    <string name="notify_when_title">Notificame Cuando...</string>
+    <string name="notify">Notificaciones</string>
+    <string name="notify_subtitle">Activar Notificaciones</string>
+    <string name="notify_description">Permite recibir notificaciones sobre el contenido de Ciudad Konecta</string>
+    <string name="notify_new_benefity">Notificaciones de beneficio nuevo:</string>
+    <string name="notify_new_benefity_description">Te avisamos cuando tengas nuevos beneficios</string>
+    <string name="notify_old_events">Notificaciones de Eventos:</string>
+    <string name="notify_old_events_description">Te recordamos que un evento en tus favoritos está próximo a realizarse</string>
+    <string name="notify_old_benefit">Notificaciones de beneficio por vencer:</string>
+    <string name="notify_old_benefit_description">Te recordamos cuando un beneficio que apartaste está por vencerse</string>
+
+    <!--Notifications Texts-->
+    <string name="new_benefit">Tienes un beneficio nuevo. Disfruta de %1$s</string>
+    <string name="old_event">Recuerda que mañana es %1$s</string>
+    <string name="old_benefit">Tu beneficio %1$s vence en 7 días</string>
+
+
+    <string name="facebook_publicity">Para mayor informacion, descarga la aplicacion CiudadKonecta en http://www.ciudadkonecta.com/</string>
+
+    <!--SocialChooser Options-->
+    <string name="facebook">Facebook</string>
+    <string name="twitter">Twitter</string>
+    <string name="instagram">Instagram</string>
+    <string name="google">Google+</string>
+    <string name="otros">Compartir (Solo Título)</string>
+    <!--Social -->
+    <string name="facebook_error">Error al intentar conectar con servicios de Facebook</string>
+
+    <!--Preferences Key Names-->
+    <string name="pref_Notifications">use_notify_pref</string>
+    <string name="pref_NewBenefit_Notifications">use_notify_pref_new_benefit</string>
+    <string name="pref_OldFavoriteEvents_Notifications">use_notify_pref_old_events</string>
+    <string name="pref_OldFavoriteBenefits_Notifications">use_notify_pref_old_benefit</string>
+    <!--SharedPreferences Key Names-->
+    <string name="service_preferences">attemp_service</string>
+
+    <!--Update Strings-->
+    <string name="update">Actualizar</string>
+    <string name="recoment_update">Hay una actualización de CiudadKonecta Disponible, Desea Actualizarla?</string>
+    <string name="force_update_title">Actualización Necesaria</string>
+    <string name="force_update_1">Esta Versión de CiudadKonecta ya no esta disponible, pero no te preocupes</string>
+    <string name="force_update_2">Todos tus beneficios favoritos ya te han encontrado en nuestra nueva versión de CiudadKonecta</string>
+
+</resources>

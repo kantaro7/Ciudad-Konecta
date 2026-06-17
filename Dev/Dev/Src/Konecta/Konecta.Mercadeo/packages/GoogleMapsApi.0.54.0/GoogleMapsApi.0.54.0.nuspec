@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
+  <metadata>
+    <id>GoogleMapsApi</id>
+    <version>0.54.0</version>
+    <title>GoogleMapsApi</title>
+    <authors>http://code.google.com/p/google-maps/</authors>
+    <owners>http://code.google.com/p/google-maps/</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Google Maps Web Services API wrapper for .NET</description>
+    <summary />
+    <copyright>Copyright ©  2010</copyright>
+  </metadata>
+</package>

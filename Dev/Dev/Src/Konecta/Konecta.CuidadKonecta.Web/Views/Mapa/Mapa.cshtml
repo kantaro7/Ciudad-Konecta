@@ -1,0 +1,288 @@
+﻿@using System.Threading;
+@using System.Globalization;
+@{
+    ViewBag.Title = "Mapa";
+    Layout = "~/Views/_Layout.cshtml";
+    Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
+    ViewBag.CodusuarioKonectado = Session["CodusuarioKonecta"];
+}
+
+   <div class="container">
+
+       <div class="row">
+         <div id="mapa_content"></div>
+       </div>
+   
+     
+       </div>
+    <div class="modal fade" id="ModalListaBeneficios">
+        <div class="modal-dialog">
+            <div class="modal-content bg-Knegro">
+  <div class="modal-header  bg-Knegro">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+         <img src="~/Content/img/LOGO%20CIUDAD%20KONECTA%20ULTIMO%20MINIATURA.png" width="120" />
+      </div>
+                <div class="modal-body col-xs-12 bg-Kaqua">
+               
+                     <section class="panel bg-Knegro">
+
+                    <header class="panel-heading bg-Knegro"><h4>Beneficios disponibles!!!</h4></header>
+                                        <section id="sectListaBeneficios" class="panel-body" data-height="25px" style="height:300px; overflow: scroll;">
+                                           
+                                        </section>
+                                    </section>
+                           
+                   
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+         </div>
+
+@section scripts{
+
+  
+	
+    <script type="text/javascript">
+
+
+
+        $(document).ready(function () {
+            CargarSucursalesMapa();
+       
+
+        });
+
+        function CargarModalBeneficios(Beneficios) {
+
+            var ContenidoLista = "";
+            $('#sectListaBeneficios article').remove();
+            $.map(Beneficios, function (item) //  if (item.MediosDifusion[0].Contenido.imagen.URL != null)item.Empresa.Descripcion
+            {
+
+                ContenidoLista = '<article class="media"><span class="pull-left thumb-md">' +
+                         '<img src="' + item.MediosDifusion[0].Contenido.imagen.URL + '"></span>' +
+                         '<div class="media-body"><div class="pull-right media-xs text-center text-muted"> </div>' +
+                         '<a href="#" class="h4">' + item.Titulo + '</a> <small class="block m-t-sm" style="font-size:10px">' + item.Descripcion + '</small>' +
+                        '<small class="block m-t-sm" >Reclamalo en:' + item.Empresa.Descripcion + '</small></div>';
+                        '</article>';
+
+            });
+            $("#sectListaBeneficios").append(ContenidoLista);
+
+            $('#ModalListaBeneficios').modal({
+                show: true
+                //width: '100%'
+            });
+
+        }
+            
+        
+
+            function ConsultarBeneficiosxSucursal(CodSucursal) {
+
+                //llamar metodo para llenar la lista beneficiosxSucursal
+                var Datos= {
+                    pCodUsuarioKonectado: '@ViewBag.CodusuarioKonectado',
+                    pCodSucursal:CodSucursal
+                };
+
+                $.ajax({
+                    url: '@Url.Action("MostrarBeneficiosxSucursal", "Mapa")',
+                    cache: false,
+                    type: "POST",
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify(Datos),
+                    success: function (resultado) {
+
+                        var Beneficios = (typeof resultado.Beneficios) == 'string' ? eval('(' + resultado.Beneficios + ')') : resultado.Beneficios;
+                        // $.growl.error({ title: "Error!!!", message: "Verifique la Contraseña, esta debe contener entre 8 a 16 caracteres y al menos un número!" });
+                        if (Beneficios != null) {
+                            CargarModalBeneficios(Beneficios);
+                        } else {
+                            $.growl.error({ title: "Error!!!", message: "No se encontraron beneficios asociados!!!" });
+                            //AccesoPerfilModal();
+                            //VerPerfil("PerfilUsuario", "Perfil", respuesta);
+
+                        }
+                    },
+
+                    error: function () {
+                        $.growl.error({ title: "Error!!!", message: "Error buscando cordenadas de tiendas por favor intente mas tarde!!!" });
+
+                    }
+                });
+            }
+
+        function manejadorDeError(error) {
+
+            switch (error.code) {
+                case error.PERMISSION_DENIED: alert("El usuario no permite compartir datos de geolocalizacion");
+                    break;
+
+                case error.POSITION_UNAVAILABLE: alert("Imposible detectar la posicio actual");
+                    break;
+
+                case error.TIMEOUT: alert("La posicion debe recuperar el tiempo de espera");
+                    break;
+
+                default: alert("Error desconocido");
+                    break;
+            }
+          
+        }
+
+        function mostrarLocalizacion(posicion) {
+
+            var latitud = posicion.coords.latitude;
+            var longitud = posicion.coords.longitude;
+            var pos = new google.maps.LatLng(latitud, longitud);
+            var opciones = {
+                zoom: 15,
+                mapTypeControl: false,
+                navigationControlOptions: { style: google.maps.NavigationControlStyle.SMALL },
+                panControl: false,
+                zoomControl: true,
+                scaleControl: true,
+                center: pos,
+                mapTypeId: google.maps.MapTypeId.ROADMAP,
+                disableDefaultUI: false
+            };
+
+
+            mapa = new google.maps.Map(document.getElementById('mapa_content'), opciones);
+                var marker = new google.maps.Marker({
+                    position: pos,
+                    map: mapa,
+                    draggable: true,
+                    animation: google.maps.Animation.DROP,
+                    title: ""
+                });
+             mapa.setCenter(pos);
+        }
+
+    
+        function CargarSucursalesMapa() {
+
+           
+            var bounds = new google.maps.LatLngBounds();
+            var contentString = '';
+            var opciones = {
+                zoom: 14,
+                mapTypeControl: false,
+                navigationControlOptions: { style: google.maps.NavigationControlStyle.SMALL },
+                panControl: false,
+                zoomControl: true,
+                scaleControl: true,
+                // center: pos,                
+                mapTypeId: google.maps.MapTypeId.TERRAIN,
+              
+                disableDefaultUI: false
+            };
+            var googleMap = new google.maps.Map($("#mapa_content")[0], opciones);
+            var infoWindow;// = new google.maps.InfoWindow({ content: "Cargando..." });
+
+            @if (ViewBag.SucursalesBeneficios == null)
+            {
+                <text>
+            var options = { timeout: 60000 };
+            navigator.geolocation.getCurrentPosition(mostrarLocalizacion,
+                                                     manejadorDeError,
+                                                     options);
+            //navigator.geolocation.getCurrentPosition(success, error, options);
+
+            </text>
+              
+            }else
+            {
+            
+            foreach (var Sucursal in ViewBag.SucursalesBeneficios)
+            {
+       
+            <text>
+            //contentString = "";
+            var point = new google.maps.LatLng('@Sucursal.Latitud', '@Sucursal.Longitud');
+         
+            @* contentString = '<div class="row col-xs-12"> <div class="col-xs-4">' +
+           '   <div> <img src="~/Content/img/ic_home.png" /></div></div><div class="col-xs-8"><div>' +
+            ' <h6>@Sucursal.Descripcion</h6><p>@Sucursal.Ciudad.Descripcion</p></div></div></div>';*@
+
+            bounds.extend(point);
+            var infowindow = new google.maps.InfoWindow({
+                map: googleMap,
+                position: point,
+                maxWidth: 200,
+                content: '@Sucursal.Ciudad.Descripcion'
+            });
+            var marker = new google.maps.Marker({
+                position: point,
+                map: googleMap,
+                draggable: true,
+                animation: google.maps.Animation.DROP,
+                
+                icon: '../Content/img/min_loc_verde.png',
+                title:"Cupon 1"
+                // icon: '"~/Content/img/ic_user.png"'
+                
+            });
+
+            google.maps.event.addListener(marker, "click", function () {
+                //infowindow.open(googleMap, marker);
+                ConsultarBeneficiosxSucursal('@Sucursal.Codigo');//aqui hay qiue pasarle el codigo del usuario y de la sucursal
+                toggleBounce(marker);
+              //  var content = address;
+               // infowindow.setContent(content);
+               
+            });
+            </text>
+       
+            }
+    }
+            googleMap.fitBounds(bounds);
+        }
+
+        function MostrarMarcasPromociones() {
+
+
+
+        }
+
+        function toggleBounce(marker) {
+
+            if (marker.getAnimation() != null) {
+                marker.setAnimation(null);
+            } else {
+                marker.setAnimation(google.maps.Animation.BOUNCE);
+            }
+        }
+        //var markersArray = [{ multiples marcas
+        //    latitud: "10.49063",
+        //    longitud: "-66.886965"
+        //},
+        //     {
+        //         latitud: "10.490948",
+        //         longitud: "-66.891110"
+        //     },
+        //     {
+        //         latitud: "10.490716",
+        //         longitud: "-66.889419"
+        //     }];
+
+        //// agrego multiples POIs al mapa
+        //function addMarkers() {
+        //    for (var i = 0; i < markersArray.length; i++) {
+        //        var location = new google.maps.LatLng(markersArray[i].latitud, markersArray[i].longitud);
+        //        addMarker(location, "Título POI " + i);
+        //    }
+        //}quitarkos
+        //function clearOverlays() {
+        //    for (var i = 0; i < markersArray.length; i++) {
+        //        markersArray[i].setMap(null);
+        //    }
+        //    markersArray.length = 0;
+        //}
+
+    </script>
+      
+      }

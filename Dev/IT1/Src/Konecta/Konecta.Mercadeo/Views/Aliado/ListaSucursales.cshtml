@@ -1,0 +1,33 @@
+﻿@model Konecta.Modelo.Empresa
+
+<table class="table table-bordered table-striped telefonos" id="tablasucursales">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Editar</th>
+            <th>Principal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var itx in Model.Sucursales)
+        {
+            <tr>
+                <td>
+                    <input type="hidden" value="@itx.Codigo" name="codigosucursal" />
+                    @itx.Descripcion
+                </td>
+                <td>
+                    <button id="EditarSucursal" type="button" class="btn btn-default colorbtn EditarSucursal"><i class="fa fa-pencil"></i></button>
+                </td>
+                <td>
+                    <div class="inline-group">
+                        <label class="checkbox">
+                            <input type="radio" name="sucursal" id="option1" class="op @itx.Codigo">
+                            <i></i>
+                        </label>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

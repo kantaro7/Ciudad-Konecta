@@ -1,0 +1,600 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/_Empresas.cshtml";
+}
+
+<section>
+    <!--<div class="row padd" style="padding-left:30px; padding-right:30px;">
+
+        <div class="col-lg-4 panel bg-Ktrans" style="border:hidden">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-12 padd bg-Kmandarina">
+                        <div class="row">
+                            <div class="col-lg-4 text-right">
+                                <img src="~/Content/img/imagenesEmpresas/bsf.png" width="30" height="32" />
+                            </div>
+                            <div class="col-lg-8 text-left">
+                                <h4 style="color: #1C1C1A">VENTAS</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    @if (User.IsInRole("12"))
+                    {
+                        <div>hola vianney</div>
+                    }
+                    <div class="col-md-12 padd bg-white text-center">
+                        <h3>ViewBag.ConsumoxDia[0].ToString("N")</h3>
+                        <h6 style="color: #1C1C1A"><strong>BOLÍVARES FUERTES</strong></h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 bg-Ktrans" style="border:hidden">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-12 padd bg-white">
+                        <div class="row">
+                            <div class="col-lg-3">
+                                <img src="~/Content/img/imagenesEmpresas/bsf.png" class="text-center" width="70" height="57" style="padding-left:10px; padding-right:10px;" />
+                            </div>
+                            <div class="col-lg-9">
+                                <h4 class="">
+                                    ViewBag.PromedioxHora.ToString("N") (BsF.)
+                                </h4>
+                                <h6 class="" style="color: #1C1C1A"><strong>PROMEDIO VENTAS X HORA</strong></h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 padd bg-white">
+                        <div class="row">
+                            <div class="col-lg-3">
+                                <img src="~/Content/img/imagenesEmpresas/unidades.png" class="text-center" width="70" height="57" style="padding-left:10px; padding-right:10px;" />
+                            </div>
+                            <div class="col-lg-9">
+                                <h4 class="">@ViewBag.PromedioUxHora.ToString("N")  (Unidades)</h4>
+                                <h6 class="" style="color: #F19003"><strong>PROMEDIO VENTAS X HORA</strong></h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-lg-4 panel bg-Ktrans" style="border:hidden">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-12 padd bg-Kvinotinto">
+                        <div class="row">
+                            <div class="col-lg-4 text-right">
+                                <img src="~/Content/img/imagenesEmpresas/unidades.png" width="30" height="32" />
+                            </div>
+                            <div class="col-lg-8 text-left">
+                                <h4 style="color: #F19003">UNIDADES</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 padd bg-white text-center">
+                        <h3>ViewBag.UxDia[0].ToString("N")</h3>
+                        <h6 style="color: #F19003"><strong>UNIDADES VENDIDAS</strong></h6>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-lg-12 panel bg-Ktrans" style="border:hidden;">
+            <div class="panel-body bg-white">
+                <header style="font-size:large; color: #008e78">VENTAS EN DINERO</header>
+                <div class="col-md-4 bg-white">
+                    <div class="col-lg-12 padd text-center">
+                        <h5 style="color: #1C1C1A">
+                            VENTAS POR DIA SEMANA
+                        </h5>
+                        <canvas id="canvasUn" height="180" width="300"></canvas>
+
+                    </div>
+
+                </div>
+                <div class="col-md-3 bg-white">
+                    <div class="row">
+                        <div class="panel-body bg-white">
+                            <header style="color: #1C1C1A">VENTAS POR COMPAÑÍAS</header>
+                            <div class="col-lg-6 padd text-left" style="padding-left:10px; padding-right:50px;">
+                                <h6><span class="label"><img src="~/Content/img/imagenesEmpresas/color1.png" width="20" height="22" /></span>Sigo, S.A</h6>
+                                <h6><span class="label"><img src="~/Content/img/imagenesEmpresas/color2.png" width="20" height="22" /></span>Sigo Venezuela, S.A</h6>
+                            </div>
+                            <div class="col-lg-6 padd text-right">
+                                <canvas id="canvas3" height="160" width="160"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="row">
+                        @*<div class="col-lg-4 text-center">
+                                <img src="/Content/img/imagenesEmpresas/SubeAmarilloLg.png" />
+                                <h2>20</h2>
+                                <h5>CLIENTE</h5>
+                            </div>*@
+                        <div class="col-lg-12 col-lg-offset-2">
+                            <h5 style="color: #1C1C1A">VENTAS POR HORA</h5>
+                            @*<span class="dynamicbar">Cargando...</span>*@
+                            <canvas id="canvasxHora"></canvas>
+
+                            @*<table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td><h6 class="list-group-item-heading">CLIENTE1</h6></td>
+                                            <td><h6 class="list-group-item-heading">6,00</h6></td>
+                                            <td><span class="dynamicsparkline2">Cargando...</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><h6 class="list-group-item-heading">CLIENTE2</h6></td>
+                                            <td><h6 class="list-group-item-heading">4,56</h6></td>
+                                            <td><span class="dynamicsparkline2">Cargando...</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><h6 class="list-group-item-heading">CLIENTE3</h6></td>
+                                            <td><h6 class="list-group-item-heading">3,45</h6></td>
+                                            <td><span class="dynamicsparkline2">Cargando...</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><h6 class="list-group-item-heading">CLIENTE4</h6></td>
+                                            <td><h6 class="list-group-item-heading">3,45</h6></td>
+                                            <td><span class="dynamicsparkline2">Cargando...</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-lg-12 panel bg-Ktrans" style="border:hidden;">
+            <div class="panel-body bg-white">
+                <header style="font-size: large; color: #008e78"><strong>VENTAS EN UNIDADES</strong></header>
+                <div class="col-md-4 bg-white">
+                    <div class="col-lg-12 padd text-center">
+                        <h5 style="color: #1C1C1A">
+                            VENTAS POR DIA SEMANA
+                        </h5>
+                        <canvas id="canvasUnidades" height="180" width="300"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-3 bg-white">
+                    <div class="row">
+                        <div class="panel-body bg-white">
+                            <header style="color: #1C1C1A">VENTAS POR COMPAÑÍAS</header>
+                            <div class="col-lg-6 padd text-left" style="padding-left:10px; padding-right:50px;">
+                                <h6><span class="label"><img src="~/Content/img/imagenesEmpresas/color1.png" width="20" height="22" /></span>Sigo, S.A</h6>
+                                <h6><span class="label"><img src="~/Content/img/imagenesEmpresas/color2.png" width="20" height="22" /></span>Sigo Venezuela, S.A</h6>
+                            </div>
+                            <div class="col-lg-6 padd text-right">
+                                <canvas id="canvasUnidades3" height="160" width="160"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <div class="row">
+                        @*<div class="col-lg-4 text-center">
+                                <img src="/Content/img/imagenesEmpresas/SubeAmarilloLg.png" />
+                                <h2>20</h2>
+                                <h5>CLIENTE</h5>
+                            </div>*@
+                        <div class="col-lg-12 col-lg-offset-2">
+                            <h5 style="color: #1C1C1A">VENTAS POR HORA</h5>
+                            @*<span class="dynamicbar">Cargando...</span>*@
+                            <canvas id="canvasUnidadesxHora"></canvas>
+
+                            @*<table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td><h6 class="list-group-item-heading">CLIENTE1</h6></td>
+                                            <td><h6 class="list-group-item-heading">6,00</h6></td>
+                                            <td><span class="dynamicsparkline2">Cargando...</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><h6 class="list-group-item-heading">CLIENTE2</h6></td>
+                                            <td><h6 class="list-group-item-heading">4,56</h6></td>
+                                            <td><span class="dynamicsparkline2">Cargando...</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><h6 class="list-group-item-heading">CLIENTE3</h6></td>
+                                            <td><h6 class="list-group-item-heading">3,45</h6></td>
+                                            <td><span class="dynamicsparkline2">Cargando...</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><h6 class="list-group-item-heading">CLIENTE4</h6></td>
+                                            <td><h6 class="list-group-item-heading">3,45</h6></td>
+                                            <td><span class="dynamicsparkline2">Cargando...</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>-->
+
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-lg-12 panel bg-Ktrans" style="border:hidden">
+            <!--Información general de ventas de la empresa-->
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4><strong>PROMEDIO DE VENTAS</strong></h4>
+                    <h6>TREINTA (30) DÍAS</h6>
+                    <div>
+                        <!--Filtro de tiempo-->
+                        <h6 class="kT_aqua">SELECCIONE UN PERIODO</h6>
+                        <div class="row padd" style="padding-left:30px; padding-right:30px;">
+                            <div class="radio-inline">
+                                <label>
+                                    <input type="radio" name="optionsRadios" id="optionsRadios1" value="option1" onclick="promedioPorPeriodo('1');">
+                                    UNA SEMANA
+                                </label>
+                            </div>
+                            <div class="radio-inline">
+                                <label>
+                                    <input type="radio" name="optionsRadios" id="optionsRadios2" value="option2" onclick="promedioPorPeriodo('15');">
+                                    QUINCE (15) DÍAS
+                                </label>
+                            </div>
+                            <div class="radio-inline">
+                                <label>
+                                    <input type="radio" name="optionsRadios" id="optionsRadios3" value="option3" onclick="promedioPorPeriodo('30');">
+                                    TREINTA (30) DÍAS
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="col-lg-2">
+
+                </div>*@
+                <div class="col-lg-6">
+                    <!--Consumo por Hora-->
+                    <div class="col-lg-6 bg-Kaqua">
+                        <h3><strong>@ViewBag.PromedioUxHora.ToString("N")</strong></h3>
+                        <h6>UNIDADES</h6>
+                    </div>
+                    <div class="col-lg-6 bg-white">
+                        <div class="col-lg-6">
+                            <h3><strong>@ViewBag.PromedioxHora.ToString("N")</strong></h3>
+                            <h6>BOLÍVARES</h6>
+                        </div>
+                        <div class="col-lg-6 bg-Kreloj text-center">
+                            <div class="espacio15"></div>
+                            <p>POR <br /> HORA</p>
+                            <div class="espacio15"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="espacio20"></div>
+            <!--Consumo por Día-->
+            <div class="panel-body bg-white">
+                <div class="col-lg-6 text-center">
+                    <h2>@ViewBag.ConsumoxDia[0].ToString("N")</h2>
+                    <h6>BOLÍVARES</h6>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <h2>@ViewBag.UxDia[0].ToString("N")</h2>
+                    <h6>UNIDADES</h6>
+                </div>
+            </div>
+
+            <div id="wizard" class="panel-body bg-white">
+                <!-- Tabs -->
+                <ul class="nav nav-kpillsAqua nav-justified thumbnail setup-panel">
+                    <li class="active" id="litab1">
+                        <a href="#tab1" data-toggle="tab">
+                            <h5 class="list-group-item-heading">Ventas en Bolívares</h5>
+                        </a>
+                    </li>
+                    <li id="litab2">
+                        <a href="#tab2" data-toggle="tab">
+                            <h5 class="list-group-item-heading">Ventas en Unidades</h5>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Tab panes -->
+                <div class="tab-content">
+                    <!--Información de ventas por hora, día y compañías-->
+                    <div class="tab-pane active" id="tab1">
+                        <!--Consumo en Bs-->
+                        <div class="panel-body">
+                            <div class="col-lg-6 padd">
+                                <div class="row">
+                                    <h5 style="color: #1C1C1A">VENTAS POR HORA</h5>
+                                    <div class="row padd" style="padding-left:100px; padding-right:30px;">
+                                        <img src="~/Content/img/imagenesDashboard/9-12-u5839.png" width="65" height="59"/>
+                                        <img src="~/Content/img/imagenesDashboard/12-3-u5914.png" width="65" height="59" />
+                                        <img src="~/Content/img/imagenesDashboard/3-6-u6035.png" width="65" height="59" />
+                                        <img src="~/Content/img/imagenesDashboard/6-9-u6052.png" width="65" height="59" />
+                                    </div>
+                                    <canvas id="canvasxHora" height="180" width="370"></canvas>
+                                </div>
+                                <div class="row">
+                                    <h5 style="color: #1C1C1A">
+                                        VENTAS POR DIA SEMANA
+                                    </h5>
+                                    <canvas id="canvasUn" height="180" width="370"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 padd">
+                                <div class="espacio150"></div>
+                                <div class="row">
+                                    <header style="color: #1C1C1A">VENTAS POR COMPAÑÍAS</header>
+                                    <div class="col-lg-6 padd text-left" style="padding-left:30px; padding-right:30px;">
+                                        <h6><span class="label"><img src="~/Content/img/imagenesEmpresas/color1.png" width="20" height="22" /></span>Sigo, S.A</h6>
+                                        <h6><span class="label"><img src="~/Content/img/imagenesEmpresas/color2.png" width="20" height="22" /></span>Sigo Venezuela, S.A</h6>
+                                    </div>
+                                    <div class="col-lg-6 text-left" style="padding-left:10px; padding-right:80px;">
+                                        <canvas id="canvas3" height="250" width="250"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tab2">
+                        <!--Consumo en Unidades-->
+                        <div class="panel-body">
+                            <div class="col-lg-6 padd">
+                                <div class="row">
+                                    <h5 style="color: #1C1C1A">VENTAS POR HORA</h5>
+                                    <div class="row padd" style="padding-left:100px; padding-right:30px;">
+                                        <img src="~/Content/img/imagenesDashboard/9-12-u5839.png" width="65" height="59" />
+                                        <img src="~/Content/img/imagenesDashboard/12-3-u5914.png" width="65" height="59" />
+                                        <img src="~/Content/img/imagenesDashboard/3-6-u6035.png" width="65" height="59" />
+                                        <img src="~/Content/img/imagenesDashboard/6-9-u6052.png" width="65" height="59" />
+                                    </div>
+                                    <canvas id="canvasUnidadesxHora" height="180" width="370"></canvas>
+                                </div>
+                                <div class="row">
+                                    <h5 style="color: #1C1C1A">
+                                        VENTAS POR DIA SEMANA
+                                    </h5>
+                                    <canvas id="canvasUnidades" height="180" width="370"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 padd">
+                                <div class="espacio150"></div>
+                                <div class="row">
+                                    <header style="color: #1C1C1A">VENTAS POR COMPAÑÍAS</header>                                    
+                                    <div class="col-lg-6 padd text-left" style="padding-left:30px; padding-right:30px;">                                        
+                                        <h6><span class="label"><img src="~/Content/img/imagenesEmpresas/color1.png" width="20" height="22" /></span>Sigo, S.A</h6>
+                                        <h6><span class="label"><img src="~/Content/img/imagenesEmpresas/color2.png" width="20" height="22" /></span>Sigo Venezuela, S.A</h6>
+                                    </div>
+                                    <div class="col-lg-6 text-left" style="padding-left:10px; padding-right:80px;">
+                                        <canvas id="canvasUnidades3" height="250" width="250"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+@section Javascript{
+    
+    <script src="~/Scripts/Chart.js"></script>
+    <script src="~/Scripts/jquery.sparkline.min.js"></script>
+
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var data = {
+            labels: ["9-12", "12-3", "3-6", "6-9"],
+            datasets: [
+                    {
+                        label: "My First dataset",
+                        fillColor: "#008e78",
+                        strokeColor: "#008e78",
+                        highlightFill: "#008e78",
+                        highlightStroke: "#008e78",
+                        data: [@ViewBag.xHora[0],@ViewBag.xHora[1],@ViewBag.xHora[2],@ViewBag.xHora[3]]
+                    }
+                    ]
+                    };
+                    var myBarChart = new Chart(document.getElementById("canvasxHora").getContext("2d")).Bar(data, {
+                    barShowStroke: true, barValueSpacing: 5
+                    });
+
+
+                    var lineChartData2 = {
+                    labels: ["Lun", "Mar", "Mie", "Jue", "Vie", "Sab", "Dom"],
+                    datasets: [
+                            {
+                            fillColor: "#fff",
+                            strokeColor: "#008E78",
+                            strokeWidth: 2,
+                            pointColor: "#fff",
+                            pointStrokeColor: "#008E78",
+                            data: [@ViewBag.ConsumoxDia[1], @ViewBag.ConsumoxDia[2],@ViewBag.ConsumoxDia[3],@ViewBag.ConsumoxDia[4],@ViewBag.ConsumoxDia[5],@ViewBag.ConsumoxDia[6],@ViewBag.ConsumoxDia[0]]
+                            }
+                        ]
+                    }
+                    var myLine = new Chart(document.getElementById("canvasUn").getContext("2d")).Line(lineChartData2);
+
+
+                    var doughnutData =
+                                    [
+                                        {
+                                            value: parseInt("@ViewBag.xEmpresa[1]"),
+                                            color: "#1D6FB6"
+                                        },
+                                        {
+                                            value: parseInt("@ViewBag.xEmpresa[2]"),
+                                            color: "#008E78"
+                                        },
+                                    ];
+
+                    var myDoughnut = new Chart(document.getElementById("canvas3").getContext("2d")).Doughnut(doughnutData);
+
+                    var dataU = {
+                        labels: ["9-12", "12-3", "3-6", "6-9"],
+                        datasets: [
+                                    {
+                                    label: "My First dataset",
+                                    fillColor: "#008e78",
+                                    strokeColor: "#008e78",
+                                    highlightFill: "#008e78",
+                                    highlightStroke: "#008e78",
+                                    data: [@ViewBag.UxHora[0],@ViewBag.UxHora[1],@ViewBag.UxHora[2],@ViewBag.UxHora[3]]
+                                    }
+                                ]
+                    };
+                    var myBarChart = new Chart(document.getElementById("canvasUnidadesxHora").getContext("2d")).Bar(dataU, {
+                        barShowStroke: true,
+                        barValueSpacing: 5
+                    });
+
+
+                    var lineChartDataUnidaes = {
+                        labels: ["Lun", "Mar", "Mie", "Jue", "Vie", "Sab", "Dom"],
+                        datasets: [
+                                    {
+                                        fillColor: "#fff",
+                                        strokeColor: "#008E78",
+                                        strokeWidth: 3,
+                                        pointColor: "#fff",
+                                        pointStrokeColor: "#008E78",
+                                        data: [@ViewBag.UxDia[1], @ViewBag.UxDia[2],@ViewBag.UxDia[3],@ViewBag.UxDia[4],@ViewBag.UxDia[5],@ViewBag.UxDia[6],@ViewBag.UxDia[0]]
+                                    }
+                                ]
+                    };
+
+                    var myLineUnidades = new Chart(document.getElementById("canvasUnidades").getContext("2d")).Line(lineChartDataUnidaes);
+
+                    var doughnutDataUnidades = [
+                    {
+                    value: parseInt("@ViewBag.UxEmpresa[1]"),
+                    color: "#1D6FB6"
+                    },
+                    {
+                    value: parseInt("@ViewBag.UxEmpresa[2]"),
+                    color: "#008E78"
+                    },
+
+
+                    ];
+
+                    var myDoughnut = new Chart(document.getElementById("canvasUnidades3").getContext("2d")).Doughnut(doughnutDataUnidades);
+        });
+
+    </script>
+
+    <script>
+        $(function () {
+
+            /* Sparklines can also take their values from the first argument
+            passed to the sparkline() function */
+
+            @*var myvalues = [10, 8, 5, 7, 4, 2, 1, 10, 8, 5, 7, 4, 4, 3, 10, 8, 5, 7, 6, 4, 1, 10, 8, 5, 7, 6, 8, 10];
+            $('.dynamicsparkline').sparkline(myvalues, {
+                type: 'line',
+                lineColor: '#9d3e3e',
+                lineWidth: 2,
+                fillColor: '#ffffff',
+                spotColor: '#9d3e3e',
+                minSpotColor: '#9d3e3e',
+                maxSpotColor: '#9d3e3e',
+                highlightSpotColor: '#9d3e3e',
+                highlightLineColor: '#9d3e3e',
+                normalRangeColor: '#9d3e3e'
+            });
+
+            var myvalues3 = [6, 4, 3, 5, 3, 7, 3, 5, 6, 4, 2];
+            $('.dynamicsparkline2').sparkline(myvalues3, {
+                type: 'line',
+                lineColor: '#9d3e3e',
+                lineWidth: 2,
+                fillColor: '#ffffff',
+                spotColor: '#9d3e3e',
+                minSpotColor: '#9d3e3e',
+                maxSpotColor: '#9d3e3e',
+                highlightSpotColor: '#9d3e3e',
+                highlightLineColor: '#9d3e3e',
+                normalRangeColor: '#9d3e3e'
+            });
+
+            /* The second argument gives options such as chart type */
+            var myvalues2 = [0,@ViewBag.ConsumoxDia[1], @ViewBag.ConsumoxDia[2], @ViewBag.ConsumoxDia[3],@ViewBag.ConsumoxDia[4],@ViewBag.ConsumoxDia[5],@ViewBag.ConsumoxDia[6],@ViewBag.ConsumoxDia[7]];
+            $('.dynamicbar').sparkline(myvalues2, {
+                type: 'bar',
+                height: '150',
+                barWidth: 20,
+                barColor: '#4c8770',
+                negBarColor: '#9d3e3e'
+            });*@
+
+
+            var Periodo = '@ViewBag.Periodo';            
+            switch (Periodo) {
+
+                case "1":
+                    $("#optionsRadios1").prop("checked", true);
+                    break;
+
+                case "15":
+                    $("#optionsRadios2").prop("checked", true);
+                    break;
+
+                case "30":
+                    $("#optionsRadios3").prop("checked", true);
+                break;
+            }
+        });
+
+        $("#navDash").addClass("active");
+
+        /*var barChartData = {
+            labels: ["1", "2", "3", "4", "5", "6", "7"],
+            datasets: [
+				{
+				    fillColor: "rgba(76,135,112,1)",
+				    strokeColor: "rgba(76,135,112,1)",
+				    data: [5, 9, 2, 8, 6, 5, 4]
+				}
+            ]
+
+        }
+
+        var myLine = new Chart(document.getElementById("canvas").getContext("2d")).Bar(barChartData);
+        var myBar2 = new Chart(document.getElementById("canvas2").getContext("2d")).Bar(barChartData);*/
+
+        function promedioPorPeriodo(dias) {
+
+            $('#loader').show();
+            var Enlace = '@Url.Action("Dashboard", "Default", new { pPeriodo = "Dias" })';
+            Enlace = Enlace.replace("Dias", dias);
+            window.location = Enlace;
+        }
+
+    </script>
+
+}

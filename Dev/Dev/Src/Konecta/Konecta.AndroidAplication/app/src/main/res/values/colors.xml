@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="facebook_blue">#3B5998</color>
+    <color name="facebook_blue_accent">#5B79B8</color>
+    <color name="twitter_blue">#4099FF</color>
+    <color name="twitter_blue_accent">#60B9FF</color>
+    <color name="google_plus_red">#d34836</color>
+    <color name="google_plus_red_accent">#F36856</color>
+
+    <color name="primary_color">#009688</color>
+    <color name="login_button">#03ADA1</color>
+    <color name="primary_dark">#00796B</color>
+    <color name="primary_accent_color">#FF4081</color>
+    <color name="primary_accent_color_light">#FF80AB</color>
+    <color name="buybutton_buttons_color">#4399FF</color>
+    <color name="light_blue">#33B4E4</color>
+    <color name="light_green">#00B2A5</color>
+
+    <color name="alpha_primary_color">#6C009688</color>
+    <color name="alpha_accent_color">#7CFF4081</color>
+
+    <color name="white">#F4F4F4</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <drawable name="background_translucent">#66000000</drawable>
+
+    <color name="konecta_gray_dark">#1C1C1A</color>
+    <color name="konecta_gray">#656E70</color>
+    <color name="konecta_gray_light">#A7B1AF</color>
+    <color name="konecta_gray_ultralight">#D9D9D9</color>
+
+    <color name="font_color">#505050</color>
+
+    <color name="semi_transparent">#20000000</color>
+
+    <color name="translucent_scrim_top">#26000000</color>
+    <color name="translucent_scrim_top_center">#0C000000</color>
+    <color name="translucent_scrim_bottom">#7A000000</color>
+    <color name="translucent_scrim_bottom_center">#2D000000</color>
+
+    <color name="instapago_top_green">#178867</color>
+    <color name="instapago_bot_green">#204a35</color>
+    <color name="instapago_btn">#1cb394</color>
+    <color name="instapago_btn_selected">#086452</color>
+</resources>

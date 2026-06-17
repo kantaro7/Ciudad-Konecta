@@ -1,0 +1,15 @@
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\bin\Debug\Konecta.ReglasNegocio.dll.config
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\bin\Debug\Konecta.ReglasNegocio.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\bin\Debug\Konecta.ReglasNegocio.pdb
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\bin\Debug\Konecta.AccesoDatosSrv.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\bin\Debug\Konecta.Modelo.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\bin\Debug\Microsoft.AnalysisServices.AdomdClient.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\bin\Debug\Norkut.AccesoDatos.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\bin\Debug\Konecta.AccesoDatosSrv.pdb
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\bin\Debug\Konecta.AccesoDatosSrv.dll.config
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\bin\Debug\Konecta.Modelo.pdb
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\obj\Debug\Konecta.ReglasNegocio.csprojAssemblyReference.cache
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\obj\Debug\Konecta.ReglasNegocio.csproj.CoreCompileInputs.cache
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\obj\Debug\Konecta.ReglasNegocio.csproj.CopyComplete
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\obj\Debug\Konecta.ReglasNegocio.dll
+C:\DESARROLLO\Ciudad Konecta\Konecta\Dev\IT2\Src\Konecta\Konecta.ReglasNegocio\obj\Debug\Konecta.ReglasNegocio.pdb

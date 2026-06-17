@@ -1,0 +1,691 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4A0A861B-0832-4981-A7C9-5DFD07290C2E}</ProjectGuid>
+    <ProjectTypeGuids>{E3E379DF-F4C6-4180-9B81-6769533ABE47};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Konecta.Empresas</RootNamespace>
+    <AssemblyName>Konecta.Empresas</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>12.0</OldToolsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <ExcludeGeneratedDebugSymbol>false</ExcludeGeneratedDebugSymbol>
+    <FilesToIncludeForPublish>OnlyFilesToRunTheApp</FilesToIncludeForPublish>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.AnalysisServices.AdomdClient, Version=8.0.700.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Microsoft.NET\ADOMD.NET\120\Microsoft.AnalysisServices.AdomdClient.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Mvc.FixedDisplayModes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\SOL_Konecta\packages\Microsoft.AspNet.Mvc.FixedDisplayModes.1.0.0\lib\net40\Microsoft.Web.Mvc.FixedDisplayModes.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\SOL_Konecta\packages\Newtonsoft.Json.4.5.11\lib\net40\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.4.0.30506.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.4.0.30506.0\lib\net40\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.4.0.30506.0\lib\net40\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.4.0.30506.0\lib\net40\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.2.0.30506.0\lib\net40\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\AnalisisController.cs" />
+    <Compile Include="Controllers\ConsultingController.cs" />
+    <Compile Include="Controllers\DefaultController.cs" />
+    <Compile Include="Controllers\DiageoController.cs" />
+    <Compile Include="Controllers\MercadeoController.cs" />
+    <Compile Include="Controllers\UsuarioController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\ProveedorAcciones.cs" />
+    <Compile Include="Helpers\ProveedoresRoles.cs" />
+    <Compile Include="Helpers\ProveedorSeguridad.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Content Include="App_Data\patronproductospersonas.xml" />
+    <Content Include="App_Data\resumenpersonaspatron.xml" />
+    <Content Include="App_Data\resumenpersonaspatronfinal.xml" />
+    <Content Include="Content\base.css" />
+    <Content Include="Content\baseColor.css" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\Carrusel\carrusel.css" />
+    <Content Include="Content\Carrusel\dist\css\images\blank.gif" />
+    <Content Include="Content\Carrusel\dist\css\images\closedhand.cur" />
+    <Content Include="Content\Carrusel\dist\css\images\openhand.cur" />
+    <Content Include="Content\Carrusel\dist\css\slider-pro.css" />
+    <Content Include="Content\Carrusel\dist\css\slider-pro.min.css" />
+    <Content Include="Content\Carrusel\dist\js\jquery.sliderPro.js" />
+    <Content Include="Content\Carrusel\dist\js\jquery.sliderPro.min.js" />
+    <Content Include="Content\Carrusel\Gruntfile.js" />
+    <Content Include="Content\Carrusel\images\close.png" />
+    <Content Include="Content\Carrusel\images\down.png" />
+    <Content Include="Content\Carrusel\images\lt.png" />
+    <Content Include="Content\Carrusel\images\pause.png" />
+    <Content Include="Content\Carrusel\images\play.png" />
+    <Content Include="Content\Carrusel\images\rt.png" />
+    <Content Include="Content\Carrusel\images\up.png" />
+    <Content Include="Content\Carrusel\jquery.infinitecarousel.js" />
+    <Content Include="Content\Carrusel\libs\fancybox\blank.gif" />
+    <Content Include="Content\Carrusel\libs\fancybox\fancybox_loading%402x.gif" />
+    <Content Include="Content\Carrusel\libs\fancybox\fancybox_loading.gif" />
+    <Content Include="Content\Carrusel\libs\fancybox\fancybox_overlay.png" />
+    <Content Include="Content\Carrusel\libs\fancybox\fancybox_sprite%402x.png" />
+    <Content Include="Content\Carrusel\libs\fancybox\fancybox_sprite.png" />
+    <Content Include="Content\Carrusel\libs\fancybox\helpers\fancybox_buttons.png" />
+    <Content Include="Content\Carrusel\libs\fancybox\helpers\jquery.fancybox-buttons.css" />
+    <Content Include="Content\Carrusel\libs\fancybox\helpers\jquery.fancybox-buttons.js" />
+    <Content Include="Content\Carrusel\libs\fancybox\helpers\jquery.fancybox-media.js" />
+    <Content Include="Content\Carrusel\libs\fancybox\helpers\jquery.fancybox-thumbs.css" />
+    <Content Include="Content\Carrusel\libs\fancybox\helpers\jquery.fancybox-thumbs.js" />
+    <Content Include="Content\Carrusel\libs\fancybox\jquery.fancybox.css" />
+    <Content Include="Content\Carrusel\libs\fancybox\jquery.fancybox.js" />
+    <Content Include="Content\Carrusel\libs\fancybox\jquery.fancybox.pack.js" />
+    <Content Include="Content\Carrusel\libs\jquery-1.11.0.min.js" />
+    <Content Include="Content\Carrusel\src\css\images\blank.gif" />
+    <Content Include="Content\Carrusel\src\css\images\closedhand.cur" />
+    <Content Include="Content\Carrusel\src\css\images\openhand.cur" />
+    <Content Include="Content\Carrusel\src\css\slider-pro.arrows.css" />
+    <Content Include="Content\Carrusel\src\css\slider-pro.buttons.css" />
+    <Content Include="Content\Carrusel\src\css\slider-pro.caption.css" />
+    <Content Include="Content\Carrusel\src\css\slider-pro.core.css" />
+    <Content Include="Content\Carrusel\src\css\slider-pro.full-screen.css" />
+    <Content Include="Content\Carrusel\src\css\slider-pro.layers.css" />
+    <Content Include="Content\Carrusel\src\css\slider-pro.thumbnail-arrows.css" />
+    <Content Include="Content\Carrusel\src\css\slider-pro.thumbnails.css" />
+    <Content Include="Content\Carrusel\src\css\slider-pro.touch-swipe.css" />
+    <Content Include="Content\Carrusel\src\css\slider-pro.video.css" />
+    <Content Include="Content\Carrusel\src\css\slider-pro.wp.css" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.arrows.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.autoplay.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.buttons.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.caption.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.conditionalImages.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.core.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.deepLinking.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.fade.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.fullScreen.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.keyboard.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.layers.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.lazyLoading.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.retina.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.thumbnailArrows.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.thumbnails.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.thumbnailTouchSwipe.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.touchSwipe.js" />
+    <Content Include="Content\Carrusel\src\js\jquery.sliderPro.video.js" />
+    <Content Include="Content\Diageo\cajapatrones.png" />
+    <Content Include="Content\Diageo\css\index.css" />
+    <Content Include="Content\Diageo\css\site_global.css" />
+    <Content Include="Content\Diageo\images\anterior.png" />
+    <Content Include="Content\Diageo\images\anterior1.png" />
+    <Content Include="Content\Diageo\images\cajapatrones0.png" />
+    <Content Include="Content\Diageo\images\cajapatrones1.png" />
+    <Content Include="Content\Diageo\images\cajapatrones2.png" />
+    <Content Include="Content\Diageo\images\cajapatrones3.png" />
+    <Content Include="Content\Diageo\images\cajapatrones4.png" />
+    <Content Include="Content\Diageo\images\cajapatrones5.png" />
+    <Content Include="Content\Diageo\images\cajapatrones6.png" />
+    <Content Include="Content\Diageo\images\cajapatrones7.png" />
+    <Content Include="Content\Diageo\images\cajapatrones8.png" />
+    <Content Include="Content\Diageo\images\Check.png" />
+    <Content Include="Content\Diageo\images\fondoingrafiavertical.jpg" />
+    <Content Include="Content\Diageo\images\siguiente.png" />
+    <Content Include="Content\Diageo\images\siguiente1.png" />
+    <Content Include="Content\Diageo\InfografiaVS.png" />
+    <Content Include="Content\Diageo\scripts\jquery-1.8.3.min.js" />
+    <Content Include="Content\Diageo\scripts\jquery.watch.js" />
+    <Content Include="Content\Diageo\scripts\museutils.js" />
+    <Content Include="Content\fileinput.min.css" />
+    <Content Include="Content\img\imagenesInfografia\Alta.png" />
+    <Content Include="Content\img\imagenesInfografia\Baja.png" />
+    <Content Include="Content\img\imagenesInfografia\Media.png" />
+    <Content Include="Content\img\imagenesMercadeo\Arte.png" />
+    <Content Include="Content\img\imagenesMercadeo\barra1.png" />
+    <Content Include="Content\img\imagenesMercadeo\barra2.png" />
+    <Content Include="Content\img\imagenesMercadeo\barra3.png" />
+    <Content Include="Content\img\imagenesMercadeo\barra4.png" />
+    <Content Include="Content\img\imagenesMercadeo\barra6.png" />
+    <Content Include="Content\img\imagenesMercadeo\barra_1.png" />
+    <Content Include="Content\img\imagenesMercadeo\barra_2.png" />
+    <Content Include="Content\img\imagenesMercadeo\barra_3.png" />
+    <Content Include="Content\img\imagenesMercadeo\barra_blanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\barra_blanco2.png" />
+    <Content Include="Content\img\imagenesMercadeo\Cancelar.png" />
+    <Content Include="Content\img\imagenesMercadeo\clientes.png" />
+    <Content Include="Content\img\imagenesMercadeo\ComportamientoConsumos.png" />
+    <Content Include="Content\img\imagenesMercadeo\consumos.png" />
+    <Content Include="Content\img\imagenesMercadeo\DatosKonectados.png" />
+    <Content Include="Content\img\imagenesMercadeo\Deportes.png" />
+    <Content Include="Content\img\imagenesMercadeo\Device-Touch-Screen.png" />
+    <Content Include="Content\img\imagenesMercadeo\Economia.png" />
+    <Content Include="Content\img\imagenesMercadeo\Filter-Add-wHITE.png" />
+    <Content Include="Content\img\imagenesMercadeo\Finanzas.png" />
+    <Content Include="Content\img\imagenesMercadeo\FrecuenciaDiaSemana.png" />
+    <Content Include="Content\img\imagenesMercadeo\Hombre-Blanca.png" />
+    <Content Include="Content\img\imagenesMercadeo\Hombres.png" />
+    <Content Include="Content\img\imagenesMercadeo\Intereses.png" />
+    <Content Include="Content\img\imagenesMercadeo\kiosco.png" />
+    <Content Include="Content\img\imagenesMercadeo\kiosco_blanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\kiosco_seleccionado.png" />
+    <Content Include="Content\img\imagenesMercadeo\konectado2.1.png" />
+    <Content Include="Content\img\imagenesMercadeo\konectado2.2.png" />
+    <Content Include="Content\img\imagenesMercadeo\Lectura.png" />
+    <Content Include="Content\img\imagenesMercadeo\leyenda.png" />
+    <Content Include="Content\img\imagenesMercadeo\leyenda6.png" />
+    <Content Include="Content\img\imagenesMercadeo\movil.png" />
+    <Content Include="Content\img\imagenesMercadeo\movil_blanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\Mujer-Blanca.png" />
+    <Content Include="Content\img\imagenesMercadeo\Mujeres.png" />
+    <Content Include="Content\img\imagenesMercadeo\Musica.png" />
+    <Content Include="Content\img\imagenesMercadeo\navibus.png" />
+    <Content Include="Content\img\imagenesMercadeo\Pelicula.png" />
+    <Content Include="Content\img\imagenesMercadeo\Persona-Verde.png" />
+    <Content Include="Content\img\imagenesMercadeo\Personas-Blanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\POS.png" />
+    <Content Include="Content\img\imagenesMercadeo\PreferenciasKOnecta.png" />
+    <Content Include="Content\img\imagenesMercadeo\prevaler.png" />
+    <Content Include="Content\img\imagenesMercadeo\Printer.png" />
+    <Content Include="Content\img\imagenesMercadeo\productos.png" />
+    <Content Include="Content\img\imagenesMercadeo\PuntoRojo.png" />
+    <Content Include="Content\img\imagenesMercadeo\RomboAmarillo.png" />
+    <Content Include="Content\img\imagenesMercadeo\sigo.png" />
+    <Content Include="Content\img\imagenesMercadeo\Socios.png" />
+    <Content Include="Content\img\imagenesMercadeo\sun_sol.png" />
+    <Content Include="Content\img\imagenesMercadeo\Tecnologia.png" />
+    <Content Include="Content\img\imagenesMercadeo\Telefono-Verde.png" />
+    <Content Include="Content\img\imagenesMercadeo\Timepo.png" />
+    <Content Include="Content\img\imagenesMercadeo\Top5Clientes.png" />
+    <Content Include="Content\img\imagenesMercadeo\Top5SKU.png" />
+    <Content Include="Content\img\imagenesMercadeo\UsoKonecta.png" />
+    <Content Include="Content\img\imagenesMercadeo\virtual_print.png" />
+    <Content Include="Content\img\imagenesMercadeo\virtual_print_blanco.png" />
+    <Content Include="Content\img\imagenMapa\Chat.png" />
+    <Content Include="Content\img\imagenMapa\CirculoKiosco.png" />
+    <Content Include="Content\img\imagenMapa\CirculoKiosco2.png" />
+    <Content Include="Content\img\imagenMapa\CirculoMovil.png" />
+    <Content Include="Content\img\imagenMapa\CirculoMovil2.png" />
+    <Content Include="Content\img\imagenMapa\CirculoVirtualPrint.png" />
+    <Content Include="Content\img\imagenMapa\CirculoVirtualPrint2.png" />
+    <Content Include="Content\img\imagenMapa\CirculoVirtualPrint3.png" />
+    <Content Include="Content\img\imagenMapa\frecuencia.png" />
+    <Content Include="Content\img\imagenMapa\Gift.png" />
+    <Content Include="Content\img\imagenMapa\kiosco %282%29.png" />
+    <Content Include="Content\img\imagenMapa\Kiosco.png" />
+    <Content Include="Content\img\imagenMapa\Kiosco2.png" />
+    <Content Include="Content\img\imagenMapa\kiosco_2.png" />
+    <Content Include="Content\img\imagenMapa\Mas.png" />
+    <Content Include="Content\img\imagenMapa\movil.png" />
+    <Content Include="Content\img\imagenMapa\Navibus.png" />
+    <Content Include="Content\img\imagenMapa\Navibus3.png" />
+    <Content Include="Content\img\imagenMapa\p1.jpg" />
+    <Content Include="Content\img\imagenMapa\p2.jpg" />
+    <Content Include="Content\img\imagenMapa\p3.jpg" />
+    <Content Include="Content\img\imagenMapa\p4.jpg" />
+    <Content Include="Content\img\imagenMapa\p5.jpg" />
+    <Content Include="Content\img\imagenMapa\Persona.png" />
+    <Content Include="Content\img\imagenMapa\Personas.png" />
+    <Content Include="Content\img\imagenMapa\pos.png" />
+    <Content Include="Content\img\imagenMapa\prevaler.png" />
+    <Content Include="Content\img\imagenMapa\prevaler2.png" />
+    <Content Include="Content\img\imagenMapa\prevaler3.png" />
+    <Content Include="Content\img\imagenMapa\prevaler_icono3.png" />
+    <Content Include="Content\img\imagenMapa\prevaler_icono4.png" />
+    <Content Include="Content\img\imagenMapa\sigo.png" />
+    <Content Include="Content\img\imagenMapa\sigo2.png" />
+    <Content Include="Content\img\imagenMapa\sigo_icono3.png" />
+    <Content Include="Content\img\imagenMapa\sigo_icono4.png" />
+    <Content Include="Content\img\imagenMapa\sunsol_icono3.png" />
+    <Content Include="Content\img\imagenMapa\sunsol_icono4.png" />
+    <Content Include="Content\img\imagenMapa\sun_sol_hoteles.png" />
+    <Content Include="Content\img\imagenMapa\sun_sol_hoteles2.png" />
+    <Content Include="Content\img\imagenMapa\VirtualPrint.png" />
+    <Content Include="Content\img\imagenMapa\virtual_print.png" />
+    <Content Include="Content\img\Inese_Heinacka.jpg" />
+    <Content Include="Content\jquery.growl.css" />
+    <Content Include="Content\mapa.css" />
+    <Content Include="Scripts\fileinput.min.js" />
+    <Content Include="Content\img\iconos\ajax-loader.gif" />
+    <Content Include="Content\img\imagenesDashboard\12-3-u5914.png" />
+    <Content Include="Content\img\imagenesDashboard\12-3-u6166.png" />
+    <Content Include="Content\img\imagenesDashboard\3-6-u6035.png" />
+    <Content Include="Content\img\imagenesDashboard\3-6-u6176.png" />
+    <Content Include="Content\img\imagenesDashboard\6-9-u6052.png" />
+    <Content Include="Content\img\imagenesDashboard\6-9-u6180.png" />
+    <Content Include="Content\img\imagenesDashboard\9-12-u5839.png" />
+    <Content Include="Content\img\imagenesDashboard\9-12-u6191.png" />
+    <Content Include="Content\img\imagenesDashboard\reloj-u6401.png" />
+    <Content Include="Content\img\imagenesEmpresas\bsf.png" />
+    <Content Include="Content\img\imagenesEmpresas\color1.png" />
+    <Content Include="Content\img\imagenesEmpresas\color2.png" />
+    <Content Include="Content\img\imagenesEmpresas\ConsultingWhite2.png" />
+    <Content Include="Content\img\imagenesEmpresas\down.png" />
+    <Content Include="Content\img\imagenesEmpresas\estatus_act.jpg" />
+    <Content Include="Content\img\imagenesEmpresas\estatus_inact.png" />
+    <Content Include="Content\img\imagenesEmpresas\Fondo.jpg" />
+    <Content Include="Content\img\imagenesEmpresas\FotoNoDisponible.jpg" />
+    <Content Include="Content\img\imagenesEmpresas\min_loc.png" />
+    <Content Include="Content\img\imagenesEmpresas\producto.png" />
+    <Content Include="Content\img\imagenesEmpresas\select2.png" />
+    <Content Include="Content\img\imagenesEmpresas\SolicitarConsulting.png" />
+    <Content Include="Content\img\imagenesEmpresas\unidades.png" />
+    <Content Include="Content\img\imagenesEmpresas\up.png" />
+    <Content Include="Content\img\imagenesInfografia\aereo.png" />
+    <Content Include="Content\img\imagenesInfografia\anterior.png" />
+    <Content Include="Content\img\imagenesInfografia\anterior2.png" />
+    <Content Include="Content\img\imagenesInfografia\Anzo.png" />
+    <Content Include="Content\img\imagenesInfografia\bread4.png" />
+    <Content Include="Content\img\imagenesInfografia\brush18.png" />
+    <Content Include="Content\img\imagenesInfografia\candy8.png" />
+    <Content Include="Content\img\imagenesInfografia\Capital.png" />
+    <Content Include="Content\img\imagenesInfografia\cheese2.png" />
+    <Content Include="Content\img\imagenesInfografia\chicken7.png" />
+    <Content Include="Content\img\imagenesInfografia\circulo_mandarina.png" />
+    <Content Include="Content\img\imagenesInfografia\computacion.png" />
+    <Content Include="Content\img\imagenesInfografia\consultas.png" />
+    <Content Include="Content\img\imagenesInfografia\cooking1.png" />
+    <Content Include="Content\img\imagenesInfografia\deportes.png" />
+    <Content Include="Content\img\imagenesInfografia\dishwashing.png" />
+    <Content Include="Content\img\imagenesInfografia\ferreteria.png" />
+    <Content Include="Content\img\imagenesInfografia\food28.png" />
+    <Content Include="Content\img\imagenesInfografia\fried.png" />
+    <Content Include="Content\img\imagenesInfografia\glass4.png" />
+    <Content Include="Content\img\imagenesInfografia\hogar.png" />
+    <Content Include="Content\img\imagenesInfografia\huespedes.png" />
+    <Content Include="Content\img\imagenesInfografia\ic_down.png" />
+    <Content Include="Content\img\imagenesInfografia\ic_num.png" />
+    <Content Include="Content\img\imagenesInfografia\ic_up.png" />
+    <Content Include="Content\img\imagenesInfografia\imagenologia.png" />
+    <Content Include="Content\img\imagenesInfografia\jugueteria.png" />
+    <Content Include="Content\img\imagenesInfografia\laboratorio.png" />
+    <Content Include="Content\img\imagenesInfografia\lamparas.png" />
+    <Content Include="Content\img\imagenesInfografia\mapa.png" />
+    <Content Include="Content\img\imagenesInfografia\maritimo.png" />
+    <Content Include="Content\img\imagenesInfografia\mayores.png" />
+    <Content Include="Content\img\imagenesInfografia\medicinas.png" />
+    <Content Include="Content\img\imagenesInfografia\menores.png" />
+    <Content Include="Content\img\imagenesInfografia\Mira.png" />
+    <Content Include="Content\img\imagenesInfografia\NEsp.png" />
+    <Content Include="Content\img\imagenesInfografia\personas.png" />
+    <Content Include="Content\img\imagenesInfografia\personas2.png" />
+    <Content Include="Content\img\imagenesInfografia\pet22.png" />
+    <Content Include="Content\img\imagenesInfografia\pintura.png" />
+    <Content Include="Content\img\imagenesInfografia\puntos.png" />
+    <Content Include="Content\img\imagenesInfografia\puntos_dos.png" />
+    <Content Include="Content\img\imagenesInfografia\Relojes.png" />
+    <Content Include="Content\img\imagenesInfografia\repuestos.png" />
+    <Content Include="Content\img\imagenesInfografia\restaurante.png" />
+    <Content Include="Content\img\imagenesInfografia\ropa.png" />
+    <Content Include="Content\img\imagenesInfografia\siguiente.png" />
+    <Content Include="Content\img\imagenesInfografia\siguiente2.png" />
+    <Content Include="Content\img\imagenesInfografia\sinimagen.png" />
+    <Content Include="Content\img\imagenesInfografia\sonido.png" />
+    <Content Include="Content\img\imagenesInfografia\Terrestre.png" />
+    <Content Include="Content\img\imagenesInfografia\watermelon1.png" />
+    <Content Include="Content\img\imagenesInfografia\wm.png" />
+    <Content Include="Content\images\sort_asc_disabled.png" />
+    <Content Include="Content\images\sort_desc_disabled.png" />
+    <Content Include="Content\img\iconos\Chart Axes.png" />
+    <Content Include="Content\img\iconos\Configuracion.png" />
+    <Content Include="Content\img\iconos\Cubo.png" />
+    <Content Include="Content\img\iconos\Etiqueta.png" />
+    <Content Include="Content\img\iconos\Filter.png" />
+    <Content Include="Content\img\iconos\GrapBarra.png" />
+    <Content Include="Content\img\iconos\icConfig.fw.png" />
+    <Content Include="Content\img\iconos\icCubo.fw.png" />
+    <Content Include="Content\img\iconos\icFiltros.fw.png" />
+    <Content Include="Content\img\iconos\icPatron.fw.png" />
+    <Content Include="Content\img\iconos\icPoblacion.fw.png" />
+    <Content Include="Content\img\iconos\icPromocion.fw.png" />
+    <Content Include="Content\img\iconos\Poblacion.png" />
+    <Content Include="Content\img\imagenesEmpresas\Abajo.png" />
+    <Content Include="Content\img\imagenesEmpresas\Analisis.png" />
+    <Content Include="Content\img\imagenesEmpresas\Arriba.png" />
+    <Content Include="Content\img\imagenesEmpresas\BajaAzul.png" />
+    <Content Include="Content\img\imagenesEmpresas\BajaRojo.png" />
+    <Content Include="Content\img\imagenesEmpresas\CarritoFondo.png" />
+    <Content Include="Content\img\imagenesEmpresas\Cuadro1.png" />
+    <Content Include="Content\img\imagenesEmpresas\Detalle.png" />
+    <Content Include="Content\img\imagenesEmpresas\Facebook.png" />
+    <Content Include="Content\img\imagenesEmpresas\Informacion1.png" />
+    <Content Include="Content\img\imagenesEmpresas\KonectaWhite.png" />
+    <Content Include="Content\img\imagenesEmpresas\Promociones.png" />
+    <Content Include="Content\img\imagenesEmpresas\Solicitud.png" />
+    <Content Include="Content\img\imagenesEmpresas\SubeAmarillo.png" />
+    <Content Include="Content\img\imagenesEmpresas\SubeAmarilloLg.png" />
+    <Content Include="Content\img\imagenesEmpresas\SubeVerde.png" />
+    <Content Include="Content\img\imagenesEmpresas\ticket.jpg" />
+    <Content Include="Content\img\imagenesEmpresas\TicketsFondo.png" />
+    <Content Include="Content\img\imagenesMercadeo\AbajoAmarillo.png" />
+    <Content Include="Content\img\imagenesMercadeo\AdultoJoven.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaAzulMedio.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaMostaza.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaRojo.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaTurquesa.png" />
+    <Content Include="Content\img\imagenesMercadeo\Buscar.png" />
+    <Content Include="Content\img\imagenesMercadeo\FrutasBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\Hombre.png" />
+    <Content Include="Content\img\imagenesMercadeo\Ingresar3.png" />
+    <Content Include="Content\img\imagenesMercadeo\JueguestesBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\LicoresBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\MueblesBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\Mujer.png" />
+    <Content Include="Content\img\imagenesMercadeo\Nueva.png" />
+    <Content Include="Content\img\imagenesMercadeo\Producto.png" />
+    <Content Include="Content\img\imagenesMercadeo\Quitar.png" />
+    <Content Include="Content\img\imagenesMercadeo\RopaBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\SonidoVideoBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\TerceraEdad.png" />
+    <Content Include="Content\img\KnLgBl.png" />
+    <Content Include="Content\images\InfografiaVS.png" />
+    <Content Include="Content\img\log_of.png" />
+    <Content Include="Content\jquery.capty.css" />
+    <Content Include="Content\jquery.dataTables.css" />
+    <Content Include="Content\images\sort_asc.png" />
+    <Content Include="Content\images\sort_both.png" />
+    <Content Include="Content\images\sort_desc.png" />
+    <Content Include="Content\themes\base\images\animated-overlay.gif" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\jquery-ui.css" />
+    <Content Include="Content\themes\base\jquery.ui.accordion.css" />
+    <Content Include="Content\themes\base\jquery.ui.all.css" />
+    <Content Include="Content\themes\base\jquery.ui.autocomplete.css" />
+    <Content Include="Content\themes\base\jquery.ui.base.css" />
+    <Content Include="Content\themes\base\jquery.ui.button.css" />
+    <Content Include="Content\themes\base\jquery.ui.core.css" />
+    <Content Include="Content\themes\base\jquery.ui.datepicker.css" />
+    <Content Include="Content\themes\base\jquery.ui.dialog.css" />
+    <Content Include="Content\themes\base\jquery.ui.menu.css" />
+    <Content Include="Content\themes\base\jquery.ui.progressbar.css" />
+    <Content Include="Content\themes\base\jquery.ui.resizable.css" />
+    <Content Include="Content\themes\base\jquery.ui.selectable.css" />
+    <Content Include="Content\themes\base\jquery.ui.slider.css" />
+    <Content Include="Content\themes\base\jquery.ui.spinner.css" />
+    <Content Include="Content\themes\base\jquery.ui.tabs.css" />
+    <Content Include="Content\themes\base\jquery.ui.theme.css" />
+    <Content Include="Content\themes\base\jquery.ui.tooltip.css" />
+    <Content Include="Content\themes\base\minified\images\animated-overlay.gif" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\minified\jquery-ui.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.accordion.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.autocomplete.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.button.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.core.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.datepicker.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.dialog.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.menu.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.progressbar.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.resizable.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.selectable.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.slider.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.spinner.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.tabs.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.theme.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.tooltip.min.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\Chart.js" />
+    <Content Include="Scripts\gmaps.js" />
+    <Content Include="Scripts\highcharts.js" />
+    <Content Include="Content\Carrusel\docs\api.md" />
+    <Content Include="Content\Carrusel\docs\modules.md" />
+    <Content Include="Content\Carrusel\.gitignore" />
+    <Content Include="Content\Carrusel\bower.json" />
+    <Content Include="Content\Carrusel\package.json" />
+    <None Include="Properties\PublishProfiles\Local.pubxml" />
+    <None Include="Scripts\jquery-2.1.0.intellisense.js" />
+    <Content Include="Scripts\isotope-docs.js" />
+    <Content Include="Scripts\jquery-2.1.0.js" />
+    <Content Include="Scripts\jquery-2.1.0.min.js" />
+    <Content Include="Scripts\jquery-ui-1.10.4.js" />
+    <Content Include="Scripts\jquery-ui-1.10.4.min.js" />
+    <Content Include="Scripts\jquery.capty.js" />
+    <Content Include="Scripts\jquery.dataTables.js" />
+    <Content Include="Scripts\jquery.growl.js" />
+    <Content Include="Scripts\jquery.slimscroll.js" />
+    <Content Include="Scripts\jquery.sparkline.min.js" />
+    <Content Include="Scripts\modernizr-2.7.2.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Scripts\jquery-2.1.0.min.map" />
+    <Content Include="Views\Default\DetalleDashboard.cshtml" />
+    <Content Include="Views\Usuario\Ingresar.cshtml" />
+    <Content Include="Views\Usuario\Registro.cshtml" />
+    <Content Include="Views\Diageo\Infografia.cshtml" />
+    <Content Include="Views\Diageo\Index.cshtml" />
+    <Content Include="Views\Analisis\Index.cshtml" />
+    <Content Include="Views\Analisis\DetallePatrones.cshtml" />
+    <Content Include="Views\Consulting\SolicitudConsulting.cshtml" />
+    <Content Include="Views\Usuario\Perfil.cshtml" />
+    <Content Include="Views\Usuario\CambiarContrasena.cshtml" />
+    <Content Include="Views\Consulting\Consulting.cshtml" />
+    <Content Include="Views\Mercadeo\Index.cshtml" />
+    <Content Include="Views\_Empresa2.cshtml" />
+    <Content Include="Views\_Empresa3.cshtml" />
+    <Content Include="Views\Mercadeo\BusquedaAvanzada.cshtml" />
+    <Content Include="Views\Mercadeo\Mapa.cshtml" />
+    <Content Include="Views\Mercadeo\Mapa2.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Models\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Default\Dashboard.cshtml">
+      <SubType>
+      </SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Default\AnalisisPoblacion.cshtml">
+      <SubType>
+      </SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Default\Promociones.cshtml">
+      <SubType>
+      </SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Default\DetallePromociones.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Default\SolicitudPromociones.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\_Empresas.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-theme.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Konecta.Modelo\Konecta.Modelo.csproj">
+      <Project>{2e8cc28b-d035-49f5-b1c7-5b1537dc8b9b}</Project>
+      <Name>Konecta.Modelo</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Konecta.ReglasNegocio\Konecta.ReglasNegocio.csproj">
+      <Project>{de98cf1f-13d1-485e-882e-e961fd2b8553}</Project>
+      <Name>Konecta.ReglasNegocio</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>17015</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:17015/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

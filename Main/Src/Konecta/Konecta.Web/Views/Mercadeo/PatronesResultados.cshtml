@@ -1,0 +1,453 @@
+﻿@{
+    ViewBag.Title = "Konect@ Empresas | Resultado de Patrones";
+    ViewBag.Konecta = "Konect@";
+    Layout = "~/Views/_Layout.cshtml";
+}
+
+
+@section Css
+    {
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color:#000000;
+        }
+
+        .axis path, .axis line {
+            fill: none;
+            stroke: #b6b6b6;
+            shape-rendering: crispEdges;
+        }
+        /*.tick line{fill:none;stroke:none;}*/
+        .tick text {
+            fill: #999;
+        }
+
+        g.journal.active {
+            cursor: pointer;
+            height: 150px;
+        }
+
+        g.journal {
+            cursor: pointer;
+            height: 150px;
+        }
+
+        text.label {
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        text.value {
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+
+}
+
+<div class="row">
+    <a id="pruebando" href="#" class="hidden">content</a>
+    <a id="example" href="#" class="hidden">content2</a>
+    <a id="A1" href="#" class="hidden">content3</a>
+    <a id="A2" href="#" class="hidden">content4</a>
+    <div class="col-lg-3 no-borders">
+        <div class="panel-body">
+            <div class="panel-footer lter text-center">
+                <div class="row pull-out">
+                    @*bg-warning*@
+                    <div class="col-xs-6" style="border-bottom: 2px solid  #ffffff; background-color:#315599; color:#ffffff">
+                        <div class="padder-v">
+                            <span class="m-b-xs h4 block">01/11/2013</span>
+                            <span class="m-b-xs h5 block">Desde </span>
+                            <small class="text-muted"></small>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 bg-info" style="border-bottom: 2px solid  #ffffff; background-color:#315599; color:#ffffff;">
+                        <div class="padder-v">
+                            <span class="m-b-xs h4 block">31/03/2014</span>
+                            <span class="m-b-xs h5 block">Hasta</span>
+                            <small class="text-muted"></small>
+                        </div>
+                    </div>
+                    <div class="clearfix">
+                        <div class="col-xs-6 clearfix bg-success" style="border-right: 1px solid  #ffffff">
+                            <small class="text-muted h1">16 </small>
+                            <span class="m-b-xs h5 block">Categorías</span>
+                        </div>
+                        <div class="col-xs-6 bg-info clearfix" style="border-left: 1px solid  #ffffff">
+                            <small class="text-muted h1">541</small>
+                            <span class="m-b-xs h5 block">Konectados</span>
+                        </div>
+                        @*<div class="col-lg-6 clearfix">
+                                <div class="padder-v col">
+                                    <div class="col-xs-1"><small class="text-muted h1">12 </small>
+                                        </div>
+                                    <div class="col-xs-9"><span class="m-b-xs h5 block">Categorias evaluadas</span> </div>
+
+                                </div>
+                            </div>
+                            <div class="col-lg-6 bg-success">
+                                <div class="padder-v"><span class="m-b-xs h4 block"># de Konectados</span> <small class="text-muted h4">3025</small> </div>
+                            </div>*@
+                    </div>
+
+
+                </div>
+            </div>
+
+            <article class="media">
+                <div class="pull-left"><span class="fa fa-stack fa-2x"><i class="fa fa-square text-primary fa-stack-2x"></i><i class="fa fa-users text-white fa-stack-1x"></i></span></div>
+                <div class="media-body">
+                    <br />
+                    <div class="h4"><a href="#Konectados" data-toggle="collapse">Socios Estudiados</a></div>
+                    <div class="panel-collapse collpase" id="Konectados2">
+                        <br />
+                        <ul class="list-group no-radius col-lg-12">
+                            <li class="clearfix list-group-item" style="border-left: 0; border-right: 0;">
+                                <span class="col-xs-3"><i class="fa fa-circle text-primary fa-3x"></i><a href="#" style="color:white; position:relative; top:-25px; left:5px; font-weight:bold">541</a></span>
+                                <span class="col-xs-9" style="font-size: 16px">Sigo</span>
+                            </li>
+                            <li class="clearfix list-group-item" style="border-left: 0; border-right: 0;">
+                                <span class="col-xs-3"><i class="fa fa-circle fa-3x" style="color:#315599"></i><a href="#" style="color: white; position: relative; top: -25px; left: 5px; font-weight: bold">300</a></span>
+                                <span class="col-xs-9" style="font-size: 16px;">Navibus</span>
+                            </li>
+                            <li class="clearfix list-group-item" style="border-left: 0; border-right: 0;">
+                                <span class="col-xs-3"><i class="fa fa-circle fa-3x text-info"></i><a href="#" style="color: white; position: relative; top: -25px; left: 5px; font-weight: bold">320</a></span>
+                                <span class="col-xs-9" style="font-size: 16px;">Prevaler</span>
+                            </li>
+                            <li class="clearfix list-group-item" style="border-left: 0; border-right: 0;">
+                                <span class="col-xs-3"><i class="fa fa-circle fa-3x"></i><a href="#" style="color: white; position: relative; top: -25px; left: 5px; font-weight: bold">72</a></span>
+                                <span class="col-xs-9" style="font-size: 16px;">Sun Sol Hoteles</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+            <article class="media">
+                <div class="pull-left"><span class="fa fa-stack fa-2x"><i class="fa fa-square text-primary fa-stack-2x"></i><i class="fa fa-facebook text-white fa-stack-1x"></i></span></div>
+                <div class="media-body">
+                    <br />
+                    <div class="h4"><a href="#Konectados" data-toggle="collapse">Perfil Social Evaluado</a></div>
+                    <div class="panel-collapse collpase">
+                        <br />
+                        <ul class="list-group no-radius col-lg-12">
+                            <li class="clearfix list-group-item" style="border-left: 0; border-right: 0;">
+                                <span class="col-xs-3 label bg-info" style="font-size: 14px;"></span>
+                                <span class="col-xs-12" style="font-size: 14px;"># Amigos Facebook</span>
+                            </li>
+                            <li class="clearfix list-group-item" style="border: 0;"><span class="col-xs-12" style="font-size: 14px;"># Páginas Socios</span> </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+        <div class="row">
+        </div>
+
+
+    </div>
+
+    <div class="col-lg-5">
+        <h3 class="h3 text-center">Resultado de Patrones de Comportamiento</h3>
+        <div class="row">
+
+            <section class="col-lg-12" id="grafico" style='overflow:no-display; width: 100%; height: 420px;'></section>
+            <section class="panel col-lg-12">
+                <div class="col-xs-6" style="color:#000000">
+                    <h4>Intereses Más populares</h4>
+                    <ul class="list-group no-radius" style="color:#000000">
+                        @*<li class="list-group-item"><i class="fa fa-square" style="color: #8000ff"></i>31 - 35</li>*@
+                        <li class="list-group-item"><small class="text-muted h5" style="color:#000000" />Juegos</li>
+                        <li class="list-group-item"><small class="text-muted h5" style="color:#000000" />Música</li>
+                        <li class="list-group-item"><small class="text-muted h5" style="color:#000000" />Fotos</li>
+                    </ul>
+
+                </div>
+                <div class="col-xs-6" style="color:#000000">
+                    <h4>Locaciones Más Visitadas</h4>
+                    <ul class="list-group no-radius" style="color:#000000">
+                        <li class="list-group-item"><small class="text-muted h5" style="color:#000000" />Bodegón Sambil</li>
+                        <li class="list-group-item"><small class="text-muted h5" style="color:#000000" />Estadio Nva Esparta</li>
+                        <li class="list-group-item"><small class="text-muted h5" style="color:#000000" />Parque Costa Azul</li>
+                    </ul>
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+
+    </div>
+    <div class="col-lg-4 no-borders">
+        <section class="panel ">
+            <div class="panel-body">
+                <div class="clearfix text-center m-t">
+                    <div class="inline">
+                        <div class="col-lg-4">
+                            <div class="thumb-md">
+                                <img src="../Content/img/UsuarioODL.png" class="img-circle">
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="h4 m-t m-b-xs">Orlando D'Leon</div>
+                            <small class="clearfix text-muted m-b h5"><i class="fa fa-star  text-warning"></i>Usuario de Mercadeo</small>
+                            <div class="clearfix text-center" style="border-left: 0; border-right: 0;"><i class="fa fa-map-marker fa-2x text-primary"></i>Porlamar</div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="row">
+            <div class="col-xs-6" style="color: #000000">
+                <ul class="list-group no-radius h6">
+                    <li class="list-group-item"><small class="text-muted" style="font-family: Tahoma; color: #000000">1- </small>QUERO PREEMPACA</li>
+                    <li class="list-group-item"><small class="text-muted" style="font-family: Tahoma; color: #000000">2- </small>GALLETA</li>
+                    <li class="list-group-item"><small class="text-muted" style="font-family: Tahoma; color: #000000">3- </small>CHOCOLATE</li>
+                    <li class="list-group-item"><small class="text-muted h5" style="font-family: Tahoma; color: #000000">4- </small>WHISKY</li>
+                    <li class="list-group-item"><small class="text-muted h5" style="font-family: Tahoma; color: #000000">5- </small>ESP.FARMACEUTICA</li>
+                    <li class="list-group-item"><small class="text-muted h6" style="font-family: Tahoma; color: #000000">6- </small>NAV-ADULTO GENERAL</li>
+                    <li class="list-group-item"><small class="text-muted h6" style="font-family: Tahoma; color: #000000">7- </small>NAV-ADULTO VIP</li>
+                    <li class="list-group-item"><small class="text-muted h6" style="font-family: Tahoma; color: #000000">8- </small>NINO DE 3 A 7 GENERAL</li>
+                    
+                </ul>
+            </div>
+            <div class="col-xs-6" style="color: #000000">
+                <ul class="list-group no-radius h6">
+                    <li class="list-group-item"><small class="text-muted h6" style="font-family: Tahoma; color: #000000">9- </small>PEDIATRIA</li>
+                    <li class="list-group-item"><small class="text-muted h5" style="font-family: Tahoma; color: #000000">10- </small>NINO DE 3 A 7 VIP</li>
+
+                    <li class="list-group-item"><small class="text-muted h6" style="font-family: Tahoma; color: #000000">11- </small>RESERV.CASCADA STANDARD DBL</li>
+                    <li class="list-group-item"><small class="text-muted h6" style="font-family: Tahoma; color: #000000">12- </small>RESERV.REAL STANDARD DBL BALCON</li>
+                    <li class="list-group-item"><small class="text-muted h6" style="font-family: Tahoma; color: #000000">13- </small>AUTOMOVIL GENERAL</li>
+                    @*<li class="list-group-item"><small class="text-muted h5" style="font-family: Tahoma; color: #000000">14- </small>Amigos FB</li>
+
+                    <li class="list-group-item"><small class="text-muted h6" style="font-family: Tahoma; color: #000000">15- </small>Páginas Socio</li>*@
+                    <li class="list-group-item"><small class="text-muted h6" style="font-family: Tahoma; color: #000000">14- </small>ARROZ</li>
+                    <li class="list-group-item"><small class="text-muted h6" style="font-family: Tahoma; color: #000000">15- </small>HARINA DE MAIZ</li>
+                    <li class="list-group-item"><small class="text-muted h6" style="font-family: Tahoma; color: #000000">16- </small>ESTUDIOS MEDICOS</li>
+                </ul>
+            </div>
+
+
+        </div>
+        <div class="row">
+
+            <div class="col-xs-12" style="color: #848484">
+                <a id="btnCategorias" href="#" class="btn btn-block btn-info h4" style="background-color: #1171b7"><i class="fa fa-info pull-left"></i> Categorias más Consumidas</a>
+            </div>
+        </div>
+    </div>
+    <div id="modalCategorias" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+
+                    @*<h4 class="modal-title">Se ha guardado con exito sus datos</h4>*@
+                    <div id="codigoObjetivoTarea" style="display: none"></div>
+                </div>
+                <div class="modal-body">
+                    <h5>Categorías Populares</h5>
+                    <div class="panel-body ">
+                        <div id="inner-content-div col-sm-12">
+                            <ul class="list-group no-radius h5">
+                                <li class="list-group-item"><small class="text-muted" style="font-family:Tahoma">1- </small>Whisky</li>
+                                <li class="list-group-item"><small class="text-muted" style="font-family:Tahoma">2- </small>Adulto</li>
+                                <li class="list-group-item"><small class="text-muted" style="font-family:Tahoma">3- </small>Licores Dulces</li>
+                                <li class="list-group-item"><small class="text-muted" style="font-family:Tahoma">4- </small>Televisores</li>
+                            </ul>
+
+
+                        </div>
+
+                        <br />
+                        <div>
+                            <a class="btn btn-block" href="@Url.Action("PermutacionCategorias","Mercadeo")">Permutacion de Categorías</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnCrearTarea" type="button" class="btn btn-primary" data-dismiss="modal">Cerrar Panel</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+    @**@
+
+</div>
+@section Javascript{
+
+    <script src="~/Scripts/d3/d3.v3.js"></script>
+    <script src="~/Scripts/helpers.js"></script>
+    <script src="~/Scripts/d3/data/journal.js"></script>
+    <script>
+        $(function () {
+            $("#btnCategorias").click(function () {
+                $('#modalCategorias').modal({
+                    show: true,
+                    width: '100%'
+                });
+            });
+
+        });
+    </script>
+    <script type="text/javascript">
+        function truncate(str, maxLength, suffix) {
+            if (str.length > maxLength) {
+                str = str.substring(0, maxLength + 1);
+                str = str.substring(0, Math.min(str.length, str.lastIndexOf(" ")));
+                str = str + suffix;
+            }
+            return str;
+        }
+
+        var margin = { top: 20, right: 110, bottom: 0, left: 10 },
+            width = 450,
+            height = 650;
+
+        var start_year = 1,
+            end_year = 16;
+
+        var c = d3.scale.category20c();
+
+        var x = d3.scale.linear()
+            .range([0, width * 1.12]);
+
+        //var x = d3.scale.linear()
+        //   .range([0, width]);
+
+        var xAxis = d3.svg.axis()
+            .scale(x)
+            .orient("top");
+
+
+        var formatYears = d3.format("0000");
+
+        var v = new Array();
+        v.push("CAT");
+        //v.push("pp");
+
+        //alert(formatYears(21));
+
+        //establece el titulo de las coordenadas X
+        xAxis.tickFormat(formatYears);
+
+        //xAxis.tickFormat(v);
+
+        var svg = d3.select("#grafico").append("svg")
+            .attr("width", "560px")
+            .attr("height", "650px")
+            .style("margin-left", margin.left + "px")
+            .append("g")
+            .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+        // var dataset = [[ [2002, 8], [2003, 1], [2004, 1], [2005, 1], [2006, 3], [2007, 3], [2009, 3], [2013, 3]], [ [2004, 5], [2005, 1], [2006, 2], [2010, 20], [2011, 3] ] ,[ [2001, 5], [2005, 15], [2006, 2], [2010, 20], [2012, 25] ]];
+        // var dataset = [ [2001, 5], [2005, 15], [2006, 2], [2010, 20], [2012, 25] ];
+
+        var data = art;
+
+        x.domain([start_year, end_year]);
+        var xScale = d3.scale.linear()
+            .domain([start_year, end_year])
+
+            .range([0, width]);
+
+        //alert(xScale.range());
+
+        svg.append("g")
+            .attr("class", "x axis")
+            .attr("transform", "translate(0," + 0 + ")")
+            .call(xAxis);
+
+        for (var j = 0; j < data.length; j++) {
+
+            var tr = svg.append("g").attr("class", "journal");
+
+            var g = svg.append("g").attr("class", "journal");
+
+
+            var circles = g.selectAll("circle")
+                .data(data[j]['articles'])
+                .enter()
+                .append("circle");
+
+            var text = g.selectAll("text")
+                .data(data[j]['articles'])
+                .enter()
+                .append("text");
+
+            var rScale = d3.scale.linear()
+                .domain([0, d3.max(data[j]['articles'], function (d) { return d[1]; })])
+                .range([2, 9]);
+
+            circles
+                .attr("cx", function (d, i) { return xScale(d[0]); })
+                .attr("cy", j * 30 + 20)
+                .attr("r", function (d) { return rScale(d[1] * 1.25); })
+
+                .style("fill", function (d) { return c(j); });
+
+            text
+                .attr("y", j * 30 + 25)
+                .attr("x", function (d, i) { return xScale(d[0]) - 5; })
+                .attr("class", "value")
+                .text(function (d) { return d[1]; })
+                .style("fill", function (d) { return c(j); })
+                .style("display", "none");
+
+            g.append("text")
+                .attr("y", j * 30 + 25)
+                .attr("x", width + 40)
+                .attr("class", "label")
+                .text(truncate(data[j]['name'], 40, "..."))
+
+                .style("fill", function (d) { return c(j); })
+                .on("mouseover", mouseover)
+                .on("mouseout", mouseout);
+
+            var delay = 10000//10 seconds
+
+            setTimeout(function ()
+            { var x = 0; }, delay);
+
+
+
+        };
+
+        function mouseover(p) {
+            var g = d3.select(this).node().parentNode;
+            d3.select(g).selectAll("circle").style("display", "none");
+            d3.select(g).selectAll("text.value").style("display", "block");
+        }
+
+        function mouseout(p) {
+            var g = d3.select(this).node().parentNode;
+            d3.select(g).selectAll("circle").style("display", "block");
+            d3.select(g).selectAll("text.value").style("display", "none");
+        }
+
+        $.each($(".tick"), function () {
+            //alert(this.html);
+        });
+        $(".label").click(function () {
+            window.location.href = "http://localhost:49674/Simulador.aspx?max=570&val=Edad,Licores,Electrodomesticos,Televisores,CuidadoPersonal,Viveres,LineaBlanca";
+
+        });
+
+
+    </script>
+
+
+}

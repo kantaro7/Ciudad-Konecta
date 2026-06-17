@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+
+    <meta name="viewport" content="width=device-width" />
+    <link href="/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="/Content/base.css" rel="stylesheet" />
+
+
+    <link href="/Content/idangerous.swiper.css" rel="stylesheet" />
+    <link href="/Content/idangerous.swiper.scrollbar.css" rel="stylesheet" />
+
+    <style>
+    </style>
+
+
+    <title>Index</title>
+    <!--[if lt IE 9]>
+        <script src="/Scripts/modernizr-2.8.3.js"></script>
+    <script src="/Scripts/html5shiv.js"></script>
+    <![endif]-->
+    <style>
+        #map,
+        #panorama {
+            height: 600px;
+            background: #6699cc;
+        }
+    </style>
+</head>
+<body class="container-fluid">
+
+
+
+    <section id="main" role="main" class="row" style="margin-top: 0;">
+        <div id="map">
+
+        </div>
+    </section>
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Cerrar</span></button>
+                    <h4 class="modal-title" id="myModalLabel">Modal title</h4>
+                </div>
+                <div id="mBody" class="modal-body">
+
+                    <table class="table table-striped b-t b-light" id="TblBeneficios" border="0">
+                        <thead>
+                            <tr>
+                                <td class="col-lg-10">Beneficio</td>
+                                <td class="col-lg-2">Empresa</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    
+                </div>
+                <div class="modal-footer">
+                    <div id="ruta" class="pull-left"></div>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/Scripts/jquery-2.1.1.min.js"></script>
+    <script src="Scripts/Global.js"></script>
+    <script src="/Scripts/bootstrap.min.js"></script>
+    <script src="/Scripts/jquery.slimscroll.js"></script>
+    <script src="/Scripts/idangerous.swiper.js"></script>
+    <script src="/Scripts/idangerous.swiper.scrollbar.min.js"></script>
+    <script type="text/javascript" src="//maps.google.com/maps/api/js?sensor=true"></script>
+    <script src="/Scripts/index.js"></script>
+    <script src="Scripts/gmaps.js"></script>
+    <script src="Scripts/pretiffy.js"></script>
+
+    <script src="Scripts/markerclusterer.js"></script>
+
+    <script>
+
+        var map;
+        var latAct;
+        var lonAct;
+        
+        function getVarsUrl() {
+            var url = location.search.replace("?", "");
+            
+            var arrUrl = url.split("&");
+            var urlObj = {};
+            for (var i = 0; i < arrUrl.length; i++) {
+                var x = arrUrl[i].split("=");
+                urlObj[x[0]] = x[1]
+            }            
+            return urlObj;
+        }
+
+        $(document).ready(function () {
+
+            prettyPrint();
+
+
+            var zoom = 11;
+            var Parametros = getVarsUrl();
+            if (Parametros["lat"] != null && Parametros["lon"] != null) {
+                var latAct = Parametros["lat"];
+                var lonAct = Parametros["lon"];
+                zoom = 15;
+            } else {
+                var latAct = 10.96375;
+                var lonAct = -64.0698395;
+            }
+            
+            map = new GMaps({
+                div: '#map',
+                zoom: zoom,
+                lat: latAct,
+                lng: lonAct
+            });
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    //alert(position.coords.latitude);
+                    //alert(position.coords.longitude);
+                    //map.setCenter(position.coords.latitude, position.coords.longitude);
+                });
+            }
+            var jobject = { Usuario: Parametros["cod_usuario"] }
+            $.ajax({
+                url: 'services.aspx/ObtenerSucursal',
+                type: "POST",
+                data: JSON.stringify(jobject),
+                contentType: 'application/json; charset=utf-8',
+                success: function (data) {
+                    $.each(data.d, function (i, item) {
+                        map.addMarker({
+                            id: item.codigo,
+                            lat: item.Latitud,
+                            lng: item.Longitud,
+                            title: item.Descripcion,
+                            click: function (e) {
+                                DetalleSucursal(item.Codigo, item.Descripcion,item.Latitud, item.Longitud);
+                            }
+                        });
+
+                    });
+                              
+                    var mc = new MarkerClusterer(map.map, map.markers);
+                }
+            });
+        });
+        function DetalleSucursal(codSucursal, sucursal, Latitud, Longitud) {
+
+            var Parametros = getVarsUrl();
+
+
+            var jobject = { Sucursal: codSucursal, Usuario: Parametros["cod_usuario"] }
+            $.ajax({
+                url: 'services.aspx/ObtenerBeneficiosxSucursal',
+                type: "POST",
+                data: JSON.stringify(jobject),
+                contentType: 'application/json; charset=utf-8',
+                success: function (data) {
+
+                    $("#TblBeneficios tbody").remove();
+                    $.each(data.d, function (i, item) {
+                        
+                        var Row = "<tr>";
+                        Row += "<td>" + item.Descripcion + "</td>";
+                        Row += "<td>" + item.Empresa.Descripcion + "</td>";
+                        Row += "</tr>";
+                        $("#TblBeneficios").append(Row);
+                    });
+                    $("#myModalLabel").text(sucursal);
+                    
+                    //var ruta='<button type="button" class="btn btn-info" onclick="verRuta('+codSucursal+','+Latitud+','+Longitud+')">Ver ruta</button>';
+                    //$("#ruta").html(ruta);
+                    $('#myModal').modal('show');
+                }
+            });
+        }
+        function verRuta(codSucursal, ltd, lng) {
+            map.cleanRoute();
+            map.removeOverlay();
+            map.drawRoute({
+                origin: [10.956528, -63.852192],
+                destination: [ltd, lng],
+                travelMode: 'driving',
+                strokeColor: '#131540',
+                strokeOpacity: 0.6,
+                strokeWeight: 5
+            });
+            var x1 = new google.maps.LatLng(10.956528, -63.852192);
+            var x2 = new google.maps.LatLng(ltd, lng);
+            
+            var distancia = getDistanceFromLatLonInKm(10.956528, -63.852192, ltd, lng);//google.maps.geometry.spherical.computeDistanceBetween(x1, x2);
+            
+            map.drawOverlay({
+                lat:ltd,
+                lng: lng,
+                content: '<div class="overlay" style="background-color:black; color:white">'+distancia+'</div>'
+            });
+            $('#myModal').modal("hide");
+        }
+
+        function getDistanceFromLatLonInKm(lat1, lon1, lat2, lon2) {
+            var R = 6371; // Radius of the earth in km
+            var dLat = deg2rad(lat2 - lat1);  // deg2rad below
+            var dLon = deg2rad(lon2 - lon1);
+            var a =
+              Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) *
+              Math.sin(dLon / 2) * Math.sin(dLon / 2)
+            ;
+            var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            var d = R * c; // Distance in km
+            return d;
+        }
+
+        function deg2rad(deg) {
+            return deg * (Math.PI / 180)
+        }
+    </script>
+
+</body>
+</html>

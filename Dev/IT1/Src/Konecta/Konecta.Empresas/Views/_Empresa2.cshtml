@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+
+    <!--CSS-->
+    <link href="~/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="~/Content/base.css" rel="stylesheet" />
+    <link href="~/Content/baseColor.css" rel="stylesheet" />
+    @RenderSection("Css", false)
+    <link href="~/Content/fileinput.min.css" rel="stylesheet" />
+    <link href="~/Content/jquery.growl.css" rel="stylesheet" />
+    <link href="~/Content/jquery.dataTables.css" rel="stylesheet" />
+    <script src="~/Scripts/modernizr-2.7.2.js"></script>
+    <link href="~/Content/jquery.capty.css" rel="stylesheet" />
+</head>
+<body>
+    <section class="hbox stretch">
+
+        <section>
+            <div class="row bg-Kaqua header hidden-xs" style="height:53px;">
+                <!--Información rápida del usuario en el menú superior-->
+                <div class="col-xs-9" style="height:50px;padding-top:5px;">
+
+                    <img src="~/Content/img/KnLgBl.png" class="text-center" width="180" height="40" />
+
+                </div>
+
+                <div class="col-xs-3 pull-right bg-Knegro text-right" style="height:53px">
+                    <!--Menú del usuario-->
+                    <div class="espacio15"></div>
+                    <a id="drop" role="button" data-toggle="dropdown" href="@Url.Action("Ingresar", "Usuario")">
+                        <i>
+                            <img class="img-circle" src="@Url.Content("~/Content/img/Inese_Heinacka.jpg")" width="30" height="30" />
+                        </i>
+                        <span class="menu-text">Mercadeo</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div id="loader" style="width: 100%;  height: 100%;  top: 0;  left: 0; position: fixed;  display: block;  opacity: 0.7;  background-color: #fff;  z-index: 99;  text-align: center;">
+                <img id="loading-image" src="~/Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+            </div>
+            @RenderBody()
+
+        </section>
+    </section>
+    <script src="~/Scripts/jquery-2.1.0.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.10.4.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/fileinput.min.js"></script>
+    <script src="~/Scripts/jquery.growl.js"></script>
+   
+
+    @RenderSection("Javascript", false)
+    <script language="javascript" type="text/javascript">
+        $(window).load(function () {
+            $('#loader').hide();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <meta name="author" content="Osmary Figuera, Elvis Gonzalez, Willian Servigna, Leonidas Cerna" />
+    <title>@ViewBag.Konecta | Inicio de Sesión</title>
+    <link href="@Url.Content("~/Content/base.css")" rel="stylesheet" />
+    <link href="~/Content/font-awesome.css" rel="stylesheet" />
+</head>
+<body>
+    <div>
+        <section id="content" class="m-t-lg wrapper-md animated">
+            <a class="nav-brand logoText " style="font-size:46px; font-weight:500;" href="@Url.Action("Index", "Default")">@ViewBag.Konecta </a>
+            <div class="row m-n">
+                <div class="col-md-4 col-md-offset-4 m-t-lg">
+                    <section class="panel">
+                        <header class="panel-heading text-center logoText" style="font-size:20px;">Iniciar Sesion </header>
+                        @* method="post" action="default/default" *@
+
+
+
+                        <form class="panel-body">
+                            <div class="form-group">
+                                <label for="Correo" class="control-label">Email</label>
+                                <input id="email" name="email" type="email" placeholder="Correo o Usuario" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="Contrasenia" class="control-label">Contraseña</label>
+                                <input type="password" id="inputPassword" name="inputPassword" placeholder="Contraseña" class="form-control">
+                            </div>
+                            <button id="btnIniciarSesion" type="submit" class="btn btn-success btn-block">Iniciar Sesion</button>
+                            <a href="#" id="Olvidocontrasena" class="pull-right m-t-xs"><small>¿Olvidaste tu contraseña?</small></a>
+                            <br />
+                            <div class="line line-dashed "></div>
+
+                            
+                                <a href="@Url.Action("OAuth", "Autenticacion", new { Provider = "facebook" })" class="btn btn-facebook btn-block"><i class="fa fa-facebook pull-left"></i>Inicia con Facebook</a>
+                                <a href="@Url.Action("OAuth", "Autenticacion", new { Provider = "twitter" })" class="btn btn-twitter btn-block"><i class="fa fa-twitter pull-left"></i>Inicia con Twitter</a>
+
+
+
+                            <div class="line line-dashed"></div>
+                            <p class="text-muted text-center"><small>¿No posees una cuenta?</small></p>
+                            <a href="@Url.Action("Registrarse", "Home")" class="btn btn-white btn-block">Te invitamos a que te registres</a>
+                        </form>
+
+
+
+                    </section>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="@Url.Content("~/Scripts/jquery-2.1.0.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/jquery-ui-1.10.4.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/bootstrap.min.js")"></script>
+
+</body>
+
+</html>

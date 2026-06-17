@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="svcVirtualPrint" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:65158/svcVirtualPrint.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:65158/svcVirtualPrint.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:65158/svcVirtualPrint.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Konecta.Modelo" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IsvcVirtualPrint_BuscarCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarCliente" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_BuscarCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_BuscarBeneficio_InputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarBeneficio" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_BuscarBeneficio_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarBeneficioResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_BuscarBeneficioKonectado_InputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarBeneficioKonectado" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_BuscarBeneficioKonectado_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarBeneficioKonectadoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_CantidadBeneficios_InputMessage">
+    <wsdl:part name="parameters" element="tns:CantidadBeneficios" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_CantidadBeneficios_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CantidadBeneficiosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_NotificarBeneficioKonectado_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotificarBeneficioKonectado" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_NotificarBeneficioKonectado_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotificarBeneficioKonectadoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_BuscarBeneficioKonectadoTrivia_InputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarBeneficioKonectadoTrivia" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_BuscarBeneficioKonectadoTrivia_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarBeneficioKonectadoTriviaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_BuscarBeneficioTrivia_InputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarBeneficioTrivia" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_BuscarBeneficioTrivia_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarBeneficioTriviaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_ActualizarBeneficioTrivia_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarBeneficioTrivia" />
+  </wsdl:message>
+  <wsdl:message name="IsvcVirtualPrint_ActualizarBeneficioTrivia_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarBeneficioTriviaResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IsvcVirtualPrint">
+    <wsdl:operation name="BuscarCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IsvcVirtualPrint/BuscarCliente" message="tns:IsvcVirtualPrint_BuscarCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IsvcVirtualPrint/BuscarClienteResponse" message="tns:IsvcVirtualPrint_BuscarCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BuscarBeneficio">
+      <wsdl:input wsaw:Action="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficio" message="tns:IsvcVirtualPrint_BuscarBeneficio_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficioResponse" message="tns:IsvcVirtualPrint_BuscarBeneficio_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BuscarBeneficioKonectado">
+      <wsdl:input wsaw:Action="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficioKonectado" message="tns:IsvcVirtualPrint_BuscarBeneficioKonectado_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficioKonectadoResponse" message="tns:IsvcVirtualPrint_BuscarBeneficioKonectado_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CantidadBeneficios">
+      <wsdl:input wsaw:Action="http://tempuri.org/IsvcVirtualPrint/CantidadBeneficios" message="tns:IsvcVirtualPrint_CantidadBeneficios_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IsvcVirtualPrint/CantidadBeneficiosResponse" message="tns:IsvcVirtualPrint_CantidadBeneficios_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotificarBeneficioKonectado">
+      <wsdl:input wsaw:Action="http://tempuri.org/IsvcVirtualPrint/NotificarBeneficioKonectado" message="tns:IsvcVirtualPrint_NotificarBeneficioKonectado_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IsvcVirtualPrint/NotificarBeneficioKonectadoResponse" message="tns:IsvcVirtualPrint_NotificarBeneficioKonectado_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BuscarBeneficioKonectadoTrivia">
+      <wsdl:input wsaw:Action="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficioKonectadoTrivia" message="tns:IsvcVirtualPrint_BuscarBeneficioKonectadoTrivia_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficioKonectadoTriviaResponse" message="tns:IsvcVirtualPrint_BuscarBeneficioKonectadoTrivia_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BuscarBeneficioTrivia">
+      <wsdl:input wsaw:Action="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficioTrivia" message="tns:IsvcVirtualPrint_BuscarBeneficioTrivia_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficioTriviaResponse" message="tns:IsvcVirtualPrint_BuscarBeneficioTrivia_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarBeneficioTrivia">
+      <wsdl:input wsaw:Action="http://tempuri.org/IsvcVirtualPrint/ActualizarBeneficioTrivia" message="tns:IsvcVirtualPrint_ActualizarBeneficioTrivia_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IsvcVirtualPrint/ActualizarBeneficioTriviaResponse" message="tns:IsvcVirtualPrint_ActualizarBeneficioTrivia_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IsvcVirtualPrint" type="tns:IsvcVirtualPrint">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="BuscarCliente">
+      <soap:operation soapAction="http://tempuri.org/IsvcVirtualPrint/BuscarCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BuscarBeneficio">
+      <soap:operation soapAction="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BuscarBeneficioKonectado">
+      <soap:operation soapAction="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficioKonectado" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CantidadBeneficios">
+      <soap:operation soapAction="http://tempuri.org/IsvcVirtualPrint/CantidadBeneficios" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotificarBeneficioKonectado">
+      <soap:operation soapAction="http://tempuri.org/IsvcVirtualPrint/NotificarBeneficioKonectado" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BuscarBeneficioKonectadoTrivia">
+      <soap:operation soapAction="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficioKonectadoTrivia" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BuscarBeneficioTrivia">
+      <soap:operation soapAction="http://tempuri.org/IsvcVirtualPrint/BuscarBeneficioTrivia" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarBeneficioTrivia">
+      <soap:operation soapAction="http://tempuri.org/IsvcVirtualPrint/ActualizarBeneficioTrivia" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="svcVirtualPrint">
+    <wsdl:port name="BasicHttpBinding_IsvcVirtualPrint" binding="tns:BasicHttpBinding_IsvcVirtualPrint">
+      <soap:address location="http://localhost:65158/svcVirtualPrint.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

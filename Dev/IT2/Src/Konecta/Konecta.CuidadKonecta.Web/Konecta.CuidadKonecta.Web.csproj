@@ -1,0 +1,499 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{31C04E48-2E1E-4531-9EF9-452BF8CC5D87}</ProjectGuid>
+    <ProjectTypeGuids>{E3E379DF-F4C6-4180-9B81-6769533ABE47};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Konecta.CuidadKonecta.Web</RootNamespace>
+    <AssemblyName>Konecta.CuidadKonecta.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>12.0</OldToolsVersion>
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Mvc.FixedDisplayModes, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.FixedDisplayModes.1.0.0\lib\net40\Microsoft.Web.Mvc.FixedDisplayModes.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.4.5.11\lib\net40\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.4.0.30506.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.4.0.30506.0\lib\net40\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.4.0.30506.0\lib\net40\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.4.0.30506.0\lib\net40\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.2.0.30506.0\lib\net40\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.2.0.30506.0\lib\net40\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\DefaultController.cs" />
+    <Compile Include="Controllers\MapaController.cs" />
+    <Compile Include="Controllers\PerfilController.cs" />
+    <Compile Include="Controllers\UsuarioController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utils\Script-Action.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Content Include="Content\base.css" />
+    <Content Include="Content\baseColor.css" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\d3.css" />
+    <Content Include="Content\deletebeneficio.png" />
+    <Content Include="Content\docs.min.css" />
+    <Content Include="Content\idangerous.swiper.css" />
+    <Content Include="Content\idangerous.swiper.scrollbar.css" />
+    <Content Include="Content\img\Add-New.png" />
+    <Content Include="Content\img\cactus-crop-u2057.jpg" />
+    <Content Include="Content\img\cactus-crop-u2545.jpg" />
+    <Content Include="Content\img\cactus-crop-u2620.jpg" />
+    <Content Include="Content\img\carrerasigo-u3234-fr.jpg" />
+    <Content Include="Content\img\Customer.png" />
+    <Content Include="Content\img\Date.png" />
+    <Content Include="Content\img\espacio disponible.fw.png" />
+    <Content Include="Content\img\facebook3.png" />
+    <Content Include="Content\img\fondo2.gif" />
+    <Content Include="Content\img\fondo2Grande.jpg" />
+    <Content Include="Content\img\fondo_foto.png" />
+    <Content Include="Content\img\iconos\ajax-loader.gif" />
+    <Content Include="Content\img\iconos\Chart Axes.png" />
+    <Content Include="Content\img\iconos\Configuracion.png" />
+    <Content Include="Content\img\iconos\Cubo.png" />
+    <Content Include="Content\img\iconos\Etiqueta.png" />
+    <Content Include="Content\img\iconos\Filter.png" />
+    <Content Include="Content\img\iconos\GrapBarra.png" />
+    <Content Include="Content\img\iconos\icConfig.fw.png" />
+    <Content Include="Content\img\iconos\icCubo.fw.png" />
+    <Content Include="Content\img\iconos\icFiltros.fw.png" />
+    <Content Include="Content\img\iconos\icPatron.fw.png" />
+    <Content Include="Content\img\iconos\icPoblacion.fw.png" />
+    <Content Include="Content\img\iconos\icPromocion.fw.png" />
+    <Content Include="Content\img\iconos\Poblacion.png" />
+    <Content Include="Content\img\ic_action_new.png" />
+    <Content Include="Content\img\ic_home.png" />
+    <Content Include="Content\img\ic_loc.png" />
+    <Content Include="Content\img\ic_log.png" />
+    <Content Include="Content\img\ic_log2.png" />
+    <Content Include="Content\img\ic_sig.png" />
+    <Content Include="Content\img\ic_user.png" />
+    <Content Include="Content\img\ic_user2.png" />
+    <Content Include="Content\img\Identity-Card2.png" />
+    <Content Include="Content\img\imagenesConfiguraciones\Save.png" />
+    <Content Include="Content\img\imagenesEmpresas\Abajo.png" />
+    <Content Include="Content\img\imagenesEmpresas\Analisis.png" />
+    <Content Include="Content\img\imagenesEmpresas\Arriba.png" />
+    <Content Include="Content\img\imagenesEmpresas\BajaAzul.png" />
+    <Content Include="Content\img\imagenesEmpresas\BajaRojo.png" />
+    <Content Include="Content\img\imagenesEmpresas\bsf.png" />
+    <Content Include="Content\img\imagenesEmpresas\CarritoFondo.png" />
+    <Content Include="Content\img\imagenesEmpresas\color1.png" />
+    <Content Include="Content\img\imagenesEmpresas\color2.png" />
+    <Content Include="Content\img\imagenesEmpresas\Cuadro1.png" />
+    <Content Include="Content\img\imagenesEmpresas\Detalle.png" />
+    <Content Include="Content\img\imagenesEmpresas\Facebook.png" />
+    <Content Include="Content\img\imagenesEmpresas\Informacion1.png" />
+    <Content Include="Content\img\imagenesEmpresas\KonectaWhite.png" />
+    <Content Include="Content\img\imagenesEmpresas\Promociones.png" />
+    <Content Include="Content\img\imagenesEmpresas\Solicitud.png" />
+    <Content Include="Content\img\imagenesEmpresas\SubeAmarillo.png" />
+    <Content Include="Content\img\imagenesEmpresas\SubeAmarilloLg.png" />
+    <Content Include="Content\img\imagenesEmpresas\SubeVerde.png" />
+    <Content Include="Content\img\imagenesEmpresas\ticket.jpg" />
+    <Content Include="Content\img\imagenesEmpresas\TicketsFondo.png" />
+    <Content Include="Content\img\imagenesEmpresas\unidades.png" />
+    <Content Include="Content\img\imagenesInfografia\aereo.png" />
+    <Content Include="Content\img\imagenesInfografia\anterior.png" />
+    <Content Include="Content\img\imagenesInfografia\bread4.png" />
+    <Content Include="Content\img\imagenesInfografia\brush18.png" />
+    <Content Include="Content\img\imagenesInfografia\candy8.png" />
+    <Content Include="Content\img\imagenesInfografia\cheese2.png" />
+    <Content Include="Content\img\imagenesInfografia\chicken7.png" />
+    <Content Include="Content\img\imagenesInfografia\circulo_mandarina.png" />
+    <Content Include="Content\img\imagenesInfografia\computacion.png" />
+    <Content Include="Content\img\imagenesInfografia\consultas.png" />
+    <Content Include="Content\img\imagenesInfografia\cooking1.png" />
+    <Content Include="Content\img\imagenesInfografia\deportes.png" />
+    <Content Include="Content\img\imagenesInfografia\dishwashing.png" />
+    <Content Include="Content\img\imagenesInfografia\ferreteria.png" />
+    <Content Include="Content\img\imagenesInfografia\food28.png" />
+    <Content Include="Content\img\imagenesInfografia\fried.png" />
+    <Content Include="Content\img\imagenesInfografia\glass4.png" />
+    <Content Include="Content\img\imagenesInfografia\hogar.png" />
+    <Content Include="Content\img\imagenesInfografia\huespedes.png" />
+    <Content Include="Content\img\imagenesInfografia\ic_down.png" />
+    <Content Include="Content\img\imagenesInfografia\ic_num.png" />
+    <Content Include="Content\img\imagenesInfografia\ic_up.png" />
+    <Content Include="Content\img\imagenesInfografia\imagenologia.png" />
+    <Content Include="Content\img\imagenesInfografia\jugueteria.png" />
+    <Content Include="Content\img\imagenesInfografia\laboratorio.png" />
+    <Content Include="Content\img\imagenesInfografia\lamparas.png" />
+    <Content Include="Content\img\imagenesInfografia\mapa.png" />
+    <Content Include="Content\img\imagenesInfografia\maritimo.png" />
+    <Content Include="Content\img\imagenesInfografia\mayores.png" />
+    <Content Include="Content\img\imagenesInfografia\medicinas.png" />
+    <Content Include="Content\img\imagenesInfografia\menores.png" />
+    <Content Include="Content\img\imagenesInfografia\pet22.png" />
+    <Content Include="Content\img\imagenesInfografia\pintura.png" />
+    <Content Include="Content\img\imagenesInfografia\Relojes.png" />
+    <Content Include="Content\img\imagenesInfografia\repuestos.png" />
+    <Content Include="Content\img\imagenesInfografia\restaurante.png" />
+    <Content Include="Content\img\imagenesInfografia\ropa.png" />
+    <Content Include="Content\img\imagenesInfografia\siguiente.png" />
+    <Content Include="Content\img\imagenesInfografia\sinimagen.png" />
+    <Content Include="Content\img\imagenesInfografia\sonido.png" />
+    <Content Include="Content\img\imagenesInfografia\Terrestre.png" />
+    <Content Include="Content\img\imagenesInfografia\watermelon1.png" />
+    <Content Include="Content\img\imagenesInfografia\wm.png" />
+    <Content Include="Content\img\imagenesMercadeo\AbajoAmarillo.png" />
+    <Content Include="Content\img\imagenesMercadeo\AdultoJoven.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaAzulMedio.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaMostaza.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaRojo.png" />
+    <Content Include="Content\img\imagenesMercadeo\ArribaTurquesa.png" />
+    <Content Include="Content\img\imagenesMercadeo\bsf.png" />
+    <Content Include="Content\img\imagenesMercadeo\Buscar.png" />
+    <Content Include="Content\img\imagenesMercadeo\cliente.png" />
+    <Content Include="Content\img\imagenesMercadeo\color1.png" />
+    <Content Include="Content\img\imagenesMercadeo\color2.png" />
+    <Content Include="Content\img\imagenesMercadeo\color3.png" />
+    <Content Include="Content\img\imagenesMercadeo\color4.png" />
+    <Content Include="Content\img\imagenesMercadeo\FrutasBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\Hombre.png" />
+    <Content Include="Content\img\imagenesMercadeo\Ingresar3.png" />
+    <Content Include="Content\img\imagenesMercadeo\JueguestesBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\LicoresBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\MueblesBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\Mujer.png" />
+    <Content Include="Content\img\imagenesMercadeo\Nueva.png" />
+    <Content Include="Content\img\imagenesMercadeo\Producto.png" />
+    <Content Include="Content\img\imagenesMercadeo\Quitar.png" />
+    <Content Include="Content\img\imagenesMercadeo\RopaBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\SonidoVideoBlanco.png" />
+    <Content Include="Content\img\imagenesMercadeo\TerceraEdad.png" />
+    <Content Include="Content\img\imagenesMercadeo\unidades.png" />
+    <Content Include="Content\img\KnLgBl.png" />
+    <Content Include="Content\img\CiudadKonectaLogomin.png" />
+    <Content Include="Content\img\Lock-Open.png" />
+    <Content Include="Content\img\logo ciudad konecta modificado2min.png" />
+    <Content Include="Content\img\LOGO CIUDAD KONECTA ULTIMO MINIATURA.png" />
+    <Content Include="Content\img\LOGO CIUDAD KONECTA ULTIMO.png" />
+    <Content Include="Content\img\Message-Mail.png" />
+    <Content Include="Content\img\min_loc_verde.png" />
+    <Content Include="Content\img\perfil-ieu1945-fr.png" />
+    <Content Include="Content\img\perfil-u1335.png" />
+    <Content Include="Content\img\perfil-u3599-a.png" />
+    <Content Include="Content\img\perfil-u3599.png" />
+    <Content Include="Content\img\perfil-u3669-fr.jpg" />
+    <Content Include="Content\img\road-crop-u2059.jpg" />
+    <Content Include="Content\img\road-crop-u2543.jpg" />
+    <Content Include="Content\img\trees-crop-u2252.jpg" />
+    <Content Include="Content\img\twitter3.png" />
+    <Content Include="Content\img\user.fw.png" />
+    <Content Include="Content\img\user2.fw.png" />
+    <Content Include="Content\jquery.dataTables.css" />
+    <Content Include="Content\jquery.growl.css" />
+    <Content Include="Content\jquery.maximage.css" />
+    <Content Include="Content\prettify.css" />
+    <Content Include="Content\select2-spinner.gif" />
+    <Content Include="Content\select2.css" />
+    <Content Include="Content\select2.png" />
+    <Content Include="Content\select2x2.png" />
+    <Content Include="Content\site_global.css" />
+    <Content Include="Content\themes\base\images\animated-overlay.gif" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\jquery-ui.css" />
+    <Content Include="Content\themes\base\jquery.ui.accordion.css" />
+    <Content Include="Content\themes\base\jquery.ui.all.css" />
+    <Content Include="Content\themes\base\jquery.ui.autocomplete.css" />
+    <Content Include="Content\themes\base\jquery.ui.base.css" />
+    <Content Include="Content\themes\base\jquery.ui.button.css" />
+    <Content Include="Content\themes\base\jquery.ui.core.css" />
+    <Content Include="Content\themes\base\jquery.ui.datepicker.css" />
+    <Content Include="Content\themes\base\jquery.ui.dialog.css" />
+    <Content Include="Content\themes\base\jquery.ui.menu.css" />
+    <Content Include="Content\themes\base\jquery.ui.progressbar.css" />
+    <Content Include="Content\themes\base\jquery.ui.resizable.css" />
+    <Content Include="Content\themes\base\jquery.ui.selectable.css" />
+    <Content Include="Content\themes\base\jquery.ui.slider.css" />
+    <Content Include="Content\themes\base\jquery.ui.spinner.css" />
+    <Content Include="Content\themes\base\jquery.ui.tabs.css" />
+    <Content Include="Content\themes\base\jquery.ui.theme.css" />
+    <Content Include="Content\themes\base\jquery.ui.tooltip.css" />
+    <Content Include="Content\themes\base\minified\images\animated-overlay.gif" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\minified\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\minified\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\minified\jquery-ui.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.accordion.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.autocomplete.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.button.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.core.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.datepicker.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.dialog.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.menu.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.progressbar.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.resizable.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.selectable.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.slider.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.spinner.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.tabs.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.theme.min.css" />
+    <Content Include="Content\themes\base\minified\jquery.ui.tooltip.min.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\filestyle.js" />
+    <Content Include="Scripts\idangerous.swiper.js" />
+    <Content Include="Scripts\idangerous.swiper.scrollbar.min.js" />
+    <Content Include="Scripts\Index.js" />
+    <Content Include="Scripts\jquery-1.8.3.min.js" />
+    <Content Include="Scripts\jquery-1.9.1.min.js" />
+    <Content Include="Scripts\jquery-2.1.0.min.js" />
+    <Content Include="Scripts\jquery-ui-1.10.4.min.js" />
+    <Content Include="Scripts\jquery.growl.js" />
+    <Content Include="Scripts\jquery.slimscroll.js" />
+    <Content Include="Scripts\jquery.watch.js" />
+    <Content Include="Scripts\js\cactus.jpg" />
+    <Content Include="Scripts\js\jquery-2.0.3.min.js" />
+    <Content Include="Scripts\js\jquery.colorbox-min.js" />
+    <Content Include="Scripts\js\jquery.cycle.all.min.js" />
+    <Content Include="Scripts\js\jquery.maximage.min.js" />
+    <Content Include="Scripts\js\main.js" />
+    <Content Include="Scripts\js\owl.carousel.min.js" />
+    <Content Include="Scripts\js\road.jpg" />
+    <Content Include="Scripts\js\transit.js" />
+    <Content Include="Scripts\js\trees.jpg" />
+    <Content Include="Scripts\modernizr-2.7.2.js" />
+    <Content Include="Scripts\museutils.js" />
+    <Content Include="Scripts\musewpslideshow.js" />
+    <Content Include="Scripts\Notificaciones.js" />
+    <Content Include="Scripts\select2.js" />
+    <Content Include="Scripts\touchswipe.js" />
+    <Content Include="Scripts\webpro.js" />
+    <Content Include="Properties\DataSources\System.Data.DataSet.datasource" />
+    <Content Include="Properties\DataSources\Konecta.Modelo.Beneficio.datasource" />
+    <Content Include="Properties\DataSources\Konecta.Modelo.Konectado.datasource" />
+    <Content Include="Properties\DataSources\Konecta.Modelo.Usuario.datasource" />
+    <Content Include="Properties\DataSources\Konecta.Modelo.Sucursal.datasource" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <None Include="Properties\PublishProfiles\CiudadKonecta.pubxml" />
+    <Content Include="Views\Usuario\RecuperarContrasena.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Models\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-theme.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.css.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Usuario\Registro.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Usuario\Login.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Usuario\CambiarContrasena.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\_Layout.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Perfil\PerfilUsuario.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Default\Index.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Mapa\Mapa.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Perfil\TeamKonecta.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Usuario\TerminosYCondiciones.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Konecta.Modelo\Konecta.Modelo.csproj">
+      <Project>{2e8cc28b-d035-49f5-b1c7-5b1537dc8b9b}</Project>
+      <Name>Konecta.Modelo</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Konecta.ReglasNegocio\Konecta.ReglasNegocio.csproj">
+      <Project>{de98cf1f-13d1-485e-882e-e961fd2b8553}</Project>
+      <Name>Konecta.ReglasNegocio</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>49654</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:49654/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>jGrowl</id>
+    <version>1.2.13</version>
+    <title />
+    <authors>Frans Stridh</authors>
+    <owners>Frans Stridh</owners>
+    <projectUrl>https://github.com/stanlemon/jGrowl</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>jGrowl is a jQuery plugin that raises unobtrusive messages within the browser, similar to the way that OS X's Growl Framework works. The idea is simple, deliver notifications to the end user in a noticeable way that doesn't obstruct the work flow and yet keeps the user informed.</description>
+    <summary />
+    <releaseNotes />
+    <copyright />
+    <language />
+    <tags>Alerts Messages</tags>
+  </metadata>
+</package>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="facebook_app_id_old">662188983837375</string>
+
+    <string name="facebook_app_id">398600716994707</string>
+    <string name="twitter_consumer_key">YfeiJ81xe6oEBvxFF2J7MxlWi</string>
+    <string name="twitter_consumer_secret">sGYMzAWwk73Y2sVqH2E0zF7PS4pSUfI51aunhJ8faOTgUG9oc4</string>
+    <string name="twitter_oauth_scheme">oauth</string>
+    <string name="twitter_oauth_host">twitter.aragmedia</string>
+
+</resources>

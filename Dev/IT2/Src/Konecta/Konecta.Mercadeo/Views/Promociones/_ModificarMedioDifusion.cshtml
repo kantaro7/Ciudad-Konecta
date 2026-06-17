@@ -1,0 +1,66 @@
+﻿@model Konecta.Modelo.MedioDifusion
+
+
+
+<div class="modal-dialog" style="width:800px;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Modificar medio de difusión</h4>
+        </div>
+        <div class="modal-body">
+            <form class="j-forms" novalidate="" >
+                
+                <div class="form-content">
+                    <!--Mensaje-->
+                    <div class="row">
+                        <div class="col-md-12 unit">
+
+                            <label class="label" for="txtDescripcionContenido">Mensaje</label>
+                            <label class="icon-left" for="right-bottom">
+                                <i class="fa fa-comment"></i>
+                            </label>
+                            <div class="input">
+                               
+                                <textarea   class="materialize-textarea" placeholder="Mensaje" spellcheck="false" id="txtDescripcionContenido">@Model.Contenido.Descripcion</textarea>
+                                <span class="tooltip tooltip-right-bottom">Descripción</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--CARGAR IMAGEN-->
+                    <div class="row">
+                        <div class="col-md-12 unit">
+
+
+                            <button id="btnCargarImgMdificar" type="button" class="btn btn-default btn-block" onclick="abrirFileInput(event)"><i class="fa fa-upload"></i> Cargar Imagen</button>
+                           
+                            @{
+                                var srce = "data:image;base64," + Convert.ToBase64String(@Model.Contenido.byImagen);
+                            }
+                           
+                            <input id="fileImagenModificar" src="@srce" type='file' accept="image/*" style="display:none" />
+                          
+                        </div>
+                        @*<br />
+                            <div style="text-align: center;">
+                                <button id="btnModificarMedio" type="button" class="btn btn-default colorbtn" onclick="modificarMedioDifusion()"><i class="fa fa-floppy-o"></i></button>
+                            </div>*@
+                    </div>
+
+                    <div>
+                        <input type="hidden" id="codMedioModificar" value="@Model.Codigo" />
+                        <input type="hidden" id="codContenidoModificar" value="@Model.Contenido.Codigo" />
+                        <input type="hidden" id="codImagenModificar" value="@Model.Contenido.imagen.Codigo" />
+                        <input type="hidden" id="descripcionMedioModificar" />
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default colorbtn2" onclick="modificarMedioDifusion()">Guardar</button>
+            <button type="button" class="btn btn-default colorbtn" data-dismiss="modal" style="background-color:#07CDAA;">Cerrar</button>
+        </div>
+    </div>
+</div>

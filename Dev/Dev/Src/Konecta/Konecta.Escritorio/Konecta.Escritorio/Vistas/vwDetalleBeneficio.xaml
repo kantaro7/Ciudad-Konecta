@@ -1,0 +1,145 @@
+﻿<Page x:Class="PruebasKonecta.Vistas.vwDetalleBeneficio"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+	Title="vwDetalleBeneficio" Style="{StaticResource Pagina}" Height="630" Width="Auto">
+    <ScrollViewer x:Name="svScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Grid x:Name="gridPrincipal" Width="Auto">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="520"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid x:Name="gridDatosBeneficio" Grid.Column="0" Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="132"></ColumnDefinition>
+                    <ColumnDefinition Width="388"></ColumnDefinition>
+                    <ColumnDefinition Width="620"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30" ></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="60"></RowDefinition>
+                    <RowDefinition Height="200"></RowDefinition>
+                    <!--<RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="80"></RowDefinition>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="60"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="100"></RowDefinition>
+                    <RowDefinition Height="25"></RowDefinition>
+                    <RowDefinition Height="100"></RowDefinition>
+                    <RowDefinition Height="25"></RowDefinition>
+                    <RowDefinition Height="100"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>-->
+
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" TextAlignment="Center" Style="{StaticResource TextBlockDivisionSeccion}" >Datos Básicos</TextBlock>
+                <TextBlock x:Name="txtTipoBeneficio" Grid.Row="1" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23">Tipo Beneficio:</TextBlock>
+                <TextBlock x:Name="txtBoxTipoBeneficio" Grid.Row="1" Grid.Column="1" Style="{StaticResource TextBlockEtiqueta }" Margin="0,4,111,4"/>
+                <TextBlock x:Name="txtEmpresa" Grid.Row="2" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23">Empresa:</TextBlock>
+                <TextBlock x:Name="txtBoxEmpresa" Grid.Row="2" Grid.Column="1" Style="{StaticResource TextBlockEtiqueta}"/>
+                <TextBlock x:Name="txtNombre" Grid.Row="3" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23">Nombre:</TextBlock>
+                <TextBox x:Name="txtBoxNombre" MaxLength="300" Grid.Row="3" Grid.Column="1" CharacterCasing="Upper" ></TextBox>
+                <!--<TextBlock x:Name="txtEstatus" Grid.Row="4" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}">Estatus:</TextBlock>
+        <ComboBox x:Name="cmbEstatus" Grid.Row="4" Grid.Column="1" Style="{StaticResource ComboBoxValor }"/>-->
+                <TextBlock x:Name="txtInicio" Grid.Row="4" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23">Inicio:</TextBlock>
+                <DatePicker x:Name="dtpInicio" Grid.Row="4" Grid.Column="1" Margin="3"  Style="{StaticResource dataPicker}" IsTodayHighlighted="True" SelectedDateChanged="dtpInicio_SelectedDateChanged">
+
+                </DatePicker>
+
+                <!--<TextBlock x:Name="txtBoxInicio" Grid.Row="4" Grid.Column="1" Margin="3" Style="{StaticResource TextBlockEtiqueta}"/>-->
+                <!--SelectedDateChanged="DatePicker_SelectedDateChanged"-->
+                <TextBlock x:Name="txtFin" Grid.Row="5" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23">Fin:</TextBlock>
+                <DatePicker x:Name="dtpFin" Grid.Row="5" Grid.Column="1" Margin="3" Style="{StaticResource dataPicker}"  SelectedDateChanged="dtpFin_SelectedDateChanged"/>
+                <TextBlock x:Name="txtCant" Grid.Row="6" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" Margin="0,4,0,3" Height="23">Cantidad:</TextBlock>
+                <TextBox x:Name="txtCantidad" IsEnabled="False" MaxLength="5" Grid.Row="6" Grid.Column="1" CharacterCasing="Upper" Style="{StaticResource TextBoxValor}" KeyDown="txtCantidad_KeyDown" Margin="3,3,305,3">0</TextBox>
+                <TextBlock x:Name="txtagregarcantidad" Grid.Row="6" Grid.Column="1" Style="{StaticResource TextBlockEtiqueta}" Margin="88,3,174,4" Height="24">Cantidad a agregar:</TextBlock>
+                <TextBox x:Name="txtactualizarcantidad" IsEnabled="False" MaxLength="5" Grid.Row="6" Grid.Column="1" CharacterCasing="Upper" Style="{StaticResource TextBoxValor}" KeyDown="txtCantidad_KeyDown" Margin="219,3,98,3" LostFocus="txtactualizarcantidad_LostFocus">0</TextBox>
+
+                <!--<TextBlock x:Name="txtBoxFin" Grid.Row="5" Grid.Column="1" Margin="3" Style="{StaticResource TextBlockEtiqueta}"/>-->
+                <!--SelectedDateChanged="DatePicker_SelectedDateChanged"-->
+                <!--<Border Grid.Row="9" Grid.Column="1" BorderBrush="Black" BorderThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+        </Border>-->
+                <TextBlock Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" TextAlignment="Center" Style="{StaticResource TextBlockDivisionSeccion}" >Medios de Difusión</TextBlock>
+                <ListBox Name="listMedios" Grid.Row="8" Grid.Column="1" SelectionMode="Single"  SelectedValuePath="Codigo" SelectionChanged="ListMedios_SelectionChanged" DataContextChanged="listMedios_DataContextChanged" Margin="0,1,0,0"
+                         />
+                <!--SelectionChanged="ListMedios_SelectionChanged"-->
+                <TextBlock x:Name="txtDescripcion" Grid.Row="9" Grid.Column="0" Style="{StaticResource TextBlockEtiqueta}" VerticalAlignment="Top" Height="23">Descripción:</TextBlock>
+                <TextBox x:Name="txtBoxDescripcion" LostFocus="txtBoxDescripcion_LostFocus" MaxLength="500" Grid.Row="9" Grid.Column="1" Style="{StaticResource TextBoxValor}" CharacterCasing="Upper" Text="CONTENIDO DEL BENEFICIO" TextWrapping="Wrap" AcceptsReturn="True" Height="auto" Margin="3,0,3,0" />
+                <Button x:Name="btnCargarExcel" Content="Cargar Excel" Grid.Column="1"  Background="#F3F5F9" BorderBrush="#008E78" Foreground="Black" HorizontalAlignment="Left" Margin="295,0,0,1" Grid.Row="6" FontSize="14"  FontFamily="Myriad Pro-Semibold Italic" Width="90" Click="btnCargarExcel_Click"/>
+                <Button x:Name="btnExcelCedulas" Content="Cargar Cedulas" Grid.Column="1"  Background="#F3F5F9" BorderBrush="#008E78" Foreground="Black" HorizontalAlignment="Left" Margin="282,0,0,0" FontSize="14"  FontFamily="Myriad Pro-Semibold Italic" VerticalAlignment="Top"  Height="30" Width="103" Click="btnCargarCedulas" Grid.Row="1"/>
+                <!--Loaded="ComboBox_Loaded"
+	    SelectionChanged="ComboBox_SelectionChanged"-->
+            </Grid>
+            <Grid x:Name="gridPrevisualizacion" Grid.Row="0" Grid.Column="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="190"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>
+                    <!--<RowDefinition Height="10"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="30"></RowDefinition>-->
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource TextBlockDivisionSeccion}">Vista del Beneficio</TextBlock>
+                <Image x:Name="imagenPrevia" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Width="200" Height="200"  Stretch="Fill" TextElement.Foreground="#FF5B5B5B" Style="{StaticResource ImagePromocion}" Margin="0,1,0,-1" MouseDown="imagenPrevia_MouseDown" >
+                </Image>
+                <TextBlock x:Name="txtNombrePrevia" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" TextWrapping="Wrap" HorizontalAlignment="Center" Text="{Binding Text, ElementName=txtBoxNombre}" FontSize="18"></TextBlock>
+                <TextBlock Grid.Row="3" Grid.Column="0" HorizontalAlignment="Center">EMPRESA:</TextBlock>
+                <TextBlock x:Name="txtEmpresaPrevia" HorizontalAlignment="Center" Grid.Row="4" Grid.Column="1" Style="{StaticResource TextBlockEtiquetaPrevia}" Text="{Binding Text, ElementName=txtBoxEmpresa}" FontWeight="Bold"></TextBlock>
+                <TextBlock Grid.Row="5" Grid.Column="0" HorizontalAlignment="Center">FECHA VENCIMIENTO:</TextBlock>
+                <TextBlock x:Name="txtFechaVencimientoPrevia" HorizontalAlignment="Center" Grid.Row="6" Grid.Column="1" Style="{StaticResource TextBlockEtiquetaPrevia}" Text="{Binding Text, ElementName=txtBoxFin}" FontWeight="Bold"></TextBlock>
+                <!--<Line Grid.Row="5" Grid.ColumnSpan="2" Grid.Column="0" HorizontalAlignment="Stretch" Stroke="Black" Width="120" StrokeThickness="1"></Line>-->
+                <Canvas  Grid.Row="7" Grid.ColumnSpan="2"  HorizontalAlignment="left" Width="0" ClipToBounds="False">
+                    <Line Stroke="Black" StrokeDashArray="2 2" X2="10000"/>
+                </Canvas>
+                <TextBlock x:Name="txtDescripcionPrevia" Grid.Row="7" Grid.Column="0" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"  Text="{Binding Text, ElementName=txtBoxDescripcion}" Margin="0,0,0,0" Width="500" Height="auto"/>
+                <!--<Line Grid.Row="7" Grid.ColumnSpan="2"></Line>-->
+                <Canvas  Grid.Row="8" Grid.ColumnSpan="2"  HorizontalAlignment="Left" Width="0" ClipToBounds="False">
+                    <Line Stroke="Black" StrokeDashArray="2 2" X2="10000"/>
+                </Canvas>
+                <TextBlock Grid.Row="8" Grid.Column="0" HorizontalAlignment="Center" Margin="14,29,14,1" Grid.RowSpan="2">CÓDIGO DE BARRA: BK-0000001</TextBlock>
+                <!--<TextBlock Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" TextAlignment="Center" Style="{StaticResource TextBlockDivisionSeccion}" Visibility="Collapsed">Personas Seleccionadas</TextBlock>
+                <TextBlock Grid.Row="10" Grid.Column="0" Style="{StaticResource CabeceraColumnaTabla}" Visibility="Collapsed"></TextBlock>
+                <TextBlock Grid.Row="10" Grid.Column="1" Style="{StaticResource CabeceraColumnaTabla}" Visibility="Collapsed"></TextBlock>-->
+                <Grid Grid.Row="9" Width="auto">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Button x:Name="btnGuardarPromocion" Grid.Row="0" Grid.Column="0" Style="{StaticResource Boton}" Background="#FF008E78" Click="btnGuardarPromocion_Click"  Content="Guardar"/>
+                    <Button x:Name="btnCancelarPromocion" Grid.Row="0" Grid.Column="1" Style="{StaticResource Boton}" Background="#FFE10616" Click="btnCancelarPromocion_Click"  Content="Cancelar Ben."/>
+                    <Button x:Name="btnSalir" Grid.Row="0" Grid.Column="2" Style="{StaticResource Boton}" Background="Gray" Click="btnSalir_Click" Content="Salir"/>
+                </Grid>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,68 @@
+html, body { margin:0; padding:0; font:12px Helvetica, Arial, sans-serif }
+#content { padding:10px 30px; }
+a { color:#477099; text-decoration:none }
+a:hover { text-decoration:underline }
+
+#bar { background:#252823; padding:5px 10px; border-bottom:4px solid #C3D3DA }
+#bar h1 { margin:0; padding:0; color:#fff; font-size:40px; letter-spacing:-1px; text-shadow:0 0 4px #000000 }
+#bar h1 span { color:#C3D3DA }
+#bar div { float:right; margin-top:-50px; padding:20px 20px 0 0 }
+#bar a { color:#fff }
+
+.message { padding:10px; margin:15px 0; display:block; text-align:left; }
+.message-title { font-weight:bold; font-size:1.25em; }
+.message-body { margin-top:4px; }
+.error, .notice, .success {}
+.error {  }
+.notice {background:#FFF6BF;color:#514721;}
+.success {background:#E6EFC2;color:#264409;}
+.error a {}
+.notice a {color:#514721;}
+.success a {color:#264409;}
+
+.error{
+    color:#db554b;
+}
+
+.btn-primario {
+    background-color:#07CDAA;
+    color:white
+}
+
+.btn-secundario {
+    background-color: #D60465!important;
+    color:white
+}
+
+.bg-color-primario {
+    background-color:#07CDAA;
+}
+
+.bg-color-secundario {
+    background-color: #D60465!important;
+}
+
+html, body, #contenedor-global { height: 100%; }
+body > #contenedor-global { height: auto; min-height: 100%; }
+
+.contenedor-botones {
+    text-align:right;
+    margin-top:10px;
+}
+
+.contenedor-botones .btn-secundario  {
+    margin-left:10px;
+}
+ul.menuConfig {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+ul.menuConfig li {
+  float: left;
+}
+ul.menuConfig li a {
+  display: block;
+  padding: .3em;
+  text-decoration: none;
+}

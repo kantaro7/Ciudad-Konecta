@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.21005.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.BandejaWCF", "Konecta.BandejaWCF\Konecta.BandejaWCF.csproj", "{FB6A7692-6F0E-4333-8A9F-2FE985C810BF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.TransporteBandeja", "Konecta.TransporteBandeja\Konecta.TransporteBandeja.csproj", "{9DE3B3D3-45AB-41D0-B651-E3DB3CD8053F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.Web", "Konecta.Web\Konecta.Web.csproj", "{8C589851-B221-4ED2-BFA3-5C9172492B0B}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 4
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://sigopmvteam01:8080/tfs/gerencia
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Konecta.BandejaWCF\\Konecta.BandejaWCF.csproj
+		SccProjectName1 = Konecta.BandejaWCF
+		SccLocalPath1 = Konecta.BandejaWCF
+		SccProjectUniqueName2 = Konecta.TransporteBandeja\\Konecta.TransporteBandeja.csproj
+		SccProjectName2 = Konecta.TransporteBandeja
+		SccLocalPath2 = Konecta.TransporteBandeja
+		SccProjectUniqueName3 = Konecta.Web\\Konecta.Web.csproj
+		SccProjectName3 = Konecta.Web
+		SccLocalPath3 = Konecta.Web
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FB6A7692-6F0E-4333-8A9F-2FE985C810BF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB6A7692-6F0E-4333-8A9F-2FE985C810BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB6A7692-6F0E-4333-8A9F-2FE985C810BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB6A7692-6F0E-4333-8A9F-2FE985C810BF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9DE3B3D3-45AB-41D0-B651-E3DB3CD8053F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9DE3B3D3-45AB-41D0-B651-E3DB3CD8053F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9DE3B3D3-45AB-41D0-B651-E3DB3CD8053F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9DE3B3D3-45AB-41D0-B651-E3DB3CD8053F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8C589851-B221-4ED2-BFA3-5C9172492B0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C589851-B221-4ED2-BFA3-5C9172492B0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C589851-B221-4ED2-BFA3-5C9172492B0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C589851-B221-4ED2-BFA3-5C9172492B0B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,607 @@
+﻿<Application x:Class="PruebasKonecta.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:chartingToolkit="clr-namespace:System.Windows.Controls.DataVisualization.Charting;assembly=System.Windows.Controls.DataVisualization.Toolkit"
+             StartupUri="Ingresar.xaml">
+    <!--StartupUri="MainWindow.xaml">-->
+    <Application.Resources>
+
+        <!--Estilos-->
+
+        <!--***************************************************************************************-->
+        <!--MAIN WINDOW-->
+        <!--***************************************************************************************-->
+
+        <!--Text Block Opciones de Navegación-->
+        <Style x:Key="TextBlockOpcionNavegacion" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="#E7E7E6"></Setter>
+            <Setter Property="FontSize" Value="16"></Setter>
+            <Setter Property="Padding" Value="0,4,0,0"></Setter>
+        </Style>
+
+        <!--Border Opciones de Navegación-->
+        <Style x:Key="BorderOpcionNavegacion" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="#000000"></Setter>
+            <Setter Property="Width" Value="250"></Setter>
+            <Setter Property="Height" Value="40"></Setter>
+            <Setter Property="CornerRadius" Value="2"></Setter>
+            <Setter Property="BorderThickness" Value="0,0,0,2"></Setter>
+            <Setter Property="BorderBrush" Value="#272725"></Setter>
+        </Style>
+
+        <!--Columna de Navegación-->
+        <Style x:Key="ColumnaOpcionNavegacion" TargetType="{x:Type ColumnDefinition}">
+            <Setter Property="Width" Value="25"></Setter>
+        </Style>
+
+        <!--Fila de Navegación-->
+        <Style x:Key="FilaOpcionNavegacion" TargetType="{x:Type RowDefinition}">
+            <Setter Property="Height" Value="25"></Setter>
+        </Style>
+
+        <!--Iconos de Navegacion-->
+        <Style x:Key="IconoNavegacion" TargetType="{x:Type Image}">
+            <Setter Property="Margin" Value="0,4,0,0"></Setter>
+        </Style>
+
+        <!--<ResourceDictionary x:Key="Recursos">
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Recursos\expander.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="Recursos\navigationwindow.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>                
+        </ResourceDictionary>-->
+
+        <!--<Style x:Key="LeyendaGrafico" TargetType="BlockUIContainer">
+            <Setter Property="Background" Value="#000000"></Setter>
+        </Style>-->
+
+        <!--Título de las secciones-->
+        <Style x:Key="EncabezadoSecciones" TargetType="{x:Type TextBlock}">
+            <Setter Property="Background" Value="#008E78"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="FontSize" Value="20"></Setter>
+            <Setter Property="TextAlignment" Value="Right"></Setter>
+            <Setter Property="Padding" Value="0,10,4,0"></Setter>
+        </Style>
+        <!--Datos del Usuario en Sesion-->
+        <Style x:Key="UsuarioSesion" TargetType="{x:Type TextBlock}">
+            <Setter Property="Background" Value="#000000"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="FontSize" Value="15"></Setter>
+            <Setter Property="TextAlignment" Value="Right"></Setter>
+            <Setter Property="Padding" Value="0,15,5,0"></Setter>
+        </Style>
+        <!--Pagina Seccion-->
+        <Style x:Key="Pagina" TargetType="{x:Type Page}">
+            <Setter Property="Background" Value="#F3F5F9"></Setter>
+            <!--<Setter Property="Height" Value="Auto"></Setter>
+            <Setter Property="Width" Value="Auto"></Setter>-->
+            <!--<Setter Property="Height" Value="1050" ></Setter>
+            <Setter Property="Width" Value="555"></Setter>-->
+        </Style>
+        <!--Items del menú-->
+        <Storyboard x:Key="mnuItems_MouseEnter">
+            <ColorAnimationUsingKeyFrames Storyboard.TargetProperty="(TextElement.Foreground).(SolidColorBrush.Color)" >
+                <EasingColorKeyFrame KeyTime="0:0:0.2" Value="DarkTurquoise"/>
+            </ColorAnimationUsingKeyFrames>
+        </Storyboard>
+        <Storyboard x:Key="mnuItems_MouseLeave">
+            <ColorAnimationUsingKeyFrames Storyboard.TargetProperty="(TextElement.Foreground).(SolidColorBrush.Color)" >
+                <EasingColorKeyFrame KeyTime="0:0:0.2" Value="White"/>
+            </ColorAnimationUsingKeyFrames>
+        </Storyboard>
+        <Style x:Key="ItemsMenu" TargetType="MenuItem">
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="Mouse.MouseEnter">
+                    <EventTrigger.Actions>
+                        <BeginStoryboard x:Name="mnuItems_MouseEnter_BeginStoryBoard" Storyboard="{StaticResource mnuItems_MouseEnter}" />
+                    </EventTrigger.Actions>
+                </EventTrigger>
+                <EventTrigger RoutedEvent="Mouse.MouseLeave">
+                    <EventTrigger.Actions>
+                        <BeginStoryboard x:Name="mnuItems_MouseLeave_BeginStoryBoard" Storyboard="{StaticResource mnuItems_MouseLeave}" />
+                    </EventTrigger.Actions>
+                </EventTrigger>
+            </Style.Triggers>
+        </Style>
+        <!--***************************************************************************************-->
+        <!--FIN MAIN WINDOW-->
+        <!--***************************************************************************************-->
+
+
+
+
+        <!--***************************************************************************************-->
+        <!--INFORMACIÓN GENERAL-->
+        <!--***************************************************************************************-->
+        <!--Grafico Información General-->
+
+        <Style x:Key="Grafico" TargetType="{x:Type chartingToolkit:Chart}">
+            <Setter Property="BorderThickness" Value="0"></Setter>
+            <Setter Property="Background" Value="White"></Setter>
+        </Style>
+
+        <Style x:Key="LeyendaGrafico" TargetType="{x:Type chartingToolkit:LegendItem}">
+            <Setter Property="Visibility" Value="Hidden"></Setter>
+        </Style>
+
+        <Style x:Key="NumericAxisLabelStyle" TargetType="{x:Type chartingToolkit:LinearAxis}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type chartingToolkit:LinearAxis}">
+                        <TextBlock FontSize="6">
+                        </TextBlock>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--***************************************************************************************-->
+        <!--INFORMACIÓN GENERAL-->
+        <!--***************************************************************************************-->
+
+
+
+        <!--***************************************************************************************-->
+        <!--PATRONES DE CONSUMO-->
+        <!--***************************************************************************************-->
+
+        <!--Opción de Número de patrón -->
+        <Style x:Key="NumeroPatron" TargetType="{x:Type TextBlock}">
+            <Setter Property="Padding" Value="2,2,2,2"></Setter>
+            <Setter Property="Background" Value="#000000"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="FontSize" Value="12"></Setter>
+        </Style>
+
+
+        <!--Borde del número de patrón-->
+        <Style x:Key="BordeNumeroPatron" TargetType="{x:Type Border}">
+            <Setter Property="BorderThickness" Value="0 0 1 0"></Setter>
+            <Setter Property="BorderBrush" Value="#272725"></Setter>
+        </Style>
+
+        <!--TexTBlock Categoria de patrón de consumo-->
+        <Style x:Key="DesCategoria" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="Black"></Setter>
+            <Setter Property="FontSize" Value="14"></Setter>
+            <!--<Setter Property="HorizontalAlignment" Value="Center"></Setter>-->
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="TextAlignment" Value="Left"></Setter>
+            <Setter Property="Padding" Value="3"></Setter>
+        </Style>
+        <!--Monto Categoria-->
+        <Style x:Key="MontoCategoria" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="#008E78"></Setter>
+            <Setter Property="FontSize" Value="14"></Setter>
+            <!--<Setter Property="HorizontalAlignment" Value="Center"></Setter>-->
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="TextAlignment" Value="Left"></Setter>
+            <!--<Setter Property="Width" Value="150"></Setter>-->
+            <Setter Property="Margin" Value="3"></Setter>
+        </Style>
+
+        <!--Iconos de Categorias-->
+        <Style x:Key="IconoCategoria" TargetType="{x:Type Image}">
+            <Setter Property="Margin" Value="3,0,0,0"></Setter>
+            <Setter Property="Width" Value="50"></Setter>
+            <Setter Property="Height" Value="50"></Setter>
+        </Style>
+
+        <!--<chartingToolkit:Chart>
+            <chartingToolkit:Chart.LegendStyle>
+                <Style TargetType="pie"
+            </chartingToolkit:Chart.LegendStyle>
+        </chartingToolkit:Chart>-->
+
+
+        <!--***************************************************************************************-->
+        <!--FIN PATRONES DE CONSUMO-->
+        <!--***************************************************************************************-->
+
+
+        <!--***************************************************************************************-->
+        <!--PROMOCIONES-->
+        <!--***************************************************************************************-->
+
+        <Style x:Key="Boton" TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="#656E70" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border CornerRadius="4" Background="{TemplateBinding Background}">
+                            <Grid>
+                                <Path x:Name="PathIcon" Width="15" Height="25" Stretch="Fill" Fill="#4C87B3" HorizontalAlignment="Left" Margin="17,0,0,0" Data="F1 M 30.0833,22.1667L 50.6665,37.6043L 50.6665,38.7918L 30.0833,53.8333L 30.0833,22.1667 Z "/>
+                                <ContentPresenter x:Name="MyContentPresenter" Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0" />
+                            </Grid>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E59400" />
+                                <Setter Property="Foreground" Value="White" />
+                                <Setter TargetName="PathIcon" Property="Fill" Value="Black" />
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="OrangeRed" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LinkBoton" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <TextBlock>
+                    <ContentPresenter />
+                        </TextBlock>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="DockPanel.Dock" Value="Top"></Setter>
+            <Setter Property="Padding" Value="0,0,8,0"></Setter>
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="true">
+                    <!--<Setter Property="Foreground" Value="Red" />-->
+                    <Setter Property="FontWeight" Value="Black" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="LinkBotonInactivo" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <TextBlock>
+                    <ContentPresenter />
+                        </TextBlock>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="DockPanel.Dock" Value="Top"></Setter>
+            <Setter Property="Padding" Value="0,0,8,0"></Setter>
+            <Setter Property="Foreground" Value="DarkGray" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="true">
+                    <!--<Setter Property="Foreground" Value="Red" />-->
+                    <Setter Property="FontWeight" Value="Black" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BotonNuevoBeneficio" TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="#FF008E78"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E59400"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="OrangeRed" />
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="TextBlockEmpresa" TargetType="{x:Type TextBlock}">
+            <Setter Property="Background" Value="#F19003"></Setter>
+            <Setter Property="Grid.ColumnSpan" Value="3"></Setter>
+            <Setter Property="TextAlignment" Value="Center"></Setter>
+            <Setter Property="Height" Value="40"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="FontSize" Value="30"></Setter>
+            <Setter Property="Padding" Value="3"></Setter>
+        </Style>
+
+        <!--Dock Panel Promociones-->
+        <Style x:Key="DockPadrePromociones" TargetType="{x:Type DockPanel}">
+            <Setter Property="Margin" Value="3"></Setter>
+        </Style>
+
+        <!--Border Promociones-->
+        <Style x:Key="BorderPromociones" TargetType="{x:Type Border}">
+            <Setter Property="CornerRadius" Value="3"></Setter>
+            <Setter Property="Background" Value="#008E78"></Setter>
+            <Setter Property="BorderThickness" Value="2"></Setter>
+            <Setter Property="Padding" Value="3"></Setter>
+        </Style>
+
+        <!--Dock Panel Promociones-->
+        <Style x:Key="DockHijoPromociones" TargetType="{x:Type DockPanel}">
+            <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+        </Style>
+
+        <!--TextBlock Titulo Promociones-->
+        <Style x:Key="TextBlockTituloPromocion" TargetType="{x:Type TextBlock}">
+            <Setter Property="DockPanel.Dock" Value="Top"></Setter>
+            <Setter Property="FontSize" Value="18"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="Padding" Value="0,0,8,0"></Setter>
+            <Setter Property="TextWrapping" Value="Wrap"></Setter>
+        </Style>
+
+        <!--TextBlock Promociones-->
+        <Style x:Key="TextBlockDatoPromocion" TargetType="{x:Type TextBlock}">
+            <Setter Property="DockPanel.Dock" Value="Top"></Setter>
+            <Setter Property="FontSize" Value="14"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="Padding" Value="0,0,8,0"></Setter>
+        </Style>
+
+        <Style x:Key="TextBlockDatoPromocionInactivo" TargetType="{x:Type TextBlock}">
+            <Setter Property="DockPanel.Dock" Value="Top"></Setter>
+            <Setter Property="FontSize" Value="14"></Setter>
+            <Setter Property="Foreground" Value="LightGray"></Setter>
+            <Setter Property="Padding" Value="0,0,8,0"></Setter>
+        </Style>
+
+
+        <!--Image Promociones-->
+        <Style x:Key="ImagePromocion" TargetType="{x:Type Image}">
+
+        </Style>
+
+
+        <!--TexTBlock Etiquetas Valores Nueva Promoción-->
+        <Style x:Key="TextBlockEtiqueta" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="Black"></Setter>
+            <Setter Property="FontSize" Value="14"></Setter>
+            <!--<Setter Property="HorizontalAlignment" Value="Center"></Setter>-->
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="TextAlignment" Value="Left"></Setter>
+            <Setter Property="Padding" Value="3"></Setter>
+            <Setter Property="FontFamily" Value="Myriad Pro-Semibold Italic"></Setter>
+        </Style>
+
+        <!--ComboBox Valores Nueva Promoción-->
+        <Style x:Key="ComboBoxValor" TargetType="{x:Type ComboBox}">
+            <Setter Property="FontSize" Value="14"></Setter>
+            <Setter Property="Background" Value="#F3F5F9"></Setter>
+            <Setter Property="Foreground" Value="#1C1C1A"></Setter>
+            <Setter Property="Margin" Value="3"></Setter>
+        </Style>
+
+        <!--TexTBox Valores Nueva Promoción-->
+        <Style x:Key="TextBoxValor" TargetType="{x:Type TextBox}">
+            <Setter Property="FontSize" Value="14"></Setter>
+            <Setter Property="Background" Value="#F3F5F9"></Setter>
+            <Setter Property="Foreground" Value="#008E78"></Setter>
+            <Setter Property="Margin" Value="3"></Setter>
+        </Style>
+
+        <!--TextBlock Dicisión Seccion-->
+        <Style x:Key="TextBlockDivisionSeccion" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="18"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="Background" Value="#F19003"></Setter>
+            <Setter Property="Padding" Value="0,0,8,0"></Setter>
+            <Setter Property="TextAlignment" Value="Center"></Setter>
+            <Setter Property="Margin" Value="3"></Setter>
+        </Style>
+
+        <!--TextBlock Sub Seccion-->
+        <Style x:Key="TextBlockSubDivisionSeccion" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="16"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="Background" Value="#1D6FB6"></Setter>
+            <Setter Property="Padding" Value="0,0,8,0"></Setter>
+            <Setter Property="TextAlignment" Value="Center"></Setter>
+            <Setter Property="Margin" Value="3"></Setter>
+        </Style>
+
+        <Style x:Key="TextBlockCargando" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="16"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="Background" Value="#2C677C"></Setter>
+            <Setter Property="Padding" Value="0,0,8,0"></Setter>
+            <Setter Property="TextAlignment" Value="Center"></Setter>
+            <Setter Property="Margin" Value="3"></Setter>
+            <Setter Property="Height" Value="30"></Setter>
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="FontStretch" Value="Condensed"></Setter>
+        </Style>
+
+
+        <!--Image Conteniod-->
+        <Style x:Key="ImageContenido" TargetType="{x:Type Image}">
+
+            <Setter Property="Margin" Value="3,0,0,0"></Setter>
+            <Setter Property="Width" Value="50"></Setter>
+            <Setter Property="Height" Value="50"></Setter>
+        </Style>
+
+        <!--TexTBlock Etiquetas Previsualización Nueva Promoción-->
+        <Style x:Key="TextBlockEtiquetaPrevia" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="12"></Setter>
+            <Setter Property="HorizontalAlignment" Value="Left"></Setter>
+            <Setter Property="TextAlignment" Value="Left"></Setter>
+        </Style>
+
+        <!--TextBlock Lista de Personas-->
+        <Style x:Key="TextBlockListaPersonasB" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="12"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <SolidColorBrush Color="#FF38A7DF" Opacity="0.5"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Padding" Value="0,0,8,0"></Setter>
+            <Setter Property="TextAlignment" Value="Center"></Setter>
+            <Setter Property="Margin" Value="10,0,0,0"></Setter>
+            <Setter Property="HorizontalAlignment" Value="Stretch"></Setter>
+        </Style>
+
+        <!--TextBlock Lista de Personas-->
+        <Style x:Key="TextBlockListaPersonasW" TargetType="{x:Type TextBlock}">
+            <Setter Property="Margin" Value="10,0,0,0"></Setter>
+            <Setter Property="TextAlignment" Value="Center"></Setter>
+            <Setter Property="HorizontalAlignment" Value="Stretch"></Setter>
+        </Style>
+
+        <!--ListView Lista de Personas-->
+        <Style x:Key="GridViewColumnPersonas" TargetType="{x:Type GridViewColumnHeader}">
+            <Setter Property="Margin" Value="3" />
+            <Setter Property="Background" Value="#38A7DF" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="16"></Setter>
+        </Style>
+
+        <Style x:Key="dataPicker" TargetType="{x:Type DatePicker}">
+            <Setter Property="Foreground" Value="#FF333333" />
+            <Setter Property="IsTodayHighlighted" Value="True" />
+            <Setter Property="SelectedDateFormat" Value="Short" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="FontSize" Value="14"></Setter>
+            <Setter Property="Foreground" Value="#008E78"></Setter>
+            <!--Set CalendarStyle to DatePickerCalendarStyle.-->
+            <Setter Property="CalendarStyle" Value="{DynamicResource DatePickerCalendarStyle}" />
+            <!--<Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type DatePicker}">
+                        <Border BorderThickness="{TemplateBinding BorderThickness}"
+                Padding="{TemplateBinding Padding}">
+                            <Border.BorderBrush>
+                                <LinearGradientBrush EndPoint="0.5,1"
+                                 StartPoint="0.5,0">
+                                    <GradientStop Color="{DynamicResource BorderLightColor}"
+                            Offset="0" />
+                                    <GradientStop Color="{DynamicResource BorderDarkColor}"
+                            Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.BorderBrush>
+                            <Border.Background>
+                                <LinearGradientBrush EndPoint="0.5,1"
+                                 StartPoint="0.5,0">
+                                    <GradientStop Color="{DynamicResource HeaderTopColor}"
+                            Offset="0" />
+                                    <GradientStop Color="{DynamicResource ControlMediumColor}"
+                            Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0"
+                                   To="1"
+                                   Storyboard.TargetProperty="Opacity"
+                                   Storyboard.TargetName="PART_DisabledVisual" />
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid x:Name="PART_Root"
+                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="PART_Button"
+                    Grid.Column="1"
+                    Foreground="{TemplateBinding Foreground}"
+                    Focusable="False"
+                    HorizontalAlignment="Left"
+                    Margin="3,0,3,0"
+                    Grid.Row="0"
+                    Style="{StaticResource DropDownButtonStyle}"
+                    VerticalAlignment="Top" />
+                                <DatePickerTextBox x:Name="PART_TextBox"
+                               Grid.Column="0"
+                               Foreground="{TemplateBinding Foreground}"
+                               Focusable="{TemplateBinding Focusable}"
+                               HorizontalContentAlignment="Stretch"
+                               Grid.Row="0"
+                               VerticalContentAlignment="Stretch" />
+                                <Grid x:Name="PART_DisabledVisual"
+                  Grid.ColumnSpan="2"
+                  Grid.Column="0"
+                  IsHitTestVisible="False"
+                  Opacity="0"
+                  Grid.Row="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Rectangle Grid.Column="0"
+                         Fill="#A5FFFFFF"
+                         RadiusY="1"
+                         Grid.Row="0"
+                         RadiusX="1" />
+                                    <Rectangle Grid.Column="1"
+                         Fill="#A5FFFFFF"
+                         Height="18"
+                         Margin="3,0,3,0"
+                         RadiusY="1"
+                         Grid.Row="0"
+                         RadiusX="1"
+                         Width="19" />
+                                    <Popup x:Name="PART_Popup"
+                     AllowsTransparency="True"
+                     Placement="Bottom"
+                     PlacementTarget="{Binding ElementName=PART_TextBox}"
+                     StaysOpen="False" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>-->
+        </Style>
+        <!--***************************************************************************************-->
+        <!--FIN PROMOCIONES-->
+        <!--***************************************************************************************-->
+
+
+
+        <!--***************************************************************************************-->
+        <!--GENERICOS-->
+        <!--***************************************************************************************-->
+
+        <!--Cabecera columna de una tabla-->
+        <Style x:Key="CabeceraColumnaTabla" TargetType="{x:Type TextBlock}">
+            <Setter Property="Margin" Value="3" />
+            <Setter Property="Background" Value="#38A7DF" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="TextAlignment" Value="Center"></Setter>
+            <Setter Property="FontSize" Value="16"></Setter>
+        </Style>
+
+        <!--***************************************************************************************-->
+        <!--FIN GENERICOS-->
+        <!--***************************************************************************************-->
+
+<!--Prueba-->
+        
+            <!--<StyleTargetType="{x:Type DatePickerTextBox}">
+                <SetterProperty="Text"Value="choisissez la date"/>
+                </Style>
+        </Window.Resources>-->
+
+
+    </Application.Resources>
+</Application>

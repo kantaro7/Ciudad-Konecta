@@ -1,0 +1,66 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/container"
+    xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_marginBottom="@dimen/tutorial_activity_bottom_margin"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context="com.aragmedia.apps.norkut.app.TutorialActivity">
+
+    <android.support.v4.view.ViewPager
+        android:id="@+id/pager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+<!--
+    <com.viewpagerindicator.CirclePageIndicator
+        android:id="@+id/indicator"
+        android:padding="4dp"
+        android:layout_height="wrap_content"
+        android:layout_width="fill_parent"
+        />-->
+
+    <FrameLayout
+        android:layout_margin="12dp"
+        android:layout_marginTop="4dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:backgroundTint="@color/white"
+            android:id="@+id/leftBtn"
+            android:text="Volver"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="64dp"
+            android:minHeight="48dp"
+            android:textSize="16sp"
+            android:enabled="false"
+            android:textAllCaps="true"
+            android:textColor="@color/white_btn_text_selector"
+            android:drawablePadding="4dp"
+            android:textAppearance="@style/TextAppearance.AppCompat.Button"
+            android:background="@drawable/btn_tutorial_background"
+            android:layout_gravity="start|center_vertical"/>
+
+        <Button
+            android:id="@+id/rightBtn"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="64dp"
+            android:minHeight="48dp"
+            android:textSize="16sp"
+            android:text="Siguiente"
+            android:textAllCaps="true"
+            android:textColor="@color/abc_primary_text_material_dark"
+            android:textAppearance="@style/TextAppearance.AppCompat.Button"
+            android:background="@drawable/btn_tutorial_background"
+            android:layout_gravity="end|center_vertical"/>
+
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,0 +1,35 @@
+﻿<Window x:Class="PruebasKonecta.CambioContrasena"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:PruebasKonecta"
+        Title="Ingresar" Background="#FF1C1C1A"  Height="400" Width="400" WindowStyle="None" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <local:Cargando Panel.ZIndex="1" Visibility="Collapsed" x:Name="ucCargando"/>
+        <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64*"/>
+            <RowDefinition Height="30*"/>
+            <RowDefinition Height="30*"/>
+            <RowDefinition Height="30*"/>
+            <RowDefinition Height="30*"/>
+            <RowDefinition Height="30*"/>
+            <RowDefinition Height="30*"/>
+            <RowDefinition Height="30*"/>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="30*"/>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="30*"/>
+            <RowDefinition Height="25*"/>
+        </Grid.RowDefinitions>
+        <Label Content="CONTRASEÑA ACTUAL" HorizontalAlignment="Left" Margin="128,0,0,0" Grid.Row="2" VerticalAlignment="Top" Foreground="White" FontWeight="Bold" FontFamily="Segoe WP" Height="31" Width="140"/>
+        <PasswordBox x:Name="txtContrasenaActual" HorizontalAlignment="Left" Height="32" Margin="46,0,0,0" Grid.Row="3"  VerticalAlignment="Top" Width="308" TabIndex="1" Grid.RowSpan="2"/>
+        <Label Content="NUEVA CONTRASEÑA" HorizontalAlignment="Left" Margin="128,3,0,0" Grid.Row="4" VerticalAlignment="Top" Height="31" Width="140" Foreground="White" FontFamily="Segoe WP" FontWeight="Bold" Grid.RowSpan="2"/>
+        <PasswordBox x:Name="txtContrasenaNueva" HorizontalAlignment="Left" Height="32" Margin="46,0,0,0" Grid.Row="5"  VerticalAlignment="Top" Width="308"/>
+        <Label Content="REPETIR CONTRASEÑA" HorizontalAlignment="Left" Margin="128,3,0,0" Grid.Row="6" VerticalAlignment="Top" Height="31" Width="140" Foreground="White" FontFamily="Segoe WP" FontWeight="Bold"/>
+        <PasswordBox x:Name="txtContrasenaRepeticion" HorizontalAlignment="Left" Height="32" Margin="46,0,0,0" Grid.Row="7"  VerticalAlignment="Top" Width="308"/>
+        <Button x:Name="btnIngresar" Content="GUARDAR" HorizontalAlignment="Left" Margin="46,0,0,0" Grid.Row="9" VerticalAlignment="Top" Width="308" Height="28" Style="{StaticResource Boton}" Background="#FF008E78" Click="btnIngresar_Click"/>
+        <Button x:Name="btnCancelar" Content="CANCELAR" HorizontalAlignment="Left" Margin="46,0,0,0" Grid.Row="11" VerticalAlignment="Top" Width="308" Height="28" Style="{StaticResource Boton}" Background="#FFE10616" Click="btnCancelar_Click"/>
+        <Image HorizontalAlignment="Left" Height="73" VerticalAlignment="Top" Width="263" Margin="66,0,0,0" Source="C:\TeamDesarrollo\Konecta\Dev\Dev\Src\Konecta\Konecta.Escritorio\Konecta.Escritorio\Contenido\Imagenes\LogoKonecta.png" Grid.RowSpan="2"/>
+    </Grid>
+    </Grid>
+</Window>

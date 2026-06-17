@@ -1,0 +1,336 @@
+﻿@{
+    Layout = "~/Views/_Mercadeo.cshtml";
+    ViewBag.Title = "NuevoUsuario";
+}
+
+<!-- This css is to give a nice big popup "info window" when a marker is clicked on the map -->
+<style>
+    .infoDiv {
+        height: 200px;
+        width: 300px;
+        -webkit-user-select: none;
+        background-color: white;
+    }
+</style>
+<section>
+    <div class="row">
+        <div class="col-md-12">
+            <h1><strong class="top-header">Usuarios</strong></h1>
+        </div>
+        <div class="col-md-12">
+            <h3><strong class="second-header">Nuevo usuario</strong></h3>
+        </div>
+        <div class="tab-content">
+            <div role="tabpanel" class="tab-pane active" id="datos">
+                <form action="#" class="j-forms mui-form" novalidate="" id="nuevoUsuario" > 
+                    <div class="form-content">                                                 
+                        <div class="col-md-12">
+                            <!--Cedula-->
+                            <div class="col-md-4 unit">
+                                <label class="label">Cédula de identidad</label>
+                                <label class="icon-left" for="left-bottom">
+                                    <i class="fa fa-user"></i>
+                                </label>
+                                <div class="input">
+                                    <input required value="" id="cedula" name="cedula" class="form-control" type="text" value="" size="10" maxlength="10" @*onchange="validarif(this)"*@ placeholder="(V,E)-00000000">
+                                    <span class="tooltip tooltip-left-bottom">Cédula de identidad</span>
+                                </div>
+                            </div>
+                            <!--nombre-->
+                            <div class="col-md-4 unit">
+                                <label class="label">Nombre</label>
+                                <label class="icon-left" for="left-bottom">
+                                    <i class="fa fa-user"></i>
+                                </label>
+                                <div class="input">
+                                    <input id="nombre" name="nombre" class="form-control letras" type="text" required value="" size="30" maxlength="30" placeholder="Nombre del usuario...">
+                                    <span class="tooltip tooltip-left-bottom">Nombre del usuario</span>
+                                </div>
+                            </div>
+                            <!--apellido-->
+                            <div class="col-md-4 unit">
+                                <label class="label">Apellido</label>
+                                <label class="icon-left" for="left-bottom">
+                                    <i class="fa fa-user"></i>
+                                </label>
+                                <div class="input">
+                                    <input id="apellido" name="apellido" class="form-control letras" type="text" required value="" size="30" maxlength="30" placeholder="Apellido del usuario...">
+                                    <span class="tooltip tooltip-left-bottom">Apellido del usuario</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <!--Correo electrónico-->
+                            <div class="col-md-4 unit">
+                                <label class="label">Correo electrónico</label>
+                                <label class="icon-left" for="right-bottom">
+                                    <i class="fa fa-file-text-o"></i>
+                                </label>
+                                <div class="input">
+                                    <input required value="" class="form-control" type="email" id="Mail" name="Mail" placeholder="Correo" size="30" maxlength="50">
+                                    <span class="tooltip tooltip-left-bottom">Correo</span>
+                                </div>
+                            </div>
+                            <!--Username-->
+                            <div class="col-md-4 unit">
+                                <label class="label">Nombre de Usuario</label>
+                                <label class="icon-left" for="left-bottom">
+                                    <i class="fa fa-phone"></i>
+                                </label>
+                                <div class="input">
+                                    <input id="username" name="username" required class="form-control" type="text" value="" size="14" maxlength="14" placeholder="Konecta17">
+                                    <span class="tooltip tooltip-right-bottom">Teléfono</span>
+                                </div>
+                            </div>
+                            <!--Contrasena-->
+                            <div class="col-md-4 unit">
+                                <label class="label">Contraseña</label>
+                                <label class="icon-left" for="right-bottom">
+                                    <i class="fa fa-file-text-o"></i>
+                                </label>
+                                <div class="input">
+                                    <input id="clave" type="password" name="clave" required class="form-control" value="" size="50" maxlength="50" @*onblur="validarformatotel(this)"*@ placeholder="Contraseña...">
+                                    <span class="tooltip tooltip-right-bottom">Contraseña</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <!--Telefono-->
+                            <div class="col-md-4 unit">
+                                <label class="label">Teléfono</label>
+                                <label class="icon-left" for="left-bottom">
+                                    <i class="fa fa-phone"></i>
+                                </label>
+                                <div class="input">
+                                    <input id="telefono" name="telefono" required class="form-control" type="text" value="" size="14" maxlength="14" onkeypress="return aceptNum(event)" @*onblur="validarformatotel(this)"*@ placeholder="00000000000">
+                                    <span class="tooltip tooltip-right-bottom">Teléfono</span>
+                                </div>
+                            </div>
+                            <!--Rol-->
+                            <div class="col-md-4 unit ">
+                                <label class="label">Rol</label>
+                                <select id="rol" name="rol" required>
+                                    @if (Convert.ToInt32(Session["Rol"]) == 1)
+                                    {
+                                        <option value="" disabled selected>- Seleccionar-</option>
+                                        <option value="2">Socio</option>
+                                        <option value="3">Operador</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="" disabled selected>- Seleccionar-</option>
+                                        <option value="3">Operador</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-4 unit " id="empresaDiv">
+                                <label class="label">Id de empresa</label>
+                                <select id="empresa" required name="empresa">
+                                    <option value="" disabled selected>- Seleccionar-</option>
+                                    @foreach (var lAli in ViewBag.Aliados)
+                                    {
+                                        <option value="@lAli.Codigo">@lAli.Descripcion</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <br />
+            <div class="row space">
+                <!--boton guardar/cancelar-->
+                <div class="col-md-8 col-lg-8 col-sm-8"></div>
+                <div class="col-md-2 col-lg-2 col-sm-2 center">
+                    <button type="button" onclick="NuevoUsuario()" class="btn btn-default colorbtn2">Guardar</button>                
+                </div>
+                <div class="col-md-2 col-lg-2 col-sm-2">
+                    <a class="btn btn-default colorbtn" href="@Url.Action("IndexUsuarios","Usuario")">Cancelar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section JavaScript{
+
+
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script type="text/javascript">
+
+
+      
+
+
+
+        function NuevoUsuario() {
+            if ($("#nuevoUsuario").valid()) {
+                $.ajax({
+                    url: '@Url.Action("RegistrarUsuario","Usuario")',
+                    type: "POST",
+                    data: function () {
+                        var data = new FormData();
+                        data.append("Cedula", $("#cedula").val());
+                        data.append("Nombre", $("#nombre").val());
+                        data.append("Apellido", $("#apellido").val());
+                        data.append("Username", $("#username").val());
+                        data.append("Clave", $("#clave").val());
+                        data.append("Correo", $("#Mail").val());
+                        data.append("Telefono", $("#telefono").val());
+                        data.append("Rol", $("#rol").val());
+
+                        if ($("#rol").val() == 3) {
+                            data.append("Empresa", $("#empresa").val());
+                        } else {
+                            data.append("Empresa", 0);
+                        }
+                        return data;
+                    }(),
+                    contentType: false,
+                    processData: false,
+                    dataType: 'json',
+                    success: function (response) {
+                        if (response == 'correcto')
+                        {
+                            msjs("Exito", "Usuario agregado excitosamente", "success");
+                        }
+                        else {
+                            msjs("Advertencia", response, "warning");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorMessage) {
+                        console.log(errorMessage);
+                    }
+                });
+            } else {
+                msjs("Advertencia","Debes llenar todos los campos","warning");
+            }
+        }
+
+        //filtrar select dependiendo del rol
+
+        
+        $('#rol').change(function () {
+            var rol = $('#rol').val();
+            if (rol == 2) {
+                $('#empresa').removeAttr('required');
+                $('#empresaDiv').hide();
+                
+            } else{
+                $('#empresaDiv').show();
+                $('#empresa').attr('required', 'required');
+            }
+
+
+        });
+
+        function validarDatosBasicos() {
+            $("#nuevoUsuario").validate({
+                rules: {
+                    telefono: {
+                        isPhone: true
+                    },
+                    rif: {
+                        isRif: true
+                    },
+                    direccion: {
+                        customRequired: true
+                    },
+                    cedula: {
+                        isCedula: true
+                    },
+                    rol: "required",
+                    territorio: "required",
+                    empresa: "required",
+                    errorElement: 'div',
+                    errorPlacement: function (error, element) {
+                        var placement = $(element).data('error');
+                        if (placement) {
+                            $(placement).append(error)
+                        } else {
+                            error.insertAfter(element);
+                        }
+                    }
+
+
+                }
+            });
+        }
+
+
+
+        function validarFormatoRif(campo) {
+            var RegExPattern = /^[JGVEP][-][0-9]{8}[-][0-9]$/;
+            if (campo.value == "") {
+                return false;
+            }
+            else {
+                if (!campo.value.match(RegExPattern)) {
+                    //msjs("Advertencia", errorMessage, "warning");
+                    //campo.focus();
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+        }
+
+        function validarformatotel(campo) {
+            var RegExPattern = /^\d{11}$/;
+            var errorMessage = 'Telefono Incorrecto. Formato valido 00000000000';
+            if (campo.value == "") {
+                return false;
+            }
+            else
+            {
+                if (!campo.value.match(RegExPattern)) {
+                    //msjs("Advertencia", errorMessage, "warning");
+                    //campo.focus();
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+
+            //
+        }
+
+        //validar campo rif
+        function validarif(campo) {
+            var RegExPattern = /^[JVEG-jveg]-\d{8}-\d$/;
+            var errorMessage = 'Rif Incorrecto. formato válido J-12345678-1';
+            if (campo.value == "") {
+                return false;
+            }
+            else {
+                if (!campo.value.match(RegExPattern)) {
+                    //msjs("Advertencia", errorMessage, "warning");
+                    //campo.focus();
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+        }
+        //validar correo
+        function validarcorreo(campo) {
+            // Expresion regular para validar el correo\
+
+            var regex = /^([a-zA-Z0-9_\.\-])+\@@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+            // Se utiliza la funcion test() nativa de JavaScript
+            var errorMessage = 'Direccion de Email Incorrecto. formato válido sderty@dominio.com';
+            if (campo.value == "") {
+                return;
+            }
+            else {
+                if (!campo.value.match(regex)) {
+                    msjs("Advertencia", errorMessage, "warning");
+                    campo.focus();
+                }
+
+            }
+
+        }    
+    </script>
+
+
+}

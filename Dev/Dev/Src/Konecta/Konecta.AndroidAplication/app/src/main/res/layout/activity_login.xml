@@ -1,0 +1,201 @@
+<com.aragmedia.apps.norkut.base.MoveBackgroundLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:background="@drawable/fondo"
+    tools:context="com.aragmedia.apps.norkut.app.LoginActivity">
+
+
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_centerHorizontal="true"
+        android:padding="@dimen/new_logo_padding"
+        android:src="@drawable/logo_new"
+        android:layout_marginBottom="@dimen/login_logo_margin_bot"
+        android:layout_marginTop="@dimen/login_logo_margin_top" />
+
+    <RelativeLayout
+        android:layout_marginTop="24dp"
+        android:id="@+id/login_panel"
+        android:layout_centerHorizontal="true"
+        android:layout_width="wrap_content"
+        android:layout_below="@id/logo"
+        android:layout_height="fill_parent"
+        >
+
+        <Button
+            android:id="@+id/email_btn"
+            android:onClick="onLogiBtnPressed"
+            android:layout_width="@dimen/login_btn_base_width"
+            android:layout_height="wrap_content"
+            android:background="@drawable/email_btn_background_selector"
+            android:text="@string/sign_in" />
+
+        <LinearLayout
+            android:id="@+id/divider_container"
+            android:layout_width="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="20dp"
+            android:paddingBottom="20dp"
+            android:visibility="visible"
+            android:layout_below="@id/email_btn">
+
+            <View
+                android:layout_width="@dimen/login_separator_line_width"
+                android:layout_height="1dp"
+                android:layout_gravity="center_vertical"
+                android:background="@android:color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="¿NO TIENES CUENTA?"
+                android:gravity="center"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="8dp"
+                android:layout_marginRight="8dp" />
+
+            <View
+                android:layout_width="@dimen/login_separator_line_width"
+                android:layout_height="1dp"
+                android:layout_gravity="center_vertical"
+                android:background="@android:color/white" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/facebook_btn"
+            android:onClick="onLogiBtnPressed"
+            android:layout_marginTop="@dimen/login_btn_base_margin"
+            android:layout_width="@dimen/login_btn_base_width"
+            android:layout_height="wrap_content"
+            android:text="@string/facebook_sign_in"
+            android:visibility="gone"
+            android:background="@drawable/facebook_btn_background_selector"
+            android:drawableLeft="@drawable/facebook"
+            android:layout_below="@id/divider_container" />
+
+        <Button
+            android:id="@+id/twitter_btn"
+            android:onClick="onLogiBtnPressed"
+            android:layout_marginTop="@dimen/login_btn_base_margin"
+            android:layout_width="@dimen/login_btn_base_width"
+            android:layout_height="wrap_content"
+            android:text="@string/twitter_sign_in"
+            android:background="@drawable/twitter_btn_background_selector"
+            android:drawableLeft="@drawable/twitter"
+            android:visibility="gone"
+            android:layout_below="@id/facebook_btn" />
+
+        <Button
+            android:visibility="gone"
+            android:id="@+id/google_btn"
+            android:onClick="onLogiBtnPressed"
+            android:layout_marginTop="@dimen/login_btn_base_margin"
+            android:layout_width="@dimen/login_btn_base_width"
+            android:layout_height="wrap_content"
+            android:text="@string/google_sign_in"
+            android:background="@drawable/google_plus_btn_background_selector"
+            android:drawableLeft="@drawable/google_plus"
+            android:layout_below="@id/twitter_btn" />
+
+        <Button
+            android:padding="0dp"
+            android:layout_width="@dimen/login_btn_base_width"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/divider_container"
+            android:layout_centerHorizontal="true"
+            android:text="@string/sign_up"
+            android:onClick="onSignUpBtnPressed"
+            android:textAppearance="@style/Base.TextAppearance.AppCompat.Button"
+            android:background="@drawable/register_btn_background_selector"/>
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/loading_panel"
+        android:layout_width="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_height="fill_parent"
+        android:layout_below="@id/logo"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_centerInParent="true" />
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:id="@+id/email_login_panel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/logo"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:layout_centerHorizontal="true">
+
+        <android.support.design.widget.TextInputLayout
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content">
+
+            <android.support.design.widget.TextInputEditText
+                android:id="@+id/email"
+                android:layout_width="@dimen/login_btn_base_width"
+                android:layout_height="wrap_content"
+                android:hint="@string/email_allcaps"
+                android:singleLine="true"
+                android:inputType="textEmailAddress"
+                android:layout_marginBottom="4dp" />
+
+        </android.support.design.widget.TextInputLayout>
+
+        <android.support.design.widget.TextInputLayout
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content">
+
+            <android.support.design.widget.TextInputEditText
+                android:id="@+id/password"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="4dp"
+                android:layout_width="@dimen/login_btn_base_width"
+                android:layout_height="wrap_content"
+                android:hint="@string/password_allcaps"
+                android:singleLine="true"
+                android:inputType="textPassword" />
+
+        </android.support.design.widget.TextInputLayout>
+
+
+
+
+        <Button
+            android:id="@+id/email_login_btn"
+            android:layout_width="@dimen/login_btn_base_width"
+            android:layout_height="wrap_content"
+            android:text="@string/sign_in"
+            android:background="@drawable/email_btn_background_selector"
+            android:layout_marginTop="@dimen/login_btn_topmargin"
+            android:onClick="onLogiBtnPressed" />
+
+        <Button
+            android:id="@+id/forgot_password_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@color/transparent"
+            android:textColor="@color/white"
+            android:text="@string/forgot_password"
+            android:gravity="center"
+            android:onClick="onLogiBtnPressed"
+            />
+    </LinearLayout>
+</com.aragmedia.apps.norkut.base.MoveBackgroundLayout>

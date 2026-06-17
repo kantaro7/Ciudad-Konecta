@@ -1,0 +1,116 @@
+﻿@{
+    ViewBag.Title = "CambiarContrasena";
+    //Layout = "~/Views/_Empresas.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="~/Content/base.css" rel="stylesheet" />
+    <link href="~/Content/baseColor.css" rel="stylesheet" />
+    <link href="~/Content/jquery.growl.css" rel="stylesheet" />
+    <script src="~/Scripts/modernizr-2.7.2.js"></script>
+</head>
+<body>
+    <section>
+        <div class="row">
+            <div class="row" style="height:50px;"></div>
+            <div class="row" style="height:80px;">
+                <div class="col-lg-4">
+                </div>
+                <div class="col-lg-4 bg-Knegro text-center" style="height:80px;">
+                    <div class="panel-body">
+                        <img src="~/Content/img/KnLgBl.png" width="180" height="40" />
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="row">
+                <div class="col-lg-4">
+                </div>
+                <div class="col-lg-4 bg-Knegro text-center">
+                    <div class="panel-body">
+                        <!--Campos a ingresar para cambio de contraseña-->
+                        <section>
+                            <div class="panel-body">
+                                <form role="form">
+                                    <div class="form-group">
+                                        <label for="exampleInputPassword1">CONTRASEÑA ANTERIOR</label>
+                                        <input type="password" class="form-control" id="anterior" placeholder="Contraseña">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="exampleInputPassword1">NUEVA CONTRASEÑA</label>
+                                        <input type="password" class="form-control" id="nueva" placeholder="Contraseña">
+                                        <p class="help-block">La contraseña debe tener mínimo ocho (8) dígitos.<br /> Incluya una letra mayúscula en su contraseña.</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="exampleInputPassword1">REPETIR CONTRASEÑA</label>
+                                        <input type="password" class="form-control" id="repetir_nueva" placeholder="Contraseña">
+                                    </div>
+                                    <button type="button" id="cambiar" class="btn btn-block bg-Kaqua">ENVIAR</button>
+                                    <a class="btn btn-block bg-Krojo" href="@Url.Action("Dashboard", "Default")">CANCELAR</a>
+                                </form>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                </div>
+            </div>
+            <div class="row">
+
+            </div>
+        </div>
+    </section>
+
+    <script src="~/Scripts/jquery-2.1.0.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.10.4.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/jquery.growl.js"></script>
+
+        <script>
+            $("#cambiar").click(function () {
+
+                var jobject = {
+                    pAnterior: $("#anterior").val(),
+                    pNueva: $("#nueva").val(),
+                    pRepetirNueva: $("#repetir_nueva").val(),
+                }
+                if (($("#anterior").val() != "") && ($("#nueva").val() != "") && ($("#repetir_nueva").val() != "")) {
+                    if (($("#nueva").val() == $("#repetir_nueva").val())) {
+                        var url = '';
+                        $.ajax({
+                            url: 'cambiarContrasena',                            
+                            cache: false,
+                            type: "POST",
+                            contentType: 'application/json; charset=utf-8',
+                            data: JSON.stringify(jobject),
+                            success: function (data) {                             
+                                if (data == "true") {
+                                    $.growl.notice({ title: "Exito!!!", message: "Ha cambiado la contraseña satisfactoriamente!" });
+                                    setTimeout('window.location = "../Usuario/Ingresar"', 4000);
+                                } else {
+                                    document.location.reload();
+                                }
+                            }
+                        });
+                    } else {
+                        $.growl.error({ title: "Error!!!", message: "La nueva contraseña debe ser igual a la confirmación" });                        
+                    }
+                } else {
+                    $.growl.error({ title: "Error!!!", message: "Debe llenar todos los campos" });
+                }
+            });
+        </script>
+
+</body>
+</html>
+

@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<Entidades>
+  <Modelo.Estatus Tabla="Maestro.Estatus" Codigo="Cod_Estatus" Descripcion="Des_Estatus" />
+  
+</Entidades>

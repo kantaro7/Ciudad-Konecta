@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.21005.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.Mercadeo", "Konecta.Mercadeo.csproj", "{71BEE8DD-8055-4148-BDE2-55E2699BCF56}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.AccesoDatosSrv", "..\Konecta.AccesoDatosSrv\Konecta.AccesoDatosSrv.csproj", "{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.ReglasNegocio", "..\Konecta.ReglasNegocio\Konecta.ReglasNegocio.csproj", "{DE98CF1F-13D1-485E-882E-E961FD2B8553}"
+	ProjectSection(ProjectDependencies) = postProject
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB} = {3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.Modelo", "..\Konecta.Modelo\Konecta.Modelo.csproj", "{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 5
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://sigopmvteam01:8080/tfs/gerencia
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Konecta.Mercadeo.csproj
+		SccLocalPath1 = .
+		SccProjectUniqueName2 = ..\\Konecta.AccesoDatosSrv\\Konecta.AccesoDatosSrv.csproj
+		SccProjectName2 = ../Konecta.AccesoDatosSrv
+		SccLocalPath2 = ..\\Konecta.AccesoDatosSrv
+		SccProjectUniqueName3 = ..\\Konecta.ReglasNegocio\\Konecta.ReglasNegocio.csproj
+		SccProjectName3 = ../Konecta.ReglasNegocio
+		SccLocalPath3 = ..\\Konecta.ReglasNegocio
+		SccProjectUniqueName4 = ..\\Konecta.Modelo\\Konecta.Modelo.csproj
+		SccProjectName4 = ../Konecta.Modelo
+		SccLocalPath4 = ..\\Konecta.Modelo
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{71BEE8DD-8055-4148-BDE2-55E2699BCF56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71BEE8DD-8055-4148-BDE2-55E2699BCF56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71BEE8DD-8055-4148-BDE2-55E2699BCF56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71BEE8DD-8055-4148-BDE2-55E2699BCF56}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE98CF1F-13D1-485E-882E-E961FD2B8553}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE98CF1F-13D1-485E-882E-E961FD2B8553}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE98CF1F-13D1-485E-882E-E961FD2B8553}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE98CF1F-13D1-485E-882E-E961FD2B8553}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

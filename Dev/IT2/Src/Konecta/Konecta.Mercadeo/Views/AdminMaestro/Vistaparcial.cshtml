@@ -1,0 +1,48 @@
+﻿@using System.Data;
+@using Konecta.Modelo;
+@model System.Data.DataSet
+
+
+
+
+<table id="exportable-tbl" class="table foo-data-table-filterable footable-loaded footable no-paging tablet" data-filter="#filter" data-filter-text-only="true" data-page-size="8" data-limit-navigation="3">
+    <thead>
+        <tr>
+
+            <th data-sort-ignore="true" class="footable-visible footable-first-column">
+
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (DataColumn col in ViewBag.Maestros.Columns)
+        {
+        <th><strong>@col.ColumnName</strong></th>
+
+
+        }  
+        <tr class="footable-odd" style="display: table-row;">
+            @foreach (DataRow row in ViewBag.Maestros.Rows)
+            {
+            <tr>
+                @foreach (DataColumn col in ViewBag.Maestros.Columns)
+                {
+                    <td style="background-color='@(row[col.ColumnName].ToString())'">@row[col.ColumnName]</td>
+
+                }
+                <td data-value="3" class="footable-visible"><span class="label label-danger" title="Suspended">Suspended</span></td>
+                <td class="td-right footable-visible footable-last-column"><a class="row-edit" href="#"><span class="zmdi zmdi-edit"></span></a></td>
+            </tr>
+            }
+            </tbody>
+            
+
+            <tfoot class="hide-if-no-paging">
+                <tr>
+                    <td colspan="6" class="footable-visible">
+                        <div class="pagination pagination-centered"><ul><li class="footable-page-arrow disabled"><a data-page="first" href="#first">«</a></li><li class="footable-page-arrow disabled"><a data-page="prev" href="#prev">‹</a></li><li class="footable-page-arrow" style="display: none;"><a data-page="limit-prev" href="#limit-prev">...</a></li><li class="footable-page active"><a data-page="0" href="#">1</a></li><li class="footable-page-arrow" style="display: none;"><a data-page="limit-next" href="#limit-next">...</a></li><li class="footable-page-arrow disabled"><a data-page="next" href="#next">›</a></li><li class="footable-page-arrow disabled"><a data-page="last" href="#last">»</a></li></ul></div>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>

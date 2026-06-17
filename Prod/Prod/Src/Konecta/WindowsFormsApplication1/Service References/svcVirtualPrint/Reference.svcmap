@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="3352d275-6cfe-4ff6-87a2-8e9b399c7f04" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:65158/svcVirtualPrint.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="svcVirtualPrint.xsd" MetadataType="Schema" ID="398fd91b-a8c1-4bf2-8bcf-ccf5d4245422" SourceId="1" SourceUrl="http://localhost:65158/svcVirtualPrint.svc?xsd=xsd2" />
+    <MetadataFile FileName="svcVirtualPrint.disco" MetadataType="Disco" ID="264e12e3-1456-4700-bafc-8749ccf42ec4" SourceId="1" SourceUrl="http://localhost:65158/svcVirtualPrint.svc?disco" />
+    <MetadataFile FileName="svcVirtualPrint1.xsd" MetadataType="Schema" ID="41698a31-e76e-4e45-ab60-0a57b2868481" SourceId="1" SourceUrl="http://localhost:65158/svcVirtualPrint.svc?xsd=xsd1" />
+    <MetadataFile FileName="svcVirtualPrint2.xsd" MetadataType="Schema" ID="f0f4c6b5-c5ae-43d4-bef8-3872d51cef47" SourceId="1" SourceUrl="http://localhost:65158/svcVirtualPrint.svc?xsd=xsd0" />
+    <MetadataFile FileName="svcVirtualPrint.wsdl" MetadataType="Wsdl" ID="8394e1e0-09d7-47f1-9d58-f61254ddfcef" SourceId="1" SourceUrl="http://localhost:65158/svcVirtualPrint.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

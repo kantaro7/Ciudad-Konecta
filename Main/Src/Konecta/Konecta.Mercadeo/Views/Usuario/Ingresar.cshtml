@@ -1,0 +1,154 @@
+﻿@model Konecta.Modelo.Usuario
+@{
+
+    ViewBag.Title = "Ingresar";
+    var message = TempData["AlertMessage"] ?? string.Empty;
+}
+
+
+<!DOCTYPE html>
+<html class="html" lang="es-ES">
+<head>
+
+    <script type="text/javascript">
+        if (typeof Muse == "undefined") window.Muse = {}; window.Muse.assets = { "required": ["jquery-1.8.3.min.js", "museutils.js", "webpro.js", "musewpslideshow.js", "jquery.museoverlay.js", "touchswipe.js", "jquery.watch.js", "index.css"], "outOfDate": [] };
+    </script>
+    <link href="/calidad/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="/calidad/Content/base.css" rel="stylesheet" />
+    <link href="/calidad/Content/baseColor.css" rel="stylesheet" />
+    <script src="/calidad/Scripts/modernizr-2.7.2.js"></script>
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
+    <meta name="generator" content="2015.0.0.309" />
+    <title>Ingresar</title>
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" href="/calidad/Content/css/site_global.css?3854026573" />
+    <link rel="stylesheet" type="text/css" href="/calidad/Content/css/index.css?457348670" id="pagesheet" />
+    <!-- Other scripts -->
+    <script type="text/javascript">
+        document.documentElement.className += ' js';
+    </script>
+    <script src="/calidad/Content/js/sweetalert.min.js"></script>
+    <link href="/calidad/Content/js/sweetalert.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="clearfix" id="page">
+        <!-- group -->
+        <div class="SlideShowWidget clearfix grpelem" id="slideshowu1669">
+            <!-- none box -->
+            &nbsp;
+            <div class="popup_anchor" id="u1672popup">
+                <div class="SlideShowContentPanel clearfix fullscreen" id="u1672">
+                    <!-- stack box -->
+
+                    <div class="SSSlide rgba-background clip_frame fullscreen" id="u1675">
+                        <!-- image -->
+                        <img class="ImageInclude" id="u1675_img" data-src="/calidad/Content/images/fondo.jpg" src="/calidad/Content/images/blank.gif" alt="" data-width="1566" data-height="1018" />
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix" id="u1739">
+            <!-- group -->
+            <!-- group -->
+            <!-- none box -->
+            <div class="form-grp clearfix grpelem" role="form">
+                <div class="shadow rgba-background rounded-corners" id="u1718"> </div>
+                <div class="clearfix grpelem" id="pwidgetu1719">
+                    <!-- group -->
+                    @using (Html.BeginForm("InicioSesion", "Usuario", FormMethod.Post))
+                    {
+                        <div class="form-group">
+                            <label for="exampleInputEmail1" style="color: white" id="usuarios">
+                                USUARIO:                       
+                                    @Html.TextBoxFor(m => Model.UserName, new { @class = "fld-input NoWrap actAsDiv clearfix grpelem", id = "u1727-4" })                                
+                            </label>
+                            <div>
+                                <label></label>
+                            </div>
+                            <label id="contrasenas" style="color:white">
+                                CONTRASEÑA:                              
+                                    @Html.PasswordFor(m => Model.Clave, new { @class = "fld-input NoWrap actAsDiv clearfix grpelem", id ="u1733-4" })                                                              
+                            </label>
+                            <div class="form-group">
+                                <input id="u1725-17" type="submit" class="submit-btn NoWrap grpelem" value="" />
+                            </div>
+                        </div>
+                      
+                        <div id="loader2" style="width: 100%;  height: 100%; background-color: #fff;  z-index: 99; display:none;  text-align:left;">
+                            <img id="loading-image" src="/calidad/Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clip_frame" id="u1656">
+        <!-- image -->
+        <img class="block" id="u1656_img" src="/calidad/Content/images/logo302.png" alt="" width="300" height="122" />
+    </div>
+    
+    <div class="verticalspacer"></div>
+    <div class="preload_images">
+        <img class="preload" src="/calidad/Content/images/u1725-17-r.png" alt="" />
+        <img class="preload" src="/calidad/Content/images/u1725-17-m.png" alt="" />
+        <img class="preload" src="/calidad/Content/images/u1725-17-fs.png" alt="" />
+    </div>
+    <!-- JS includes -->
+    <script type="text/javascript">
+        if (document.location.protocol != 'https:') document.write('\x3Cscript src="http://musecdn2.businesscatalyst.com/scripts/4.0/jquery-1.8.3.min.js" type="text/javascript">\x3C/script>');
+    </script>
+    <script type="text/javascript">
+        window.jQuery || document.write('\x3Cscript src="scripts/jquery-1.8.3.min.js" type="text/javascript">\x3C/script>');
+    </script>
+    @*<script src="scripts/museutils.js?183364071" type="text/javascript"></script>*@
+    <script src="/calidad/Scripts/museutils.js"></script>
+    @*<script src="scripts/webpro.js?3803554875" type="text/javascript"></script>*@
+    <script src="/calidad/Scripts/webpro.js"></script>
+    @*<script src="scripts/musewpslideshow.js?242596657" type="text/javascript"></script>*@
+    <script src="/calidad/Scripts/musewpslideshow.js"></script>
+    @*<script src="scripts/jquery.museoverlay.js?493285861" type="text/javascript"></script>*@
+    <script src="/calidad/Scripts/jquery.museoverlay.js"></script>
+    @*<script src="scripts/touchswipe.js?4038331989" type="text/javascript"></script>*@
+    <script src="/calidad/Scripts/touchswipe.js"></script>
+    @*<script src="scripts/jquery.watch.js?71412426" type="text/javascript"></script>*@
+    <script src="/calidad/Scripts/jquery.watch.js"></script>
+    @*<script src="/calidad/Scripts/jquery-2.1.0.min.js"></script>*@
+    <script src="/calidad/Scripts/jquery-ui-1.10.4.min.js"></script>
+    <script src="/calidad/Scripts/bootstrap.min.js"></script>
+    <script src="/calidad/Content/js/sweet-alert.js"></script>
+    <script src="/calidad/Scripts/Funciones.js"></script>
+    <!-- Other scripts -->
+    <script type="text/javascript">
+
+        var message = '@message';
+        if (message)
+            msjs("Error", message, "error");
+
+        $(document).ready(function () {
+
+            try {
+                (function () {
+                    var a = {}, b = function (a) { if (a.match(/^rgb/)) return a = a.replace(/\s+/g, "").match(/([\d\,]+)/gi)[0].split(","), (parseInt(a[0]) << 16) + (parseInt(a[1]) << 8) + parseInt(a[2]); if (a.match(/^\#/)) return parseInt(a.substr(1), 16); return 0 }; (function () { $('link[type="text/css"]').each(function () { var b = ($(this).attr("href") || "").match(/\/?css\/([\w\-]+\.css)\?(\d+)/); b && b[1] && b[2] && (a[b[1]] = b[2]) }) })(); (function () {
+                        $("body").append('<div class="version" style="display:none; width:1px; height:1px;"></div>');
+                        for (var c = $(".version"), d = 0; d < Muse.assets.required.length;) {
+                            var f = Muse.assets.required[d], g = f.match(/([\w\-\.]+)\.(\w+)$/), k = g && g[1] ? g[1] : null, g = g && g[2] ? g[2] : null; switch (g.toLowerCase()) {
+                                case "css": k = k.replace(/\W/gi, "_").replace(/^([^a-z])/gi, "_$1"); c.addClass(k); var g = b(c.css("color")), h = b(c.css("background-color")); g != 0 || h != 0 ? (Muse.assets.required.splice(d, 1), "undefined" != typeof a[f] && (g != a[f] >>> 24 || h != (a[f] & 16777215)) && Muse.assets.outOfDate.push(f)) : d++; c.removeClass(k); break; case "js": k.match(/^jquery-[\d\.]+/gi) &&
+                                typeof $ != "undefined" ? Muse.assets.required.splice(d, 1) : d++; break; default: throw Error("Unsupported file type: " + g);
+                            }
+                        } c.remove(); if (Muse.assets.outOfDate.length || Muse.assets.required.length) c = "Puede que determinados archivos falten en el servidor o sean incorrectos. Limpie la cache del navegador e inténtelo de nuevo. Si el problema persiste, póngase en contacto con el administrador del sitio web.", (d = location && location.search && location.search.match && location.search.match(/muse_debug/gi)) && Muse.assets.outOfDate.length && (c += "\nOut of date: " + Muse.assets.outOfDate.join(",")), d && Muse.assets.required.length && (c += "\nMissing: " + Muse.assets.required.join(",")), alert(c)
+                    })()
+                })();
+                /* body */
+                Muse.Utils.transformMarkupToFixBrowserProblemsPreInit();/* body */
+                Muse.Utils.prepHyperlinks(true);/* body */
+                Muse.Utils.initWidget('#slideshowu1669', function (elem) { $(elem).data('widget', new WebPro.Widget.ContentSlideShow(elem, { heroFitting: 'fillFrameProportionally', autoPlay: true, displayInterval: 3500, slideLinkStopsSlideShow: false, transitionStyle: 'horizontal', lightboxEnabled_runtime: false, shuffle: false, transitionDuration: 500, enableSwipe: true, elastic: 'fullScreen', resumeAutoplay: true, resumeAutoplayInterval: 3000, playOnce: false, autoActivate_runtime: false })); });/* #slideshowu1669 */
+                Muse.Utils.initWidget('#widgetu1719', function (elem) { new WebPro.Widget.Form(elem, { validationEvent: 'submit', errorStateSensitivity: 'high', fieldWrapperClass: 'fld-grp', formSubmittedClass: 'frm-sub-st', formErrorClass: 'frm-subm-err-st', formDeliveredClass: 'frm-subm-ok-st', notEmptyClass: 'non-empty-st', focusClass: 'focus-st', invalidClass: 'fld-err-st', requiredClass: 'fld-err-st', ajaxSubmit: true }); });/* #widgetu1719 */
+                Muse.Utils.fullPage('#page');/* 100% height page */
+                Muse.Utils.showWidgetsWhenReady();/* body */
+                Muse.Utils.transformMarkupToFixBrowserProblems();/* body */
+            } catch (e) { if (e && 'function' == typeof e.notify) e.notify(); else Muse.Assert.fail('Error calling selector function:' + e); }
+        });
+    </script>
+</body>
+</html>

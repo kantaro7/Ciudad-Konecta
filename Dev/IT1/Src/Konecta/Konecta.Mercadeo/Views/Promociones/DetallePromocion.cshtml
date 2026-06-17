@@ -1,0 +1,247 @@
+﻿@{
+    ViewBag.Title = "DetallePromocion";
+    Layout = "~/Views/_Mercadeo.cshtml";
+}
+
+
+<section>
+       
+
+    
+
+    <div class="row padd" style="padding-left:30px; padding-right:30px; " >
+
+        <div class="panel-body bg-white" style="float: left; width:600px" >
+                <div class="col-xs-12">
+                    <form class="form-horizontal" role="form">
+                        
+                        <div class="col-lg-12">
+                             <div class="form-group" style="text-align:center; background:#ed8b03; color:#ffffff; ">
+                                <h4>Datos básicos</h4>
+                            </div> 
+
+                            <!--NOMBRE-->
+
+                            <div class="form-group">
+                                    <label class="col-sm-2 control-label">NOMBRE:</label>
+
+                                    <div class="col-sm-10">
+                                        <input id="nombrepromocion" onchange="seleccionNombre(this.value);" class=" form-control" placeholder="NOMBRE" value="@ViewBag.Beneficio.Titulo" required>
+                                    </div>    
+                            </div>
+
+                            <!--EMPRESA-->
+
+                            <div class="form-group">
+                                    <label class="col-sm-2 control-label">EMPRESA:</label>
+
+                                    <div class="col-sm-10">
+                                        <input id="empresa" onchange="seleccionNombre(this.value);" class=" form-control" placeholder="EMPRESA" value="@ViewBag.Beneficio.Empresa.Descripcion" disabled>
+                                    </div>    
+                                </div>
+                             
+                            <!--DESCRIPCION-->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">DESCRIPCIÓN</label>
+                                    <div class="col-sm-10">
+                                        <textarea id="descripcion" onchange="seleccionDescripcion(this.value);" class="form-control" placeholder="DESCRIPCIÓN" required>@ViewBag.Beneficio.Descripcion</textarea>
+                                    </div>
+                            </div>
+
+                            <!--FECHAS-->
+
+                            <div class="form-group">
+                                    <label class="col-sm-2 control-label">FECHA INICIO</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" class="form-control" id="datepicker" placeholder="" disabled value="@ViewBag.Beneficio.FechaInicio">
+                                        
+                                    </div>
+                                    <label class="col-sm-2 control-label">FECHA FIN</label>
+                                    <div class="col-sm-4">
+                                      <input type="text" class="form-control" id="datepicker2" placeholder="" value="@ViewBag.Beneficio.FechaVencimiento">
+                                      
+                                    </div>
+                            </div>
+
+                            <!--CANTIDAD BENEFICIOS-->
+
+                            <div class="form-group">
+                                    <label class="col-sm-2 control-label">CANTIDAD</label>
+                                    <div class="col-sm-4">
+                                        <input id="cantidad" onchange="seleccionNombre(this.value);" class=" form-control" placeholder="NOMBRE" value="@ViewBag.Beneficio.CantidadDisponible" required>
+
+                                    </div>
+                                    <label class="col-sm-2 control-label">CANTIDAD EXCEL</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" class="form-control" id="cantidadDisponible" placeholder="" disabled value="">
+                                        <!--<button id="btnCargar" type="submit" class="btn bg-Kaqua">C</button>-->
+                                    </div>
+                            </div>
+                             
+
+                            @*<div class="form-group">
+                                <h4>CANTIDAD DE PERSONAS</h4>
+                                <p> @ViewBag.Beneficio.Contenido.CantidadKonects </p>
+                            </div>*@
+                            
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <h4>MEDIOS DE DIFUSIÓN</h4> 
+                                <table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td><h6 class="list-group-item-text">@ViewBag.Beneficio.MediosDifusion[0].Descripcion</h6></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="form-group">
+                                @*comentado*@
+                                @*<h4>REGLAS</h4>*@
+                                <table class="table">
+                                    <tbody>
+                                        @*@foreach (var lCF in ViewBag.ListCampoFiltro)
+                                        {
+                                            <tr>
+                                                <td style="display: none;"><h6 class="list-group-item-text">@lCF.Tabla</h6></td>
+                                                <td><h6 class="list-group-item-text">@lCF.Campo</h6></td>
+                                            </tr>
+                                        }*@
+                                        <tr>
+                                            <td><h6 class="list-group-item-text">@ViewBag.Filtro</h6></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Panel Derecho  -->
+
+            <div class="panel-body bg-white" style="float: right; text-align:center; width:450px">
+                <div class="col-xs-12">
+                    <form class="form-horizontal" role="form">
+                        <div class="col-lg-12">
+                            <div class="form-group" style="background:#ed8b03; color:#ffffff;  ">
+                                <h4>Vista del Beneficio</h4>
+                            </div>
+
+                            <div class="form-group" >
+                                <img src="data:image;base64,@System.Convert.ToBase64String(@ViewBag.Beneficio.MediosDifusion[0].Contenido.imagen.ValorImagen)" width="175" height="175"/>    
+                            </div>
+
+                            <div class="form-group" > 
+                                <h4>@ViewBag.Beneficio.Titulo </h4>
+                            </div>
+
+                            <div class="form-group">
+                                <p>Empresa:</p>
+                                <h4> @ViewBag.Beneficio.Empresa.Descripcion</h4>
+                            </div>
+
+                            <div class="form-group">
+                                <p>Fecha de Vencimiento</p>
+                                <h4>@ViewBag.Beneficio.FechaVencimiento</h4>
+                            </div>
+
+                            <div class="form-group">
+                                <p>@ViewBag.Beneficio.Descripcion</p>
+                            </div>
+
+                            <!--<div class="form-group">
+                                <h4>EMPRESA: </h4>
+                                <p> @ViewBag.Beneficio.Empresa.Descripcion</p>
+                            </div>
+
+                            <div class="form-group">
+                                <h4>DESCRIPCIÓN</h4>
+                                <p> @ViewBag.Beneficio.Descripcion</p>
+                            </div>
+                            @*<div class="form-group">
+                                <h4>CANTIDAD DE PERSONAS</h4>
+                                <p> @ViewBag.Beneficio.Contenido.CantidadKonects </p>
+                            </div>*@
+                            <div class="form-group">
+                                <h4>FECHAS</h4>
+                                <div class="col-lg-2">
+                                    <h4>Inicio</h4>
+                                    <p> @ViewBag.Beneficio.FechaInicio</p>
+                                </div>
+                                <div class="col-lg-2">
+                                    <h4>Fin</h4>
+                                    <p> @ViewBag.Beneficio.FechaVencimiento</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <h4>MEDIOS DE DIFUSIÓN</h4> 
+                                <table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td><h6 class="list-group-item-text">@ViewBag.Beneficio.MediosDifusion[0].Descripcion</h6></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="form-group">
+                                @*comentado*@
+                                @*<h4>REGLAS</h4>*@
+                                <table class="table">
+                                    <tbody>
+                                        @*@foreach (var lCF in ViewBag.ListCampoFiltro)
+                                        {
+                                            <tr>
+                                                <td style="display: none;"><h6 class="list-group-item-text">@lCF.Tabla</h6></td>
+                                                <td><h6 class="list-group-item-text">@lCF.Campo</h6></td>
+                                            </tr>
+                                        }*@
+                                        <tr>
+                                            <td><h6 class="list-group-item-text">@ViewBag.Filtro</h6></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>-->
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+
+    
+    
+</section>
+
+@section Javascript{
+    <script>
+        $("#navProm").addClass("active");
+
+        $("#datepicker").datepicker({
+            altField: "#fechainicio",
+            altFormat: " dd/mm/yy",
+            defaultDate: "+1w",
+            changeMonth: true,
+            numberOfMonths: 1,
+            onClose: function (selectedDate) {
+                $("#datepicker2").datepicker("option", "minDate", selectedDate);
+            }
+        });
+        $("#datepicker2").datepicker({
+            altField: "#fechafin",
+            altFormat: " dd/mm/yy",
+            defaultDate: "+1w",
+            changeMonth: true,
+            numberOfMonths: 1,
+            onClose: function (selectedDate) {
+                $("#datepicker").datepicker("option", "maxDate", selectedDate);
+            }
+        });
+
+    </script>
+}

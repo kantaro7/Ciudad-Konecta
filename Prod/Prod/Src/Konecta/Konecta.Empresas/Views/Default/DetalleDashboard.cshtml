@@ -1,0 +1,211 @@
+﻿@{
+    ViewBag.Title = "DetalleDashboard";
+    Layout = "~/Views/_Empresas.cshtml";
+}
+
+<section>
+    <div class="row padd" style="padding-left:30px; padding-right:30px;">
+        <div class="col-lg-8 panel-body bg-Ktrans" style="border:hidden">
+            <!--Detalle de patrón de consumo seleccionado-->
+            <div class="panel-body bg-white">
+                <table class="table">
+                    <tbody>
+                        @{
+                            foreach (var item in ViewBag.DetalleCategoria.Rows)
+                            {
+                                
+                            
+                        <tr>
+                            @*<td><img src="~/Content/img/imagenesEmpresas/Cuadro1.png" /></td>*@
+                            <td><img src="~/Content/img/imagenesEmpresas/up.png" /></td>
+                            <td><h5 class="list-group-item-heading">@item["Des_Categoria"].ToString()</h5></td>
+                            <td><h4 class="list-group-item-heading">@item["consumos"].ToString("n2") Bsf.</h4></td>
+                            <td><h4 class="list-group-item-heading">@item["Porcentaje"].ToString("n2") %</h4></td>
+                        </tr>
+                            }
+                        }
+                        @*<tr>
+                            <td><img src="~/Content/img/imagenesEmpresas/Cuadro1.png" /></td>
+                            <td><h5 class="list-group-item-heading">TIPO CLIENTE</h5></td>
+                            <td><h4 class="list-group-item-heading">5,66</h4></td>
+                            <td><h4 class="list-group-item-heading">30%</h4></td>
+                            <td><span class="dynamicsparkline">Cargando...</span></td>
+                        </tr>*@
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-lg-4 panel-body bg-white" style="border:hidden">
+            <div class="scrollable">
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="col-lg-10 text-center">
+                                    <h4>200</h4>
+                                    <h5>TIPO COMPRA</h5>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="col-lg-2">
+                                    <div class="espacio20"></div>
+                                    <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="col-lg-10 text-center">
+                                    <h4>200</h4>
+                                    <h5>TIPO COMPRA</h5>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="col-lg-2">
+                                    <div class="espacio20"></div>
+                                    <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="col-lg-10 text-center">
+                                    <h4>200</h4>
+                                    <h5>TIPO COMPRA</h5>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="col-lg-2">
+                                    <div class="espacio20"></div>
+                                    <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="col-lg-10 text-center">
+                                    <h4>200</h4>
+                                    <h5>TIPO COMPRA</h5>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="col-lg-2">
+                                    <div class="espacio20"></div>
+                                    <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="col-lg-10 text-center">
+                                    <h4>200</h4>
+                                    <h5>TIPO COMPRA</h5>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="col-lg-2">
+                                    <div class="espacio20"></div>
+                                    <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="col-lg-10 text-center">
+                                    <h4>200</h4>
+                                    <h5>TIPO COMPRA</h5>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="col-lg-2">
+                                    <div class="espacio20"></div>
+                                    <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="col-lg-10 text-center">
+                                    <h4>200</h4>
+                                    <h5>TIPO COMPRA</h5>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="col-lg-2">
+                                    <div class="espacio20"></div>
+                                    <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="col-lg-10 text-center">
+                                    <h4>200</h4>
+                                    <h5>TIPO COMPRA</h5>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="col-lg-2">
+                                    <div class="espacio20"></div>
+                                    <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="col-lg-10 text-center">
+                                    <h4>200</h4>
+                                    <h5>TIPO COMPRA</h5>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="col-lg-2">
+                                    <div class="espacio20"></div>
+                                    <img src="~/Content/img/imagenesEmpresas/up.png" />
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            </div>
+    </div>
+
+</section>
+
+@section Javascript{
+<script src="~/Scripts/jquery.slimscroll.js"></script>
+    <script src="~/Scripts/jquery.sparkline.min.js"></script>
+
+    <script>
+        $(function () {
+
+            var myvalues = [10, 8, 5, 7, 4, 2, 1, 10, 8, 5, 7, 4, 4, 3, 10, 8, 5, 7, 6, 4, 1, 10, 8, 5, 7, 6, 8, 10];
+            $('.dynamicsparkline').sparkline(myvalues, {
+                type: 'line',
+                lineColor: '#9d3e3e',
+                lineWidth: 2,
+                fillColor: '#ffffff',
+                spotColor: '#9d3e3e',
+                minSpotColor: '#9d3e3e',
+                maxSpotColor: '#9d3e3e',
+                highlightSpotColor: '#9d3e3e',
+                highlightLineColor: '#9d3e3e',
+                normalRangeColor: '#9d3e3e'
+            });
+
+            
+        });
+
+        var tamaño = $(window).height();
+        tamaño = tamaño - 150;
+        tamaño = tamaño + "px";
+        $('.scrollable').slimScroll({
+            height: tamaño
+        });
+
+        $("#navDash").addClass("active");
+
+    </script>
+}

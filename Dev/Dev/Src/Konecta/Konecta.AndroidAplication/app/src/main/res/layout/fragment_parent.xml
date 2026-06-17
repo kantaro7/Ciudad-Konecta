@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:fab="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.aragmedia.apps.norkut.base.SlidingTabLayout
+        android:id="@+id/parent_tabs"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"/>
+
+    <android.support.v4.view.ViewPager
+        android:id="@+id/parent_pager"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:layout_below="@+id/parent_tabs"/>
+
+    <com.getbase.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_tofavorites"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true"
+        fab:fab_size="normal"
+        fab:fab_colorNormal="@color/primary_accent_color"
+        fab:fab_colorPressed="@color/primary_accent_color_light"
+        fab:fab_icon="@drawable/ic_action_labels"
+        android:layout_marginBottom="15dp"
+        android:layout_marginRight="12dp"
+        android:layout_marginEnd="12dp"
+        />
+</RelativeLayout>

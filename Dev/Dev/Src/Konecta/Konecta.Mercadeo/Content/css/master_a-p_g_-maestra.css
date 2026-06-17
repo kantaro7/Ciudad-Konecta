@@ -1,0 +1,74 @@
+#u676
+{
+	background-color: #06AD90;
+	position: fixed;
+}
+
+#u674
+{
+	background-color: #343F4B;
+	position: fixed;
+}
+
+#u675
+{
+	background-color: #222C38;
+	position: fixed;
+}
+
+#u1282
+{
+	border-style: none;
+	border-color: transparent;
+	background-color: transparent;
+	position: fixed;
+}
+
+#u1276
+{
+	background-color: transparent;
+	position: relative;
+}
+
+#u690-4
+{
+	background-color: transparent;
+	text-align: center;
+	color: #A8BEC9;
+	position: fixed;
+}
+
+#u708-4
+{
+	background-color: transparent;
+	text-align: center;
+	color: #A8BEC9;
+	position: fixed;
+}
+
+#u689,#u707
+{
+	background-color: #A8BEC9;
+	position: fixed;
+}
+
+#u714-4
+{
+	background-color: transparent;
+	text-align: center;
+	color: #A8BEC9;
+	position: fixed;
+}
+
+#u690-4.MuseLinkActive p,#u708-4.MuseLinkActive p,#u714-4.MuseLinkActive p
+{
+	color: #FFFFFF;
+	visibility: inherit;
+}
+
+#u677,#u1623,#u1557
+{
+	background-color: transparent;
+	position: fixed;
+}
+

@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Konecta.Modelo.BeneficioKonectado">
+    <Position X="5" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EQCCAAAAAQQAAAAAABAAAAAAAgAAAAgAAAAAAAAAAAA=</HashCode>
+      <FileName>BeneficioKonectado.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Beneficio" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="Konecta.Modelo.Beneficio">
+    <Position X="2.25" Y="1" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>EBAAAAAAIUAAAAAACAIAAABBAgAAAQAoBQAAABAAABA=</HashCode>
+      <FileName>Beneficio.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Contenido" />
+    </ShowAsAssociation>
+    <ShowAsCollectionAssociation>
+      <Property Name="Beneficiados" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="Konecta.Modelo.TipoBeneficio" Collapsed="true">
+    <Position X="2.25" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.TipoEvento">
+    <Position X="4.75" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Evento">
+    <Position X="4.5" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAEAAAAAAABAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+      <FileName>Evento.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Tipo" />
+      <Property Name="Contenido" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="Konecta.Modelo.Contenido">
+    <Position X="11.5" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAUAAAAAAAAAAAAABAAAAABAAAAAAAAAAAAA=</HashCode>
+      <FileName>Contenido.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Konectado">
+    <Position X="7" Y="1" Width="2" />
+    <TypeIdentifier>
+      <HashCode>EAAACEACBAIIAIAEgAgoAAhAAIAAgIAAIIAAAgQAAAA=</HashCode>
+      <FileName>Konectado.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="EstadoCivil" />
+    </ShowAsAssociation>
+    <ShowAsCollectionAssociation>
+      <Property Name="OAUTHs" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="Konecta.Modelo.Estatus" Collapsed="true">
+    <Position X="0.5" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>CodigoDescripcion.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Profesion" Collapsed="true">
+    <Position X="0.5" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.EstadoCivil">
+    <Position X="9.75" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EstadoCivil.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.AutenticacionRS">
+    <Position X="9.75" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAIA=</HashCode>
+      <FileName>AutenticacionRS.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.CodigoDescripcion" Collapsed="true">
+    <Position X="0.75" Y="4.25" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>CodigoDescripcion.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Ciudad" Collapsed="true">
+    <Position X="9.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Konecta.Modelo.Pais" Collapsed="true">
+    <Position X="11.75" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Maestros.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

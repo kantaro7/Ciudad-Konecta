@@ -1,0 +1,357 @@
+﻿@{
+    Layout = "~/Views/_Mercadeo.cshtml";
+    ViewBag.Title = "nuevoServicio";
+
+}
+<style>
+    .scrollable .viewport .overview {
+        position:inherit !important;
+    }
+</style>
+  <section>         
+      <div class="row">
+        <div class="col-md-12">
+            <h1><strong class="top-header">Servicios</strong></h1>
+        </div>
+        <div class="col-md-12">
+            <h3><strong class="second-header">Nuevo servicio</strong></h3>
+        </div>
+        <div class="col-md-7">
+              <div class="well">
+                  <h3 class="benef_tittle">
+                      Datos básicos
+                  </h3>
+                  <hr class="view_benef">
+                <form action="#" class="j-forms" novalidate="" id="nuevoservicio">
+                    <div class="tab-content">
+                        <div class="form-content">
+                            <!--lista Categoria-->
+                            <div class="col-md-6 unit">
+                                <label class="label">Categoria</label>
+                                <div>
+                                    <select id="categoria" class="form-control" style="-webkit-appearance:menulist-button;">
+                                        @foreach (var lBen in ViewBag.listacategoria)
+                                    {
+                                            <option value="@lBen.Codigo">@lBen.Descripcion</option>
+                                    }
+                                    </select>
+                                </div>
+                            </div>
+                            <!--nombre-->
+                            <div class="col-md-6 unit">
+                                <label class="label">Nombre</label>
+                                <div class="input">
+                                    <label class="icon-left" for="left-bottom">
+                                        <i class="fa fa-user"></i>
+                                    </label>
+                                    <input id="nombre" name="nombre" class="form-control tele letras" required type="text" value="" placeholder="Nombre Servicio...">
+                                    <span class="tooltip tooltip-left-bottom">Nombre del servicio</span>
+                                </div>
+                            </div>
+                            <!--telefono-->
+                            <div class="col-md-6 unit">
+                                <label class="label">Teléfono</label>
+                                <div class="input">
+                                    <label class="icon-left" for="left-bottom">
+                                        <i class="fa fa-phone"></i>
+                                    </label>
+                                    <input id="telefono1" name="telefono1" class="form-control numeros" type="text" required value="" size="14" maxlength="12" onkeypress="return aceptNum(event)" placeholder="00000000000">
+                                    <span class="tooltip tooltip-left-bottom">Telefono 1</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 unit">
+                                <label class="label">@Session["subdivision"]</label>
+                                <div class="input">
+                                    @Html.DropDownList("Territorio", (SelectList)ViewBag.ListaSubdivisiones, new { @class = "form-control", style = "-webkit-appearance:menulist-button;height:100%;", id = "cbTerritorio" })
+
+                                </div>
+                            </div>
+                            <!--direccion-->
+                            <div class="col-md-12 unit">
+                                <label class="label">Dirección</label>
+                                <div class="input">
+                                    <label class="icon-left" for="right-bottom">
+                                        <i class="fa fa-file-text-o"></i>
+                                    </label>
+                                    <textarea class="form-control" required spellcheck="false" id="direccion" name="direccion" placeholder="Dirección..."></textarea>
+                                    <span class="tooltip tooltip-right-bottom">Descripción</span>
+                                </div>
+                            </div>
+
+                            <input id="latitud" class="form-control" type="hidden" value="" size="30" maxlength="30" placeholder="Nombre Servicio...">
+                            <input id="longitud" class="form-control" type="hidden" value="" size="30" maxlength="30" placeholder="Nombre Servicio...">
+                            <!--informacion del servicio-->
+                            <div class="col-md-12 unit">
+                                <label class="label">Información del Servicio</label>
+                                <div class="input">
+                                    <label class="icon-left" for="left-bottom">
+                                        <i class="fa fa-user"></i>
+                                    </label>
+                                    <textarea required class="form-control" placeholder="Información..." spellcheck="false" id="informacion" name="informacion"></textarea>
+                                    <span class="tooltip tooltip-left-bottom">Información del Servicio</span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <br />
+                                    <div id="Divtablalocalizacion">
+                                        <input class="form-control pull-right" type="text" readonly id="txtCordenadas" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6 pull-right">
+                                    <h3>Localización de Coordenadas<a onclick="llamarVistaParcial()" href="#" class="btn btn-default colorbtn"><i class="fa fa-plus"></i></a></h3>
+                                </div>
+
+                            </div>
+
+                            <!--botones para agregar y eliminar sucursales-->
+                            @*<div class="row">
+                    <div class="col-md-7 pull-right">
+                        <button type="button" class="btn btn-default colorbtn" onclick="llamarVistaParcial();"><i class="fa fa-plus"></i></button>
+                    </div>
+                </div>*@
+                            <br />
+
+                            <!--boton guardar/cancelar-->
+                            <div class="col-md-4 pull-right">
+                                <a class="btn btn-default colorbtn pull-right" href="@Url.Action("Index","Servicio")">Cancelar</a>
+                                <button type="button" onclick="guardar()" class="btn btn-default colorbtn2 pull-right">Guardar</button>
+                            </div>
+                        </div>
+                    </div>
+</form>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="well preview" style="width:520px; height: auto;">
+                <h3 class="benef_tittle">
+                    Vista previa del servicio
+                </h3>
+                <hr class="view_benef">
+                <div class="row margins scrollbar default-skin">
+                    <div class="col-md-10  col-md-offset-1">
+                        <div class="thumbnail" style="background-color: #343F4B!important;">
+                            <div class="caption text-center" style="color: #fff !important">
+                                <h3>Información</h3>
+                                <label id="visornombre">----</label><br>
+                            </div>
+                        </div>
+                        <div class="panel panel-default">
+                            <div class="panel-body text-center">
+                                <p class="text-center text-capitalize" id="visordescripcion"></p>
+                                @*<p class="text-center"></p>*@
+                                <div class="widget-stats-list">
+
+                                    <div class="col-md-4 text-right">
+                                        <i class="fa fa-phone fa-lg text-primary text-right"></i>
+                                    </div>
+                                    <div class="col-md-8 text-left">
+                                        <label id="visortelefono1"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="loader" style="width: 100%;  height: 100%;  top: 0;  left: 0; position: fixed;  display: block;  opacity: 0.7;  background-color: #fff;  z-index: 99;  text-align: center;">
+            <img id="loading-image" src="../Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+        </div>
+        <!--modal para agregar un nueva sucursal-->
+        <!-- Modal -->
+        <div id="dialog" title="Coordenadas Coordenadas" class="modal" style="text-align:center;  z-index:99;" >
+            <!-- Modal content -->
+            <div class="modal-content" style="margin-bottom: 150px;">
+                <!--<span class="close">x</span>-->
+                <div id="resultado"></div>
+            </div>
+        </div>
+      </div>
+  </section>
+
+    <style>
+        /* The Modal (background) */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 2; /* Sit on top */
+            padding-top: 100px; /* Location of the box */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgb(0,0,0); /* Fallback color */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+        }
+
+        /* Modal Content */
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+        }
+    </style>
+    <!--Container-->
+
+    <script src="../Content/js/jquery.js"></script>
+    <script src="../Content/bootstrap-3.3.6/js/bootstrap.js"></script>
+    <script src="../Content/js/jquery.ui.js"></script>
+    <script src="../Content/js/jRespond.js"></script>
+    <script src="../Content/js/nav.accordion.js"></script>
+    <script src="../Content/js/hover.intent.js"></script>
+    <script src="../Content/js/hammerjs.js"></script>
+    <script src="../Content/js/jquery.hammer.js"></script>
+    <script src="../Content/js/scrollup.js"></script>
+    <script src="../Content/js/smoothscroll.js"></script>
+    <script src="../Content/js/jquery.slimscroll.js"></script>
+    <script src="../Content/js/smart-resize.js"></script>
+    <script src="../Content/js/apps.js"></script>
+    <script src="../Scripts/select2.js"></script>
+    <script src="../js/jquery.js"></script>
+    <script src="../Scripts/jquery.dataTables.js"></script>
+    <script src="../Scripts/jquery.slimscroll.js"></script>
+    <script src="../Scripts/sweetalert.min.js"></script>
+    <script src="../Scripts/Funciones.js"></script>
+    <script src="../Content/js/sweet-alert.js"></script>
+    <script src="../Content/js/sweetalert.min.js"></script>
+    <script src="../Scripts/bootstrap.min.js"></script>
+    <script src="../Scripts/bootstrap-dialog.js"></script>
+    
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDaMvzTKRBc9KUIUIYTV-U2jeK2tb_RnAs"></script>
+    <script>
+        active_page("#p_ser");
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#loader").hide();
+
+            $("#nuevoservicio").validate({
+                rules: {
+                    telefono1: {
+                        isPhone: true
+                    },
+                    direccion: {
+                        customRequired:true
+                    },
+                    informacion: {
+                        customRequired: true
+                    },
+                    geolocalizacion: {
+                        customRequired: true
+                    }
+                }
+            });
+        });
+
+        // validar campo telefono
+        function aceptNum(evt) {
+            var code = (evt.which) ? evt.which : evt.keyCode;
+            if (code == 8) {
+                //backspace
+                return true;
+            }
+            else if (code >= 48 && code <= 57) {
+                //is a number
+                return true;
+            }
+            else {
+                return false;
+            }
+        }
+     
+    </script>
+    <script>
+        //llamar al modal de agregar nueva sucursal
+        function llamarVistaParcial() {
+            var modal = document.getElementById('dialog');
+            modal.style.display = "block";
+            var laURLDeLaVista = '@Url.Action("CargarCoordenadase", "Servicio")';
+            $.ajax({
+                cache: false,
+                async: true,
+                type: "GET",
+                url: laURLDeLaVista,
+                data: {},
+                success: function (response) {
+                    $('#resultado').html('');
+                    $('#resultado').html(response);
+                }
+            });
+
+        }
+        //borrar sucursal de la lista
+        function borrarelemento() {
+            var x = document.getElementById("geolocalizacion");
+            if (nuevoservicio.geolocalizacion.value == "") {
+                sweetAlert("Error:No existe coordenadas para eliminar");
+                $('#loader').hide();
+                nuevoservicio.geolocalizacion.focus();
+                return (false);
+            }
+            else {
+                x.remove(x.selectedIndex);
+                msjs("Coordenadas Eliminada correctamente", "", "success");
+            }
+        }
+        //boton guardar los cambios del Servicio
+        function guardar() {
+            if ($("#nuevoservicio").valid()) {
+                if (($("#categoria").val() != "") && ($("#nombre").val() != "") && ($("#telefono1").val() != "") && ($("#direccion").val() != "") && ($("#informacion").val() != "") && ($("#latitud_suc").val() != undefined && $("#longitud_suc").val() != undefined)) {
+                    $.ajax({
+                        url: "NuevoServicio",
+                        type: "POST",
+                        data: function () {
+                            var data = new FormData();
+                            data.append("pcategoria", $("#categoria option:selected").val());
+                            data.append("pNombre", $("#nombre").val());
+                            data.append("ptelefono1", $("#telefono1").val());
+                            data.append("pdireccion", $("#direccion").val());
+                            data.append("pinformacion", $("#informacion").val());
+                            data.append("pcoordenadax", $("#latitud_suc").val());
+                            data.append("pcoordenaday", $("#longitud_suc").val());
+                            data.append("pterritorio", $("#cbTerritorio option:selected").val());
+                            return data;
+                        }(),
+                        contentType: false,
+                        processData: false,
+                        success: function (response) {
+                            msjs(" Exito,servicio Guardado Exitosamente", "", "success")
+                            //alert("Aliado guardado exitosamente!");
+                            $('#loader').show();
+                            location.href = "@Url.Action("index","servicio")";
+                       
+                        },
+                        error: function (jqXHR, textStatus, errorMessage) {
+                            console.log(errorMessage);
+                            $('#loader').hide();
+                            msjs("Error", "Error al Ingresar un Nuevo Servicio", "error")
+                        }
+                    });
+                } else {
+                    msjs("Error", "Debe llenar Todos los Campos", "warning");
+                }
+            } 
+        }
+        //funcion que cierra el modal
+        function cerralmodal() {
+            var modal = document.getElementById('dialog');
+            modal.style.display = "none";
+        }
+
+        $("#nombre").keyup(function () {
+            $("#visornombre").text($("#nombre").val().toUpperCase());
+        });
+        $("#informacion").keyup(function () {
+            $("#visordescripcion").text($("#informacion").val().toUpperCase());
+        });     
+        $("#telefono1").keyup(function () {
+            $("#visortelefono1").text($("#telefono1").val().toUpperCase());
+        });
+    </script>
+

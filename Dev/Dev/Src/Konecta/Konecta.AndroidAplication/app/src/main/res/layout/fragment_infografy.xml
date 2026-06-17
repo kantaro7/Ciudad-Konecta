@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="fill_parent"
+    android:id="@+id/infografy_scroll_container">
+
+        <LinearLayout
+            android:id="@+id/infografy_main"
+            android:orientation="vertical"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content">
+
+            <ProgressBar
+                android:id="@+id/infografy_progressbar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="25dp"
+                android:layout_gravity="center"
+                />
+            <TextView
+                android:id="@+id/no_info_perfil"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/no_perfil_info"
+                android:layout_gravity="center"
+                android:textSize="22sp"
+                android:visibility="gone"
+                android:layout_marginTop="30dp"
+                android:gravity="center"/>
+
+            <LinearLayout
+                android:id="@+id/infografy_main_container"
+                android:layout_width="fill_parent"
+                android:layout_height="fill_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/infografy_description_container"
+                    android:orientation="vertical"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Información:"
+                        android:layout_gravity="center_horizontal"
+                        style="@style/AppTheme.TextViewInfoHeaderStyle"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="8dp"/>
+                    <android.support.v7.widget.AppCompatTextView
+                        android:id="@+id/infografy_description_text"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lorem_ipsu"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginRight="8dp"
+                        android:layout_marginBottom="8dp"
+                        android:textSize="16sp"
+                        android:ellipsize="end"
+                        android:gravity="center" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/infografy_contact_container"
+                    android:orientation="vertical"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:layout_marginTop="15dp">
+                    <TextView
+                        android:id="@+id/infografy_not_phone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:textSize="20sp"
+                        android:gravity="center_horizontal"
+                        android:layout_marginTop="24dp"
+                        android:layout_marginBottom="24dp"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginRight="5dp"
+                        android:layout_marginEnd="5dp"
+                        android:visibility="gone"/>
+                    <LinearLayout
+                        android:id="@+id/phone_number_container"
+                        android:layout_height="wrap_content"
+                        android:layout_width="fill_parent"
+                        android:orientation="horizontal"
+                        android:padding="10dp">
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:src="@drawable/phone"
+                            android:layout_marginTop="15dp"/>
+                        <ListView
+                            android:id="@+id/infografy_phone_list"
+                            android:layout_width="fill_parent"
+                            android:layout_height="180dp"
+                            android:dividerHeight="0dp"
+                            android:divider="@null"/>
+                        <View
+                            android:layout_width="fill_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/konecta_gray_light"
+                            android:layout_marginLeft="45dp"
+                            android:layout_marginStart="45dp"/>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/infografy_not_contact"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"/>
+                    <ListView
+                        android:id="@+id/infografy_contact_list"
+                        android:layout_width="fill_parent"
+                        android:layout_height="200dp"
+                        android:dividerHeight="0dp"
+                        android:divider="@null"/>
+                </LinearLayout>
+
+                <com.google.android.gms.maps.MapView
+                    android:id="@+id/mainmap"
+                    android:layout_width="match_parent"
+                    android:layout_height="240dp" >
+
+                </com.google.android.gms.maps.MapView>
+
+                <LinearLayout
+                    android:id="@+id/infografy_benefits_container"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:layout_width="fill_parent"
+                        android:layout_height="fill_parent"
+                        android:orientation="vertical">
+                    <TextView
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/main_fragment_list_two_label"
+                        style="@style/AppTheme.TextViewInfoHeaderStyle"/>
+
+
+                    <android.support.v7.widget.RecyclerView
+                        android:id="@+id/list_unique"
+                        android:visibility="gone"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/main_fragment_list_height"
+                        android:orientation="horizontal"
+                        android:layout_margin="6dp"
+                        />
+                        <TextView
+                            android:id="@+id/text_unque_data_zero"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/main_fragment_list_height"
+                            android:layout_centerInParent="true"
+                            android:text="@string/no_benefits_taken_from_allied"
+                            android:textSize="24sp"
+                            android:gravity="center"
+                            android:layout_margin="6dp"
+                            />
+                    <ProgressBar
+                        android:id="@+id/list_unique_progress"
+                        android:layout_width="wrap_content"
+                        android:visibility="gone"
+                        style="@style/Widget.AppCompat.ProgressBar"
+                        android:layout_height="@dimen/main_fragment_list_height"
+                        android:layout_gravity="center_horizontal" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+</ScrollView>

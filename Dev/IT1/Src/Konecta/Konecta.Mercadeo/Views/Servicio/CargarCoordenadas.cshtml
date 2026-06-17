@@ -1,0 +1,408 @@
+﻿
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Konecta</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <meta name="keywords" content="Konecta, Eventos, Aplicacion,Norkut" />
+    <meta name="description" content="Konecta, Eventos, Aplicacion,Norkut">
+    <meta name="author" content="Maquetado por A.S.M, Diseñado por: B.S">
+    <script src="../Content/js/sweetalert.min.js"></script>
+    <link href="../Content/css/sweetalert.css" rel="stylesheet" />
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="../Content/images/apple-touch-icon-114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="../Content/images/apple-touch-icon-72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="../Content/images/apple-touch-icon-57-precomposed.png">
+    <link rel="shortcut icon" href="../Content/images/favicon.ico">
+ 
+  
+    
+    <!--Fav y táctiles iconos-->
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="../Content/images/apple-touch-icon-114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="../Content/images/apple-touch-icon-72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="../Content/images/apple-touch-icon-57-precomposed.png">
+    <link rel="shortcut icon" href="../Content/images/favicon.ico">
+    <link href="../Content/font-awesome-4.5.0/css/font-awesome.min.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="../Content/material-design-iconic-font/css/material-design-iconic-font.css" />
+    @*<link href="../CALIDAD/Content/bootstrap-3.3.6/css/bootstrap.css" rel="stylesheet" />*@
+    <link href="../Content/bootstrap-3.3.6/css/bootstrap.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="../Content/css/animate.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/layout.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/components.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/widgets.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/bootstrap-extend.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/common.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/responsive.css">
+    <style>
+        #map_canvas1 img {
+            max-width: none;
+        }
+    </style>
+</head>
+<body class="leftbar-view iconic-view">
+
+    <!--Container-->
+    <section class="container">
+      <div>
+                                 <div class="col-md-4">
+                                   <div class="container" style="margin-bottom:15px; margin-left:-25px;">
+                                       <div class="pull-left">
+                                           <h3>Datos básicos</h3>
+                                       </div>
+                                   </div>
+                                    <form method="POST" action="#" class="j-forms" novalidate="" id="nuevasucursal">                                    
+                                        <div class="form-content">                                                                                                                   
+                                            <!--latitud-->
+                                            <div class="row">
+                                                <div class="col-md-6 unit">
+                                                    <label class="label">Latitud:</label>
+                                                    <div class="input">
+                                                        <input class="form-control" type="text"  id="latitud_suc" onblur="validarcoordenadas(this)" value="" placeholder="00.000000">
+                                                    </div>
+                                                </div>
+                                                <!--longitud-->
+                                                <div class="col-md-6 unit">
+                                                    <label class="label">Longitud:</label>
+                                                    <div class="input">
+                                                        <input class="form-control" type="text" id="longitud_suc" onblur="validarcoordenadas(this)" value="" placeholder="-03.0000000">
+                                                    </div>
+                                                </div>
+                                                <!--boton buscar por coordenadas-->
+                                                <div class="text-right" style="margin-right:15px;">
+                                                    <button id="buscarlatlng" type="button" class="btn btn-default colorbtn2" onclick="buscarcoordenadas()" style="margin-left:120px">BUSCAR </button>
+                                                </div>
+                                            </div>                                           
+                                        </div>
+                                    </form>
+                                </div>
+       <!-- vista del mapa del alidado-->
+       <div class="col-md-8" style="margin-top:25px;">
+                                    <div class="well">
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading">Vista previa de las Coordenadas</div>
+                                        </div>
+                                        <div class="row">
+                                            <div id="map_canvas1" style="height: 395px;"> </div>
+                                        </div>
+                                    </div>
+                                    <div class="row pull-right" style="width:250px; margin-right:10px;">
+                                        <div class="col-md-6">
+                                            <button id="btnGuardar" onclick="cargarsucursal()" type="button" class="btn btn-default colorbtn2">CARGAR</button>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <button id="btnCancelar" type="button" style="text-align:center; background:#dd2727; color:#ffffff;" class="btn btn-default colorbtn">CANCELAR</button>
+                                        </div>
+                                    </div>
+                                </div>
+     </div>
+ 
+    </section>
+    <style>
+        /* The Modal (background) */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 2; /* Sit on top */
+            padding-top: 100px; /* Location of the box */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgb(0,0,0); /* Fallback color */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+        }
+
+        /* Modal Content */
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+        }
+    </style>
+
+
+    <!--Container-->
+
+    <script src="../Content/js/jquery.js"></script>
+    <script src="../Content/bootstrap-3.3.6/js/bootstrap.js"></script>
+    <script src="../Content/js/jquery.ui.js"></script>
+    <script src="../Content/js/jRespond.js"></script>
+    <script src="../Content/js/nav.accordion.js"></script>
+    <script src="../Content/js/hover.intent.js"></script>
+    <script src="../Content/js/hammerjs.js"></script>
+    <script src="../Content/js/jquery.hammer.js"></script>
+    <script src="../Content/js/scrollup.js"></script>
+    <script src="../Content/js/smoothscroll.js"></script>
+    <script src="../Content/js/jquery.slimscroll.js"></script>
+    <script src="../Content/js/smart-resize.js"></script>
+    <script src="../Content/js/apps.js"></script>
+    <script src="../js/jquery.js"></script>
+    <script src="../Scripts/bootstrap.min.js"></script>
+    <script src="../Scripts/bootstrap-dialog.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    
+    <script type="text/javascript">
+
+
+        //funcion que cierra el modal
+        btnCancelar.onclick = function () {
+            var modal = document.getElementById('dialog');
+            modal.style.display = "none";
+        }
+        function CerrarModal() {
+            var modal = document.getElementById('dialog');
+            modal.style.display = "none";
+        }
+
+        function getUrlVars() {
+            var vars = [], hash;
+            var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+            for (var i = 0; i < hashes.length; i++) {
+                hash = hashes[i].split('=');
+                vars.push(hash[0]);
+                vars[hash[0]] = hash[1];
+            }
+            return vars;
+        }
+        //function validarcoordenadas(campo) {
+        //    var RegExPattern = / ^(\-?\d+(\.\d+)?),\s*(\-?\d+(\.\d+)?)$/;
+        //    var errorMessage = 'Coordenadas Incorrectas';
+        //    if ((campo.value.match(RegExPattern)) && (campo.value != '')) {
+        //        alert('Coordenadas Incorrectas');
+        //    } else {
+        //        alert(errorMessage);
+        //        campo.focus();
+        //    }
+        //}
+        // validar coordenadas
+        var nav4 = window.Event ? true : false;
+        var RegExPattern = /^(\-?\d+(\.\d+)?).\s*(\-?\d+(\.\d+)?)$/;
+        var errorMessage = 'coordenadas Incorrecta';
+        function validarcoordenadas(evt) {
+            if ((evt.keyCode < 48) || (evt.keyCode > 57)) {
+                evt.returnValue = false;
+                if ((evt.value.match(RegExPattern)) && (evt.value != '')) {
+                    sweetAlert('Coordenada Correcta');
+                    evt.returnValue = false;
+                } else {
+                    sweetAlert(errorMessage);
+                    evt.focus();
+                }
+
+            }
+        }
+
+
+        //enviar los datos de la sucursal
+        function cargarsucursal() {
+
+            if (($("#latitud_suc").val() != "") && ($("#longitud_suc").val() != "")) {
+                $.ajax({
+                    url: '@Url.Action("CargarCoordenadas","servicio")',
+                    type: "POST",
+                    data: function () {
+                        var data = new FormData();
+                        data.append("pLatitud", $("#latitud_suc").val());
+                        data.append("pLongitud", $("#longitud_suc").val());
+                        //data.append("pCodEmpresas", empresa);
+                        return data;
+                    }(),
+                    contentType: false,
+                    processData: false,
+                    dataType: 'json',
+                    success: function (response) {
+
+                        var x = $("#latitud_suc").val();
+                        var y = $("#longitud_suc").val();
+                        console.log(x);
+                        console.log(y);
+                        x = x.replace(".", ",");
+                        y = y.replace(".", ",");
+                        var coordenadas = x + "," + y;
+                        console.log(coordenadas);
+                        $("#latitud").val(x);
+                        $("#longitud").val(y);
+                        $("#txtCordenadas").val(coordenadas);
+
+                        CerrarModal();
+                    },
+                    error: function (jqXHR, textStatus, errorMessage) {
+                        console.log(errorMessage);
+                        msjs("Error", "No se logro agregar las coordenadas", "error");
+                    }
+                });
+
+            } else {
+                msjs("Advertencia", "Debe colocar todos los datos solicitados.", "warning");
+            }
+        }
+    </script>
+
+
+
+    <script type="text/javascript">
+        //script para el mapa google
+        var latLng = null;
+        var lat = null;
+        var lng = null;
+        var map = null;
+        var geocoder = null;
+        var marker = null;
+
+        $(document).ready(function () {
+            //obtenemos los valores en caso de tenerlos en un formulario ya guardado en la base de datos
+            lat = $('#latitud_suc').val();
+            lng = $('#longitud_suc').val();
+            //Asignamos al evento click del boton la funcion codeAddress
+            $('#siguientePrimero').click(function () {
+                codeAddress();
+                return false;
+            });
+            //Inicializamos la función de google maps una vez el DOM este cargado
+            //Initialize();
+        });
+
+        function Initialize() {
+
+
+            google.maps.visualRefresh = true;
+            geocoder = new google.maps.Geocoder();
+            //Si hay valores creamos un objeto Latlng
+            if (lat != '' && lng != '') {
+                latLng = new google.maps.LatLng(lat, lng);
+            }
+            else {
+                latLng = new google.maps.LatLng(10.9528246, -63.86830370);
+            }
+            updatePosition(latLng);
+            // estos son la opciones para el nivel de zoom, el tipo de mapa y donde se va a centrar el mapa
+            var mapOptions = {
+                zoom: 12,
+                center: latLng,
+                mapTypeId: google.maps.MapTypeId.G_NORMAL_MAP
+            };
+            // esto crea el div with id "map_canvas1" a google map
+            map = new google.maps.Map(document.getElementById("map_canvas1"), mapOptions);
+            //creamos el marcador en el mapa
+            marker = new google.maps.Marker({
+                map: map,//el mapa creado en el paso anterior
+                position: latLng,//objeto con latitud y longitud
+                draggable: true, //que el marcador se pueda arrastrar
+                animation: google.maps.Animation.DROP//animacion
+            });
+            //función que actualiza los input del formulario con las nuevas latitudes
+            google.maps.event.addListener(marker, "dragend", function (event) {
+                document.getElementById("latitud_suc").value = event.latLng.lat();
+                document.getElementById("longitud_suc").value = event.latLng.lng();
+            });
+            marker.setMap(map);
+            getCoords(marker);
+           
+        }
+        /// funcion que obtiene las coordenadas del marcador de google map
+        function getCoords(marker) {
+            document.getElementById("latitud_suc").innerHTML = 'Latitud: ' + marker.getPosition().lat();
+            document.getElementById("longitud_suc").innerHTML = 'Longitud: ' + marker.getPosition().lng();
+        }
+
+        function buscarcoordenadas() {
+
+            var panPoint = new google.maps.LatLng(document.getElementById("latitud_suc").value, document.getElementById("longitud_suc").value);
+
+            map.panTo(panPoint);
+            marker.setPosition(panPoint);
+            //map.setCenter(new google.maps.LatLng(document.getElementById("latitud_suc").value, document.getElementById("longitud_suc").value));
+
+        }
+
+        //funcion que traduce la direccion en coordenadas
+        function codeAddress() {
+            var address = document.getElementById("direccion").value;;
+            geocoder.geocode({ 'address': address }, function (results, status) {
+                //si el estado de la llamado es OK
+                if (status == google.maps.GeocoderStatus.OK) {
+                    //centro el mapa en las coordenadas obtenidas
+                    map.setCenter(results[0].geometry.location);
+                    if (marker == null) {
+                        marker = new google.maps.Marker({
+                            map: map,
+                            draggable: true,
+                            visible: true
+                        });
+                        //coloco el marcador en dichas coordenadas
+                        marker.setPosition(results[0].geometry.location);
+                        //actualizo el formulario
+                        updatePosition(results[0].geometry.location);
+                        //Añado un listener para cuando el marcador se termine de arrastrar
+                        //actualize el formulario con las nuevas coordenadas
+                        google.maps.event.addListener(marker, 'dragend', function () {
+                            updatePosition(marker.getPosition());
+                        });
+                    }
+                } else {
+                    //si no es OK devuelvo error
+                    sweetAlert("No podemos encontrar la direcci&oacute;n, error: " + status);
+                }
+            });
+        }
+        //funcion que simplemente actualiza los campos del formulario
+        function updatePosition(latLng) {
+
+            $('#latitud_suc').val(latLng.lat());
+            $('#longitud_suc').val(latLng.lng());
+        }
+        //funcion para buscar coordenadas latitud y longitud
+        function codeLatLng(origin) {
+            var lat = (document.getElementById("latitud_suc").value);
+            var lng = (document.getElementById("longitud_suc").value);
+            var latlng = new google.maps.LatLng(lat, lng);
+            geocoder.geocode({ 'latLng': latlng }, function (results, status) {
+                if (status == google.maps.GeocoderStatus.OK) {
+                    if (results[0]) {
+                        if (marker != null) marker.setMap(null);
+                        marker = new google.maps.Marker({
+                            position: latlng,
+                            map: map,
+                            draggable: true
+                        });
+                        marker.setPosition(results[0].geometry.location);
+                        //actualizo el formulario
+                        updatePosition(results[0].geometry.location);
+                        //Añado un listener para cuando el marcador se termine de arrastrar
+                        //actualize el formulario con las nuevas coordenadas
+                        google.maps.event.addListener(marker, 'dragend', function () {
+                            updatePosition(marker.getPosition());
+                        });
+                    }
+                } else {
+                    if (marker != null) marker.setMap(null);
+                    marker = new google.maps.Marker({
+                        position: latlng,
+                        map: map,
+                        draggable: true
+                    });
+                }
+            });
+            map.setCenter(latlng);
+        }
+    </script>
+    <script type="text/javascript">
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-1749329-1']);
+        _gaq.push(['_trackPageview']);
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    </script>
+
+    <script src="../Scripts/Funciones.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_height="wrap_content"
+    android:layout_width="fill_parent"
+    android:padding="2dp"
+    tools:context="com.aragmedia.apps.norkut.app.fragment.MainFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@android:color/holo_red_dark"
+        android:textSize="26sp"
+        android:text="Ambiente de Calidad"
+        android:visibility="gone"
+        />
+        <LinearLayout
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_marginBottom="@dimen/main_fragment_list_title_bottom_margin"
+                android:layout_marginTop="@dimen/main_fragment_list_title_top_margin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/main_fragment_list_one_label"
+                style="@style/Base.TextAppearance.AppCompat.Title" />
+
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/list_one"
+                android:layout_width="fill_parent"
+                android:visibility="gone"
+                android:layout_height="@dimen/main_fragment_list_height"
+                android:orientation="horizontal" />
+
+            <ProgressBar
+                android:id="@+id/list_one_progress"
+                android:layout_width="wrap_content"
+                style="@style/Widget.AppCompat.ProgressBar"
+                android:layout_height="@dimen/main_fragment_list_height"
+                android:layout_gravity="center_horizontal" />
+
+            <RelativeLayout
+                android:id="@+id/list_one_data_zero"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/main_fragment_list_height"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:text="@string/no_benefits_for_now"
+                    android:textSize="24sp"
+                    android:gravity="center"
+                    />
+                </RelativeLayout>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/main_fragment_list_two_label"
+                style="@style/Base.TextAppearance.AppCompat.Title"
+                android:layout_marginBottom="@dimen/main_fragment_list_title_bottom_margin"
+                android:layout_marginTop="@dimen/main_fragment_list_title_top_margin" />
+
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/list_two"
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <ProgressBar
+                android:id="@+id/list_two_progress"
+                android:layout_width="wrap_content"
+                style="@style/Widget.AppCompat.ProgressBar"
+                android:layout_height="@dimen/main_fragment_list_height"
+                android:layout_gravity="center_horizontal" />
+
+            <RelativeLayout
+                android:id="@+id/list_two_data_zero"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/main_fragment_list_height"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/text_two_data_zero"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:text="@string/can_not_connect_to_service"
+                    android:textSize="24sp"
+                    android:gravity="center"
+                    />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/main_fragment_list_three_label"
+                style="@style/Base.TextAppearance.AppCompat.Title"
+                android:layout_marginBottom="@dimen/main_fragment_list_title_bottom_margin"
+                android:layout_marginTop="@dimen/main_fragment_list_title_top_margin" />
+
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/list_three"
+                android:layout_width="fill_parent"
+                android:visibility="gone"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <ProgressBar
+                android:id="@+id/list_three_progress"
+                android:layout_width="wrap_content"
+                style="@style/Widget.AppCompat.ProgressBar"
+                android:layout_height="@dimen/main_fragment_list_height"
+                android:layout_gravity="center_horizontal" />
+
+            <RelativeLayout
+                android:id="@+id/list_three_data_zero"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/main_fragment_list_height"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/text_three_data_zero"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:text="@string/can_not_connect_to_service"
+                    android:textSize="24sp"
+                    android:gravity="center"
+                    />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/main_fragment_list_four_label"
+                style="@style/Base.TextAppearance.AppCompat.Title"
+                android:layout_marginBottom="@dimen/main_fragment_list_title_bottom_margin"
+                android:layout_marginTop="@dimen/main_fragment_list_title_top_margin" />
+
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/list_four"
+                android:visibility="gone"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <ProgressBar
+                android:id="@+id/list_four_progress"
+                android:layout_width="wrap_content"
+                style="@style/Widget.AppCompat.ProgressBar"
+                android:layout_height="@dimen/main_fragment_list_height"
+                android:layout_gravity="center_horizontal" />
+            <RelativeLayout
+                android:id="@+id/list_four_data_zero"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/main_fragment_list_height"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/text_four_data_zero"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:text="@string/can_not_connect_to_service"
+                    android:textSize="24sp"
+                    android:gravity="center"
+                    />
+            </RelativeLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,150 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.21005.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.Modelo", "Konecta.Modelo\Konecta.Modelo.csproj", "{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.ReglasNegocio", "Konecta.ReglasNegocio\Konecta.ReglasNegocio.csproj", "{DE98CF1F-13D1-485E-882E-E961FD2B8553}"
+	ProjectSection(ProjectDependencies) = postProject
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB} = {3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.Web", "Konecta.Web\Konecta.Web.csproj", "{DC94ED48-708C-4E09-A983-989FCBBFD2FC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.AccesoDatosSrv", "Konecta.AccesoDatosSrv\Konecta.AccesoDatosSrv.csproj", "{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.HostingPruebas", "Konecta.HostingPruebas\Konecta.HostingPruebas.csproj", "{05869F65-97CD-4DE6-A6AF-8AEC15EB1C99}"
+	ProjectSection(ProjectDependencies) = postProject
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB} = {3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.WcfVirtualPrint", "Konecta.WcfVirtualPrint\Konecta.WcfVirtualPrint.csproj", "{98EEE750-032F-4163-826B-F323C40EF314}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KonectaMobileService", "Konecta.Mobile.Service\KonectaMobileService\KonectaMobileService.csproj", "{15B3E0D2-6217-493A-A690-158C497F5318}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.Empresas", "Konecta.Empresas\Konecta.Empresas.csproj", "{4A0A861B-0832-4981-A7C9-5DFD07290C2E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.CuidadKonecta.Web", "Konecta.CuidadKonecta.Web\Konecta.CuidadKonecta.Web.csproj", "{31C04E48-2E1E-4531-9EF9-452BF8CC5D87}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.Escritorio", "Konecta.Escritorio\Konecta.Escritorio\Konecta.Escritorio.csproj", "{6CE2C6ED-51AB-487E-8957-220FD5C8F167}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Konecta.Mercadeo", "Konecta.Mercadeo\Konecta.Mercadeo.csproj", "{71BEE8DD-8055-4148-BDE2-55E2699BCF56}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 12
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://sigopmvteam01:8080/tfs/gerencia
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Konecta.Modelo\\Konecta.Modelo.csproj
+		SccProjectName1 = Konecta.Modelo
+		SccLocalPath1 = Konecta.Modelo
+		SccProjectUniqueName2 = Konecta.ReglasNegocio\\Konecta.ReglasNegocio.csproj
+		SccProjectName2 = Konecta.ReglasNegocio
+		SccLocalPath2 = Konecta.ReglasNegocio
+		SccProjectUniqueName3 = Konecta.Web\\Konecta.Web.csproj
+		SccProjectName3 = Konecta.Web
+		SccLocalPath3 = Konecta.Web
+		SccProjectUniqueName4 = Konecta.AccesoDatosSrv\\Konecta.AccesoDatosSrv.csproj
+		SccProjectName4 = Konecta.AccesoDatosSrv
+		SccLocalPath4 = Konecta.AccesoDatosSrv
+		SccProjectUniqueName5 = Konecta.HostingPruebas\\Konecta.HostingPruebas.csproj
+		SccProjectName5 = Konecta.HostingPruebas
+		SccLocalPath5 = Konecta.HostingPruebas
+		SccProjectUniqueName6 = Konecta.WcfVirtualPrint\\Konecta.WcfVirtualPrint.csproj
+		SccProjectName6 = Konecta.WcfVirtualPrint
+		SccLocalPath6 = Konecta.WcfVirtualPrint
+		SccProjectUniqueName7 = Konecta.Mobile.Service\\KonectaMobileService\\KonectaMobileService.csproj
+		SccProjectName7 = Konecta.Mobile.Service/KonectaMobileService
+		SccLocalPath7 = Konecta.Mobile.Service\\KonectaMobileService
+		SccProjectUniqueName8 = Konecta.Empresas\\Konecta.Empresas.csproj
+		SccProjectName8 = Konecta.Empresas
+		SccLocalPath8 = Konecta.Empresas
+		SccProjectUniqueName9 = Konecta.CuidadKonecta.Web\\Konecta.CuidadKonecta.Web.csproj
+		SccProjectName9 = Konecta.CuidadKonecta.Web
+		SccLocalPath9 = Konecta.CuidadKonecta.Web
+		SccProjectUniqueName10 = Konecta.Escritorio\\Konecta.Escritorio\\Konecta.Escritorio.csproj
+		SccProjectName10 = Konecta.Escritorio/Konecta.Escritorio
+		SccLocalPath10 = Konecta.Escritorio\\Konecta.Escritorio
+		SccProjectUniqueName11 = Konecta.Mercadeo\\Konecta.Mercadeo.csproj
+		SccProjectName11 = Konecta.Mercadeo
+		SccLocalPath11 = Konecta.Mercadeo
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Development|Any CPU = Development|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}.Development|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}.Development|Any CPU.Build.0 = Debug|Any CPU
+		{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E8CC28B-D035-49F5-B1C7-5B1537DC8B9B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE98CF1F-13D1-485E-882E-E961FD2B8553}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE98CF1F-13D1-485E-882E-E961FD2B8553}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE98CF1F-13D1-485E-882E-E961FD2B8553}.Development|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE98CF1F-13D1-485E-882E-E961FD2B8553}.Development|Any CPU.Build.0 = Debug|Any CPU
+		{DE98CF1F-13D1-485E-882E-E961FD2B8553}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE98CF1F-13D1-485E-882E-E961FD2B8553}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC94ED48-708C-4E09-A983-989FCBBFD2FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC94ED48-708C-4E09-A983-989FCBBFD2FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC94ED48-708C-4E09-A983-989FCBBFD2FC}.Development|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC94ED48-708C-4E09-A983-989FCBBFD2FC}.Development|Any CPU.Build.0 = Debug|Any CPU
+		{DC94ED48-708C-4E09-A983-989FCBBFD2FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC94ED48-708C-4E09-A983-989FCBBFD2FC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}.Development|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}.Development|Any CPU.Build.0 = Debug|Any CPU
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3D8295E3-8ACF-4B7B-B104-8D5FBAF613EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{05869F65-97CD-4DE6-A6AF-8AEC15EB1C99}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05869F65-97CD-4DE6-A6AF-8AEC15EB1C99}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05869F65-97CD-4DE6-A6AF-8AEC15EB1C99}.Development|Any CPU.ActiveCfg = Debug|Any CPU
+		{05869F65-97CD-4DE6-A6AF-8AEC15EB1C99}.Development|Any CPU.Build.0 = Debug|Any CPU
+		{05869F65-97CD-4DE6-A6AF-8AEC15EB1C99}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{05869F65-97CD-4DE6-A6AF-8AEC15EB1C99}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98EEE750-032F-4163-826B-F323C40EF314}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98EEE750-032F-4163-826B-F323C40EF314}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98EEE750-032F-4163-826B-F323C40EF314}.Development|Any CPU.ActiveCfg = Debug|Any CPU
+		{98EEE750-032F-4163-826B-F323C40EF314}.Development|Any CPU.Build.0 = Debug|Any CPU
+		{98EEE750-032F-4163-826B-F323C40EF314}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98EEE750-032F-4163-826B-F323C40EF314}.Release|Any CPU.Build.0 = Release|Any CPU
+		{15B3E0D2-6217-493A-A690-158C497F5318}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{15B3E0D2-6217-493A-A690-158C497F5318}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{15B3E0D2-6217-493A-A690-158C497F5318}.Development|Any CPU.ActiveCfg = Debug|Any CPU
+		{15B3E0D2-6217-493A-A690-158C497F5318}.Development|Any CPU.Build.0 = Debug|Any CPU
+		{15B3E0D2-6217-493A-A690-158C497F5318}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{15B3E0D2-6217-493A-A690-158C497F5318}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A0A861B-0832-4981-A7C9-5DFD07290C2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A0A861B-0832-4981-A7C9-5DFD07290C2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A0A861B-0832-4981-A7C9-5DFD07290C2E}.Development|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A0A861B-0832-4981-A7C9-5DFD07290C2E}.Development|Any CPU.Build.0 = Debug|Any CPU
+		{4A0A861B-0832-4981-A7C9-5DFD07290C2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A0A861B-0832-4981-A7C9-5DFD07290C2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{31C04E48-2E1E-4531-9EF9-452BF8CC5D87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31C04E48-2E1E-4531-9EF9-452BF8CC5D87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31C04E48-2E1E-4531-9EF9-452BF8CC5D87}.Development|Any CPU.ActiveCfg = Debug|Any CPU
+		{31C04E48-2E1E-4531-9EF9-452BF8CC5D87}.Development|Any CPU.Build.0 = Debug|Any CPU
+		{31C04E48-2E1E-4531-9EF9-452BF8CC5D87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31C04E48-2E1E-4531-9EF9-452BF8CC5D87}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6CE2C6ED-51AB-487E-8957-220FD5C8F167}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CE2C6ED-51AB-487E-8957-220FD5C8F167}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CE2C6ED-51AB-487E-8957-220FD5C8F167}.Development|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CE2C6ED-51AB-487E-8957-220FD5C8F167}.Development|Any CPU.Build.0 = Debug|Any CPU
+		{6CE2C6ED-51AB-487E-8957-220FD5C8F167}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CE2C6ED-51AB-487E-8957-220FD5C8F167}.Release|Any CPU.Build.0 = Release|Any CPU
+		{71BEE8DD-8055-4148-BDE2-55E2699BCF56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71BEE8DD-8055-4148-BDE2-55E2699BCF56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71BEE8DD-8055-4148-BDE2-55E2699BCF56}.Development|Any CPU.ActiveCfg = Debug|Any CPU
+		{71BEE8DD-8055-4148-BDE2-55E2699BCF56}.Development|Any CPU.Build.0 = Debug|Any CPU
+		{71BEE8DD-8055-4148-BDE2-55E2699BCF56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71BEE8DD-8055-4148-BDE2-55E2699BCF56}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,1127 @@
+﻿
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Nueva Promocion</title>
+
+
+    <link href="~/Content/themes/base/jquery.ui.all.css" rel="stylesheet" />
+    <link href="~/Content/prettify.css" rel="stylesheet" />
+    <link href="~/Content/select2.css" rel="stylesheet" />
+    <link href="~/Content/base.css" rel="stylesheet" />
+    <link href="~/Content/baseColor.css" rel="stylesheet" />
+    <link href="~/Content/d3.css" rel="stylesheet" />
+    <link href="~/Content/jquery.jgrowl.min.css" rel="stylesheet" />
+    <link href="//cdn.datatables.net/1.10.0/css/jquery.dataTables.css" rel="stylesheet" />
+
+
+</head>
+<body>
+    <section class="hbox stretch">
+
+        <aside class="bg-Knegro aside-lg" id="nav">
+            <section class="vbox">
+                <header id="head" class="nav-bar" style="margin-left:2px;">
+                    <a class="btn btn-link visible-xs" data-toggle="class:nav-off-screen" data-target="#nav">hola</a>
+                    <div class="espacio12"></div>
+                    <img src="/Content/img/KnLgBl.png" class="text-center" width="180" height="40" />
+                    <a class="btn btn-link visible-xs" data-toggle="class:show" data-target=".nav-user">
+                        <i class="icon-comment-alt"></i>
+
+                    </a>
+                </header>
+                <section id="menu">
+                    <div class="espacio80 visible-lg"></div>
+                    <!-- nav -->
+                    <nav class="nav-primary hidden-xs">
+                        <ul class="nav">
+                            <li id="navValor" class="menuitem">
+                                <a href="/Default/PatronConsumo">
+                                    <i><img src="/Content/img/iconos/icPatron.fw.png" width="25" height="25" /></i>
+                                    <span class="menu-text">Patron de Consumo</span>
+                                </a>
+                            </li>
+                            <li id="navIndex" class="menuitem">
+                                <a href="/Default/AnalisisPoblacion">
+                                    <i><img src="/Content/img/iconos/icPoblacion.fw.png" width="25" height="25" /></i>
+                                    <span class="menu-text">Analisis de Población</span>
+                                </a>
+                            </li>
+                            <li id="navFiltro" class="menuitem">
+                                <a href="/Default/FiltrosPoblacion">
+                                    <i><img src="/Content/img/iconos/icFiltros.fw.png" width="25" height="25" /></i>
+                                    <span class="menu-text">Filtros de Población</span>
+                                </a>
+                            </li>
+                            <li id="navProm" class="menuitem">
+                                <a href="/Promociones">
+                                    <i><img src="/Content/img/iconos/icPromocion.fw.png" width="25" height="30" /> </i>
+                                    <span class="menu-text">Promociones</span>
+                                </a>
+                            </li>
+                            <li id="navValue" class="menuitem">
+                                <a href="#">
+                                    <i><img src="/Content/img/iconos/icCubo.fw.png" width="25" height="25" /></i>
+                                    <span class="menu-text">Cubo de Información</span>
+                                </a>
+                            </li>
+                            <li id="navConfig" class="menuitem">
+                                <a href="/Configuracion">
+                                    <i><img src="/Content/img/iconos/icConfig.fw.png" width="27" height="27" /></i>
+                                    <span class="menu-text">Configuración</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <!-- / nav -->
+
+                </section>
+
+                <footer class="footer hidden-xs">
+                    <a id="Min" href="#">Aqui</a>
+                    <a href="/Usuario/Logout" class="btn btn-sm btn-link m-r-n-xs pull-right"><i class="icon-off"></i>Cerrar Sesión</a>
+                </footer>
+            </section>
+        </aside>
+
+        <section>
+            <div class="row bg-Kaqua header" style="height:53px;">
+
+                <div class="col-xs-9" style="height:50px">
+                    <div class="aside padd pull-right">
+                        <form role="form">
+                            <div class="form-group">
+                                <input class="form-control" type="text" name="name" value=" " />
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+                <div class="col-xs-3 pull-right bg-Knegro text-right" style="height:53px">Vianney Gutierrez</div>
+
+
+            </div>
+
+
+
+            <section>
+                <div class="row padd" style="padding-left:30px; padding-right:30px;">
+                    <div class="col-lg-12 panel bg-Ktrans" style="border:hidden">
+                        <div id="wizard" class="panel-body bg-white">
+                            <!-- Nav tabs -->
+                            <ul class="nav nav-kpills nav-justified thumbnail setup-panel">
+                                <li class="active" id="litab1"><a href="#tab1" data-toggle="tab"><h4 class="list-group-item-heading">Paso1</h4></a></li>
+                                <li id="litab2"><a href="#tab2" data-toggle="tab"><h4 class="list-group-item-heading">Paso2</h4></a></li>
+                                <li id="litab3"><a href="#tab3" data-toggle="tab"><h4 class="list-group-item-heading">Paso3</h4></a></li>
+                                <li id="litab4"><a href="#tab4" data-toggle="tab"><h4 class="list-group-item-heading">Paso4</h4></a></li>
+                            </ul>
+
+                            <!-- Tab panes -->
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="tab1">
+                                    <div class="col-xs-12">
+                                        <h3>Datos básicos</h3>
+                                        <form class="form-horizontal" role="form" id="formaPaso1">
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">NOMBRE</label>
+                                                <div class="col-sm-10">
+                                                    @if (ViewBag.SolicitudBeneficio != null)
+                                                    {
+                                                        <input id="nombrepromocion" onchange="seleccionNombre(this.value);" class=" form-control" placeholder="NOMBRE" value="@ViewBag.SolicitudBeneficio.Titulo" required>
+                                                        <input id="codigosolicitud" onchange="seleccionNombre(this.value);" class=" form-control hide" placeholder="NOMBRE" value="@ViewBag.SolicitudBeneficio.Codigo">
+                                                    }
+                                                    else
+                                                    {
+                                                        <input id="nombrepromocion" onchange="seleccionNombre(this.value)" class=" form-control" placeholder="NOMBRE" required>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">DESCRIPCIÓN</label>
+                                                <div class="col-sm-10">
+                                                    @if (ViewBag.SolicitudBeneficio != null)
+                                                    {
+                                                        <textarea id="descripcion" onchange="seleccionDescripcion(this.value);" class="form-control" placeholder="DESCRIPCIÓN" required>@ViewBag.SolicitudBeneficio.Descipcion</textarea>
+                                                    }
+                                                    else
+                                                    {
+                                                        <textarea id="descripcion" onchange="seleccionDescripcion(this.value)" class="form-control" placeholder="DESCRIPCIÓN" required></textarea>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <!--<div class="form-group">
+                                                <label class="col-sm-2 control-label">PRODUCTOS</label>
+                                                <div class="col-sm-6">
+                                                    <select multiple name="e9" id="e9" class="populate btn-block">
+                                                        <option value="CA1">Categoría1</option>
+                                                        <option value="CA2">Categoría2</option>
+                                                        <option value="CA3">Categoría3</option>
+                                                        <option value="CA4">Categoría4</option>
+                                                        <option value="CA5">Categoría5</option>
+                                                        <option value="CA6">Categoría6</option>
+                                                    </select>
+                                                </div>
+
+                                            </div>-->
+                                            <div class="col-md-2">
+                            <center><label class="text-center">FECHA INICIO</label></center>
+                            @if (ViewBag.SolicitudBeneficio != null)
+                            {
+                                <input type="text" name="FechaInicio" class="form-control " id="datepicker" placeholder="" value="">
+                            }
+                            else
+                            {
+                                <input type="text" name="FechaInicio" class="form-control " id="datepicker" placeholder="">
+                            }
+                            <p class="help-block"><center>Fecha tentativa.</center></p>
+
+                        </div>
+                        <div class="col-md-2">
+                            <center><label class="text-center">FECHA FIN</label></center>
+
+                            @if (ViewBag.SolicitudBeneficio != null)
+                            {
+                                <input type="text" name="FechaFin" class="form-control " id="datepicker2" placeholder="" value="">
+                            }
+                            else
+                            {
+                                <input type="text" name="FechaFin" class="form-control " id="datepicker2" placeholder="">
+                            }
+                            <p class=" help-block"><center>Fecha tentativa.</center></p>
+
+                        </div>
+                                            <div class="form-group">
+                                                <label class="col-sm-2 control-label">MEDIOS DE DIFUSIÓN</label>
+                                                <div class="col-sm-10">
+                                                    <select multiple name="e10" id="e10" class="populate btn-block" onchange="seleccionMedio(this.value)">
+                                                        @*<option value="CA1">Medio1</option>
+                                                            <option value="CA2">Medio2</option>
+                                                            <option value="CA3">Medio3</option>
+                                                            <option value="CA4">Medio4</option>
+                                                            <option value="CA5">Medio5</option>
+                                                            <option value="CA6">Medio6</option>*@
+                                                        @foreach (var lCat in ViewBag.ListCategoria)
+                                                        {
+                                                            <option value="@lCat.Descripcion">@lCat.Descripcion</option>
+                                                        }
+                                                    </select>
+                                                </div>
+                                                @*<label class="col-sm-2 control-label">CANT. DE PERSONAS</label>
+                                                    <div class="col-sm-2">
+                                                    @if (ViewBag.SolicitudBeneficio != null)
+                                                        {
+                                                            <input id="cantidadpersonas" onchange="seleccionCantidad(this.value);" class="form-control" placeholder="CANT" type="number" onkeypress='    return validarNumero(event)' value="@ViewBag.SolicitudBeneficio.CantidadInicial">
+                                                        }
+                                                        else
+                                                        {
+                                                         <input id="cantidadpersonas" onchange="seleccionCantidad(this.value)" class="form-control" placeholder="CANT" type="number" onkeypress='return validarNumero(event)'>
+                                                        }
+                                                    </div>*@
+                                            </div>
+                                        </form>
+                                        <div class="form-group">
+                                            <div class="col-sm-offset-2 col-sm-10 text-right">
+                                                <button id="siguientePrimero" type="submit" class="btn bg-Kaqua" onclick="siguientePrimera()">SIGUIENTE</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tab2">
+                                    <div class="col-xs-12">
+                                       
+                                        <div class="espacio12"></div>
+                                        <div class="row">
+                                            <!-- Navigation Buttons -->
+                                            <div class="col-md-3">
+                                                <ul class="nav nav-kpills  nav-stacked thumbnail " id="myTabs">
+                                                    <li><a href="#fechas">Fechas</a></li>
+                                                    @*<li><a href="#demografias">Demográficas</a></li>*@
+                                                    <li><a href="#tiposdeconsumo">Tipos de Consumo</a></li>
+                                                    <li><a href="#marcasdeconsumo">Marcas de Consumo</a></li>
+                                                    <li><a href="#categoria">Categorias</a></li>
+                                                    @*@foreach (var lCat in ViewBag.ListCategoria)
+                        {
+                            <li><a href="#categoria-@lCat.Codigo" onclick="cargarSubCategorias('@lCat.Codigo','@lCat.Descripcion');">@lCat.Descripcion</a></li>
+                        }*@
+                                                </ul>
+                                            </div>
+
+                                            <!-- Content -->
+                                            <div class="col-md-4">
+                                                <div class="tab-content">
+                                                    <div class="tab-pane " id="fechas">
+                                                        <div class="col-lg-12">
+                                                            <table id="tFechas" class="display" cellspacing="0">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Seleccione la fecha</th>
+                                                                        <th></th>
+                                                                    </tr>
+                                                                </thead>
+
+                                                                <tfoot>
+                                                                    <tr>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                    </tr>
+                                                                </tfoot>
+
+                                                                <tbody>
+                                                                    @foreach (var lDe in ViewBag.ListDetalleFechas)
+                                                                    {
+                                                                        if (lDe.Codigo != 4)
+                                                                        {
+                                                                            <tr>
+                                                                                <td>@lDe.Descripcion</td>
+                                                                                <td>
+                                                                                    <button type="submit" class="btn bg-Ktrans" id="botonFechas-@lDe.Codigo" disabled>
+                                                                                        <img src="~/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" />
+                                                                                    </button>
+                                                                                </td>
+                                                                            </tr>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <tr>
+                                                                                <td>@lDe.Descripcion</td>
+                                                                                <td>
+                                                                                    <button type="submit" class="btn bg-Ktrans" id="botonFechas-@lDe.Codigo">
+                                                                                        <img src="~/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" />
+                                                                                    </button>
+                                                                                </td>
+                                                                            </tr>
+                                                                        }
+                                                                    }
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                    <!--<div class="tab-pane " id="demografias">
+                        <div class="col-lg-12">
+                            <table id="tDemografias" class="display" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Seleccione la característica demográfica</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tfoot>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </tfoot>
+
+                                <tbody>
+                                    @foreach (var lDe in ViewBag.ListDetalleDemograficos)
+                                    {
+                                        <tr>
+                                            <td>@lDe.Descripcion</td>
+                                            <td>
+                                                <button type="submit" class="btn bg-Ktrans" id="botonDemografica-@lDe.Codigo">
+                                                    <img src="~/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" />
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>-->
+                                                    <div class="tab-pane " id="tiposdeconsumo">
+                                                        <div class="col-lg-12">
+                                                            <table id="tTiposdeConsumo" class="display" cellspacing="0">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Seleccione por Tipo de Consumo</th>
+                                                                        <th></th>
+                                                                    </tr>
+                                                                </thead>
+
+                                                                <tfoot>
+                                                                    <tr>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                    </tr>
+                                                                </tfoot>
+
+                                                                <tbody>
+                                                                    @foreach (var lDeTC in ViewBag.ListDetalleTipoConsumo)
+                                                                    {
+                                                                        <tr>
+                                                                            <td>@lDeTC.Descripcion</td>
+                                                                            <td>
+                                                                                <button type="submit" class="btn bg-Ktrans" id="botonTipoConsumo-@lDeTC.Codigo" onclick="seleccionarTipoConsumo(@lDeTC.Codigo, '@lDeTC.Descripcion')">
+                                                                                    <img src="~/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" />
+                                                                                </button>
+                                                                            </td>
+                                                                        </tr>
+                                                                    }
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tab-pane " id="marcasdeconsumo">
+                                                        <div class="col-lg-12">
+                                                            <table id="tMarcasdeConsumo" class="display" cellspacing="0">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Seleccione por Marca de Consumo</th>
+                                                                        <th></th>
+                                                                    </tr>
+                                                                </thead>
+
+                                                                <tfoot>
+                                                                    <tr>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                    </tr>
+                                                                </tfoot>
+
+                                                                <tbody>
+                                                                    @foreach (var lDeM in ViewBag.ListDetalleMarcas)
+                                                                    {
+                                                                        <tr>
+                                                                            <td>@lDeM.Descripcion</td>
+                                                                            <td>
+                                                                                <button type="submit" class="btn bg-Ktrans" id="botonMarcas-@lDeM.Codigo" onclick="seleccionarMarcas(@lDeM.Codigo,'@lDeM.Descripcion')">
+                                                                                    <img src="~/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" />
+                                                                                </button>
+                                                                            </td>
+                                                                        </tr>
+                                                                    }
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+
+                                                    <!--@foreach (var lCat2 in ViewBag.ListCategoria)
+                    {
+                        <div class="tab-pane " id="categoria-@lCat2.Codigo">
+                            <div class="col-lg-12">
+                                <table id="tCategoria-@lCat2.Codigo" class="display" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>Seleccione la categoría</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+
+                                    <tfoot>
+                                        <tr>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </tfoot>
+
+                                    <tbody id="tbSubcategoria-@lCat2.Codigo"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }-->
+
+                                                    <div class="tab-pane " id="categoria">                              <div class="c
+                                                        <div class="col-lg-12">
+                                                            <table id="tCategoria" class="display" cellspacing="0">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Seleccione por Categoria</th>
+                                                                        <th></th>
+                                                                    </tr>
+                                                                </thead>
+
+                                                                <tfoot>
+                                                                    <tr>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                    </tr>
+                                                                </tfoot>
+
+                                                                <tbody>
+                                                                    @foreach (var lDeC in ViewBag.ListCategoria)
+                                                                    {
+                                                                        <tr>
+                                                                            <td>@lDeC.Descripcion</td>
+                                                                            <td>
+                                                                                <button type="submit" class="btn bg-Ktrans" id="botonCategoria-@lDeC.Codigo" onclick="seleccionarCategorias(@lDeC.Codigo,'@lDeC.Descripcion')">
+                                                                                    <img src="~/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" />
+                                                                                </button>
+                                                                            </td>
+                                                                        </tr>
+                                                                    }
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <div class="espacio60"></div>
+                                                <table id="tCategoriaSelec" class="display" cellspacing="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Categoría seleccionada</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+
+                                                    <tfoot>
+                                                        <tr>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </tfoot>
+
+                                                    <tbody id="DetalleCategoria">
+                                                        <tr></tr>
+                                                        <tr></tr>
+                                                    </tbody>
+                                                </table>
+
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col-sm-offset-2 col-sm-10 text-right">
+                                                <button id="anteriorSegunda" type="submit" class="btn bg-Kaqua" onclick="anteriorSegunda()">ANTERIOR</button>
+                                                <button id="siguienteSegunda" type="submit" class="btn bg-Kaqua" onclick="siguienteSegunda()">SIGUIENTE</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tab3">
+                                    <div class="col-xs-12">
+                                        <h3>Datos básicos</h3>
+                                        <div class="widgets">
+                                            <h3> Microsegmentacion de Poblacion</h3>
+                                            <div id="totals" class="widget right">
+                                                Poblacion Total Seleccionada<br />
+                                            </div>
+                                            <a href="#" id="show" class="button red filter_control">Extraer Seleccion</a>
+
+                                        </div>
+                                        <div id="parallel">
+                                        </div>
+                                        <div id="myGrid" style="display:none"></div>
+
+                                        <div class="form-group">
+                                            <div class="col-sm-offset-2 col-sm-10 text-right">
+                                                <button id="siguientePrimero" type="submit" class="btn bg-Kaqua" onclick="siguientePrimera()">SIGUIENTE</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tab4">
+                                    <div class="col-xs-12">
+                                        <div class="espacio15"></div>
+                                        <form class="form-horizontal" role="form">
+                                            <div class="row">
+                                                @*<div class="col-lg-4">
+                    <div class="well-lg bg-info" style="width:300px; height:300px;">
+                        <h1 class=" text-center">IMAGEN</h1>
+                    </div>
+                    </div>*@
+                                                @*<div class="col-xs-1"></div>*@
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <h3 id="nombrePaso3"></h3>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <h4>DESCRIPCIÓN</h4>
+                                                        <p id="descripcionPaso3"></p>
+                                                    </div>
+                                                    <!--<div class="form-group">
+                    <h4>PRODUCTOS</h4>
+                    <p> Productos incluidos en la promoción</p>
+                    </div>-->
+                                                    @*<div class="form-group">
+                            <h4>CANTIDAD DE PERSONAS</h4>
+                            <p id="cantidadPaso3"></p>
+                        </div>*@
+                                                    <div class="form-group">
+                                                        <h4>FECHAS</h4>
+                                                        <div class="col-lg-2">
+                                                            <h4>Inicio</h4>
+                                                            <input type="text" id="fechainicio" size="10" disabled>
+                                                        </div>
+                                                        <div class="col-lg-2">
+                                                            <h4>Fin</h4>
+                                                            <input type="text" id="fechafin" size="10" disabled>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <h4>POBLACIÓN</h4>
+                                                        <table class="table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <td><h6 class="list-group-item-text">CÉDULA</h6></td>
+                                                                    <td><h6 class="list-group-item-text">NOMBRE</h6></td>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td><h6 class="list-group-item-text">18114870</h6></td>
+                                                                    <td><h6 class="list-group-item-text">VIANNEY GUTIÉRREZ</h6></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><h6 class="list-group-item-text">18114870</h6></td>
+                                                                    <td><h6 class="list-group-item-text">VIANNEY GUTIÉRREZ</h6></td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <h4>MEDIOS DE DIFUSIÓN</h4>
+                                                        <table class="table">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td><h6 id="medioPaso3" class="list-group-item-text"></h6></td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <h4>REGLAS</h4>
+                                                        <table id="reglas" class="table">
+                                                            <tbody id="detalleReglas">
+                                                                <tr></tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <div class="form-group">
+                                            <div class="col-sm-offset-2 col-sm-10 text-right">
+                                                <button id="anteriorCuarta" type="submit" class="btn bg-Kaqua" onclick="anteriorCuarta()">ANTERIOR</button>
+                                                <button id="btnGuardar" type="submit" class="btn bg-Kaqua">FINALIZAR</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+        </section>
+    </section>
+
+    <div id="MyModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                    <h4 class="modal-title">Usuarios Disponibles en Filtro</h4>
+                </div>
+                <div class="modal-body">
+                    <div id="wwww"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+
+    <script src="~/Scripts/d3/jquery.js"></script>
+    <script src="~/Scripts/d3/jquery.ui.js"></script>
+     
+
+    <script src="/Scripts/jquery.jgrowl.min.js"></script>
+    <script src="/Scripts/Notificaciones.js"></script>
+    <script>
+
+        $("#Min").click(function () {
+            if ($("#head").hasClass("bg-Kaqua")) {
+                $(".menu-text").css("display", "visible");
+                $("#head").removeClass("bg-Kaqua");
+                $("#nav").removeClass("aside-xs");
+                $("#nav").css("width", "250px");
+                $("#nav").addClass("aside-lg");
+                $("#menu").css("width", "100%");
+            }
+            else {
+
+                $("#head").addClass("bg-Kaqua");
+                $(".menu-text").css("display", "none");
+                $("#nav").removeClass("aside-lg");
+                $("#nav").addClass("aside-xs");
+                $("#nav").css("width", "60px");
+                $("#menu").css("width", "60px");
+            }
+        });
+
+    </script>
+
+
+
+
+    <script src="/Scripts/select2.js"></script>
+    <script src="/Scripts/jquery.dataTables.js"></script>
+    <script src="/Scripts/jquery.slimscroll.js"></script>
+    <script src="~/Scripts/d3/d3.js"></script>
+    <script src="~/Scripts/d3/d3.csv.js"></script>
+    <script src="~/Scripts/d3/d3.layout.js"></script>
+    <script src="~/Scripts/d3/parallel-coordinates-veggie.js"></script>
+
+    <script src="/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/d3/underscore.js"></script>
+    <script src="~/Scripts/d3/backbone.js"></script>
+    <script src="~/Scripts/d3/filter.js"></script>
+
+    <!-- SlickGrid -->
+    <script src="~/Scripts/d3/event.drag.js"></script>
+    <script src="~/Scripts/d3/slickgrid/slick.pager.js"></script>
+    <script src="~/Scripts/d3/slickgrid/slick.grid.js"></script>
+    <script src="~/Scripts/d3/slickgrid/slick.dataview.js"></script>
+    <script src="~/Scripts/d3/slickgrid/slick.core.js"></script>
+    <script src="~/Scripts/d3/grid.js"></script>
+    <script src="~/Scripts/d3/pie.js"></script>
+    <script src="~/Scripts/d3/options.js"></script>
+    <script src="~/Scripts/d3/data/datajs2.js"></script>
+
+
+
+
+    <script type="text/javascript">
+
+
+
+    </script>
+
+
+
+    <script>
+
+        $.ajax({
+            url: 'ObtenerParalel',
+            //url: 'Default/LlenarMarcaKonecta',
+            cache: false,
+            type: "POST",
+            contentType: 'application/json; charset=utf-8',
+            data: "",
+            success: function (data) {
+                alert(data);
+                var obj = jQuery.parseJSON('[' + data + ']');
+                alert(obj.name);
+                $(function () {
+
+                    var dimensions = new Filter();
+                    var highlighter = new Selector();
+                    var demo = new Filter();
+                    var real = _(obj[0]).keys();
+                    dimensions.set({ data: obj });
+                    var columns = _(obj[0]).keys();
+                    alert(real);
+                    var axes = _(columns).without('name', 'group');
+                    var colors = {};
+                    //_(foodgroups).each(function (group) {
+                    //    $('#legend').append("<div class='item'><div class='color' style='background: " + colors[group] + "';></div><div class='key'>" + group + "</div></div>");
+                    //});
+
+                    var pc = parallel(dimensions, colors);
+                    var totals = pietotals(
+                      ['in', 'out'],
+                      [_(foods).size(), 0]
+                    );
+
+                    var slicky = new grid({
+                        model: dimensions,
+                        selector: highlighter,
+                        width: $('body').width(),
+                        columns: columns
+                    });
+
+                    // vertical full screen
+                    var parallel_height = $(window).height() - 64 - 12 - 120;
+                    if (parallel_height < 120) parallel_height = 120;  // min height
+                    if (parallel_height > 340) parallel_height = 340;  // max height
+                    $('#parallel').css({
+                        height: parallel_height + 'px',
+                        width: $(window).width() - 400 + 'px'
+                    });
+
+                    //slicky.update();
+                    pc.render();
+
+
+                    $('#show').click(function () {
+
+                        $("#wwww").html("");
+                        var data = dimensions.get('filtered');
+                        var keys = _.keys(data[0]);
+                        var csv = _(keys).map(function (d) { return '"' + addslashes(d) + '"'; }).join(",");
+                        _(data).each(function (row) {
+                            $("#wwww").append('<p>' + row.name + ' + ' + row.group + '</p>');
+                        });
+                        $('#MyModal').modal({
+                            show: true
+                        })
+                    });
+
+                    $('#line_opacity').change(function () {
+                        var val = $(this).val();
+                        $('#parallel .foreground path').css('stroke-opacity', val.toString());
+                        $('#opacity_level').html((Math.round(val * 10000) / 100) + "%");
+                    });
+
+                    $('#parallel').resize(function () {
+                        // vertical full screen
+                        pc.render();
+                        var val = $('#line_opacity').val();
+                        $('#parallel .foreground path').css('stroke-opacity', val.toString());
+                    });
+
+                    $('#parallel').resizable({
+                        handles: 's',
+                        resize: function () { return false; }
+                    });
+
+                    //$('#myGrid').resizable({
+                    //    handles: 's'
+                    //});
+
+                    function addslashes(str) {
+                        return (str + '')
+                          .replace(/\"/g, "\"\"")        // escape double quotes
+                          .replace(/\0/g, "\\0");        // replace nulls with 0
+                    };
+
+                });
+
+
+            }
+        });
+
+
+    </script>
+
+
+    <script>
+        $("#navProm").addClass("active");
+
+        //Configuración de los tab a la izquierda
+        $('#myTabs a').click(function (e) {
+            e.preventDefault()
+            $(this).tab('show')
+        });
+
+        //Inicilizacion de Componentes
+
+
+
+
+        $(function () {
+
+            //Configuración de select2
+            $("#e9").select2();
+            $("#e10").select2();
+
+
+            $("#datepicker").datepicker({
+                altField: "#fechainicio",
+                dateFormat: "dd/mm/yy",
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                onClose: function (selectedDate) {
+                    $("#datepicker2").datepicker("option", "minDate", selectedDate);
+                }
+            });
+            $(document).ready(function () {
+                $('#datepicker').datepicker();
+                $('#datepicker').datepicker('setDate', 'today');
+            });
+            $("#datepicker2").datepicker({
+                altField: "#fechafin",
+                dateFormat: "dd/mm/yy",
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                onClose: function (selectedDate) {
+                    $("#datepicker").datepicker("option", "maxDate", selectedDate);
+                }
+
+            });
+            $(document).ready(function () {
+                $('#datepicker2').datepicker();
+                $('#datepicker2').datepicker('setDate', 'today');
+            });
+
+
+        });
+
+
+        function validarNumero(evt) {
+
+            evt = (evt) ? evt : event;
+            var charCode = (evt.charCode) ? evt.charCode : ((evt.keyCode) ? evt.keyCode :
+               ((evt.which) ? evt.which : 0));
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+                alert("Solo ingrese números.");
+                return false;
+            }
+            return true;
+        }
+
+    </script>
+
+    <!--Tabla de selecciones-->
+    <!--Fechas-->
+    @foreach (var lDe in ViewBag.ListDetalleFechas)
+    {
+        <script>
+
+            $("#botonFechas-@lDe.Codigo").click(function () {
+                var html = '<tr id="filaFechas-@lDe.Codigo"><td><h6 class="list-group-item-heading">@lDe.Descripcion</h6></td>';
+                html = html + '<td style="display: none;">Fecha</td>';
+                html = html + '<td style="display: none;">1</td>';
+                html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarFecha-@lDe.Codigo" onclick="eliminarFecha(@lDe.Codigo);"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+                $("#DetalleCategoria").append(html);
+                $("#botonFechas-@lDe.Codigo").hide();
+            });
+        </script>
+    }
+
+    <script>
+    function eliminarFecha(detcodigo) {
+        //$("#filaCategoria-" + codigo + "-" + detcodigo).slideToggle();
+        $("#filaFechas-" + detcodigo).remove();
+        $("#botonFechas-" + detcodigo).show();
+    }
+    </script>
+
+
+    <script>
+    function eliminarTipoConsumo(detcodigo) {
+        //$("#filaCategoria-" + codigo + "-" + detcodigo).slideToggle();
+        $("#filaTipoConsumo-" + detcodigo).remove();
+        $("#botonTipoConsumo-" + detcodigo).show();
+    }
+
+
+    function seleccionarTipoConsumo(codigo, descripcion) {
+        var html = '<tr id="filaTipoConsumo-' + codigo + '"><td><h6 class="list-group-item-heading">' + descripcion + '</h6></td>';
+        html = html + '<td style="display: none;">TipoConsumo</td>';
+        html = html + '<td style="display: none;">2</td>';
+        html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarTipoConsumo-' + codigo + '" onclick="eliminarTipoConsumo(' + codigo + ');"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+        $("#DetalleCategoria").append(html);
+        $("#botonTipoConsumo-" + codigo).hide();
+    }
+    </script>
+
+
+    <!--Tipo de Marca-->
+    <script>
+
+        function eliminarMarca(detcodigo) {
+            //$("#filaCategoria-" + codigo + "-" + detcodigo).slideToggle();
+            $("#filaMarca-" + detcodigo).remove();
+            $("#botonMarcas-" + detcodigo).show();
+        }
+
+        function seleccionarMarcas(codigo, descripcion) {
+            var html = '<tr id="filaMarca-' + codigo + '"><td><h6 class="list-group-item-heading">' + descripcion + '</h6></td>';
+            html = html + '<td style="display: none;">Marcas</td>';
+            html = html + '<td style="display: none;">3</td>';
+            html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarnMarca-' + codigo + '" onclick="eliminarMarca(' + codigo + ');"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+            $("#DetalleCategoria").append(html);
+            $("#botonMarcas-" + codigo).hide();
+        }
+    </script>
+
+
+    <script>
+
+    //Comentado temporalmente
+    //function cargarSubCategorias(CodigoCategoria,DescripcionCaregoria) {
+    //    var jobject = {
+    //        pCodigoCategoria: CodigoCategoria
+    //    }
+
+    //    if ($("#tbSubcategoria-" + CodigoCategoria).html() == "") {
+    //        $.ajax({
+    //            url: 'LlenarCategoriasKonecta',
+    //            //url: 'Default/LlenarMarcaKonecta',
+    //            cache: false,
+    //            type: "POST",
+    //            contentType: 'application/json; charset=utf-8',
+    //            data: JSON.stringify(jobject),
+    //            success: function (data) {
+    //                var html = "";
+    //                $.each(data, function (i, subCategoria) {
+
+    //                    html = html + '<tr><td>' + subCategoria.Descripcion + '</td><td style="display: none;">' + CodigoCategoria + '</td><td style="display: none;">' + DescripcionCaregoria + '</td><td><button type="submit" class="btn bg-Ktrans" id="botonsubCategorias-' + CodigoCategoria + '-' + subCategoria.Codigo + '" onclick="seleccionarSubCategoria(' + CodigoCategoria + ', \'' + DescripcionCaregoria + '\' ,' + subCategoria.Codigo + ', \'' + subCategoria.Descripcion + '\');"> ';
+    //                    html = html + '<img src="/Content/img/imagenesMercadeo/Ingresar3.png" width="20" height="20" /></button></td></tr>';
+    //                });
+    //                $("#tbSubcategoria-" + CodigoCategoria).append(html);
+    //                $('#tCategoria-' + CodigoCategoria).dataTable({
+    //                    "order": [[1, "desc"]],
+    //                    "info": false,
+    //                    "paging": false
+    //                });
+    //            }
+    //        })
+    //    }
+
+    //}
+
+    //Función provicional solo para categorías padre
+    function seleccionarCategorias(codigo, descripcion) {
+        var html = '<tr id="filaCategoria-' + codigo + '"><td><h6 class="list-group-item-heading">' + descripcion + '</h6></td>';
+        html = html + '<td style="display: none;">Categorias</td>';
+        html = html + '<td style="display: none;">' + codigo + '</td>';
+        html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarCategoria-' + codigo + '" onclick="eliminarCategoriaP(' + codigo + ');"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+        $("#DetalleCategoria").append(html);
+        $("#botonCategoria-" + codigo).hide();
+    }
+    //Función eliminar provicional
+    function eliminarCategoriaP(codigo) {
+        //$("#filaCategoria-" + codigo + "-" + detcodigo).slideToggle();
+        $("#filaCategoria-" + codigo).remove();
+        $("#botonCategoria-" + codigo).show();
+    }
+
+    function seleccionarSubCategoria(codigo, descripcion, detcodigo, detdescripcion) {
+        var html = '<tr id="filaCategoria-' + codigo + '-' + detcodigo + '"><td><h6 class="list-group-item-heading">' + detdescripcion + '</h6></td>';
+        html = html + '<td style="display: none;">' + descripcion + '</td>';
+        html = html + '<td style="display: none;">' + codigo + '</td>';
+        html = html + '<td><button type="submit" class="btn bg-Ktrans" id="botonEliminarCategoria-' + codigo + '-' + detcodigo + '" onclick="eliminarCategoria(' + codigo + ',' + detcodigo + ');"><img src="/Content/img/imagenesMercadeo/Quitar.png" width="20" height="20" /></button></td></tr>';
+        $("#DetalleCategoria").append(html);
+        $("#botonsubCategorias-" + codigo + "-" + detcodigo).hide();
+    }
+
+    function eliminarCategoria(codigo, detcodigo) {
+        //$("#filaCategoria-" + codigo + "-" + detcodigo).slideToggle();
+        $("#filaCategoria-" + codigo + "-" + detcodigo).remove();
+        $("#botonsubCategorias-" + codigo + "-" + detcodigo).show();
+    }
+
+    </script>
+
+     
+
+    <!--------Funciones para Crear Promocion------->
+    <script>
+
+        //function crearPromocion(nombre, descripcion, fechainicio, fechafin, cantidad, mediosdifusion, reglas)
+        //{
+        //    var jobject = {
+        //        pNombre: nombre,
+        //        pDescripcion: descripcion,
+        //        pFechaInicio: fechainicio,
+        //        pFechaFin: fechafin,
+        //        pCantidad: cantidad,
+        //        pMediosDifusion: mediosdifusion,
+        //        pReglas: reglas
+        //    }
+        //        $.ajax({
+        //            url: 'CrearPromocion',
+        //            //url: 'Default/LlenarMarcaKonecta',
+        //            cache: false,
+        //            type: "POST",
+        //            contentType: 'application/json; charset=utf-8',
+        //            data: JSON.stringify(jobject),
+        //            success: function (data) {
+
+        //                $.each(data, function (i, subCategoria) {
+
+        //                });
+        //            }
+        //        })
+        //}
+
+        $("#btnGuardar").click(function () {
+
+            //var i = 0;
+            //var listaReglas;
+            //$('#reglas > tbody  > tr').each(function () {
+            //    if ($(this).text()!= ""){
+            //    listaReglas = {
+            //        Tabla: $('#invisible').text(),
+            //        Campo: $(this).text(),
+            //    }
+            //    i = i + 1;
+            //    alert(listaReglas.Tabla + "--" + listaReglas.Campo);
+            //}
+            //});
+
+            var listaReglas = new Array();
+            var table = document.getElementById('reglas');
+            for (var i = 0; i <= table.rows.length * 3; i += 3) {
+                if ($('#reglas tbody tr td:eq(' + (i + 1) + ')').text() != "") {
+                    listaReglas.push({
+                        Tabla: $('#reglas tbody tr td:eq(' + (i + 1) + ')').text(),
+                        Campo: $('#reglas tbody tr td:eq(' + i + ')').text(),
+                        Cod_CampoFiltroReglas: $('#reglas tbody tr td:eq(' + (i + 2) + ')').text()
+                    });
+                    //alert($('#reglas tbody tr td:eq(' + (i + 2) + ')').text());
+                    // alert(listaReglas[listaReglas.length - 1].Tabla + "--" + listaReglas[listaReglas.length - 1].Campo);
+                    //$('#reglas tbody tr td:eq(' + (i + 1) + ')').text()
+
+
+                }
+            }
+
+            var jobject = {
+                pNombre: $("#nombrepromocion").val(),
+                pDescripcion: $("#descripcion").val(),
+                pFechaInicio: $("#datepicker").val(),
+                pFechaFin: $("#datepicker2").val(),
+                pSolicitud: $("#codigosolicitud").val(),
+                //pCantidad: $("#cantidadpersonas").val(),
+                //pImage:null
+                lReglas: listaReglas
+            }
+
+            if (($("#nombrepromocion").val() != "") && ($("#descripcion").val() != "") && ($("#datepicker").val() != "") && ($("#datepicker2").val() != "") /*&& ($("#cantidadpersonas").val() != "")*/) {
+                var url = 'CrearPromocion';
+                //$.post(url, jobject, function (data) {
+                //    //alert(data.val);
+                //    location.reload();
+                //});
+                $.ajax({
+                    url: 'CrearPromocion',
+                    //url: 'Default/LlenarMarcaKonecta',
+                    cache: false,
+                    type: "POST",
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify(jobject),
+                    success: function (data) {
+                        alert("Promoción creada exitosamente.");
+                        //location.reload();
+                        window.location.href = '/Promociones/Index';
+                    }
+                });
+            } else {
+                alert("Debe llenar todos los campos");
+            }
+        });
+
+        var tamaño = $(window).height();
+        tamaño = tamaño - 100;
+        tamaño = tamaño + "px";
+        $('#myTabs').slimScroll({
+            height: tamaño
+        });
+
+    </script>
+
+
+</body>
+</html>

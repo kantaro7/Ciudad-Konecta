@@ -1,0 +1,1644 @@
+﻿@model Konecta.Modelo.Beneficio
+@*@{
+        Layout = "~/Views/_Mercadeo.cshtml";
+    }*@
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Konecta</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <meta name="keywords" content="Konecta, Eventos, Aplicacion,Norkut" />
+    <meta name="description" content="Konecta, Eventos, Aplicacion,Norkut">
+    <meta name="author" content="Maquetado por A.S.M, Diseñado por: B.S">
+    <!--<script src="~/Content/sweetalert/sweetalert.min.js"></script>-->
+    <!--Fav y táctiles iconos-->
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="../Content/images/apple-touch-icon-114-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="../Content/images/apple-touch-icon-72-precomposed.png">
+    <link rel="apple-touch-icon-precomposed" href="../Content/images/apple-touch-icon-57-precomposed.png">
+
+    <link rel="shortcut icon" href="../Content/images/favicon.ico">
+    <link href="../Content/font-awesome-4.5.0/css/font-awesome.min.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="../Content/material-design-iconic-font/css/material-design-iconic-font.css" />
+    <link href="../Content/bootstrap-3.3.6/css/bootstrap.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="../Content/css/animate.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/layout.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/components.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/widgets.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/bootstrap-extend.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/common.css">
+    <link type="text/css" rel="stylesheet" href="../Content/css/responsive.css">
+    <link href="../Content/css/sweetalert.css" rel="stylesheet" />
+
+
+    <style>
+        select {
+            color: black !important;
+        }
+    </style>
+
+</head>
+<body class="leftbar-view iconic-view">
+
+    <!--Topbar Start Here-->
+    <header class="topbar clearfix">
+        <!--Top Search Bar Start Here-->
+        <div class="top-search-bar">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6 col-md-offset-3">
+                        <div class="search-input-addon">
+                            <span class="addon-icon"><i class="zmdi zmdi-search"></i></span>
+                            <input type="text" class="form-control top-search-input" placeholder="Search">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Top Search Bar End Here-->
+        <!--Topbar Left Branding With Logo Start-->
+        <div class="topbar-left pull-left">
+            <div class="clearfix">
+                <!--<ul class="left-branding pull-left">
+                    <li><span class="left-toggle-switch"><i class="zmdi zmdi-menu"></i></span></li>
+                    <li>
+                        <div class="logo">
+                            <a href="index.html" title="Admin Template"><img src="images/logo.png" alt="logo"></a>
+                        </div>
+                    </li>
+                </ul>-->
+                <!--Mobile Search and Rightbar Toggle-->
+                <ul class="branding-right pull-right">
+                    <li><a href="#" class="btn-mobile-search btn-top-search"><i class="zmdi zmdi-search"></i></a></li>
+                    <li><a href="#" class="btn-mobile-bar"><i class="zmdi zmdi-menu"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <!--Topbar Left Branding With Logo End-->
+
+    </header>
+    <!--Topbar End Here-->
+    <!--Leftbar Start Here-->
+    <aside class="iconic-leftbar">
+        <div class="clearfix icono">
+
+            <div class="logo left-branding pull-left">
+                <a href="@Url.Action("Index", "Default")" title="Admin Template"><img src="../Content/images/logonuevos.png" alt="logo"></a>
+            </div>
+
+
+        </div>
+
+        <div class="iconic-aside-container">
+
+
+            <ul class="list-accordion">
+                <li>
+                    <a href="@Url.Action("Index","Default")"><i class="zmdi zmdi-label"></i><span class="list-label">Beneficios</span></a>
+                </li>
+                <li>
+                    <a href="@Url.Action("index","aliado")"><i class="zmdi zmdi-account"></i><span class="list-label">Aliados</span></a>
+
+                </li>
+                <!-- <li>
+                <a href="@Url.Action("index","guiaurbana")"><i class="zmdi zmdi-google-maps"></i><span class="list-label">Guía-urbana</span></a>
+                SI EN UN FUTURO SE QUIEREN AGREGAR MAS ITEM A LOS MENUS-->
+                <!--<ul>
+                        <li><a href="#">Form Validation</a></li>
+                        <li><a href="#">Booking Form</a></li>
+
+                    </ul>
+                </li>-->
+                <li>
+                    <a href="@Url.Action("Index","Servicio")"><i class="zmdi zmdi-airplay"></i><span class="list-label">Servicio</span></a>
+
+                </li>
+                <li>
+                    <a href="@Url.Action("vistamaestro","adminmaestro")"><i class="zmdi zmdi-file-text"></i><span class="list-label">Maestros</span></a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+    <!--Leftbar End Here-->
+    <!--Container-->
+
+    <section class="main-container">
+        @*Ajax.BeginForm("",""){*@
+
+
+
+
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="header">
+                        <br />
+                    </div>
+
+                    <form action="#" class="j-forms" novalidate="" id="Formulario">
+                        <div class="form-content">
+                            <div class="row">
+                                <div class="col-md-6 unit">
+                                    <label class="label">Tipo de Beneficio</label>
+                                    <div class="input-group">
+                                        @Html.DropDownListFor(m => m.TipoBeneficio.Codigo, (SelectList)ViewBag.MDListTipoBeneficio, new { style = "width:600px;height:39px;-webkit-appearance:menulist-button;", id = "tipobeneficio", @disabled = "disabled" })
+                                        @*<span class="input-group-btn">
+                                                <button class="btn btn-default colorbtn " type="button"><i class="fa fa-angle-down"></i></button>
+                                            </span>*@
+                                    </div>
+
+                                    <!--<div class="input">
+                                        <label class="icon-left" for="left-top">
+                                            <i class="fa fa-user"></i>
+                                        </label>
+                                        <input class="form-control" type="text" id="left-top" placeholder="Cupón...">
+                                        <span class="tooltip tooltip-left-top">indique el tipo del beneficio</span>
+                                    </div> -->
+                                </div>
+                                <div class="col-md-6 unit" hidden="hidden">
+                                    <br />
+                                    <button type="button" id="btnCargarCedula" class="btn btn-default btn-block" disabled><i class="fa fa-upload"></i> Cargar Cédula</button>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 unit">
+                                    <label class="label">Empresa</label>
+                                    <div class="input-group">
+                                        @*<select id="listempresa" class="form-control">
+                                                <option selected disabled></option>
+                                                @foreach (var lBen in ViewBag.ListEmpresas)
+                                                {
+                                                    <option value="@lBen.Codigo">@lBen.Descripcion</option>
+                                                }
+                                            </select>*@
+                                        @Html.DropDownListFor(m => m.Empresa.Codigo, (SelectList)ViewBag.MDListEmpresa, new { style = "width:600px;height:39px;-webkit-appearance:menulist-button;", id = "listempresa", @disabled = "disabled" })
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12 unit">
+                                    <label class="label">Nombre</label>
+                                    <div class="input">
+                                        <label class="icon-left" for="left-bottom">
+                                            <i class="fa fa-user"></i>
+                                        </label>
+                                        @Html.TextBoxFor(m => m.Titulo, new { @class = "form-control", id = "nombreBeneficio" })
+
+                                        <span class=" tooltip tooltip-left-bottom">Nombre del Beneficio</span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-6 unit">
+                                    <label class="label">Inicio</label>
+                                    <div class="input">
+                                        <label class="icon-left" for="left-bottom">
+                                            <i class="fa fa-calendar"></i>
+                                        </label>
+                                        <input class="form-control" type="text" id="datepicker" placeholder="Fecha Inicio" disabled>
+                                        <span class="tooltip tooltip-left-bottom">Fecha Inicio</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 unit">
+                                    <label class="label">Fin</label>
+                                    <div class="input">
+                                        <label class="icon-right" for="right-bottom">
+                                            <i class="fa fa-calendar"></i>
+                                        </label>
+                                        <input class="form-control" type="text" id="datepicker2" placeholder="Fecha Fin">
+                                        <span class="tooltip tooltip-right-bottom">Fecha Fin</span>
+                                    </div>
+                                </div>
+                                @* ///////////////////////////FECHA Y HORA DE EVENTO////////////////////////////////////////// *@
+                                <div id="FechaHoraEvento" style="display: none">
+                                    <div class="col-md-6 unit">
+                                        <label class="label">Fecha Evento</label>
+                                        <div class="input">
+                                            <label class="icon-left" for="left-bottom">
+                                                <i class="fa fa-calendar"></i>
+                                            </label>
+                                            <input class="form-control" type="text" id="fechaEvento" placeholder="Fecha Evento">
+                                            <span class="tooltip tooltip-left-bottom">Fecha Evento</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 unit">
+                                        <label class="label">Hora Evento</label>
+
+                                        <div class="input">
+                                            <label class="icon-right" for="right-bottom">
+                                                <i class="fa fa-clock-o"></i>
+                                            </label>
+                                            <input class="form-control" type="time" id="HoraEvento" placeholder="Hora Evento" @*value="@Html.DisplayTextFor(m=> m.FechaEvento.Date.Hour)"*@>
+                                            <span class="tooltip tooltip-right-bottom">Hora Evento</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="row">
+
+                                <div class="col-md-6 unit">
+                                    <label class="label">Cantidad</label>
+                                    <div class="input">
+                                        <label class="icon-left" for="left-bottom">
+                                            <i class="fa fa-user"></i>
+                                        </label>
+                                        <input id="cantidadBeneficios" class="form-control" type="number" value=@Html.DisplayTextFor(m=> m.CantidadDisponible) onkeypress="return " disabled>
+                                        <span class="tooltip tooltip-left-bottom">Cantidad de Beneficios</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 unit" id="BtnCargarExcelNoEVENTO">
+                                    <br />
+                                    <button id="botonExcelArriba" onclick="AbrirExcel(1)" type="button" class="btn btn-default btn-block"><i class="fa fa-upload"></i> Cargar Excel</button>
+                                </div>
+                            </div>
+                            <div id="Oculto">
+                                <div class="row">
+                                    <div class="col-md-12 unit">
+                                        <label class="label">Categoria</label>
+                                        <div class="input-group">
+                                            @*<select id="categoria" class="form-control">
+                                                    <option selected disabled></option>
+                                                    @foreach (var lBen in ViewBag.CategoriaBeneficio)
+                                                    {
+                                                        <option value="@lBen.Codigo">@lBen.Descripcion</option>
+                                                    }
+                                                </select>*@
+                                            @Html.DropDownListFor(m => m.Categoria, (SelectList)ViewBag.MDCategoria, new { style = "width:580px;height:39px;-webkit-appearance:menulist-button;", id = "categoria" })
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--MEDIOS DE DIFUSION-->
+                            <div class="row" style="padding-left:25px;">
+                                <label style="color:red; font-size:small"><strong>Nota:</strong> Si desea modificar un medio de difusión debe eliminarlo de la tabla en la parte izquierda y agregarlo nuevamente.</label>
+                                <br />
+                            </div>
+                            <label class="label"> <strong>Medios de Difusión</strong></label>
+                            <div id="DivMedioDifusion" class="well">
+
+                                <div class="row">
+                                    <div class="col-md-12 unit">
+                                        <label class="label">Tipos de Medios de Difusión</label>
+                                        <div class="input-group">
+                                            @*<select id="listMedios" class="form-control">
+                                                    <option selected disabled></option>
+                                                    @foreach (var lBen in ViewBag.ListMediosDifusion)
+                                                    {
+                                                        <option value="@lBen.Codigo">@lBen.Descripcion</option>
+                                                    }
+                                                </select>*@
+                                            @Html.DropDownListFor(m => m.MediosDifusion, (SelectList)ViewBag.MDListMediosDifusion, "<--Seleccione una opcion-->", new { style = "width:520px;height:39px;-webkit-appearance:menulist-button;", id = "listMedios" })
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!--MENSAJE-->
+
+                                <div class="row">
+                                    <div class="col-md-12 unit">
+
+                                        <label class="label">Mensaje</label>
+                                        <div class="input">
+                                            <label class="icon-left" for="right-bottom">
+                                                <i class="fa fa-comment"></i>
+                                            </label>
+                                            <textarea class="form-control" placeholder="Mensaje" spellcheck="false" id="MensajeBeneficio"> @*@Html.DisplayTextFor(m => m.Contenido)*@</textarea>
+                                            <span class="tooltip tooltip-right-bottom">Descripció</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--CARGAR IMAGEN-->
+                                <div class="row">
+                                    <div class="col-md-12 unit">
+                                        <button id="btnCargarImg" type="button" class="btn btn-default btn-block"><i class="fa fa-upload"></i> Cargar Imagen</button>
+                                        <input id="cargaimg" type='file' onchange="readURL(this);" accept="image/*" style="display:none" />
+                                    </div>
+                                    <br />
+                                    <div style=" text-align: center;">
+                                        <button id="btnAgregarMedio" type="button" class="btn btn-default colorbtn" onclick="AgregarMedio()"><i class="fa fa-plus"></i></button>
+                                        <button id="btnQuitarMedio" type="button" class="btn-default colorbtn2" onclick="QuitarMedio()" style="display:none;">Quitar medio</button>
+                                    </div>
+                                    <br />
+                                </div>
+                            </div>
+
+
+
+
+
+                            <!--MEDIOS AGREGADOS-->
+                            @*<div class="row">
+                                <div class="col-md-12 unit">
+                                    <label class="label">Medios de difusión</label>
+                                    <div class="form-group">
+                                        <form>*@
+                            @*<select id="listMediosAgregados" size="0" class="populate btn-block"></select>*@
+                            @*@Html.DropDownListFor(m => m.MediosDifusion, (SelectList)ViewBag.MDmedioDifusion, " ", new { style = "width:580px;height:39px;-webkit-appearance:menulist-button;", id = "listMediosAgregados" })*@
+                            @*<span class="input-group-btn">
+                                    <button class="btn btn-default colorbtn " type="button"><i class="fa fa-angle-down"></i></button>
+                                </span>*@
+                            @*</form>
+                                            </br>
+
+                                        </div>
+                                    </div>
+                                </div>*@
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="inline-group">
+                                        <label class="checkbox" id="LabelDisponible" style="display:none;">
+                                            <input id="DisponibleVenta" type="checkbox" disabled>
+                                            <i></i>
+                                            Disponible para venta
+                                        </label>
+                                        <br><br />
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div id="GrupoVenta" class="well">
+                                <label><strong>Información Venta</strong></label>
+                                <div class="row" id="SelectTipoEntrada">
+                                    <div class="col-md-12 unit">
+                                        <br />
+                                        <label class="label">Tipo de Entrada</label>
+                                        <div class="form-group">
+                                            <div class="input-group">
+                                                @Html.DropDownListFor(m => m.TipoEntrada, (SelectList)ViewBag.MDTipoEntrada, "<--Seleccione una opcion-->", new { style = "width:520px;height:39px;-webkit-appearance:menulist-button;", id = "TipoEntrada", @disabled = "disabled" })
+                                                <br>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" id="DivBotonCargarExelEntrada" style="align-content:center;padding-bottom:20px;">
+                                    <button id="BotonCargarExelEntrada" onclick="AbrirExcel(0)" type="button" class="btn btn-default btn-block"><i class="fa fa-upload"></i> Cargar Excel</button>
+                                    <br />
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6 unit">
+                                        <label class="label">Precio</label>
+                                        <div class="input">
+                                            <input class="form-control" type="number" id="Precio" placeholder="Precio" onkeypress="return SoloNumero(event)" disabled>
+                                            <span class="tooltip tooltip-right-bottom">Precio</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 unit">
+                                        <label class="label">Cantidad</label>
+                                        <label class="input">
+                                            <input class="form-control" id="Cantidad" type="number" placeholder="Cantidad" onkeypress="return SoloNumero(event)" disabled />
+                                            <span class="tooltip tooltip-right-bottom">Agregar</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-7 pull-right">
+                                        <button type="button" class="btn btn-default colorbtn" onclick="AgregarFila(1,'')"><i class="fa fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <button id="btnGuardar" type="button" class="btn btn-default colorbtn">Guardar</button>
+                                </div>
+                                <div class="col-md-3 pull-left">
+                                    <a class="btn btn-default colorbtn2" href='@Url.Action("Index","Default")'>Cancelar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+
+
+
+                <div class="col-md-6">
+                    <div class="well" style="position:fixed; width:550px; height: 500px; overflow-y: scroll;">
+                        @*<div class="row">*@
+                        <div class="col-sm-12 col-md-5">
+                            <div class="thumbnail" style="background-color: #06AD90!important;">
+                                <img id="visorimagen" src="" style="height:310px!important; width:200px" />
+                                <div class="caption text-center" style=" color: #fff !important">
+                                    <h4 id="visornombre"></h4>
+                                    <strong>Fecha de vencimiento:</strong>
+                                    <label id="visorfecha">--/--/--</label>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-7 notMarginleft">
+                            <div id="tabla-entradas" class="notMarginleft">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped" id="tablaentradas">
+                                        <thead>
+                                            <tr>
+                                                <th style="display:none">Codigo</th>
+                                                <th>Tipo</th>
+                                                <th>Precio</th>
+                                                <th>Cantidad</th>
+                                                <th>Eliminar</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var row in Model.DatosTicketBeneficio)
+                                            {
+                                                <tr>
+                                                    <th style="display:none">@row.Cod_TipoEntrada</th>
+                                                    <th>@row.Descripcion</th>
+                                                    <th>@row.Precio</th>
+                                                    <th>@row.Cantidad</th>
+                                                    <th><button type="button" class="btn btn-default colorbtn" disabled><i class="fa fa-minus"></i></button></th>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <br />
+                            <br />
+
+
+                            <div class="col-md-4" style="width:200px; bottom: 0; padding-top:25px;">
+                                <strong>Medio Seleccionado<input type="text" id="MedioSeleccionado" class="well notMarginLaterales notMargintop notMarginBottom" style="color:#06AD90;border:none;width:245px;" /></strong>
+                                <br />
+                                <strong>Mensaje</strong>
+                                <textarea id="MensajeMedio" class="well" readonly style="color:black;align-content:center;border:none; width:245px;overflow-y: scroll; height:200px;"></textarea>
+                            </div>
+                        </div>
+
+                        @*</div>*@
+
+                        <div class="row unit " style="display:none;">
+                            <div class="col-lg-6">
+                                <label class="label">Medios de difusión</label>
+                                <div class="form-group">
+                                    <select id="listMediosAgregados" class="form-control" style="-webkit-appearance:menulist-button;">
+                                        <option value="0">Seleccione un Medio</option>
+                                    </select>
+
+                                    <br />
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <br />
+                        <strong>Medios de Difusión Agregados</strong>
+                        <br />
+                        <br />
+                        <div class="row">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped" id="TablaMedios">
+                                    <thead>
+                                        <tr>
+                                            <th style="display:none">Codigo</th>
+                                            <th>Nombre</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            @foreach (var fila in ViewBag.MedioDifusionxBeneficio)
+                                            {
+                                            <tr>
+                                                <td style="display:none">@fila.Codigo</td>
+                                                <td>@fila.Descripcion</td>
+                                                <td><button type="button" id="QuitarMedio" class="btn btn-default colorbtn  pull-right"><i class="fa fa-minus"></i></button><button type="button" id="VerMedio" class="btn btn-default colorbtn pull-right"><i class="fa fa-eye"></i></button></td>
+
+                                            </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            @*@{string MedioSeleccionado = ""}*@
+                            <strong>Seleccion: @*@MedioSeleccionado*@</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            @*}*@
+            <!--Footer  -->
+            <footer class="footer-container">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6 col-sm-6">
+                            <div class="footer-left">
+                                <span>© 2016 <a href="http:www.norkut.com">Konecta</a></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <div class="footer-right">
+                                <span class="footer-meta">Creado &nbsp;<i class="fa fa-map-marker "></i>&nbsp;por&nbsp;<a href="http:www.norkut.com">Norkut</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!--Footer -->
+        </section>
+
+        <!--Container-->
+
+        <div id="dialog" title="Seleccione Columna Excel" class="modal" style="text-align:center;">
+            <!-- Modal content -->
+            <div class="modal-content">
+                <!--<span class="close">x</span>-->
+                <div id="loader2" style="width: 100%; padding  height: 100%;  opacity: 0.7;  background-color: #fff;  z-index: 99;  text-align: center;">
+                    <img id="loading-image" src="../Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+                </div>
+
+                <input type="file" id="inputExcel" onchange="handleFiles(this.files)" accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+
+
+                <select id="listColumnas" size="0" class="populate btn-block"></select>
+
+                <button id="btnCancelarExcel" type="button" style="text-align:center; background:#dd2727; color:#ffffff;" class="btn bg-Kaqua">CANCELAR</button>
+                <button id="btnGuardarExcel" type="button" class="btn bg-Kaqua">CARGAR</button>
+
+                <div class="form-group">
+                    <div>
+                        <span id="result" style="display: none; color: red"></span>
+                        <br /><br />
+                        <table id="grid1"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="loader" style="width: 100%;  height: 100%;  top: 0;  left: 0; position: fixed;  display: block;  opacity: 0.7;  background-color: #fff;  z-index: 99;  text-align: center;">
+            <img id="loading-image" src="../Content/img/iconos/ajax-loader.gif" alt="Loading..." />
+        </div>
+
+        </div>
+
+
+
+        <script>
+            function handleFiles(files) {
+                var excelFile,
+                    fileReader = new FileReader();
+
+                $("#result").hide();
+                $("#loader2").show();
+
+                fileReader.onload = function (e) {
+                    var buffer = new Uint8Array(fileReader.result);
+
+                    $.ig.excel.Workbook.load(buffer, function (workbook) {
+                        var column, row, newRow, cellValue, columnIndex, i,
+                            worksheet = workbook.worksheets(0),
+                            columnsNumber = 0,
+                            gridColumns = [],
+                            data = [],
+                            worksheetRowsCount;
+
+
+                        // Both the columns and rows in the worksheet are lazily created and because of this most of the time worksheet.columns().count() will return 0
+                        // So to get the number of columns we read the values in the first row and count. When value is null we stop counting columns:
+                        while (worksheet.rows(0).getCellValue(columnsNumber)) {
+                            columnsNumber++;
+                        }
+
+                        // Iterating through cells in first row and use the cell text as key and header text for the grid columns
+                        for (columnIndex = 0; columnIndex < columnsNumber; columnIndex++) {
+                            column = worksheet.rows(0).getCellText(columnIndex);
+                            gridColumns.push({ headerText: column, key: column });
+                            //Agregar los nombres de la columna a la lista
+                            var x = document.getElementById("listColumnas");
+                            var option = document.createElement("option");
+                            option.text = (column);
+                            x.add(option);
+                        }
+
+                        // We start iterating from 1, because we already read the first row to build the gridColumns array above
+                        // We use each cell value and add it to json array, which will be used as dataSource for the grid
+                        for (i = 1, worksheetRowsCount = worksheet.rows().count() ; i < worksheetRowsCount; i++) {
+                            newRow = {};
+                            row = worksheet.rows(i);
+
+                            for (columnIndex = 0; columnIndex < columnsNumber; columnIndex++) {
+                                cellValue = row.getCellText(columnIndex);
+                                newRow[gridColumns[columnIndex].key] = cellValue;
+                            }
+
+                            data.push(newRow);
+                        }
+                        $("#loader2").hide();
+                        // we can also skip passing the gridColumns use autoGenerateColumns = true, or modify the gridColumns array
+                        createGrid(data, gridColumns);
+                    }, function (error) {
+                        $("#result").text("The format of the file you have selected is not supported. Please select a valid Excel file ('.xls, *.xlsx').");
+                        $("#result").show(1000);
+                    });
+                }
+
+                if (files.length > 0) {
+                    excelFile = files[0];
+                    if (excelFile.type === "application/vnd.ms-excel" || excelFile.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") {
+                        fileReader.readAsArrayBuffer(excelFile);
+                    } else {
+                        $("#result").text("The format of the file you have selected is not supported. Please select a valid Excel file ('.xls, *.xlsx').");
+                        $("#result").show(1000);
+                    }
+                }
+
+            }
+
+            function createGrid(data, gridColumns) {
+                if ($("#grid1").data("igGrid") !== undefined) {
+                    $("#grid1").igGrid("destroy");
+                }
+                $("#grid1").igGrid({
+                    columns: gridColumns,
+                    autoGenerateColumns: true,
+                    dataSource: data,
+                    width: "100%"
+                });
+            }
+        </script>
+
+
+        <style>
+            /* The Modal (background) */
+            .modal {
+                display: none; /* Hidden by default */
+                position: fixed; /* Stay in place */
+                z-index: 1; /* Sit on top */
+                padding-top: 100px; /* Location of the box */
+                left: 0;
+                top: 0;
+                width: 100%; /* Full width */
+                height: 100%; /* Full height */
+                overflow: auto; /* Enable scroll if needed */
+                background-color: rgb(0,0,0); /* Fallback color */
+                background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            }
+
+            /* Modal Content */
+            .modal-content {
+                background-color: #fefefe;
+                margin: auto;
+                padding: 20px;
+                border: 1px solid #888;
+                width: 80%;
+            }
+
+            /* The Close Button */
+            .close {
+                color: #aaaaaa;
+                float: right;
+                font-size: 28px;
+                font-weight: bold;
+            }
+
+                .close:hover,
+                .close:focus {
+                    color: #000;
+                    text-decoration: none;
+                    cursor: pointer;
+                }
+
+            .hidden {
+                display: none;
+            }
+
+            .divFechaHora {
+                display: block;
+                transition: all .2s ease-out;
+            }
+        </style>
+
+        <script src="../Content/js/jquery.js"></script>
+        <script src="../Content/bootstrap-3.3.6/js/bootstrap.js"></script>
+        <script src="../Content/js/jquery.ui.js"></script>
+        <script src="../Content/js/jRespond.js"></script>
+        <script src="../Content/js/nav.accordion.js"></script>
+        <script src="../Content/js/hover.intent.js"></script>
+        <script src="../Content/js/hammerjs.js"></script>
+        <script src="../Content/js/jquery.hammer.js"></script>
+        <script src="../Content/js/scrollup.js"></script>
+        <script src="../Content/js/smoothscroll.js"></script>
+        <script src="../Content/js/jquery.slimscroll.js"></script>
+        <script src="../Content/js/smart-resize.js"></script>
+        <script src="../Content/js/apps.js"></script>
+
+        <script src="../Scripts/select2.js"></script>
+        <script src="../Scripts/jquery.dataTables.js"></script>
+        <script src="../Scripts/jquery.slimscroll.js"></script>
+
+        <script src="../Content/js/sweetalert.min.js"></script>
+        <link href="http://cdn-na.infragistics.com/igniteui/2015.2/latest/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+        <link href="http://cdn-na.infragistics.com/igniteui/2015.2/latest/css/structure/infragistics.css" rel="stylesheet" />
+        <script src="http://ajax.aspnetcdn.com/ajax/modernizr/modernizr-2.8.3.js"></script>
+        <script src="http://code.jquery.com/jquery-1.9.1.min.js"></script>
+        <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
+        <!-- Ignite UI Required Combined JavaScript Files -->
+        <script src="http://cdn-na.infragistics.com/igniteui/2015.2/latest/js/infragistics.core.js"></script>
+        <script src="http://cdn-na.infragistics.com/igniteui/2015.2/latest/js/infragistics.lob.js"></script>
+        <!-- Javascript Excel Library -->
+        <script src="http://cdn-na.infragistics.com/igniteui/2015.2/latest/js/modules/infragistics.documents.core.js"></script>
+        <script src="http://cdn-na.infragistics.com/igniteui/2015.2/latest/js/modules/infragistics.excel.js"></script>
+        <script src="../Scripts/Funciones.js"></script>
+        <script>
+
+            window.ArregloExcel = [];
+            window.ArregloCedulas = [];
+            window.ArregloMedios = [];
+            window.stringArray = new Array();
+            window.data = new FormData();
+            var ArrayCodigoMedio =  [];
+            $(document).ready(function () {
+                var CodMedio = 0;
+                $("#loader").hide();
+                $("#GrupoVenta").hide();
+                $("#tabla-entradas").hide();
+                var tipobeneficio = "@Model.TipoBeneficio.Codigo"
+                var empresa = "@Model.Empresa.Codigo"
+                var categoria = "@Model.Categoria"
+                var CodMediosAgregados = 0;
+
+                var fechaEvento = "@Model.FechaEvento.ToString("yyyy-MM-dd")";
+                var HoraEvento = "@Model.FechaEvento.ToString("HH:mm:ss")";
+                var fechaInicio = "@Model.FechaInicio.ToString("yyyy-MM-dd")";
+                var fechaFin = "@Model.FechaVencimiento.ToString("yyyy-MM-dd")";
+
+                $("#fechaEvento").val(fechaEvento);
+                $("#HoraEvento").val(HoraEvento);
+                $("#datepicker").val(fechaInicio);
+                $("#datepicker2").val(fechaFin);
+
+                console.log(categoria);
+                $('#tipobeneficio').on('change',function(){
+                    tipobeneficio = $(this).val();
+
+                    if ((tipobeneficio == 5 ) ){
+                        $("#DisponibleVenta").prop("checked", true);
+                        $('#FechaHoraEvento').show('slow');
+                        document.getElementById("DisponibleVenta").disabled = false;
+                        document.getElementById("BtnCargarExcelNoEVENTO").style.display = 'none';
+                        document.getElementById("DivBotonCargarExelEntrada").style.display = 'none';
+                        $("#botonExcelArriba").hide();
+
+                    }
+                    else if((tipobeneficio == 9)){
+                        $("#DisponibleVenta").prop("checked", true);
+                        $('#FechaHoraEvento').hide();
+                        document.getElementById("DisponibleVenta").disabled = false;
+                        document.getElementById("BtnCargarExcelNoEVENTO").style.display = 'none';
+                        document.getElementById("DivBotonCargarExelEntrada").style.display = 'none';
+                        $("#botonExcelArriba").hide();
+                    }
+                    else {
+                        $("#DisponibleVenta").prop("checked", false);
+                        //document.getElementById('FechaHoraEvento').style.display = 'none';
+                        $('#FechaHoraEvento').hide('slow');
+                        document.getElementById("DisponibleVenta").disabled = true;
+                        document.getElementById("botonExcelArriba").disabled = false;
+                        document.getElementById("btnCargarCedula").disabled = false;
+                        $("#botonExcelArriba").show();
+                        document.getElementById("DivBotonCargarExelEntrada").style.display = 'none';
+                        document.getElementById("BtnCargarExcelNoEVENTO").style.display = 'none';
+                    }
+                });
+
+                if ((tipobeneficio == 5)||(tipobeneficio == 9)) {
+                    $("#DisponibleVenta").prop("checked", true);
+                    $('#FechaHoraEvento').show('slow');
+                    document.getElementById("DisponibleVenta").disabled = false;
+                    document.getElementById("BtnCargarExcelNoEVENTO").style.display = 'none';
+                }else{
+                    $("#DisponibleVenta").prop("checked", false);
+                    //document.getElementById('FechaHoraEvento').style.display = 'none';
+                    $('#FechaHoraEvento').hide('slow');
+                    document.getElementById("DisponibleVenta").disabled = true;
+                    $("DisponibleVenta").hide();
+                    document.getElementById("BtnCargarExcelNoEVENTO").style.display = 'none';
+                }
+
+
+
+                $('#listempresa').on('change',function(){
+                    empresa = $(this).val();
+                });
+                $('#categoria').on('change',function(){
+                    categoria = $(this).val();
+                    console.log(categoria);
+                });
+
+                $('#listMedios').on('change',function(){
+                    CodMedio = parseInt($(this).val());
+                })
+
+                $('#listMediosAgregados').on('change',function(){
+                    CodMediosAgregados = $(this).val();
+                    ImagenVisor(CodMediosAgregados);
+                })
+
+                var ValorTipoBenef = parseInt($('#tipobeneficio option:selected').val());
+                if ( ValorTipoBenef ==  5) {
+                    $("#DisponibleVenta").prop("checked", true);
+                    $('#FechaHoraEvento').show('slow');
+                }
+                else
+                {
+                    $("#DisponibleVenta").prop("checked", false);
+                    //document.getElementById('FechaHoraEvento').style.display = 'none';
+                    $('#FechaHoraEvento').hide('slow');
+                }
+
+
+                $("#DisponibleVenta").click(function () {
+                    if (document.getElementById('DisponibleVenta').checked) {
+                        //$("#GrupoVenta").show();
+                    } else {
+                        //$("#GrupoVenta").hide();
+                    }
+
+                });
+
+                $("#visornombre").text($("#nombreBeneficio").val().toUpperCase());
+                $("#visorfecha").text($("#datepicker2").val());
+                if ($("#tipobeneficio").val() == 5) {
+                    $("#tabla-entradas").show();
+                }
+                @*console.log('@ViewBag.MediosDifusionExistentes');*@
+
+
+                var arrayTemp = @Html.Raw(Json.Encode(ViewBag.ListaEntradas));
+
+                for (var i = 0; i < arrayTemp.length; i++)
+                {
+                    array.push({
+                        "cantidad": parseInt(arrayTemp[i]['Cantidad']),
+                        "precio": parseFloat(arrayTemp[i]['Precio']),
+                        "tipo": parseFloat(arrayTemp[i]['Cod_TipoEntrada'])
+                    })
+
+                    arrayCantidad.push(parseInt(arrayTemp[i]['Cantidad']));
+                    arrayTipo.push(parseInt(arrayTemp[i]['Cod_TipoEntrada']));
+                }
+            });
+
+            var ArrayCodmedioTemp = @Html.Raw(Json.Encode(ViewBag.MedioDifusionxBeneficio));
+            for (var i = 0; i < ArrayCodmedioTemp.length; i++) {
+                ArrayCodigoMedio.push(parseInt(ArrayCodmedioTemp[i]['Codigo']));
+            }
+
+            $("#nombreBeneficio").keyup(function () {
+                $("#visornombre").text($("#nombreBeneficio").val().toUpperCase());
+            });
+
+            $('document').ready(function () {
+                var codigo=$("select#tipobeneficio").val();
+                if (codigo == 1 || codigo == 4 || codigo == 7) {
+
+                    document.getElementById("botonExcelArriba").disabled = false;
+                    document.getElementById("btnCargarCedula").disabled = false;
+                    //$("#GrupoVenta").hide();
+                    $("#tabla-entradas").hide();
+                    $("#botonExcelArriba").show();
+                    document.getElementById("DivBotonCargarExelEntrada").style.display = 'none';
+                    document.getElementById("BtnCargarExcelNoEVENTO").style.display = 'none';
+                    $("DisponibleVenta").hide();
+
+                } else {
+
+                    document.getElementById("botonExcelArriba").disabled = true;
+                    document.getElementById("btnCargarCedula").disabled = true;
+                    //$("#GrupoVenta").hide();
+                    $("#tabla-entradas").hide();
+
+                    if ((codigo == 5)||( codigo == 9 )) {
+
+                        document.getElementById("botonExcelArriba").disabled = false;
+                        document.getElementById("btnCargarCedula").disabled = false;
+                        //$("#GrupoVenta").show();
+                        $("#tabla-entradas").show();
+                        $("#botonExcelArriba").hide();
+
+                    }
+                }
+
+            });
+
+
+            $("#tipobeneficio").change(function () {
+
+                var tipo = document.getElementById("tipobeneficio");
+                var codigo = tipo.options[tipo.selectedIndex].value;
+
+                if (codigo == 1 || codigo == 4 || codigo == 7) {
+
+                    document.getElementById("botonExcelArriba").disabled = false;
+                    document.getElementById("btnCargarCedula").disabled = false;
+                    //$("#GrupoVenta").hide();
+                    $("#tabla-entradas").hide();
+                    $("#botonExcelArriba").show();
+                    document.getElementById("DivBotonCargarExelEntrada").style.display = 'none';
+                    document.getElementById("BtnCargarExcelNoEVENTO").style.display = 'none';
+                    $("DisponibleVenta").hide();
+
+                } else {
+
+                    document.getElementById("botonExcelArriba").disabled = true;
+                    document.getElementById("btnCargarCedula").disabled = true;
+                    // $("#GrupoVenta").hide();
+                    $("#tabla-entradas").hide();
+
+                    if ((codigo == 5)||( codigo == 9 )) {
+
+                        document.getElementById("botonExcelArriba").disabled = false;
+                        document.getElementById("btnCargarCedula").disabled = false;
+                        //$("#GrupoVenta").show();
+                        $("#tabla-entradas").show();
+                        $("#botonExcelArriba").hide();
+
+                    }
+                }
+
+
+            });
+
+            $("#datepicker").datepicker({
+                altField: "#fechainicio",
+                dateFormat: "yy-mm-dd",
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                onClose: function (selectedDate) {
+                    $("#datepicker2").datepicker("option", "minDate", selectedDate);
+                }
+            });
+
+            $(document).ready(function () {
+                $('#datepicker').datepicker();
+                //$('#datepicker').datepicker('setDate', 'today');
+            });
+
+            $("#datepicker2").datepicker({
+                altField: "#fechafin",
+                dateFormat: "yy-mm-dd",
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                onClose: function (selectedDate) {
+                    $("#fechaEvento").datepicker("option", "minDate", selectedDate);
+                    $("#visorfecha").text(selectedDate);
+                }
+            });
+            $("#fechaEvento").datepicker({
+                altField: "#fechafin",
+                dateFormat: "yy-mm-dd",
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                onClose: function (selectedDate) {
+                    //$("#datepicker").datepicker("option", "maxDate", selectedDate);
+                    //$("#visorfecha").text(selectedDate);
+                }
+            });
+
+            $(document).ready(function () {
+                $('#datepicker2').datepicker();
+                //$('#datepicker2').datepicker('setDate', 'today');
+
+            });
+            $(document).ready(function () {
+                $('#fechaEvento').datepicker();
+                //$('#fechaEvento').datepicker('setDate', 'today');
+            });
+            function AbrirExcel(Codigo) {
+                if (Codigo == 1)
+                {
+                    TipoExcel = 1;
+                } else {
+                    TipoExcel = 0;
+                }
+                if (ArregloExcel.length > 0) {
+                    $('#cantidadBeneficios').val("");
+                    document.getElementById("cantidadBeneficios").disabled = false;
+                    $("#btnCargarExcel").text("Cargar Excel");
+                    ArregloExcel = [];
+                    resetModal();
+
+                } else {
+                    var modal = document.getElementById('dialog');
+                    modal.style.display = "block";
+                    $("#loader2").hide();
+                }
+
+
+            }
+
+            btnCancelarExcel.onclick = function () {
+
+                var modal = document.getElementById('dialog');
+                $('#dialog').removeData();
+                modal.style.display = "none";
+
+                $('#cantidadBeneficios').val("");
+                document.getElementById("cantidadBeneficios").disabled = false;
+                $("#btnCargarExcel").text("Cargar Excel");
+                ArregloExcel = [];
+                resetModal();
+            }
+
+            btnGuardarExcel.onclick = function () {
+                var table = document.getElementById("grid1");
+                var index = document.getElementById("listColumnas").value;
+                if (index == "") {
+
+                    msjs("Advertencia", "No se encontraron codigos.", "warning");
+                }else{
+                    for (var r = 1, n = table.rows.length; r < n; r++) {
+                        var valortabla = table.rows[r].cells[0].innerHTML;
+                        ArregloExcel.push(valortabla.toString());
+                    }
+
+                    $('#cantidadBeneficios').val(ArregloExcel.length);
+                    document.getElementById("cantidadBeneficios").disabled = true;
+
+                    $("#btnCargarExcel").text("Quitar Excel ");
+
+                    var modal = document.getElementById('dialog');
+                    modal.style.display = "none";
+
+                }
+
+            }
+
+            $("#btnCargarImg").click(function () {
+                $("#cargaimg").trigger('click');
+
+            });
+
+            function readURL(input) {
+
+                var fileName = document.getElementById("cargaimg").value
+
+                if (input.files && input.files[0]) {
+
+                    var inputPathImg = document.getElementById('PathImg');
+                    //inputPathImg.value = fileName.split(/(\\|\/)/g).pop()
+
+
+                    var reader = new FileReader();
+
+                    reader.onload = function (e) {
+                        $('#visorimagen')
+                            .attr('src', e.target.result)
+                    };
+
+                    reader.readAsDataURL(input.files[0]);
+
+                }
+
+            }
+            function getParameterByName(name) {
+                name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+                var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+                results = regex.exec(location.search);
+                return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+            }
+
+
+
+
+            function resetModal() {
+
+                var file = document.getElementById("inputExcel");
+                file.removeAttribute('value');
+                file.parentNode.replaceChild(file.cloneNode(true), file);
+
+                $("#grid1").html("");
+                $("#listColumnas").html("");
+                //$("#listColumnas option").remove();
+
+            }
+
+
+            var ArrayCodigoTipoEntrada = [];
+            var ArrayTipoEntradaEnvio = [];
+
+            function AgregarMedio() {
+
+
+                var MedioRepetido = false;
+                var Medio = $('#listMedios option:selected').val();
+
+
+                if (Medio != -1) {
+
+
+                    for (var i = 0; i < ArrayCodigoMedio.length; i++) {
+                        if (ArrayCodigoMedio[i] == Medio) {
+                            MedioRepetido = true;
+                        }
+                    }
+
+
+                    if (MedioRepetido == false) {
+
+
+                        var x = document.getElementById("listMediosAgregados");
+                        var option = document.createElement("option");
+                        var mensaje = $("#MensajeBeneficio").val();
+                        var imagen = document.getElementById("listMediosAgregados");
+                        var valormedio = $('#listMedios option:selected').text();
+                        var imagen = document.getElementById("visorimagen").getAttribute('src');
+
+
+                        if (mensaje != "" && valormedio != "" && imagen != "") {
+
+
+
+                            option.value = ($('#listMedios option:selected').val());
+                            option.text = ($('#listMedios option:selected').text());
+                            x.add(option);
+
+                            var datosMedio = {};
+                            datosMedio["Codigo"] = $('#listMedios option:selected').val();
+                            datosMedio["Descripcion"] = $('#listMedios option:selected').text();
+                            $.ajax({
+                                url: "AgregarMedio",
+                                type: "POST",
+                                data: function () {
+                                    var data = new FormData();
+                                    data.append("ImagenMedio", $('#cargaimg').get(0).files[0]);
+                                    data.append("CodigoMedio", $('#listMedios option:selected').val());
+                                    data.append("DescripcionMedio", $('#listMedios option:selected').text());
+                                    data.append("MensajeMedio", $("#MensajeBeneficio").val());
+                                    return data;
+                                }(),
+                                contentType: false,
+                                processData: false,
+                                success: function (response) {
+                                    if (parseInt(response) == 1) {
+                                        msjs("Advertencia", "Debe ingresar una imagen.", "warning");
+
+                                    } else if (parseInt(response) == 2) {
+                                        msjs("Advertencia", "El medio ya existe.", "warning");
+                                        $('#visorimagen').attr('src', "");
+
+                                    } else if (parseInt(response) == 0) {
+                                        $('#visorimagen').attr('src', "");//Direccion Imagen SELECCIONE UN MEDIO ../images/SeleccioneMedio.png
+
+                                        $('#MensajeBeneficio').val('');
+
+                                        var file = document.getElementById("cargaimg");
+                                        file.removeAttribute('value');
+                                        file.parentNode.replaceChild(file.cloneNode(true), file);
+
+                                        var length = $('#listMediosAgregados > option').length;
+                                        $('#listMediosAgregados').attr('size', length + 1);
+
+                                        AgregarFila(2, option);
+                                        ArrayCodigoMedio.push(parseInt(Medio));
+                                        $("#listMedios option:selected").remove();
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorMessage) {
+                                    console.log(errorMessage);
+                                }
+                            });
+
+
+
+                        } else {
+
+                            msjs("Advertencia", "Ingrese todos los campos solicitados para agregar el medio. (Medio de Difusión, Mensaje, Imagen)", "warning");
+                        }
+
+                    }else{
+                        msjs("Advertencia","El medio ya existe","warning");
+                        $('#visorimagen')
+                                           .attr('src', "");
+                    }
+                } else {
+                    msjs("Advertencia", "Debe seleccionar un medio de difusión.", "warning");
+
+                }
+            }
+
+
+
+            (function($) {
+                $.get = function(key)   {
+                    key = key.replace(/[\[]/, '\\[');
+                    key = key.replace(/[\]]/, '\\]');
+                    var pattern = "[\\?&]" + key + "=([^&#]*)";
+                    var regex = new RegExp(pattern);
+                    var url = unescape(window.location.href);
+                    var results = regex.exec(url);
+                    if (results === null) {
+                        return null;
+                    } else {
+                        return results[1];
+                    }
+                }
+            })(jQuery);
+
+            var list = [];
+            var codBenef = parseInt(($.get("pPromocion")));
+            var resValidarGuardar;
+            $("#btnGuardar").click(function () {
+                console.log(mediosagregados);
+                var ValorFechaHoraEvento = "";
+                //if ($('#tipobeneficio option:selected').val() == 5) {
+                //    resValidarGuardar = ValidarGuardar();
+                //}else{
+                    resValidarGuardar = true;
+                //}
+
+                if ($('#listMediosAgregados option:selected').text() != "") {
+                    if (($("#nombreBeneficio").val() != "") && ($("#descripcion").val() != "") && ($("#datepicker").val() != "") && ($("#datepicker2").val() != "") /*&& ($("#cantidadpersonas").val() != "")*/) {
+                        if (resValidarGuardar == true) {
+                            $('#loader').show();
+                            var CantArregloExcel = ArregloExcel.lenght;
+                            if (ArregloExcel == null) {
+                                ArregloExcel = null;
+                            }else if(ArregloExcel.lenght == 0){
+                                ArregloExcel = null;
+                            }
+
+                            var Descripcion = $('#nombreBeneficio').val();
+                            var objTipoBenef = {Codigo:$('#tipobeneficio option:selected').val()};
+                            var objEmpresa =parseInt($('#listempresa option:selected').val());
+                            var fechaInicio =$('#datepicker').val().toString();
+                            var fechaFin = $('#datepicker2').val().toString();
+                            var CantidadBeneficiados = parseInt($('#cantidadBeneficios').val());
+                            var obj = { Datos: array };
+                            var objBenf = {Codigo:codBenef,Descripcion:$('#nombreBeneficio').val()};
+                            var arraymediosAgregados = [];
+                            var objCategoria = $('#categoria  option:selected').val();
+                            $("#listMediosAgregados option").each(function(){
+                                if ($(this).val() != "") {
+                                    arraymediosAgregados.push({"Codigo":parseInt($(this).attr('value')),"Descripcion":$(this).text()});
+                                }
+                            });
+
+                            if ($('#tipobeneficio option:selected').val() == 5) {
+                                ValorFechaHoraEvento = $("#fechaEvento").val() + " " + $("#HoraEvento").val();
+                                console.log(ValorFechaHoraEvento);
+                            } else {
+                                ValorFechaHoraEvento = "";
+                            }
+                            var mediosagregados = arraymediosAgregados;
+                            var CantidadDisponible = parseInt(@Model.CantidadDisponible);
+                            var MaximosIntentos = parseInt(@Model.MaximosIntentos);
+                            var KonectsAdicionales = parseInt(@Model.KonectsAdicionales);
+                            var ContenidoMedio = $("#MensajeBeneficio").val()
+                            //console.log(mediosagregados);
+                            var rowCount = $('#TablaMedios tr').length;
+                            console.log(rowCount);
+                            if (rowCount < 2) {
+                                msjs("Advertencia", "Se debe agrear por lo menos un medio","warning");
+                                $('#loader').hide();
+                            }else{
+                                var url4='@Url.Action("ModificarPromocionPost","Promociones")';
+                                $.ajax({
+
+                                    url: url4,
+                                    type: "POST",
+                                    data:JSON.stringify({beneficio:{
+                                        TipoBeneficio:objTipoBenef,
+                                        Codigo:codBenef,
+                                        Descripcion:Descripcion,
+                                        CantidadDisponible:CantidadDisponible,
+                                        MaximosIntentos:MaximosIntentos,
+                                        KonectsAdicionales:KonectsAdicionales,
+                                        MediosDifusion:mediosagregados,
+                                        Categoria:objCategoria
+                                    },
+                                        CodEmpresa:objEmpresa,CantidadBenf:CantidadBeneficiados,celdas:obj,Inicio:fechaInicio,Fin:fechaFin,FechaEvento:ValorFechaHoraEvento}),
+                                    contentType: 'application/json',
+                                    success: function (response) {
+                                        //$('#loader').hide();
+                                        //location.reload();
+                                        msjs("Guardado con Exito","","success");
+                                        location.href = '@Url.Action("Index","Default")';
+                                        //$('#loader').hide();
+                                    },
+                                    error: function (jqXHR, textStatus, errorMessage) {
+                                        console.log(errorMessage);
+                                        msjs("Error",errorMessage,"error");
+                                    }
+                                });
+                            }
+                        } else {
+                            $('#loader').hide();
+                        }
+                    } else {
+                        msjs("Advertencia","Debe llenar todos los campos.","warning");
+                        $('#loader').hide();
+                    }
+                } else {
+                    msjs("Advertencia","Se debe agregar por lo menos un medio.","warning");
+                }
+            });
+
+            var array = [];
+            var arrayTipo = [];
+            var EliminarTipo = 0;
+            var arrayCantidad = [];
+            var cantidadTipoBenef = 0;
+            function AgregarFila(numero, option) {
+                if (numero == 1) {
+                    if (($('#Cantidad').val() != "") && ($('#Precio').val() != "") && ($('#TipoEntrada').val()) != "") {
+                        var cant = ValidarCantidad();
+                        if (cant == true) {
+                            var bool = VerificarTipoEntrada();
+                            if (bool == true) {
+                                var tabla = document.getElementById("tablaentradas");
+                                var tbody = document.createElement("tbody");
+                                var tr = document.createElement("TR");
+
+                                //var td = document.createElement("TD")
+                                var td0 = document.createElement("TD");
+                                var td1 = document.createElement("TD");
+                                var td2 = document.createElement("TD");
+                                var td3 = document.createElement("TD");
+                                //td.innerHTML = $('#TipoEntrada').val()
+                                td0.innerHTML = $("#TipoEntrada").val();
+                                td1.innerHTML = $('#Precio').val();
+                                td2.innerHTML = $('#Cantidad').val();
+                                td3.innerHTML = '<button type="button" class="btn btn-default colorbtn"><i class="fa fa-minus"></i></button>';
+                                //tr.appendChild(td);
+                                tr.appendChild(td0);
+                                tr.appendChild(td1);
+                                tr.appendChild(td2);
+                                tr.appendChild(td3);
+                                tbody.appendChild(tr);
+                                tabla.appendChild(tbody);
+                                array.push({
+                                    "cantidad": parseInt($('#Cantidad').val()),
+                                    "precio": parseFloat($('#Precio').val()),
+                                    "tipo": parseFloat($('#TipoEntrada').val())
+                                })
+                                arrayTipo.push(parseFloat($('#TipoEntrada').val()));
+                            }
+                        }
+
+                    } else {
+                        ("Debe ingresar los datos necesarios.");
+                    }
+                }
+                else{
+                    //Numero 2, Tabla Medios de Difusion
+                    var NombreMedio = $("#listMedios option:selected").text();
+                    var tabla = document.getElementById("TablaMedios");//Selecciona Tabla
+                    var tbody = document.createElement("tbody");//Creo el Body
+                    var tr = document.createElement("TR");//Creo Fila
+                    var td = document.createElement("TD")//Creo Celda
+                    var td0 = document.createElement("TD");
+                    var td1 = document.createElement("TD");
+                    var td2 = document.createElement("TD");
+                    //Asigno Valores Celdas
+                    td.innerHTML = option.value;//CodigoMedio
+                    td.style.display = 'none';
+                    td0.innerHTML = option.text;//Nombre Medio
+                    td1.innerHTML = '<button type="button" id="QuitarMedio" class="btn btn-default colorbtn  pull-right"><i class="fa fa-minus"></i></button> <button type="button" id="VerMedio"  class="btn btn-default colorbtn pull-right"><i class="fa fa-eye"></i></button>';
+                    td2.innerHTML = '';
+                    //Agrego Celdas a la fila
+                    tr.appendChild(td);
+                    tr.appendChild(td0);
+                    tr.appendChild(td1);
+                    //Agrego Fila a la Tabla
+                    tbody.appendChild(tr);
+                    //Agrego Body a la Tabla
+                    tabla.appendChild(tbody);
+                }
+
+            }
+
+            document.getElementById("tablaentradas").onclick = function (e) {
+                // obtenemos el elemento sobre el que se ha hecho click
+                if (!e) e = window.event;
+                if (!e.target) e.target = e.srcElement;
+                if (e.target.className == "btn btn-default colorbtn")
+                {
+                    // e.target ahora simboliza la celda en la que hemos hecho click
+                    // subimos de nivel hasta encontrar un tr
+                    var TR = e.target;
+                    while (TR.nodeType == 1 && TR.tagName.toUpperCase() != "TR")
+                        TR = TR.parentNode;
+                    var celdas = TR.getElementsByTagName("TH");
+                    // cogemos la primera celda TD del tr (si existe)
+                    if (celdas.length != 0)
+                        // devolvemos su contenido
+                        EliminarTipo = parseInt(celdas[0].innerHTML);
+                    for (var i = 0; i < arrayCantidad.length; i++) {
+                        if (arrayCantidad[i] == parseInt(celdas[3].innerHTML)) {
+                            arrayCantidad.splice(i, 1)
+                            break;
+                        }
+                    }
+                    var obj2 = { Datos: array };
+                    $.ajax({
+                        url: "EliminarDeArray",
+                        type: "POST",
+                        data:
+                            JSON.stringify({ plista: obj2, pindice: EliminarTipo }),
+                        contentType: 'application/json',
+                        success: function (response) {
+                            if (parseInt(response) == 0) {
+
+                            }
+                            else
+                            {
+                                array = response
+                                TR.remove();
+                                for (var i = 0; i < arrayTipo.length; i++) {
+                                    if (arrayTipo[i] == EliminarTipo) {
+                                        arrayTipo.splice(i, 1);
+                                        break;
+                                    }
+                                }
+                            }
+                        },
+                        error: function (lista) {
+                            console.log(lista);
+                        }
+                    });
+                }
+
+            }
+
+            //TABLA MEDIOS DIFUSION ONCLICK
+            document.getElementById("TablaMedios").onclick = function (e) {
+                // obtenemos el elemento sobre el que se ha hecho click
+                if (!e) e = window.event;
+                if (!e.target) e.target = e.srcElement;
+                if (e.target.id == "QuitarMedio") {
+                    // e.target ahora simboliza la celda en la que hemos hecho click
+                    // subimos de nivel hasta encontrar un tr
+                    var TR2 = e.target;
+                    while (TR2.nodeType == 1 && TR2.tagName.toUpperCase() != "TR")
+                        TR2 = TR2.parentNode;
+                    var celdas2 = TR2.getElementsByTagName("TD");
+                    // cogemos la primera celda TD del tr (si existe)
+                    if (celdas2.length != 0)
+                        // devolvemos su contenido
+                        console.log(ArrayCodigoMedio);
+                    var CodMedio = parseInt(celdas2[0].textContent.toString());
+                    var NombreMedio = celdas2[1].textContent.toString();
+                    var select = document.getElementById("listMedios");
+                    var opcion = document.createElement("option");
+                    opcion.text = NombreMedio;
+                    opcion.value = CodMedio;
+                    //if (ArrayCodigoMedio.length==1) {
+                    //    msjs("Advertencia", "El Beneficio Nose Puede Quedar Sin Medio","warning");
+                    //}
+                    //else{
+
+
+                    for (var i = 0; i < ArrayCodigoMedio.length; i++) {
+                        if (ArrayCodigoMedio[i] == parseInt(CodMedio)) {
+                            ArrayCodigoMedio.splice(i, 1)
+                            break;
+                        }
+                    }
+                    var prodId = getParameterByName('pPromocion');
+                    console.log( prodId);
+                    $.ajax({
+                        url: "EliminarMedio",
+                        type: "POST",
+                        data:
+                        { CodigoMedio: CodMedio ,codBenef:prodId},
+                        dataType: "json",
+                        success: function (response) {
+                            if (parseInt(response) == 0) {
+                                $("#visorimagen").attr('src', "");
+                                $("#MensajeMedio").val("");
+                                $("#MedioSeleccionado").val("");
+                                var VerificarGregarMedioLista = false;
+
+                                $("#listMedios option").each(function(){
+                                    if ($(this).text() == opcion.text ) {
+                                        VerificarGregarMedioLista = true;
+
+                                    }
+                                });
+                                if (VerificarGregarMedioLista == false) {
+                                    select.add(opcion);
+                                }
+                                if (ArrayCodigoMedio.length == 0) {
+                                    $("#visorimagen").attr('src', "");
+                                    $("#MensajeMedio").val("");
+                                }
+                                TR2.remove();
+                            }
+                            else {
+                                msjs("Error", "Error al eliminar medio.", "error");
+                            }
+
+                        },
+                        error: function (jqXHR, textStatus, errorMessage) {
+                            msjs("Error", "A ocurrido un error: " + errorMessage, "error");
+                        }
+                    });
+                    //}
+                } else {
+                    if (e.target.id == "VerMedio") {
+                        var TRMedio = e.target;
+                        while (TRMedio.nodeType == 1 && TRMedio.tagName.toUpperCase() != "TR")
+                            TRMedio = TRMedio.parentNode;
+                        var celdasMedio = TRMedio.getElementsByTagName("TD");
+                        // cogemos la primera celda TD del tr (si existe)
+                        if (celdasMedio.length != 0)
+                            // devolvemos su contenido
+                            //console.log(ArrayCodigoMedio);
+                            var CodVerMedio = parseInt(celdasMedio[0].textContent.toString());
+                        var MedioSeleccionado= celdasMedio[1].textContent.toString();
+                        var prodId = getParameterByName('pPromocion');
+                        $.ajax({
+                            url: "GetImagen",
+                            type: "POST",
+                            data:
+                            { CodMedio: CodVerMedio, pPromocion:prodId },
+                            dataType: "json",
+                            success: function (res) {
+                                if (res != "") {
+                                    $("#visorimagen").attr('src', res.URL);
+                                    $("#MensajeMedio").val(res.Descripcion);
+                                    $("#MedioSeleccionado").val(MedioSeleccionado.toUpperCase());
+                                }
+                                else {
+                                    msjs("Error", "Error al Obtener Imagen.", "error");
+                                }
+
+                            },
+                            error: function (jqXHR, textStatus, errorMessage) {
+                                msjs("Error", "A ocurrido un error: " + errorMessage, "error");
+                            }
+                        });
+                    }
+                }
+            }
+            function VerificarTipoEntrada() {
+                var res = true;
+                for (var i = 0; i < arrayTipo.length; i++) {
+                    if (arrayTipo[i] == parseFloat($('#TipoEntrada').val())) {
+                        msjs("Advertencia","Ya esta agregado este tipo de entrada","warning");
+                        res = false;
+                        break;
+                    }
+                }
+                return res;
+            }
+
+            function ValidarCantidad() {
+                var res = true
+                arrayCantidad.push(parseInt($('#Cantidad').val()))
+                if (parseInt($('#Cantidad').val()) > parseInt($('#cantidadBeneficios').val())) {
+                    msjs("Advertencia","La cantidad de los ticket no pueden ser mayor a la cantidad total de beneficion.","warning");
+                    res = false;
+                }
+                return res;
+            }
+
+            function ValidarGuardar() {
+                cantidadTipoBenef = 0;
+                var res = true;
+                for (var i = 0; i < arrayCantidad.length; i++) {
+
+                    cantidadTipoBenef = cantidadTipoBenef + parseInt(arrayCantidad[i])
+                }
+
+                if (cantidadTipoBenef > parseInt($('#cantidadBeneficios').val())) {
+                    msjs("Advertencia","La suma de todos los tipos de entrada tiene que ser igual o menor a la cantidad de beneficios.","warning");
+                    res = false;
+                }
+                return res;
+            }
+
+        </script>
+
+    </body>
+
+</html>

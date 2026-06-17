@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/mybuy_list"
+        android:layout_height="fill_parent"
+        android:layout_width="fill_parent"
+        android:layout_centerInParent="true"
+        android:visibility="gone"
+        />
+    <TextView
+        android:id="@+id/text_mybuys_data_zero"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="@string/can_not_connect_to_service"
+        android:textSize="24sp"
+        android:gravity="center"
+        android:padding="@dimen/profile_cant_connect_text_padding"
+        android:layout_gravity="center_horizontal|center_vertical|center"
+        android:visibility="gone"
+        />
+    <ProgressBar
+        android:id="@+id/list_mybuys_progress"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:indeterminate="true"
+        style="@style/Widget.AppCompat.ProgressBar"
+        android:layout_gravity="center_horizontal|center_vertical|center"/>
+</LinearLayout>

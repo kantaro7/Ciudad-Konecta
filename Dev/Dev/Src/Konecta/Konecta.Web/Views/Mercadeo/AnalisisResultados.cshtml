@@ -1,0 +1,175 @@
+﻿@{
+    ViewBag.Title = "Konect@ Empresas | Mercadeo Analisis  de Filtros";
+    ViewBag.Konecta = "Konect@";
+    Layout = "~/Views/_Layout.cshtml";
+}
+
+<div class="row">
+    <a id="pruebando" href="#" class="hidden">content</a>
+    <a id="example" href="#" class="hidden">content2</a>
+    <a id="A1" href="#" class="hidden">content3</a>
+    <a id="A2" href="#" class="hidden">content4</a>
+
+    <div class="col-lg-8">
+        <h3 class="h3 text-center">Resultados de Análisis de Microsegmentación</h3>
+        
+
+        <div class="row">
+            <section class="panel">
+                <div class="panel-body">
+                    <div class="col-lg-2">
+                        <div class="row">
+                            <span class="col-lg-5 clearfix">
+                                <br />
+                                <i id="spin" class="fa fa-spinner fa-spin text-success" style="font-size: 75px;"></i>
+                                <a href="@Url.Action("PatronesResultados", "Mercadeo")" id="VerPatron" class="btn" style="font-size: 25px;display: none"><i class="fa fa-search fa-2x"></i></a>
+                            </span>
+                            <div class="col-lg-7 text-center">
+                                <div id="contNum" class="col-lg-12" style="font-size: 55px;">0</div>
+                                <p>Patrones Encontrados</p>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="col-lg-10 no-borders" style="font-family:Tahoma">
+                        <div class="col-xs-2 no-borders">
+                            <ul class="list-group no-radius no-borders">
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #848484"></i>0 - 5</li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #ff0040"></i>6 - 10 </li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #ff0080"></i>11 - 15</li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-2 no-borders">
+                            <ul class="list-group no-radius no-borders">
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #ff00bf"></i>16 - 20</li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #ff00ff"></i>21 - 25</li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #bf00ff"></i>26 - 30</li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-2 no-borders">
+
+                            <ul class="list-group no-radius no-borders">
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #8000ff"></i>31 - 35</li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #4000ff"></i>36 - 40</li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #0000ff"></i>41 - 45</li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-2 no-borders">
+
+                            <ul class="list-group no-radius no-borders">
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #00ffbf"></i>46 -50</li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #00ff80"></i>51 -55</li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #40ff00"></i>56 -60</li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-2 no-borders">
+
+                            <ul class="list-group no-radius no-borders">
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #0040ff"></i>61 -65</li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #40ff00"></i>66 -70</li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #00ffff"></i>71 -75</li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-2">
+
+                            <ul class="list-group no-radius no-borders">
+                                <li class="list-group-item "><i class="fa fa-square" style="color: #0040ff"></i>76 -80</li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #40ff00"></i>81 -85</li>
+                                <li class="list-group-item"><i class="fa fa-square" style="color: #040ff0"></i>86 -90</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+    <div class="col-lg-4 no-borders">
+        <section class="panel ">
+            <div class="panel-body">
+                <div class="clearfix text-center m-t">
+                    <div class="inline">
+                        <div class="col-lg-4">
+                            <div class="thumb-md">
+                                <img src="~/Content/img/p1.jpg" class="img-circle">
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="h4 m-t m-b-xs">Orlando D'Leon</div>
+                            <small class="clearfix text-muted m-b h5"><i class="fa fa-star  text-warning"></i>Usuario de Mercadeo</small>
+                            <div class="clearfix text-center" style="border-left: 0px; border-right: 0px;"><i class="fa fa-map-marker fa-2x text-primary"></i>Porlamar</div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="row">
+            <section class="panel-body contenido">
+                <article class="media">
+                    <div class="pull-left"><span class="fa fa-stack fa-2x"><i class="fa fa-circle text-primary fa-stack-2x"></i><i class="fa fa-users text-white fa-stack-1x"></i></span></div>
+                    <div class="media-body">
+                        <br />
+                        <div class="h4"><a href="#Konectados" data-toggle="collapse">Usuarios en el Sistema</a></div>
+                    </div>
+                    <div class="panel-collapse in" id="Konectados">
+                        <br />
+                        <ul class="list-group no-radius col-lg-12">
+                            <li class="clearfix list-group-item" style="border-left: 0px; border-right: 0px;"><span class="col-xs-3 label bg-success" style="font-family:Tahoma;font-size: 14px;">1025</span>
+                                <span class="col-xs-6" style="font-size: 14px;">Usuarios Activos</span> </li>
+                            <li class="clearfix list-group-item" style="border-left: 0px; border-right: 0px;"><span class="col-xs-3 label bg-danger" style="font-family:Tahoma;font-size: 14px;">1478</span>
+                                <span class="col-xs-6" style="font-size: 14px;">Usuarios Registrados</span> </li>
+                        </ul>
+                    </div>
+
+
+                </article>
+                <div class="clearfix"></div>
+                <article class="media">
+                    <div class="pull-left"><span class="fa fa-stack fa-2x"><i class="fa fa-circle text-danger fa-stack-2x"></i><i class="fa fa-bold text-white fa-stack-1x"></i></span></div>
+                    <div class="media-body">
+                        <br />
+                        <div class="h4">Tendencias de Social Media</div>
+                    </div>
+                </article>
+                <div class="clearfix"></div>
+                <article class="media">
+                    <div class="pull-left"><span class="fa fa-stack fa-2x"><i class="fa fa-circle text-success fa-stack-2x"></i><i class="fa fa-dollar text-white fa-stack-1x"></i></span></div>
+                    <div class="media-body">
+                        <br />
+                        <div class="h4">Categorías Más Vendidas</div>
+                    </div>
+                </article>
+                <div class="clearfix"></div>
+
+                <article class="media">
+                    <div class="pull-left"><span class="fa fa-stack fa-2x"><i class="fa fa-circle text-warning fa-stack-2x"></i><i class="fa fa-ticket text-white fa-stack-1x"></i></span></div>
+                    <div class="media-body">
+                        <br />
+                        <div class="h4"><a href="#Konectados2" data-toggle="collapse">Membresías Más Comunes</a></div>
+
+                    </div>
+                    @* <div class="panel-collapse collpase" id="Konectados2">
+                            <br />
+                            <ul class="list-group no-radius col-lg-12">
+                                <li class="clearfix list-group-item" style="border-left: 0px; border-right: 0px;"><span class="col-xs-3 label bg-success" style="font-size: 12px;">245</span>
+                                    <span class="col-xs-6" style="font-size: 14px;">Usuarios Activos</span> </li>
+                                <li class="clearfix list-group-item" style="border-left: 0px; border-right: 0px;"><span class="col-xs-3 label bg-danger" style="font-size: 12px;">55</span>
+                                    <span class="col-xs-6" style="font-size: 14px;">Usuarios Registrados</span> </li>
+                              
+                            </ul>
+                        </div>*@
+                </article>
+            </section>
+        </div>
+
+
+    </div>
+
+
+
+</div>
